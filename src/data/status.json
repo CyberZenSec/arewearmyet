@@ -14,6 +14,11 @@
       "url": "https://nightly.omarchy.org/edge-snapdragon/2026.11.27.510/omarchy-edge-2026.11.27.510-snapdragon.iso",
       "kernel": "7.3.6-6-omarchy"
     },
+    "armImage": {
+      "version": "2026.11.28.516",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.11.28.516/omarchy-edge-2026.11.28.516-aarch64.iso",
+      "kernel": "7.3.6-14-omarchy"
+    },
     "channels": [
       {
         "name": "stable",
@@ -2730,9 +2735,9 @@
     "nvidia": 22,
     "nvidiaWorks": 6,
     "nvidiaExpected": 16,
-    "works": 23,
+    "works": 24,
     "should": 48,
-    "workaround": 8,
+    "workaround": 7,
     "problems": 2,
     "notYet": 7,
     "deviceTree": 84,
@@ -5976,13 +5981,13 @@
         "https://github.com/ubuntu/stubble/blob/main/hwids/txt/x1e80100-asus-vivobook-s15.txt"
       ],
       "notes": "Both models' firmware comes from ASUS's downloads.",
-      "outcome": "workaround",
-      "bootable": "workaround",
+      "outcome": "works",
+      "bootable": "stable",
       "reports": [
         {
-          "state": "workaround",
-          "note": "Reaches the desktop on 4.5.0-rc2 once the GPU, compute DSP and video firmware are in place. The installer didn't copy them from the Windows partition on the owner's laptop, so they were copied over on a USB stick and installed with qcom-firmware-extract. The owner confirmed the fix for the dark disk password prompt, which is the default since omacom/omarchy#17352 (omacom/omarchy#11823).",
-          "checked": "2026-10"
+          "state": "works",
+          "note": "Boots and installs on edge with the disk password prompt working since omacom/omarchy#17352 (confirmed on 7.3.0-60-omarchy). Packaged ADSP firmware on S5507QAD is still tracked in omacom/omarchy-pkgs#3302.",
+          "checked": "2026-11"
         }
       ],
       "machine": "omarchy",
@@ -6071,12 +6076,12 @@
               "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/x1e80100-asus-vivobook-s15.json"
             }
           ],
-          "outcome": "workaround",
+          "outcome": "works",
           "reports": [
             {
-              "state": "workaround",
-              "note": "Reaches the desktop on 4.5.0-rc2 once the GPU, compute DSP and video firmware are in place. The installer didn't copy them from the Windows partition on the owner's laptop, so they were copied over on a USB stick and installed with qcom-firmware-extract. The owner confirmed the fix for the dark disk password prompt, which is the default since omacom/omarchy#17352 (omacom/omarchy#11823).",
-              "checked": "2026-10"
+              "state": "works",
+              "note": "Boots and installs on edge with the disk password prompt working since omacom/omarchy#17352 (confirmed on 7.3.0-60-omarchy). Packaged ADSP firmware on S5507QAD is still tracked in omacom/omarchy-pkgs#3302.",
+              "checked": "2026-11"
             }
           ]
         },
@@ -6126,12 +6131,12 @@
               "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/x1p42100-asus-vivobook-s15.json"
             }
           ],
-          "outcome": "workaround",
+          "outcome": "works",
           "reports": [
             {
-              "state": "workaround",
-              "note": "Reaches the desktop on 4.5.0-rc2 once the GPU, compute DSP and video firmware are in place. The installer didn't copy them from the Windows partition on the owner's laptop, so they were copied over on a USB stick and installed with qcom-firmware-extract. The owner confirmed the fix for the dark disk password prompt, which is the default since omacom/omarchy#17352 (omacom/omarchy#11823).",
-              "checked": "2026-10"
+              "state": "works",
+              "note": "Boots and installs on edge with the disk password prompt working since omacom/omarchy#17352 (confirmed on 7.3.0-60-omarchy). Packaged ADSP firmware on S5507QAD is still tracked in omacom/omarchy-pkgs#3302.",
+              "checked": "2026-11"
             }
           ]
         }
@@ -19396,7 +19401,9 @@
         "https://nvidianews.nvidia.com/news/nvidia-microsoft-windows-pcs-agents-rtx-spark",
         "https://blogs.windows.com/windowsexperience/2026/05/31/introducing-a-powerful-new-chapter-for-windows-pcs-accelerated-by-nvidia-rtx-spark/"
       ],
-      "modelNumbers": [],
+      "modelNumbers": [
+        "XPS 16 Creator Edition"
+      ],
       "id": "dell-xps-16-creator-edition",
       "vendor": "Dell",
       "name": "XPS 16 Creator Edition",
@@ -19452,7 +19459,9 @@
       "sources": [
         "https://blogs.windows.com/windowsexperience/2026/05/31/introducing-a-powerful-new-chapter-for-windows-pcs-accelerated-by-nvidia-rtx-spark/"
       ],
-      "modelNumbers": [],
+      "modelNumbers": [
+        "Yoga Pro 9n"
+      ],
       "id": "lenovo-yoga-pro-9n",
       "vendor": "Lenovo",
       "name": "Yoga Pro 9n",
@@ -19471,7 +19480,9 @@
         "https://www.notebookcheck.net/Microsoft-Surface-Laptop-Ultra-RTX-Spark-Review-The-2000-nits-Mini-LED-panel-is-a-problem.1426103.0.html",
         "https://learn.microsoft.com/en-us/surface/surface-system-sku-reference"
       ],
-      "modelNumbers": [],
+      "modelNumbers": [
+        "Surface Laptop Ultra"
+      ],
       "id": "microsoft-surface-laptop-ultra",
       "vendor": "Microsoft",
       "name": "Surface Laptop Ultra",
@@ -19509,7 +19520,9 @@
         "https://www.mindstudio.ai/blog/linux-nvidia-rtx-spark-laptop",
         "https://blogs.windows.com/windowsexperience/2026/05/31/introducing-a-powerful-new-chapter-for-windows-pcs-accelerated-by-nvidia-rtx-spark/"
       ],
-      "modelNumbers": [],
+      "modelNumbers": [
+        "Prestige N16"
+      ],
       "id": "msi-prestige-n16-flip-ai-plus",
       "vendor": "MSI",
       "name": "Prestige N16 Flip AI+",
@@ -19527,7 +19540,9 @@
         "https://www.notebookcheck.net/New-Asus-ProArt-GR1X-release-details-revealed-with-up-to-128-GB-RAM-and-20-core-RTX-Spark.1419176.0.html",
         "https://www.techradar.com/pro/asus-proart-gr1x-joins-a-crowded-rtx-spark-field-sans-a-price-tag-while-amds-gorgon-halo-boxes-already-offer-192gb"
       ],
-      "modelNumbers": [],
+      "modelNumbers": [
+        "GR1X"
+      ],
       "id": "asus-proart-gr1x",
       "vendor": "ASUS",
       "name": "ProArt GR1X",
@@ -19544,7 +19559,9 @@
       "sources": [
         "https://www.notebookcheck.net/Dell-launches-powerful-new-mini-PC-with-128-GB-RAM-and-Nvidia-RTX-Spark.1419181.0.html"
       ],
-      "modelNumbers": [],
+      "modelNumbers": [
+        "Creator Edition Desktop"
+      ],
       "id": "dell-creator-edition-desktop",
       "vendor": "Dell",
       "name": "Creator Edition Desktop",
@@ -19561,7 +19578,9 @@
       "sources": [
         "https://www.gigabyte.com/press/news/2467"
       ],
-      "modelNumbers": [],
+      "modelNumbers": [
+        "AI TOP AERO"
+      ],
       "id": "gigabyte-ai-top-aero",
       "vendor": "Gigabyte",
       "name": "AI TOP AERO",
@@ -19579,7 +19598,9 @@
         "https://www.notebookcheck.net/Lenovo-launches-powerful-2-in-1-laptop-globally-with-up-to-64-GB-RAM-and-20-core-RTX-Spark-N1X.1418562.0.html",
         "https://www.notebookcheck.net/Lenovo-Yoga-9n-2-in-1-brings-RTX-Spark-hardware-to-a-16-inch-OLED-convertible.1387142.0.html"
       ],
-      "modelNumbers": [],
+      "modelNumbers": [
+        "Yoga 9n"
+      ],
       "id": "lenovo-yoga-9n-2-in-1",
       "vendor": "Lenovo",
       "name": "Yoga 9n 2-in-1",
@@ -19597,7 +19618,9 @@
         "https://www.msi.com/news/detail/MSI-Unveils-EdgeMesa-N-AI--Mini-PC-Powered-by-NVIDIA-RTX-Spark-at-COMPUTEX-2026-148987",
         "https://notebookcheck.net/MSI-releases-new-compact-desktop-PC-with-Nvidia-RTX-Spark-and-6-144-CUDA-cores.1447829.0.html"
       ],
-      "modelNumbers": [],
+      "modelNumbers": [
+        "EdgeMesa"
+      ],
       "id": "msi-edgemesa-n-ai-plus",
       "vendor": "MSI",
       "name": "EdgeMesa N AI+",

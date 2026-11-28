@@ -389,7 +389,7 @@ models:
     firmware: ["qcom/x1e80100/ASUSTeK/vivobook-s15", "qcom/x1p42100/ASUSTeK/vivobook-s15"]
     acpi: ["asus-vivobook-s-15", "asus-vivobook-s15-q5507", "asus-vivobook-s15-s5507"]
     reports:
-      - { state: "workaround", note: "Reaches the desktop on 4.5.0-rc2 once the GPU, compute DSP and video firmware are in place. The installer didn't copy them from the Windows partition on the owner's laptop, so they were copied over on a USB stick and installed with qcom-firmware-extract. The owner confirmed the fix for the dark disk password prompt, which is the default since omacom/omarchy#17352 (omacom/omarchy#11823).", checked: "2026-10" }
+      - { state: "works", note: "Boots and installs on edge with the disk password prompt working since omacom/omarchy#17352 (confirmed on 7.3.0-60-omarchy). Packaged ADSP firmware on S5507QAD is still tracked in omacom/omarchy-pkgs#3302.", checked: "2026-11" }
     notes: "Both models' firmware comes from ASUS's downloads."
     sources:
       - https://www.asus.com/laptops/for-home/vivobook/asus-vivobook-s-15-s5507/techspec/
@@ -2483,6 +2483,7 @@ nvidia:
   - id: dell-xps-16-creator-edition
     vendor: "Dell"
     name: "XPS 16 Creator Edition"
+    model_numbers: ["XPS 16 Creator Edition"]
     generation: n1x
     released: "2026-10"
     omarchy: expected
@@ -2519,6 +2520,7 @@ nvidia:
   - id: lenovo-yoga-pro-9n
     vendor: "Lenovo"
     name: "Yoga Pro 9n"
+    model_numbers: ["Yoga Pro 9n"]
     generation: n1x
     released: "2026"
     omarchy: expected
@@ -2530,6 +2532,7 @@ nvidia:
   - id: microsoft-surface-laptop-ultra
     vendor: "Microsoft"
     name: "Surface Laptop Ultra"
+    model_numbers: ["Surface Laptop Ultra"]
     generation: n1x
     released: "2026-10"
     omarchy: works
@@ -2556,6 +2559,7 @@ nvidia:
   - id: msi-prestige-n16-flip-ai-plus
     vendor: "MSI"
     name: "Prestige N16 Flip AI+"
+    model_numbers: ["Prestige N16"]
     generation: n1x
     form: 2-in-1
     released: "2026"
@@ -2569,6 +2573,7 @@ nvidia:
   - id: asus-proart-gr1x
     vendor: "ASUS"
     name: "ProArt GR1X"
+    model_numbers: ["GR1X"]
     generation: n1x
     form: desktop
     released: "2026"
@@ -2582,6 +2587,7 @@ nvidia:
   - id: dell-creator-edition-desktop
     vendor: "Dell"
     name: "Creator Edition Desktop"
+    model_numbers: ["Creator Edition Desktop"]
     generation: n1x
     form: desktop
     released: "2026"
@@ -2594,6 +2600,7 @@ nvidia:
   - id: gigabyte-ai-top-aero
     vendor: "Gigabyte"
     name: "AI TOP AERO"
+    model_numbers: ["AI TOP AERO"]
     generation: n1x
     form: desktop
     released: "2026-11"
@@ -2605,6 +2612,7 @@ nvidia:
   - id: lenovo-yoga-9n-2-in-1
     vendor: "Lenovo"
     name: "Yoga 9n 2-in-1"
+    model_numbers: ["Yoga 9n"]
     generation: n1x
     form: 2-in-1
     released: "2026-10"
@@ -2617,6 +2625,7 @@ nvidia:
   - id: msi-edgemesa-n-ai-plus
     vendor: "MSI"
     name: "EdgeMesa N AI+"
+    model_numbers: ["EdgeMesa"]
     generation: n1x
     form: desktop
     released: "2026-11"

@@ -2,6 +2,7 @@
 // How an owner installs Omarchy on an ARM PC, and what to do when the start doesn't go as it
 // should. Which image a model needs comes from the board's own data, so it stays right.
 import DocsLayout from '../../layouts/DocsLayout.astro';
+import status from '../../data/status.json';
 import { TONE, edgeStarts } from '../../lib/labels';
 import { PILL } from '../../lib/tones';
 import { pageModels } from '../../lib/checks';
@@ -10,6 +11,7 @@ const REPO = 'https://github.com/birkskyum/arewearmyet';
 const FORM = `${REPO}/issues/new?template=model.yml`;
 const INSTALLER = 'https://github.com/turbineBMW/omarchy-arm-installer/releases/latest';
 const OMARCHY = 'https://github.com/omacom/omarchy';
+const armImage = (status.omarchy as { armImage?: { url: string; version: string } | null }).armImage ?? null;
 
 const models = pageModels();
 const starts = models.filter(edgeStarts).length;
@@ -36,7 +38,7 @@ const SECTIONS = [
       <strong>Snapdragon laptops are supported from Omarchy 4.6.</strong> Until 4.6 is released, that means the <span class={`${PILL} ${TONE.good}`}>Edge</span> image, which is built every night. The 4.5 release image is too old for them.
     </p>
     <p>
-      NVIDIA's ARM desktops and laptops install from Omarchy's plain ARM image (<a href="https://nightly.omarchy.org/edge-aarch64/latest.json">edge</a>), which a Snapdragon laptop doesn't start. Apple Silicon Macs have <a href="https://github.com/omacom/omarchy-mac-installer">an installer of their own</a>. Chromebooks and Googlebooks start differently and install from neither.
+      NVIDIA's ARM desktops and laptops install from Omarchy's plain ARM image (<a href={armImage?.url ?? 'https://nightly.omarchy.org/edge-aarch64/latest.json'}>edge{armImage?.version ? ` ${armImage.version}` : ''}</a>), which a Snapdragon laptop doesn't start. Apple Silicon Macs have <a href="https://github.com/omacom/omarchy-mac-installer">an installer of their own</a>. Chromebooks and Googlebooks start differently and install from neither.
     </p>
 
     <section>

@@ -77,6 +77,11 @@ test('finds an NVIDIA machine by the model number in its firmware strings, and n
   assert.equal((await call('GET', '/api/match?product=ThinkStation%20PGX&vendor=LENOVO')).body.model, 'lenovo-thinkstation-pgx');
   assert.equal((await call('GET', '/api/match?product=AI%20TOP%20ATOM&vendor=GIGABYTE')).body.model, 'gigabyte-ai-top-atom');
   assert.equal((await call('GET', '/api/match?product=Surface%20RTX%20Spark%20Dev%20Box&vendor=Microsoft%20Corporation')).body.model, 'microsoft-surface-rtx-spark-dev-box');
+  assert.equal((await call('GET', '/api/match?product=Surface%20Laptop%20Ultra&vendor=Microsoft%20Corporation')).body.model, 'microsoft-surface-laptop-ultra');
+  assert.equal((await call('GET', '/api/match?product=Prestige%20N16%20Flip%20AI%2B&vendor=Micro-Star%20International')).body.model, 'msi-prestige-n16-flip-ai-plus');
+  assert.equal((await call('GET', '/api/match?product=ProArt%20GR1X&vendor=ASUSTeK%20COMPUTER%20INC.')).body.model, 'asus-proart-gr1x');
+  assert.equal((await call('GET', '/api/match?product=Yoga%20Pro%209n&vendor=LENOVO')).body.model, 'lenovo-yoga-pro-9n');
+  assert.equal((await call('GET', '/api/match?product=Yoga%209n%202-in-1&vendor=LENOVO')).body.model, 'lenovo-yoga-9n-2-in-1');
   // A run from one is kept under its model, like any other
   const sent = await call('POST', '/api/runs', { mode: 'quick', hardware: { maker: 'NVIDIA', product: 'NVIDIA DGX Spark' }, results: [{ check: 'wifi', state: 'works', how: 'measured' }] }, machine('machine-n-'.padEnd(40, 'n')));
   assert.equal(sent.status, 201);

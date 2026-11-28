@@ -10727,6 +10727,11 @@
           "qcom/x1p42100/ASUSTeK/vivobook-s15/qcvss8380.mbn"
         ]
       }
-    ]
+    ],
+    "armImage": {
+      "version": "2026.11.28.516",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.11.28.516/omarchy-edge-2026.11.28.516-aarch64.iso",
+      "kernel": "7.3.6-14-omarchy"
+    }
   }
 }

@@ -473,9 +473,13 @@ async function collectOmarchy() {
   const recipe = omarchyKernelRecipe();
   // The Snapdragon edge nightly image, which testers install. It picks up every tree and ID the edge kernel has.
   // The plain aarch64 image has no device trees, so a Snapdragon laptop doesn't start it
-  const latest = await getJson('https://nightly.omarchy.org/edge-snapdragon/latest.json').catch(() => undefined);
+  const [latest, armLatest] = await Promise.all([
+    getJson('https://nightly.omarchy.org/edge-snapdragon/latest.json').catch(() => undefined),
+    getJson('https://nightly.omarchy.org/edge-aarch64/latest.json').catch(() => undefined),
+  ]);
   const image = latest?.url ? { version: latest.version, url: latest.url, kernel: latest.kernel ?? null } : null;
-  return { channels, kernelAddedDeviceTrees: recipe.added, kernelChangedFirmware: recipe.changedFirmware, carriedIds: recipe.ids, image, pulls: await collectOmarchyPulls() };
+  const armImage = armLatest?.url ? { version: armLatest.version, url: armLatest.url, kernel: armLatest.kernel ?? null } : null;
+  return { channels, kernelAddedDeviceTrees: recipe.added, kernelChangedFirmware: recipe.changedFirmware, carriedIds: recipe.ids, image, armImage, pulls: await collectOmarchyPulls() };
 }
 
 // ACPI dumps, each with where scripts/archive.ts fetches its tables (repo, ref, dir):

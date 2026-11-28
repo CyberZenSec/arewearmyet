@@ -330,11 +330,14 @@ function match(params: URLSearchParams) {
     const model = INDEX.models.find((m) => m.compatibles.includes(c));
     if (model) return found(model, 'compatible');
   }
+  const VENDOR_ALIAS: Record<string, string[]> = { msi: ['micro-star'], hp: ['hewlett-packard'] };
   const text = ['product', 'sku', 'family'].map((k) => (params.get(k) ?? '').toUpperCase()).join(' ');
   const vendor = (params.get('vendor') ?? '').toLowerCase();
   let best: { id: string; length: number } | null = null;
   for (const m of INDEX.models) {
-    if (vendor && !vendor.includes(m.vendor.toLowerCase().split(' ')[0]) && !m.vendor.toLowerCase().includes(vendor.split(' ')[0])) continue;
+    const wanted = m.vendor.toLowerCase().split(' ')[0];
+    const aliases = [wanted, ...(VENDOR_ALIAS[wanted] ?? [])];
+    if (vendor && !aliases.some((a) => vendor.includes(a)) && !m.vendor.toLowerCase().includes(vendor.split(' ')[0])) continue;
     for (const number of m.modelNumbers) {
       const prefix = number.toUpperCase().replace(/X{2,}$/, '');
       if (prefix.length >= 4 && text.includes(prefix) && (!best || prefix.length > best.length)) best = { id: m.id, length: prefix.length };
