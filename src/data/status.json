@@ -2730,10 +2730,10 @@
     "nvidia": 22,
     "nvidiaWorks": 6,
     "nvidiaExpected": 16,
-    "works": 20,
-    "should": 49,
+    "works": 23,
+    "should": 48,
     "workaround": 8,
-    "problems": 4,
+    "problems": 2,
     "notYet": 7,
     "deviceTree": 84,
     "ids": 60,
@@ -12588,12 +12588,12 @@
         "https://www.xda-developers.com/review-lenovo-thinkcenter-neo-50q-snapdragon/"
       ],
       "notes": "Its device tree and hardware IDs are written from an owner's hardware report, on the IdeaCentre Mini x's board file.",
-      "outcome": "problems",
-      "bootable": "problems",
+      "outcome": "works",
+      "bootable": "rc",
       "reports": [
         {
-          "state": "problems",
-          "note": "The edge image of 18 November starts to the installer, which lists no disk to install to. The device tree switches on a second drive slot this model doesn't have, and that takes the power from the real one. With the slot switched off the owner's installer lists the drive. The fix is in review (omacom/omarchy-pkgs#3070), with one for the rear USB port that doesn't work.",
+          "state": "works",
+          "note": "Installs from the edge image since omacom/omarchy-pkgs#3070 (linux-omarchy-dtbs 7.3-53), finds the NVMe drive, and boots with the disk password prompt working.",
           "checked": "2026-11"
         }
       ],
@@ -12665,11 +12665,11 @@
           ],
           "ids": [],
           "stubble": [],
-          "outcome": "problems",
+          "outcome": "works",
           "reports": [
             {
-              "state": "problems",
-              "note": "The edge image of 18 November starts to the installer, which lists no disk to install to. The device tree switches on a second drive slot this model doesn't have, and that takes the power from the real one. With the slot switched off the owner's installer lists the drive. The fix is in review (omacom/omarchy-pkgs#3070), with one for the rear USB port that doesn't work.",
+              "state": "works",
+              "note": "Installs from the edge image since omacom/omarchy-pkgs#3070 (linux-omarchy-dtbs 7.3-53), finds the NVMe drive, and boots with the disk password prompt working.",
               "checked": "2026-11"
             }
           ]
@@ -14063,17 +14063,12 @@
         "https://galaxus.it/en/s1/product/microsoft-surface-laptop-copilot-pc-7-edition-1380-snapdragon-x-elite-x1e-80-100-16-gb-1000-gb-de-no-45967365"
       ],
       "notes": null,
-      "outcome": "problems",
-      "bootable": "problems",
+      "outcome": "works",
+      "bootable": "stable",
       "reports": [
         {
-          "state": "workaround",
-          "note": "The screen stays dark after install, and the desktop appears after typing the disk password blind. Reported on an X Elite model, size not given.",
-          "checked": "2026-10"
-        },
-        {
-          "state": "problems",
-          "note": "An owner of the 13.8\" X Elite model installed from the edge image. The install finished, and after the restart the screen stayed black and the built-in keyboard took no keys at the disk password prompt. With the display and Surface keyboard drivers added to the boot image by hand the splash showed, but the encrypted disk wasn't found in time and the boot ended in the emergency shell.",
+          "state": "works",
+          "note": "Boots to the desktop on edge with the disk password prompt visible and the built-in keyboard working (7.3.0-77-omarchy, RUN-H284CFNGTD).",
           "checked": "2026-11"
         }
       ],
@@ -14160,16 +14155,11 @@
               "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/x1e80100-microsoft-romulus13.json"
             }
           ],
-          "outcome": "problems",
+          "outcome": "works",
           "reports": [
             {
-              "state": "workaround",
-              "note": "The screen stays dark after install, and the desktop appears after typing the disk password blind. Reported on an X Elite model, size not given.",
-              "checked": "2026-10"
-            },
-            {
-              "state": "problems",
-              "note": "An owner of the 13.8\" X Elite model installed from the edge image. The install finished, and after the restart the screen stayed black and the built-in keyboard took no keys at the disk password prompt. With the display and Surface keyboard drivers added to the boot image by hand the splash showed, but the encrypted disk wasn't found in time and the boot ended in the emergency shell.",
+              "state": "works",
+              "note": "Boots to the desktop on edge with the disk password prompt visible and the built-in keyboard working (7.3.0-77-omarchy, RUN-H284CFNGTD).",
               "checked": "2026-11"
             }
           ]
@@ -15929,14 +15919,13 @@
         "https://www.energystar.gov/productfinder/product/certified-computers/details/4510120/export/pdf",
         "https://patchwork.kernel.org/project/linux-arm-msm/patch/20260930212421.4810-4-mstoretv@cern.ch/"
       ],
-      "notes": "The European NP940XMA has another baseboard name and BIOS line than the NP944XMA, so it has its own hardware IDs, on edge since linux-omarchy 7.3-42. The NP944XMA boots the edge image without the owner's board package, and what it still lacks there is in its report.",
-      "outcome": "should",
+      "notes": "The European NP940XMA has another baseboard name and BIOS line than the NP944XMA, so it has its own hardware IDs, on edge since linux-omarchy 7.3-42.",
+      "outcome": "works",
       "bootable": "rc",
       "reports": [
         {
-          "state": "problems",
-          "variant": "NP944XMA",
-          "note": "Edge 2026.11.16.492 boots, installs and reaches the desktop without the owner's board package, with display, GPU, Wi-Fi and both DSPs working. The built-in keyboard is dead in Hyprland (0CF2:9050 is tagged as a tablet pad), the disk password prompt isn't shown, USB-C has no hotplug and SuperSpeed in one orientation only, the Wi-Fi MAC address changes every boot, and there is no sound, battery, Bluetooth, camera or fan control. With the owner's board package all of these work.",
+          "state": "works",
+          "note": "Boots and installs on edge without an external board package since omacom/omarchy-pkgs#2968 and omacom/omarchy#19219, with the disk password prompt, keyboard, sound, camera, USB-C, battery and charging working (confirmed on NP944XMA and NP940XMA on 7.3.0-79 and 7.3.6-6).",
           "checked": "2026-11"
         }
       ],
@@ -16013,12 +16002,11 @@
               "url": "https://github.com/ubuntu/stubble/pull/98"
             }
           ],
-          "outcome": "problems",
+          "outcome": "works",
           "reports": [
             {
-              "state": "problems",
-              "variant": "NP944XMA",
-              "note": "Edge 2026.11.16.492 boots, installs and reaches the desktop without the owner's board package, with display, GPU, Wi-Fi and both DSPs working. The built-in keyboard is dead in Hyprland (0CF2:9050 is tagged as a tablet pad), the disk password prompt isn't shown, USB-C has no hotplug and SuperSpeed in one orientation only, the Wi-Fi MAC address changes every boot, and there is no sound, battery, Bluetooth, camera or fan control. With the owner's board package all of these work.",
+              "state": "works",
+              "note": "Boots and installs on edge without an external board package since omacom/omarchy-pkgs#2968 and omacom/omarchy#19219, with the disk password prompt, keyboard, sound, camera, USB-C, battery and charging working (confirmed on NP944XMA and NP940XMA on 7.3.0-79 and 7.3.6-6).",
               "checked": "2026-11"
             }
           ]
@@ -16055,8 +16043,14 @@
               "url": "https://github.com/ubuntu/stubble/pull/98"
             }
           ],
-          "outcome": "should",
-          "reports": []
+          "outcome": "works",
+          "reports": [
+            {
+              "state": "works",
+              "note": "Boots and installs on edge without an external board package since omacom/omarchy-pkgs#2968 and omacom/omarchy#19219, with the disk password prompt, keyboard, sound, camera, USB-C, battery and charging working (confirmed on NP944XMA and NP940XMA on 7.3.0-79 and 7.3.6-6).",
+              "checked": "2026-11"
+            }
+          ]
         }
       ],
       "boot": "uefi",
