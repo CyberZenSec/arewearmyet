@@ -264,7 +264,7 @@ checks:
     works: Videos decode on the video engine or the GPU, not on the processor.
     probe: On a Snapdragon, whether the iris or venus video decoder exists. The video test decodes a two-second H.264 clip and counts the frames, on that decoder, or on an NVIDIA machine on its GPU through NVDEC or VA-API.
     person: Play a 1080p or 4K video in mpv or Chromium and say whether the processor stays mostly idle.
-    debug: "The decoder is the `iris` driver (venus on older chips), with firmware from `qcom/vpu/` or the file the tree's `firmware-name` asks for. `journalctl -k -b | grep -iE 'iris|venus|vpu'` shows a missing file and `v4l2-ctl --list-devices` the decoder. `hw-test video` decodes a clip on it and counts the frames."
+    debug: "The decoder is the `iris` driver (venus on older chips), with firmware from `qcom/vpu/` or the file the tree's `firmware-name` asks for. On retail Snapdragon laptops TrustZone rejects the generic `qcom/vpu/` image with `Invalid argument` unless `firmware-name` points to the model's maker-signed `qcvss*.mbn` file. `journalctl -k -b | grep -iE 'iris|venus|vpu'` shows a missing or rejected file and `v4l2-ctl --list-devices` the decoder. `hw-test video` decodes a clip on it and counts the frames."
 
   - id: cdsp
     group: media

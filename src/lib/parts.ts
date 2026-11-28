@@ -9,16 +9,18 @@ import type { Tone } from './tones';
 export type Part = { id: string; title: string; question: string; checks: string[] };
 
 // The installer and the disk password prompt decide the Bootable cell that stands before the parts
-// (scripts/starts.ts). The two Qualcomm processors, the fingerprint reader and the modem stay on the
-// model's page. The processors are no part an owner thinks in, and the other two are parts few models have
+// (scripts/starts.ts). The Qualcomm processors, WebGPU, hibernation, fans, the fingerprint reader
+// and the modem stay on each model's page.
 export const PARTS: Part[] = [
-  { id: 'screen', title: 'Screen and graphics', question: 'The built-in screen and its brightness, graphics acceleration, WebGL and WebGPU in the browser, and hardware video decoding.', checks: ['display', 'backlight', 'gpu', 'webgl', 'webgpu', 'video-decode'] },
+  { id: 'screen', title: 'Screen and graphics', question: 'The built-in screen and its brightness, graphics acceleration, and WebGL in the browser.', checks: ['display', 'backlight', 'gpu', 'webgl'] },
   { id: 'input', title: 'Keyboard and touch', question: 'The built-in keyboard, the touchpad, and the touchscreen and pen where the model has them.', checks: ['keyboard', 'touchpad', 'touchscreen'] },
   { id: 'wireless', title: 'Wi-Fi and Bluetooth', question: 'Wi-Fi, its fixed address, and Bluetooth.', checks: ['wifi', 'wifi-address', 'bluetooth'] },
   { id: 'sound', title: 'Sound', question: 'Speakers, built-in microphones and the headphone jack.', checks: ['speakers', 'microphones', 'headphones'] },
-  { id: 'camera', title: 'Camera', question: 'The webcam, in the browser and in video calls.', checks: ['camera'] },
-  { id: 'power', title: 'Battery and sleep', question: 'Battery readings, charging, sleep and wake, battery use while asleep, hibernation, the lid switch, and fans and temperatures.', checks: ['battery', 'charging', 'suspend', 'suspend-drain', 'hibernate', 'lid', 'fans'] },
   { id: 'ports', title: 'Ports', question: 'USB ports, an external screen, USB4, and the network socket where the model has one.', checks: ['usb', 'external-display', 'usb4', 'ethernet'] },
+  { id: 'camera', title: 'Camera', question: 'The webcam, in the browser and in video calls.', checks: ['camera'] },
+  { id: 'video', title: 'Video decoding', question: 'Hardware video decoding on the video engine or GPU.', checks: ['video-decode'] },
+  { id: 'battery', title: 'Battery', question: 'Battery readings and USB-C charging.', checks: ['battery', 'charging'] },
+  { id: 'sleep', title: 'Sleep', question: 'Sleep and wake, battery use while asleep, and the lid switch.', checks: ['suspend', 'suspend-drain', 'lid'] },
 ];
 
 type Level = 'omarchy' | 'elsewhere';

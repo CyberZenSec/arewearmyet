@@ -360,7 +360,42 @@ func Video(sys machine.System, dir string) []report.Result {
 		return []report.Result{result("video-decode", report.Partial, fmt.Sprintf("only %d of 60 frames came out of the hardware decoder", decoded), "")}
 	}
 	why := decodeError(out, err)
-	return []report.Result{result("video-decode", report.Broken, "the hardware decoder gave no frames ("+why+")", "")}
+	return []report.Result{result("video-decode", report.Broken, "the hardware decoder gave no frames ("+why+")", videoFirmwareNote(sys))}
+}
+
+// videoFirmwareNote checks whether a Qualcomm video decoder has a maker-signed firmware file
+// configured and present on disk.
+func videoFirmwareNote(sys machine.System) string {
+	for _, video := range sys.Glob("/sys/class/video4linux/video*") {
+		lower := strings.ToLower(sys.Read(video + "/name"))
+		if !strings.Contains(lower, "iris") && !strings.Contains(lower, "venus") {
+			continue
+		}
+		ofNode := video + "/device/of_node"
+		if !sys.Exists(ofNode) {
+			continue
+		}
+		fw := sys.Read(ofNode + "/firmware-name")
+		if fw == "" || strings.HasPrefix(fw, "qcom/vpu/") {
+			return "The device tree names no maker-signed video firmware for this model, so TrustZone rejects the generic VPU image."
+		}
+		if !firmwarePresent(sys, fw) {
+			return "The video firmware file " + fw + " is missing from /usr/lib/firmware."
+		}
+		return ""
+	}
+	return ""
+}
+
+func firmwarePresent(sys machine.System, rel string) bool {
+	for _, base := range []string{"/usr/lib/firmware/", "/lib/firmware/"} {
+		for _, suffix := range []string{"", ".zst", ".xz"} {
+			if sys.Exists(base + rel + suffix) {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 // videoOnGPU decodes the clip on an NVIDIA GPU, through NVDEC and, failing that, through

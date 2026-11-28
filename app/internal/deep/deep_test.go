@@ -417,6 +417,32 @@ func TestVideoCountsTheFramesTheHardwareDecoderGave(t *testing.T) {
 	if video.State != report.Broken || !strings.Contains(video.Evidence, "Could not find a valid device") {
 		t.Errorf("keeps decoder cause before generic output error: %+v", video)
 	}
+	// When an iris/venus node lacks a maker-signed firmware-name, or the file is absent, say so
+	noSigned := decoder("Error opening output files: Invalid argument\n", errors.New("exit status 234"))
+	if err := os.MkdirAll(filepath.Join(noSigned.Root, "sys/class/video4linux/video0/device/of_node"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(noSigned.Root, "sys/class/video4linux/video0/name"), []byte("qcom-iris-decoder\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	video = one(t, Video(noSigned, dir), "video-decode")
+	if !strings.Contains(video.Note, "no maker-signed video firmware") {
+		t.Errorf("missing firmware-name note: %+v", video)
+	}
+	missingFile := decoder("Error opening output files: Invalid argument\n", errors.New("exit status 234"))
+	if err := os.MkdirAll(filepath.Join(missingFile.Root, "sys/class/video4linux/video0/device/of_node"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(missingFile.Root, "sys/class/video4linux/video0/name"), []byte("qcom-iris-decoder\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(missingFile.Root, "sys/class/video4linux/video0/device/of_node/firmware-name"), []byte("qcom/x1e80100/ASUSTeK/zenbook-a14/qcvss8380.mbn\x00"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	video = one(t, Video(missingFile, dir), "video-decode")
+	if !strings.Contains(video.Note, "missing from /usr/lib/firmware") {
+		t.Errorf("missing firmware file note: %+v", video)
+	}
 	// Without ffmpeg there is no clip to decode, and nothing to report
 	if results := Video(with(t, nil), dir); results != nil {
 		t.Errorf("without ffmpeg: %+v", results)
