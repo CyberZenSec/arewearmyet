@@ -155,7 +155,7 @@ models:
 
   samsung-galaxy-book4-edge-14:
     details: |
-      Omarchy edge merged the Book4 Edge 14 EC, USB-C, keyboard, sound, Bluetooth, camera and disk unlock fixes in omarchy-pkgs#2968 (linux-omarchy 7.3-74, linux-omarchy-dtbs 7.3-53, samsung-galaxy-book4-edge-14-support) and omarchy#19219, so the laptop no longer needs an external board package. The European NP940XMA has its own hardware IDs on edge since linux-omarchy 7.3-42. Sleep on stock Omarchy still hits freezes or restarts on lid close.
+      Omarchy edge merged the Book4 Edge 14 EC, USB-C, keyboard, sound, Bluetooth, camera and disk unlock fixes in omarchy-pkgs#2968 (linux-omarchy 7.3-74, linux-omarchy-dtbs 7.3-53, samsung-galaxy-book4-edge-14-support) and omarchy#19219, so the laptop no longer needs an external board package. The European NP940XMA has its own hardware IDs on edge since linux-omarchy 7.3-42. On 7.3.6-6-omarchy the display wakes from s2idle cleanly, while the UFS root disk is still lost on resume.
     links:
       - title: Owner's issue (NP944XMA)
         url: https://github.com/birkskyum/arewearmyet/issues/1
@@ -179,18 +179,13 @@ models:
       usb: { state: works, note: "USB-C hotplug and 5 Gb/s SuperSpeed work since omarchy-pkgs#2968 and omarchy#19219.", version: "7.3-74", checked: 2026-11, source: "https://github.com/omacom/omarchy-pkgs/pull/2968", basis: omarchy, where: "linux-omarchy 7.3-74 with samsung-emuec and PS8830 retimers, confirmed on 7.3.0-78 and 7.3.0-79", quote: "a Type-C driver for the two Samsung S2MM006 USB-C controllers that manage the ports on this laptop" }
       speakers: { state: partial, note: "Both woofers play via omarchy-pkgs#2968 and alsa-ucm-conf r45-7. The tweeters are left off until high-pass filtering is ready.", version: "7.3-74", checked: 2026-11, source: "https://github.com/omacom/omarchy-pkgs/pull/2968", basis: omarchy, where: "linux-omarchy 7.3-74 and alsa-ucm-conf r45-7, tested on 7.3.0-78 and 7.3.0-79", quote: "so the 14 plays its two woofers. The tweeters are address 1, TweeterLeft on swr0 and TweeterRight on swr3." }
       microphones: { state: works, note: "Built-in microphones record on 7.3.0-78 and 7.3.0-79.", version: "7.3.0-79", checked: 2026-11 }
-      battery: { state: works, note: "Battery readings work through samsung-galaxybook-ec since linux-omarchy 7.3-74.", version: "7.3-74", checked: 2026-11, source: "https://github.com/omacom/omarchy-pkgs/pull/2968", basis: omarchy, where: "linux-omarchy 7.3-74 with samsung-galaxybook-ec, confirmed on 7.3.0-79-omarchy", quote: "battery and AC (the ADSP firmware has no battery service), the charger input limit, the keyboard backlight and the EC's fan policies as platform profiles." }
+      battery: { state: works, note: "Battery readings work through samsung-galaxybook-ec since linux-omarchy 7.3-74, though sysfs values stay cached between EC plug and unplug interrupts until refreshed on read (#10).", version: "7.3-74", checked: 2026-11, source: "https://github.com/omacom/omarchy-pkgs/pull/2968", basis: omarchy, where: "linux-omarchy 7.3-74 with samsung-galaxybook-ec, confirmed on 7.3.0-79-omarchy", quote: "battery and AC (the ADSP firmware has no battery service), the charger input limit, the keyboard backlight and the EC's fan policies as platform profiles." }
+      charging: { state: works, note: "20 V USB-C PD charging works (20 V / 3.25 A confirmed on 7.3.6-6). samsung-galaxybook-ec only refreshes battery sysfs fields on EC plug/unplug interrupts, so current_now can look stale while charging.", version: "7.3.6-6", checked: 2026-11, source: "https://github.com/birkskyum/arewearmyet/issues/10", basis: omarchy, where: "Omarchy edge, kernel 7.3.6-6-omarchy on NP940XMA, 2026-11-27", quote: "only updates its battery fields on EC AC/battery IRQs (which fire at attach before the charger ramps up) and never refreshes on sysfs read." }
       bluetooth: { state: works, note: "Bluetooth works with a stable address from samsung-galaxy-book4-edge-14-support since omarchy-pkgs#2968.", version: "7.3-74", checked: 2026-11, source: "https://github.com/omacom/omarchy-pkgs/pull/2968", basis: omarchy, where: "Omarchy edge with samsung-galaxy-book4-edge-14-support, confirmed on 7.3.0-79-omarchy", quote: "and a stable Bluetooth address for the WCN7850, whose NVM has none" }
       camera: { state: works, note: "Front OV02C10 camera works since omarchy-pkgs#2968, confirmed on two machines.", version: "7.3-74", checked: 2026-11, source: "https://github.com/omacom/omarchy-pkgs/pull/2968", basis: omarchy, where: "linux-omarchy-dtbs 7.3-53, confirmed on 7.3.0-78 and 7.3.0-79", quote: "the OV02C10 front camera and privacy LED" }
+      suspend: { state: broken, note: "Closing the lid ended in a restart on 7.3.0-79-omarchy. On 7.3.6-6-omarchy the display wakes cleanly from s2idle, while the UFS root disk is still lost on resume.", version: "7.3.6-6", checked: 2026-11, source: "https://github.com/birkskyum/arewearmyet/issues/10", basis: omarchy, where: "Omarchy edge, kernel 7.3.6-6-omarchy on NP940XMA, 2026-11-27", quote: "UFS root disk was lost on resume" }
       fans: { state: partial, note: "58 temperature sensors and EC fan platform profiles work since linux-omarchy 7.3-74. Fan speed cannot be read and fan ramp was mixed across two runs.", version: "7.3-74", checked: 2026-11, source: "https://github.com/omacom/omarchy-pkgs/pull/2968", basis: omarchy, where: "linux-omarchy 7.3-74 with samsung-galaxybook-ec, tested on 7.3.0-78 and 7.3.0-79", quote: "the EC's fan policies as platform profiles." }
-      touchscreen:
-        state: untested
-        note: It has a touchscreen.
-        checked: 2026-11
-        source: https://www.samsungmobilepress.com/press-releases/galaxy-book4-edge-samsungs-next-gen-ai-pc-expands-the-galaxy-ai-ecosystem/
-        basis: maker-spec
-        where: Samsung Mobile Press release of 2024-05-21, Galaxy Book4 Edge Product Specifications, Display row (14-inch)
-        quote: 14-inch**, 16:10 AMOLED 3K (2880x1800), 500nits (HDR)*, Up to 120Hz VRR, 120% DCI-P3 Color Volume, 10-Point Multi-Touch
+      touchscreen: { state: partial, note: "Goodix hid-over-i2c touchscreen (27C6:0123) works on 7.3.0-79-omarchy, while an earlier 7.3.0-78 run registered touches without desktop input.", version: "7.3.0-79", checked: 2026-11 }
       fingerprint:
         state: untested
         note: It has a fingerprint reader.
@@ -1267,17 +1262,15 @@ models:
         quote: 2x USB 4.0 Gen 3 Type-C with support for display / power delivery (data speed up to 40Gbps), SD Express 7.0 card reader
   asus-vivobook-14-x1407qa:
     links:
+      - title: Owner's issue (X1407QA)
+        url: https://github.com/birkskyum/arewearmyet/issues/7
       - title: Wi-Fi board data for ASUS's Snapdragon X laptops in Omarchy
         url: https://github.com/omacom/omarchy-pkgs/pull/2825
     checks:
-      wifi:
-        state: partial
-        note: linux-firmware has no board data for this laptop's Wi-Fi card, so Wi-Fi does not start by itself. An owner runs it at full speed with a generic board file, which Omarchy now installs through a package nobody has tried on this laptop yet.
-        checked: 2026-11
-        source: https://github.com/omacom/omarchy-pkgs/pull/2825
-        basis: other-distro
-        where: Distribution not stated, 2026-11
-        quote: The S 16 owner and the Vivobook 14 owner both run the e0ce record at full speed.
+      wifi: { state: works, note: "Works on Omarchy edge (7.3.0-72-omarchy, 5500 MHz at 866.7 Mb/s) using the packaged ASUS Wi-Fi board data from omarchy-pkgs#2825.", version: "7.3.0-72", checked: 2026-11 }
+      camera: { state: broken, note: "No camera device appears yet. The camera ISP and OV02C10 sensor block is still commented out in the shared Vivobook 16/14 device tree.", version: "7.3.0-72", checked: 2026-11, source: "https://github.com/birkskyum/arewearmyet/issues/7", basis: omarchy, where: "Omarchy edge, kernel 7.3.0-72-omarchy (RUN-TJBK9FKXN4), 2026-11-22", quote: "Actually cam and mic are not working" }
+      microphones: { state: broken, note: "Owner reports built-in microphones do not work, and RUN-TJBK9FKXN4 recorded -100 dB silence.", version: "7.3.0-72", checked: 2026-11, source: "https://github.com/birkskyum/arewearmyet/issues/7", basis: omarchy, where: "Omarchy edge, kernel 7.3.0-72-omarchy (RUN-TJBK9FKXN4), 2026-11-22", quote: "Actually cam and mic are not working" }
+      fans: { state: partial, note: "43 temperature sensors respond to load, with no fan speed sensor. The owner reports the fans run at a constant speed even under load and never go silent.", version: "7.3.0-72", checked: 2026-11, source: "https://github.com/birkskyum/arewearmyet/issues/7", basis: omarchy, where: "Omarchy edge, kernel 7.3.0-72-omarchy (RUN-TJBK9FKXN4), 2026-11-22", quote: "The only annoying this is that fans are constantly running at the same(?) speed even under load, they never go full silent." }
   asus-vivobook-16-x1607qa:
     links:
       - title: Ubuntu concept bug for the ASUS Vivobook 16

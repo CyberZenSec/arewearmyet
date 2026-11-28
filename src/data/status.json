@@ -2744,8 +2744,8 @@
     "acpiWanted": 4,
     "machine": {
       "team": 7,
-      "omarchy": 31,
-      "linux": 44,
+      "omarchy": 32,
+      "linux": 43,
       "nobody": 6
     },
     "byPiece": {
@@ -5801,7 +5801,9 @@
         "firmwarePosted": null,
         "firmwareUpstream": "missing",
         "firmwareUpstreamMissing": [],
-        "firmwareFolders": [],
+        "firmwareFolders": [
+          "qcom/x1e80100/ASUSTeK/vivobook-16"
+        ],
         "acpi": "collected",
         "acpiUrls": [
           "https://github.com/turbineBMW/omarchy-hardware-reports/tree/main/reports/asustek-computer-inc/asus-vivobook-14-x1407qa-x1407qa",
@@ -5909,7 +5911,9 @@
         "firmwarePosted": null,
         "firmwareUpstream": "missing",
         "firmwareUpstreamMissing": [],
-        "firmwareFolders": [],
+        "firmwareFolders": [
+          "qcom/x1e80100/ASUSTeK/vivobook-16"
+        ],
         "acpi": "missing",
         "acpiUrls": []
       },
@@ -11908,7 +11912,7 @@
       "outcome": "should",
       "bootable": "rc",
       "reports": [],
-      "machine": "linux",
+      "machine": "omarchy",
       "omarchy": {
         "deviceTree": "rc",
         "deviceTreePull": null,
@@ -11945,7 +11949,8 @@
         "firmwareFolders": [],
         "acpi": "collected",
         "acpiUrls": [
-          "https://github.com/aarch64-laptops/build/tree/HEAD/misc/lenovo-ideapad-slim3x-15q8x10-WCN7850"
+          "https://github.com/aarch64-laptops/build/tree/HEAD/misc/lenovo-ideapad-slim3x-15q8x10-WCN7850",
+          "https://github.com/turbineBMW/omarchy-hardware-reports/tree/main/reports/lenovo/83n3"
         ]
       },
       "variants": [
@@ -16764,7 +16769,9 @@
         "firmwarePosted": null,
         "firmwareUpstream": "missing",
         "firmwareUpstreamMissing": [],
-        "firmwareFolders": [],
+        "firmwareFolders": [
+          "qcom/sc8280xp/microsoft/blackrock"
+        ],
         "acpi": "collected",
         "acpiUrls": [
           "https://github.com/aarch64-laptops/build/tree/HEAD/misc/microsoft-devkit-2023",
@@ -19651,12 +19658,7 @@
       }
     ],
     "ids": [],
-    "firmware": [
-      "qcom/sc8280xp/microsoft/blackrock",
-      "qcom/x1e80100/ASUSTeK/vivobook-16"
-    ],
-    "acpi": [
-      "hardware-reports/lenovo/83n3"
-    ]
+    "firmware": [],
+    "acpi": []
   }
 }

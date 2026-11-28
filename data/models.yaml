@@ -343,7 +343,7 @@ models:
     model_numbers: ["X1407QA", "A1407QA"]
     variants:
       - { chip: "X1-26-100", compatible: "asus,vivobook-14-x1407qa" }
-    firmware: ["qcom/x126100/ASUSTeK/vivobook-16"]
+    firmware: ["qcom/x126100/ASUSTeK/vivobook-16", "qcom/x1e80100/ASUSTeK/vivobook-16"]
     acpi: ["hardware-reports/asustek-computer-inc/asus-vivobook-14-x1407qa-x1407qa", "firmware/asus-vivobook-14-x1407qa"]
     devicetree_out_of_tree: "https://github.com/omacom/omarchy-pkgs/pull/2340"
     devicetree_files:
@@ -363,7 +363,7 @@ models:
     model_numbers: ["X1607QA", "F1607QA", "A1607QA"]
     variants:
       - { chip: "X1-26-100", compatible: "asus,vivobook-x16", ids: ["x1p42100-asus-vivobook-16.json"] }
-    firmware: ["qcom/x126100/ASUSTeK/vivobook-16"]
+    firmware: ["qcom/x126100/ASUSTeK/vivobook-16", "qcom/x1e80100/ASUSTeK/vivobook-16"]
     devicetree_posted: "https://patchwork.kernel.org/project/linux-arm-msm/patch/6ffb6f7ab9794a49a50771d23b3a1e1f@gmail.com/"
     devicetree_out_of_tree: "https://github.com/jglathe/linux_ms_dev_kit/blob/52e2c99056465d931592030e03bb9e1973deead4/arch/arm64/boot/dts/qcom/x126100-asus-vivobook-16.dts"
     devicetree_files:
@@ -1278,7 +1278,7 @@ models:
     model_numbers: ["15Q8X10", "83N3", "83TW"]
     variants:
       - { chip: "X1-26-100", compatible: "lenovo,ideapad-slim3" }
-    acpi: ["lenovo-ideapad-slim3x-15q8x10-WCN7850"]
+    acpi: ["lenovo-ideapad-slim3x-15q8x10-WCN7850", "hardware-reports/lenovo/83n3"]
     devicetree_out_of_tree: "https://github.com/jglathe/linux_ms_dev_kit/blob/35e73a004cbe4eaa238b10e43ddd611ebb660868/arch/arm64/boot/dts/qcom/x126100-lenovo-ideapad-slim3.dts"
     devicetree_files:
       - "https://raw.githubusercontent.com/jglathe/linux_ms_dev_kit/35e73a004cbe4eaa238b10e43ddd611ebb660868/arch/arm64/boot/dts/qcom/x126100-lenovo-ideapad-slim3.dts"
@@ -1990,6 +1990,7 @@ models:
     model_numbers: ["2043"]
     variants:
       - { compatible: "microsoft,blackrock" }
+    firmware: ["qcom/sc8280xp/microsoft/blackrock"]
     acpi: ["microsoft-devkit-2023", "linux-surface/windows_dev_kit_2023"]
     sources:
       - https://en.wikipedia.org/wiki/Windows_Dev_Kit_2023
