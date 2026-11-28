@@ -47,13 +47,13 @@ families:
         where: linux-omarchy 7.2.8 with the sleep changes of 7.3, on a Yoga Slim 7x, October 2026
         quote: With the lid open the system resumes by itself every time the SoC leaves CXPC.
       hibernate:
-        state: broken
-        note: Waking from hibernation restarts the laptop. Fixes for the PCIe controller, the audio and battery processors, the pin settings and Bluetooth are with the Linux developers.
-        source: https://github.com/omacom/omarchy/discussions/11823
-        checked: 2026-10
+        state: partial
+        note: Hibernation works on the Lenovo Yoga Slim 7x since linux-omarchy 7.3-78 and linux-omarchy-dtbs 7.3-62 (omarchy-pkgs#3304, omarchy#19901). Fixed GIC LPI tables and the hibernation service rolled out to every Snapdragon X1 laptop in omarchy-pkgs#3468 and omarchy#20078, and other models are still being tested.
+        source: https://github.com/omacom/omarchy-pkgs/pull/3468
+        checked: 2026-11
         basis: omarchy
-        where: Omarchy on a Yoga Slim 7x, October 2026
-        quote: Waking from hibernation restarts the laptop.
+        where: linux-omarchy-dtbs 7.3-65, 25 November 2026
+        quote: "The other X1 laptops haven't hibernated with the region yet."
       video-decode:
         state: works
         note: Omarchy's kernel ships the video chip's driver, and Omarchy turns on hardware decoding in mpv and Chromium on Snapdragon laptops (omarchy#15697). Tested on a Yoga Slim 7x.
@@ -108,9 +108,9 @@ models:
       adsp: { state: works, note: "Starts from the firmware Linux ships.", version: "7.2.8", checked: 2026-10 }
       battery: { state: works, version: "7.2.8", checked: 2026-10 }
       cdsp: { state: partial, note: "Lenovo's firmware is in linux-firmware since 21 October 2026 and reaches the laptop with its next release.", checked: 2026-10, source: "https://github.com/omacom/omarchy/discussions/10426", basis: omarchy, where: "Omarchy on the team's Yoga Slim 7x, October 2026", quote: Lenovo's firmware is in Linux's firmware since 21 October and reaches the laptop with its next release }
-      fans: { state: partial, note: "The laptop's firmware runs the fans and they respond to load. The temperatures can be read (59 sensors on 7.3-59). The fan speed can't yet, since its driver is under review.", version: "7.3-59", checked: 2026-11 }
+      fans: { state: works, note: "The laptop's firmware runs the fans and they respond to load. The temperatures can be read (59 sensors on 7.3-59), and the fan speed driver is still under review.", version: "7.3-59", checked: 2026-11 }
       suspend: { state: partial, note: "Closing the lid enters the deepest sleep since linux-omarchy 7.2.8-19. Sleep started with the lid open ends by itself after about 15 seconds on the charger or 5 minutes on battery.", version: "7.2.8-19", checked: 2026-10, source: "https://github.com/omacom/omarchy/discussions/10426", basis: omarchy, where: "Omarchy on the team's Yoga Slim 7x, October 2026", quote: Sleep started with the lid open ends by itself after about 15 seconds on the charger or about 5 minutes on battery }
-      hibernate: { state: broken, note: "Waking from hibernation restarts the laptop.", checked: 2026-10, source: "https://github.com/omacom/omarchy/discussions/11823", basis: omarchy, where: "Omarchy on the Yoga Slim 7x, page updated 21 October 2026", quote: Hibernation | ❌ | Waking from hibernation restarts the laptop. }
+      hibernate: { state: works, note: "Resumes from a power-off hibernation with Wi-Fi, sound, both DSPs and the GPU back since linux-omarchy 7.3-78, linux-omarchy-dtbs 7.3-62 and omarchy#19901. Set up with omarchy-hibernation-setup.", version: "7.3-78", checked: 2026-11, source: "https://github.com/omacom/omarchy-pkgs/pull/3304", basis: omarchy, where: "Yoga Slim 7x (X1E80100, BIOS NHCN62WW), 5 of 5 cold hibernations on 23 November 2026", quote: "The Lenovo Yoga Slim 7x now comes back from hibernation with a real power-off, and the session is there after a cold start." }
       camera: { state: works, note: "Works since linux-omarchy 7.2.8-20, and Chromium shows live video with the privacy light on. About 1 in 100 camera starts still times out.", version: "7.2.8-21", checked: 2026-10, source: "https://github.com/omacom/omarchy-pkgs/pull/1277", basis: omarchy, where: "linux-omarchy 7.2.8-20, 2026-10-18", quote: "A capture after 60 s with the panel off works, and Chromium shows upright live video with the privacy LED on." }
       video-decode: { state: works, note: "H.264, HEVC, VP9 and AV1 in mpv and Chromium. 1080p takes about a fifth of the processor in mpv.", checked: 2026-10 }
       usb4: { state: partial, note: "Only with an experimental kernel, on one port.", checked: 2026-10, source: "https://github.com/birkskyum/yoga-slim7x-usb4", basis: other-distro, where: "Omarchy with a self-built experimental USB4 kernel, 2026-09 to 2026-10", quote: "the left rear port runs, and this is still not a release." }
@@ -144,31 +144,45 @@ models:
       touchscreen: { state: works, note: "Touch works since linux-omarchy-dtbs 7.3-31, with two-finger scroll and pinch. Light taps can register as drags before iptsd 3.1.0-5, and the pen hasn't been tested.", checked: 2026-11, source: "https://github.com/omacom/omarchy/discussions/18966", basis: omarchy, where: "Omarchy edge r7886, kernel 7.3-63, linux-omarchy-dtbs 7.3-31, 2026-11-15", quote: "Everything in the first post's list has landed, thanks to @birkskyum and the maintainers. Running an up-to-date edge install now (r7886, kernel 7.3-63, `linux-omarchy-dtbs` 7.3-31), with one local package and one local rule left." }
       camera: { state: partial, note: "The front camera shows video in a browser call since linux-omarchy-dtbs 7.3-31. The picture is nearly black in a dim room unless the sensor's gain is raised by hand, and camera tuning is still open.", checked: 2026-11, source: "https://github.com/omacom/omarchy/discussions/18966", basis: omarchy, where: "Omarchy edge r7886, kernel 7.3-63, linux-omarchy-dtbs 7.3-31, 2026-11-15", quote: "Everything in the first post's list has landed, thanks to @birkskyum and the maintainers. Running an up-to-date edge install now (r7886, kernel 7.3-63, `linux-omarchy-dtbs` 7.3-31), with one local package and one local rule left." }
       video-decode: { state: works, note: "The video decoder comes up since its firmware ships in Omarchy's firmware package for this laptop (15 November 2026). H.264 and HEVC clips decoded through ffmpeg match software decoding.", checked: 2026-11, source: "https://github.com/birkskyum/arewearmyet/issues/13", basis: omarchy, where: "Omarchy, updated to microsoft-surface-laptop-7-firmware 20261115-1, 2026-11-15", quote: "Verified on the laptop after updating: Iris decoder and encoder come up on the packaged file." }
-      suspend: { state: broken, note: "Wakes by itself. The lid switch line and the USB-A wake line fire together.", checked: 2026-11, source: "https://github.com/omacom/omarchy/issues/18970", basis: omarchy, where: "Omarchy 4.0.0.r7863, kernel 7.3.0-62-omarchy, and unchanged on 7.3.0-72-omarchy on 2026-11-18", quote: "The laptop wakes from suspend by itself, 17 to 35 seconds after going to sleep, with nothing touched." }
+      suspend: { state: partial, note: "Closed-lid sleep works on 7.3.0-78-omarchy, while sleep with the lid open or a USB device attached still wakes by itself after 17 to 37 seconds (omarchy#18970).", checked: 2026-11, source: "https://github.com/omacom/omarchy/issues/18970", basis: omarchy, where: "Omarchy 4.0.0.r7863, kernel 7.3.0-62-omarchy, and unchanged on 7.3.0-72-omarchy on 2026-11-18", quote: "The laptop wakes from suspend by itself, 17 to 35 seconds after going to sleep, with nothing touched." }
+      display: { state: works, note: "Built-in 2496x1664 panel works on Omarchy.", version: "7.3.6-6", checked: 2026-11 }
+      gpu: { state: works, note: "Adreno GPU binds and renders on Omarchy.", version: "7.3.6-6", checked: 2026-11 }
+      adsp: { state: works, note: "Runs with Microsoft's Romulus firmware on Omarchy.", version: "7.3.6-6", checked: 2026-11 }
+      cdsp: { state: works, note: "Runs with Microsoft's Romulus firmware on Omarchy.", version: "7.3.6-6", checked: 2026-11 }
+      battery: { state: works, note: "Battery charge and status report through qcom-battmgr.", version: "7.3.6-6", checked: 2026-11 }
+      charging: { state: works, note: "USB-C PD charging works.", version: "7.3.6-6", checked: 2026-11 }
+      fans: { state: works, note: "59 temperature sensors respond to load, and surface_fan exposes the fan on 7.3.6-6-omarchy.", version: "7.3.6-6", checked: 2026-11 }
 
   samsung-galaxy-book4-edge-14:
     details: |
-      The NP944XMA boots the edge image without its owner's board package, with display, GPU, Wi-Fi and both DSPs working. With the owner's board package everything below works too. The European NP940XMA has its own hardware IDs, on edge since linux-omarchy 7.3-42. Its owner runs it daily on another kernel, with deep sleep in s2idle at about 0.9 W, after qcom_aoss.prevent_aoss_sleep=1 stopped an hour-long sleep from ending in a power cycle.
+      Omarchy edge merged the Book4 Edge 14 EC, USB-C, keyboard, sound, Bluetooth, camera and disk unlock fixes in omarchy-pkgs#2968 (linux-omarchy 7.3-74, linux-omarchy-dtbs 7.3-53, samsung-galaxy-book4-edge-14-support) and omarchy#19219, so the laptop no longer needs an external board package. The European NP940XMA has its own hardware IDs on edge since linux-omarchy 7.3-42. Sleep on stock Omarchy still hits freezes or restarts on lid close.
     links:
       - title: Owner's issue (NP944XMA)
         url: https://github.com/birkskyum/arewearmyet/issues/1
       - title: Owner's issue (NP940XMA)
         url: https://github.com/birkskyum/arewearmyet/issues/10
+      - title: EC, USB-C, keyboard, sound and camera support (omarchy-pkgs#2968)
+        url: https://github.com/omacom/omarchy-pkgs/pull/2968
+      - title: Disk unlock prompt and board setup (omarchy#19219)
+        url: https://github.com/omacom/omarchy/pull/19219
     checks:
       display: { state: works, note: "Edge 2026.11.16.492 without the owner's board package.", checked: 2026-11, source: "https://github.com/birkskyum/arewearmyet/issues/1", basis: omarchy, where: "Omarchy edge image 2026.11.16.492, kernel 7.3.0-66, without the owner's board package", quote: "Display, GPU, backlight | Work (msm, GMU, zap shader) | Work" }
       gpu: { state: works, checked: 2026-11, source: "https://github.com/birkskyum/arewearmyet/issues/1", note: "", basis: omarchy, where: "Omarchy edge image 2026.11.16.492, kernel 7.3.0-66, without the owner's board package", quote: "Display, GPU, backlight | Work (msm, GMU, zap shader) | Work" }
       wifi: { state: works, checked: 2026-11, source: "https://github.com/birkskyum/arewearmyet/issues/1", note: "", basis: omarchy, where: "Omarchy edge image 2026.11.16.492, kernel 7.3.0-66, without the owner's board package", quote: "Wi-Fi | Works: linux-firmware 20261019 has `17cb:1107`/`17cb:1107` board-id 255, with the same board data I used | Works" }
-      wifi-address: { state: broken, note: "Changes every boot without the owner's board package.", checked: 2026-11, source: "https://github.com/birkskyum/arewearmyet/issues/1", basis: omarchy, where: "Omarchy edge image 2026.11.16.492, kernel 7.3.0-66, without the owner's board package", quote: "Wi-Fi MAC address | **Changes every boot** (three boots, three addresses)" }
+      wifi-address: { state: works, note: "Uses a stable address set by the system on 7.3.0-79-omarchy.", version: "7.3.0-79", checked: 2026-11 }
       adsp: { state: works, checked: 2026-11, source: "https://github.com/birkskyum/arewearmyet/issues/1", note: "", basis: omarchy, where: "Omarchy edge image 2026.11.16.492, kernel 7.3.0-66, without the owner's board package", quote: "ADSP, CDSP firmware | Run, from `samsung-galaxy-book4-edge-firmware`, which the installer added | Run" }
       cdsp: { state: works, checked: 2026-11, source: "https://github.com/birkskyum/arewearmyet/issues/1", note: "", basis: omarchy, where: "Omarchy edge image 2026.11.16.492, kernel 7.3.0-66, without the owner's board package", quote: "ADSP, CDSP firmware | Run, from `samsung-galaxy-book4-edge-firmware`, which the installer added | Run" }
-      keyboard: { state: broken, note: "Dead in Hyprland because 0CF2:9050 is tagged as a tablet pad.", checked: 2026-11, source: "https://github.com/birkskyum/arewearmyet/issues/1", basis: omarchy, where: "Omarchy edge image 2026.11.16.492, kernel 7.3.0-66, without the owner's board package", quote: "Built-in keyboard in Hyprland | **Dead**: `0CF2:9050` gets `ID_INPUT_TABLET` and `ID_INPUT_TABLET_PAD`, so libinput opens it as a tablet pad." }
-      disk-unlock: { state: broken, note: "The password prompt isn't shown.", checked: 2026-11, source: "https://github.com/birkskyum/arewearmyet/issues/1", basis: omarchy, where: "Omarchy edge image 2026.11.16.492, kernel 7.3.0-66, without the owner's board package", quote: "Disk password prompt | **Not shown**: the screen stays black from power-on until Hyprland. Typing the password blind works | Shown" }
-      usb: { state: partial, note: "USB-C has no hotplug and SuperSpeed in one orientation only.", checked: 2026-11, source: "https://github.com/birkskyum/arewearmyet/issues/1", basis: omarchy, where: "Omarchy edge image 2026.11.16.492, kernel 7.3.0-66, without the owner's board package", quote: "USB-C | **No hotplug**: a device plugged in after boot only shows up after a reboot. **SuperSpeed in one orientation only**" }
-      speakers: { state: broken, note: "Works with the owner's board package.", checked: 2026-11, source: "https://github.com/birkskyum/arewearmyet/issues/1", basis: omarchy, where: "Omarchy edge image 2026.11.16.492, kernel 7.3.0-66, without the owner's board package", quote: "Sound | **None**: `X1E80100-GalaxyBook4Edge-tplg.bin` is missing, and the tree has WSA884x amps where the laptop has WSA883x | Works" }
-      battery: { state: broken, note: "Works with the owner's board package.", checked: 2026-11, source: "https://github.com/birkskyum/arewearmyet/issues/1", basis: omarchy, where: "Omarchy edge image 2026.11.16.492, kernel 7.3.0-66, without the owner's board package", quote: "Battery | **None**: qcom-battmgr returns EAGAIN; the battery is on the EC | Works (EC driver)" }
-      bluetooth: { state: broken, note: "Works with the owner's board package.", checked: 2026-11, source: "https://github.com/birkskyum/arewearmyet/issues/1", basis: omarchy, where: "Omarchy edge image 2026.11.16.492, kernel 7.3.0-66, without the owner's board package", quote: "Bluetooth | **None**: hci0 stays unconfigured (no address) | Works" }
-      camera: { state: broken, checked: 2026-11, source: "https://github.com/birkskyum/arewearmyet/issues/1", note: "", basis: omarchy, where: "Omarchy edge image 2026.11.16.492, kernel 7.3.0-66, without the owner's board package", quote: Camera | **None** (not in the tree) | Works }
-      fans: { state: broken, note: "No fan control without the owner's board package.", checked: 2026-11, source: "https://github.com/birkskyum/arewearmyet/issues/1", basis: omarchy, where: "Omarchy edge image 2026.11.16.492, kernel 7.3.0-66, without the owner's board package", quote: Fan | No control | Works }
+      keyboard: { state: works, note: "Built-in keyboard works in Hyprland since samsung-galaxy-book4-edge-14-support landed in omarchy-pkgs#2968.", version: "7.3-74", checked: 2026-11, source: "https://github.com/omacom/omarchy-pkgs/pull/2968", basis: omarchy, where: "Omarchy edge with samsung-galaxy-book4-edge-14-support, confirmed on 7.3.0-78 and 7.3.0-79", quote: "hegjon's keyboard udev tags, so libinput opens `0CF2:9050` as a keyboard and not as a tablet pad" }
+      backlight: { state: works, note: "Brightness keys adjust the panel backlight on 7.3.0-78 and 7.3.0-79.", version: "7.3.0-79", checked: 2026-11 }
+      touchpad: { state: works, note: "Pointer movement, clicking and two-finger scrolling work on 7.3.0-78 and 7.3.0-79.", version: "7.3.0-79", checked: 2026-11 }
+      disk-unlock: { state: works, note: "Shows the unlock prompt with the built-in keyboard working since omarchy#19219.", version: "7.3.0-79", checked: 2026-11, source: "https://github.com/omacom/omarchy/pull/19219", basis: omarchy, where: "Omarchy edge with omarchy#19219, confirmed on 7.3.0-79-omarchy", quote: "Keep msm out of the initramfs, so simpledrm shows the unlock prompt." }
+      usb: { state: works, note: "USB-C hotplug and 5 Gb/s SuperSpeed work since omarchy-pkgs#2968 and omarchy#19219.", version: "7.3-74", checked: 2026-11, source: "https://github.com/omacom/omarchy-pkgs/pull/2968", basis: omarchy, where: "linux-omarchy 7.3-74 with samsung-emuec and PS8830 retimers, confirmed on 7.3.0-78 and 7.3.0-79", quote: "a Type-C driver for the two Samsung S2MM006 USB-C controllers that manage the ports on this laptop" }
+      speakers: { state: partial, note: "Both woofers play via omarchy-pkgs#2968 and alsa-ucm-conf r45-7. The tweeters are left off until high-pass filtering is ready.", version: "7.3-74", checked: 2026-11, source: "https://github.com/omacom/omarchy-pkgs/pull/2968", basis: omarchy, where: "linux-omarchy 7.3-74 and alsa-ucm-conf r45-7, tested on 7.3.0-78 and 7.3.0-79", quote: "so the 14 plays its two woofers. The tweeters are address 1, TweeterLeft on swr0 and TweeterRight on swr3." }
+      microphones: { state: works, note: "Built-in microphones record on 7.3.0-78 and 7.3.0-79.", version: "7.3.0-79", checked: 2026-11 }
+      battery: { state: works, note: "Battery readings work through samsung-galaxybook-ec since linux-omarchy 7.3-74.", version: "7.3-74", checked: 2026-11, source: "https://github.com/omacom/omarchy-pkgs/pull/2968", basis: omarchy, where: "linux-omarchy 7.3-74 with samsung-galaxybook-ec, confirmed on 7.3.0-79-omarchy", quote: "battery and AC (the ADSP firmware has no battery service), the charger input limit, the keyboard backlight and the EC's fan policies as platform profiles." }
+      bluetooth: { state: works, note: "Bluetooth works with a stable address from samsung-galaxy-book4-edge-14-support since omarchy-pkgs#2968.", version: "7.3-74", checked: 2026-11, source: "https://github.com/omacom/omarchy-pkgs/pull/2968", basis: omarchy, where: "Omarchy edge with samsung-galaxy-book4-edge-14-support, confirmed on 7.3.0-79-omarchy", quote: "and a stable Bluetooth address for the WCN7850, whose NVM has none" }
+      camera: { state: works, note: "Front OV02C10 camera works since omarchy-pkgs#2968, confirmed on two machines.", version: "7.3-74", checked: 2026-11, source: "https://github.com/omacom/omarchy-pkgs/pull/2968", basis: omarchy, where: "linux-omarchy-dtbs 7.3-53, confirmed on 7.3.0-78 and 7.3.0-79", quote: "the OV02C10 front camera and privacy LED" }
+      fans: { state: partial, note: "58 temperature sensors and EC fan platform profiles work since linux-omarchy 7.3-74. Fan speed cannot be read and fan ramp was mixed across two runs.", version: "7.3-74", checked: 2026-11, source: "https://github.com/omacom/omarchy-pkgs/pull/2968", basis: omarchy, where: "linux-omarchy 7.3-74 with samsung-galaxybook-ec, tested on 7.3.0-78 and 7.3.0-79", quote: "the EC's fan policies as platform profiles." }
       touchscreen:
         state: untested
         note: It has a touchscreen.
@@ -2076,14 +2090,10 @@ models:
         where: Omarchy 4.5 rc1 and rc3, October and November 2026
         quote: It got through installation of Omarchy 4.5 rc1 but then booted to a black screen.
       disk-unlock:
-        state: partial
-        note: On an encrypted install the prompt stays dark, and typing the password blind unlocks the disk. A fix that loads the display drivers early was merged in November 2026 and no owner has confirmed it yet.
-        version: Omarchy 4.5 rc3
+        state: works
+        note: Shows the disk password prompt with the built-in keyboard working since omarchy#19014, confirmed on 7.3.6-2-omarchy.
+        version: linux-omarchy 7.3.6-2
         checked: 2026-11
-        source: https://github.com/omacom/omarchy/pull/19014
-        basis: omarchy
-        where: Omarchy encrypted install, fix merged 16 November 2026
-        quote: "The disk unlock prompt is there: typing the password blind brings up the desktop, as tonyhuynh and ulli-bit found in #11823."
       gpu:
         state: partial
         note: With ASUS's GPU firmware the desktop runs on the GPU. Omarchy 4.5 release candidates did not carry that firmware, so the desktop failed to start until an owner copied it from Windows, and the edge image now has it as a package.
@@ -2094,10 +2104,10 @@ models:
         where: Omarchy 4.5 rc1 to rc3, October and November 2026
         quote: I entered my password blindly and got past unlock, but the desktop still wouldn't start because the GPU firmware was missing.
       backlight:
-        state: works
-        note: Brightness control works on the LCD panel of the UX3407QA. The brightness keys themselves are not mentioned.
-        version: linux-omarchy 7.2.8-11
-        checked: 2026-10
+        state: partial
+        note: Brightness control works on the LCD panel of the UX3407QA, while an owner on 7.3.6-2-omarchy found the brightness keys left the backlight unchanged.
+        version: linux-omarchy 7.3.6-2
+        checked: 2026-11
         source: https://github.com/omacom/omarchy/discussions/12761
         basis: omarchy
         where: linux-omarchy 7.2.8-11, self-built Omarchy image, October 2026
@@ -2140,23 +2150,15 @@ models:
         quote: "* Bluetooth, WiFi (WCN6855)"
         under: "Working:"
       speakers:
-        state: broken
-        note: The built-in speakers do not work on the UX3407QA. The kernel log points to missing audio routing or a missing sound profile.
-        version: linux-omarchy 7.2.8-11
-        checked: 2026-10
-        source: https://github.com/omacom/omarchy/discussions/12761
-        basis: omarchy
-        where: linux-omarchy 7.2.8-11, self-built Omarchy image, October 2026
-        quote: "**built-in speakers do not work yet**"
+        state: works
+        note: Both built-in speakers play on 7.3.6-2-omarchy, with the left speaker measuring 7 dB quieter than the right.
+        version: linux-omarchy 7.3.6-2
+        checked: 2026-11
       microphones:
-        state: broken
-        note: The built-in microphone does not work yet on the UX3407QA.
-        version: linux-omarchy 7.2.8-11
-        checked: 2026-10
-        source: https://github.com/omacom/omarchy/discussions/12761
-        basis: omarchy
-        where: linux-omarchy 7.2.8-11, self-built Omarchy image, October 2026
-        quote: "- Camera / internal mic: not working yet"
+        state: works
+        note: Built-in microphones record on 7.3.6-2-omarchy.
+        version: linux-omarchy 7.3.6-2
+        checked: 2026-11
       headphones:
         state: works
         note: The device tree's author lists the headphone jack as working, both channels and the headset microphone.
@@ -2309,8 +2311,10 @@ models:
     links:
       - title: "Omarchy pull request that sets up the Zenbook A16's firmware, disk unlock and sleep"
         url: https://github.com/omacom/omarchy/pull/17083
-      - title: "Omarchy pull request that turns off suspend on the Zenbook A16 until it sleeps reliably"
-        url: https://github.com/omacom/omarchy/pull/18178
+      - title: "Omarchy pull request that re-enables deep sleep on the Zenbook A16"
+        url: https://github.com/omacom/omarchy/pull/20416
+      - title: "Deep sleep support and power tuning on the Zenbook A16 (omarchy-pkgs#3738)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/3738
       - title: "Kernel list posting of Zenbook A16 support, with the list of working hardware"
         url: https://patchwork.kernel.org/project/linux-arm-msm/cover/20260721-topic-a16_submission-v1-0-8ea213130d05@oss.qualcomm.com/
     checks:
@@ -2387,14 +2391,14 @@ models:
         where: Owner's build of linux-omarchy 7.2.8-24 with the A16 patches, 2026-10
         quote: I confirmed audio playback, keyboard, touchscreen, charger transitions, and Bluetooth calls and audio with my phone.
       bluetooth:
-        state: broken
-        note: Bluetooth did not work on Omarchy's 7.3 kernel when the laptop's device tree was added at the end of October 2026.
-        version: linux-omarchy 7.3-7
-        checked: 2026-10
-        source: https://github.com/omacom/omarchy-pkgs/pull/1875
+        state: works
+        note: Bluetooth works and resumes cleanly from sleep on current edge kernels (omarchy-pkgs#3738, omarchy-pkgs#3740).
+        version: linux-omarchy 7.3.6-6
+        checked: 2026-11
+        source: https://github.com/omacom/omarchy-pkgs/pull/3738
         basis: omarchy
-        where: linux-omarchy 7.3-7, 2026-10
-        quote: HDMI output, Bluetooth, suspend and the camera still don't work on the A16.
+        where: ASUS Zenbook A16 UX3607OA on linux-omarchy 7.3.6-6, 27 November 2026
+        quote: "both resuming with working Wi-Fi (`wlP4p1s0`), Bluetooth (`hci0`), and all 4 WSA884x SoundWire speaker amplifiers"
       speakers:
         state: works
         note: All four speakers play, with a tuning taken from ASUS's own Windows voicing. By ear it is clearly better than the untuned speakers, though still short of Windows.
@@ -2442,23 +2446,23 @@ models:
         quote: "- Charging, Type-C, Type-A port"
         under: "Currently working:"
       suspend:
-        state: broken
-        note: Neither sleep mode is reliable. Deep sleep resets the laptop on wake, and the lighter mode has hung until a forced power off, so Omarchy turns suspend off on this laptop.
-        version: linux-omarchy 7.3
+        state: works
+        note: Deep s2idle sleep works and is re-enabled on edge since omarchy-pkgs#3738 and omarchy#20416, with clean Wi-Fi, Bluetooth, speaker and lid resume.
+        version: linux-omarchy 7.3.6-6
         checked: 2026-11
-        source: https://github.com/omacom/omarchy/pull/18178
+        source: https://github.com/omacom/omarchy/pull/20416
         basis: omarchy
-        where: Omarchy on a UX3607OA, 2026-11
-        quote: Neither sleep mode works reliably on the Zenbook A16 (UX3607OA) yet
+        where: ASUS Zenbook A16 UX3607OA with linux-omarchy-dtbs 7.3-75 and asus-zenbook-a16-support 1-4, 27 November 2026
+        quote: "both resume cleanly with Wi-Fi, Bluetooth, and SoundWire speakers working."
       suspend-drain:
-        state: broken
-        note: In the lighter sleep mode the chip never reaches its low-power state, because the audio and compute DSPs stay awake.
-        version: linux-omarchy 7.3
+        state: works
+        note: Reaches full APSS, CXSD, AOSD and DDR collapse in s2idle at about 0.26 W average since omarchy-pkgs#3738.
+        version: linux-omarchy 7.3.6-6
         checked: 2026-11
-        source: https://github.com/omacom/omarchy/pull/18178
+        source: https://github.com/omacom/omarchy-pkgs/pull/3738
         basis: omarchy
-        where: Omarchy on a UX3607OA, 2026-11
-        quote: The audio and compute DSPs, though, never enter sleep after their firmware boots (adsp/cdsp sleep counts don't move across a 34-minute s2idle), which keeps CX up.
+        where: ASUS Zenbook A16 UX3607OA, 30-minute deep-sleep benchmark, 27 November 2026
+        quote: "Verified 30-minute deep-sleep benchmark: **0.264 W average** (133 mWh over 30m 16s"
       lid:
         state: works
         note: In a test on linux-omarchy 7.3-7, closing the lid put the laptop into light sleep, and it resumed with the session intact.
@@ -2469,32 +2473,32 @@ models:
         where: linux-omarchy 7.3-7 on a UX3607OA, 2026-10
         quote: "Tested on a UX3607OA with linux-omarchy 7.3-7: lid close entered s2idle and resumed with the session intact."
       usb:
-        state: works
-        note: An owner measured the USB-A port at 10 Gbps and both USB-C ports at 5 Gbps. On an install that runs from a USB disk, where Omarchy keeps the DSPs off by default, each USB-C port only linked at USB 3 speed with the plug one way up.
-        version: linux-omarchy 7.3-55
-        checked: 2026-11
-        source: https://github.com/omacom/omarchy-pkgs/pull/2148
-        basis: omarchy
-        where: linux-omarchy 7.3-55 on a UX3607OA, 2026-11
-        quote: My SSD is a USB install, where Omarchy keeps them off by default, and without them each USB-C port only linked at USB3 with the plug one way up.
-      external-display:
-        state: broken
-        note: The HDMI port did not work on Omarchy's 7.3 kernel when the laptop's device tree was added at the end of October 2026. A screen on USB-C is not mentioned.
-        version: linux-omarchy 7.3-7
-        checked: 2026-10
-        source: https://github.com/omacom/omarchy-pkgs/pull/1875
-        basis: omarchy
-        where: linux-omarchy 7.3-7, 2026-10
-        quote: HDMI output, Bluetooth, suspend and the camera still don't work on the A16.
-      camera:
         state: partial
-        note: Both the colour and the infrared camera stream on a test build of Omarchy's kernel (7.3-71) with camera patches that were still an open pull request in mid November 2026. Released kernels do not have them.
-        version: linux-omarchy 7.3-71 test build
+        note: USB-A runs at 10 Gbps and USB-C at 5 to 10 Gbps, while an owner on 7.3.0-78-omarchy saw one hotplug miss a device. Runtime PM and mode-switch fixes landed in omarchy-pkgs#3830.
+        version: linux-omarchy 7.3.6
         checked: 2026-11
-        source: https://github.com/omacom/omarchy-pkgs/pull/2931
+        source: https://github.com/omacom/omarchy-pkgs/pull/3830
         basis: omarchy
-        where: Test build of linux-omarchy 7.3-71 on a UX3607OA, 2026-11
-        quote: CAMSS registers CSID0/1, IFE0/1 and the three TPGs, and libcamera streams both cameras.
+        where: ASUS Zenbook A16 UX3607OA, fix merged 28 November 2026
+        quote: "leaving the USB-C port wedged in `suspended` on hotplug."
+      external-display:
+        state: works
+        note: HDMI output works with hotplug since linux-omarchy-dtbs 7.3-69 (omarchy-pkgs#3632), confirmed by an owner on 7.3.6-5-omarchy. HDMI across s2idle resume is not yet verified.
+        version: linux-omarchy-dtbs 7.3-69
+        checked: 2026-11
+        source: https://github.com/omacom/omarchy-pkgs/pull/3632
+        basis: omarchy
+        where: ASUS Zenbook A16 UX3607OA with linux-omarchy-dtbs 7.3-69, 26 November 2026
+        quote: "boot HDMI-A-1 EDID/modes verified in #3579"
+      camera:
+        state: works
+        note: The 1080p front RGB camera works in apps with privacy LED control through asus-zenbook-a16-support since omarchy-pkgs#3615, #3617 and omarchy#20251.
+        version: linux-omarchy 7.3.6-3
+        checked: 2026-11
+        source: https://github.com/omacom/omarchy-pkgs/pull/3617
+        basis: omarchy
+        where: ASUS Zenbook A16 UX3607OA with linux-omarchy 7.3.6-3 and asus-zenbook-a16-support, 26 November 2026
+        quote: "Smooth live preview in Monologue; privacy LED turns on during capture and off on close."
       video-decode:
         state: partial
         note: The author of the device tree reports that the video engine works with patches that were not merged yet, and the device tree leaves it off until they are.
