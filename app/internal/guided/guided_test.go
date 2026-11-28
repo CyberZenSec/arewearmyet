@@ -1122,6 +1122,40 @@ func TestTouchscreenCountsTouchesByItsInterrupt(t *testing.T) {
 	}
 }
 
+func TestTouchscreenMatchesSPIDeviceInterruptOverPDC(t *testing.T) {
+	// Surface Laptop 7 15": HID-over-SPI touchscreen on msmgpio pin 51 (action "spi1.0") shares
+	// hwirq 51 with a PDC line ("dm_hs_phy_1") at a lower IRQ number.
+	root := t.TempDir()
+	set := func(path string, data []byte) {
+		os.MkdirAll(filepath.Dir(filepath.Join(root, path)), 0o755)
+		os.WriteFile(filepath.Join(root, path), data, 0o644)
+	}
+	device := "sys/devices/platform/soc@0/980000.geniqup/990000.spi/spi_master/spi1/spi1.0"
+	set(device+"/of_node/interrupts-extended", []byte{0, 0, 0, 0x20, 0, 0, 0, 0x33, 0, 0, 0, 8})
+	set(device+"/001C:045E:0C1A.0001/input/input6/event6/dev", []byte("13:70\n"))
+	os.MkdirAll(filepath.Join(root, "sys/class/input"), 0o755)
+	os.Symlink(filepath.Join(root, device, "001C:045E:0C1A.0001/input/input6/event6"), filepath.Join(root, "sys/class/input/event6"))
+	os.Symlink("..", filepath.Join(root, device, "001C:045E:0C1A.0001/input/input6/event6/device"))
+	for irq, info := range map[string][4]string{
+		"173": {"51", "dm_hs_phy_1", "PDC", "0,0,0"},
+		"295": {"51", "spi1.0", "msmgpio", "12,0,0"},
+	} {
+		set("sys/kernel/irq/"+irq+"/hwirq", []byte(info[0]+"\n"))
+		set("sys/kernel/irq/"+irq+"/actions", []byte(info[1]+"\n"))
+		set("sys/kernel/irq/"+irq+"/chip_name", []byte(info[2]+"\n"))
+		set("sys/kernel/irq/"+irq+"/per_cpu_count", []byte(info[3]+"\n"))
+	}
+	sys := machine.Fixture(root)
+	if got := interruptLine(sys, "/sys/class/input/event6"); got != "/sys/kernel/irq/295" {
+		t.Fatalf("interruptLine = %q, want /sys/kernel/irq/295", got)
+	}
+	// Even with an unfamiliar action name, prefer the GPIO chip over PDC.
+	set("sys/kernel/irq/295/actions", []byte("custom-ts\n"))
+	if got := interruptLine(sys, "/sys/class/input/event6"); got != "/sys/kernel/irq/295" {
+		t.Fatalf("gpio fallback = %q, want /sys/kernel/irq/295", got)
+	}
+}
+
 func TestTouchscreenFallsBackToClicksWithoutAnInterrupt(t *testing.T) {
 	run := &report.Run{}
 	screen := newTouchscreen(run, machine.Fixture(t.TempDir()), "a USB touchscreen", "")

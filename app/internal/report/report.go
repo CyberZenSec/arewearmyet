@@ -82,6 +82,8 @@ type Setup struct {
 	Options []string `json:"options,omitempty"`
 	// TestTree is set while the computer runs a device tree built with hw-test tree
 	TestTree bool `json:"testTree,omitempty"`
+	// Live is set while the computer runs a Try Omarchy live session
+	Live bool `json:"live,omitempty"`
 }
 
 // Empty says whether nothing was found.
@@ -113,6 +115,9 @@ func (s *Setup) Lines() []string {
 	kind("Kernel option added on this computer", "Kernel options added on this computer", s.Options)
 	if s.TestTree {
 		lines = append(lines, "Running a test device tree from hw-test tree")
+	}
+	if s.Live {
+		lines = append(lines, "Running a Try Omarchy live session")
 	}
 	return lines
 }

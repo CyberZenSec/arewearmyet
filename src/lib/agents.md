@@ -15,7 +15,7 @@ The base URL is `https://arewearmyet.com`. Everything is plain HTTP and JSON. Ch
 - **State** is `works`, `partial` (shown to owners as "partly"), `broken`, `untested`, or `absent` for hardware the model doesn't have.
 - **Device tree** (or just "tree") is the file that tells Linux what hardware the computer has and how it is wired. These computers don't describe themselves, so Omarchy ships one tree per model. A wrong or missing entry in it is the usual reason a part doesn't work.
 - **Hardware IDs** are strings made from the maker and model names, by which the boot image picks the right tree.
-- **Boot image** is one file holding the kernel, its first file system and the device trees. The **stock** one is what Omarchy installed. **Limine** is the boot menu that starts it.
+- **Boot image** is one file holding the kernel, its first file system and the device trees. The **stock** one is what Omarchy installed. **systemd-boot** (or **Limine** on older installs) is the boot menu that starts it.
 - **Family** is `arm-dragon-msft` (Snapdragon computers that came with Windows), `arm-dragon-google` (Snapdragon Chromebooks and Googlebooks), `arm-nvidia`, `arm-apple`. In Omarchy's own code the two Snapdragon ones are `aarch64-qualcomm`.
 - **The owner** is the person whose computer it is. They are at the keyboard when a test needs eyes, ears or hands.
 
@@ -64,14 +64,14 @@ curl -s https://arewearmyet.com/api/models/<id>
 
 ## 3. Measure
 
-`hw-test` is the hardware test. Install it once, the way Omarchy installs its other tools:
+`hw-test` is the hardware test. Install it once:
 
 ```sh
-omarchy-mise-install github:birkskyum/arewearmyet hw-test
+curl -fsSL https://arewearmyet.com/install.sh | sh
 hw-test quick --json
 ```
 
-It says at its start when a newer release is out, and `hw-test update` gets it. Every command and option is on [the hardware test's page](https://arewearmyet.com/docs/hw-test.md).
+It says at its start when a newer release is out, and `hw-test update` downloads and replaces it directly. Every command and option is on [the hardware test's page](https://arewearmyet.com/docs/hw-test.md).
 
 | Command | What it does |
 | --- | --- |
@@ -114,7 +114,7 @@ curl -s -X POST https://arewearmyet.com/api/runs \
 
 Owners get parts working with changes of their own, like a kernel option, a kernel module, a settings file, a browser switch or a test device tree, often with an agent's help. A part that works because of one doesn't work on Omarchy as it ships, and the model's page should say so. The test can't judge that from files. You can.
 
-1. **List the changes.** `hw-test changes` prints what was changed on this computer for its hardware, as far as files show it (`--json` for data). Nothing of it is sent. It covers the kernel, its modules and its options, settings files for kernel modules, device rules and sound, the browsers' switches, and firmware and sound profile files. It says so when the kernel side is Omarchy's own. A file in the home folder that is the same as Omarchy's copy under `/usr/share/omarchy/config` is Omarchy's and isn't listed.
+1. **List the changes.** `hw-test changes` prints what was changed on this computer for its hardware, as far as files show it (`--json` for data). Nothing of it is sent. It covers the kernel, its modules and its options, settings files for kernel modules, device rules, sound and camera tuning (`~/.config/omarchy/camera*`), the browsers' switches, and firmware and sound profile files. It says so when the kernel side is Omarchy's own. A file in the home folder that is the same as Omarchy's copy under `/usr/share/omarchy/config` is Omarchy's and isn't listed.
 2. **Read what it names.** Many files say in a comment why they are there. For a test device tree it names `tree.diff`, which holds what the tree changes. The hardware folder (`~/Work/hw-bringup` or `~/hw-bringup`) may hold an earlier agent's `PROGRESS.md`, which says what was changed and what was measured. Set aside what is for something plugged in, like a keyboard, a speaker or a security key, what is a matter of taste, and what only collects logs.
 3. **Take the parts that work** from `hw-test status --json`, which has each check's id and latest result. A result marked `shallow` counts. For each, decide whether one of the changes is why it works. Go by what the change does, not by its name. A change for a part that is untested or broken gets no `--needs`. When it is worth keeping, it is a note (step 6).
 4. **Prove it** where that is safe and the owner says yes. Run `hw-test verify before <part>`, switch the change off, measure the part again, and switch the change back on. A part that stops working without the change needs it. To switch off, unload the module, write the device's setting back, put the settings file's earlier copy in place and start the program again, or have the owner restart without the option or on the usual boot entry in place of the test tree's. Don't try this with what the disk, the screen or the keyboard depend on, or with anything "What can harm the computer" in step 5 covers.
@@ -142,7 +142,7 @@ An NVIDIA N1x or GB10 machine (family `arm-nvidia`) describes its own hardware t
 
 ### Before you change anything
 
-1. **Is the computer up to date?** Compare its `linux-omarchy` version with `kernels` from step 1. When it is behind its channel, ask the owner whether to update. On their yes, run `hw-test ask update`. It opens Omarchy's update in a window for them, where they confirm it, and prints how it ended as JSON (`finished`, `moved`, `restart`, the log's last lines), so they relay nothing. It refuses and gives the reasons in `why` where an update would do harm. That is when a test boot entry stands, the running kernel is not Omarchy's own, or a kernel, device tree or firmware package was built on the computer. Tell the owner the reason then, and leave the decision with them. Never run the update any other way. Leave word with `hw-test resume "Updated. Measure the failing parts again."` before the restart, and measure again after it, since the fault may be fixed already. A patch also has to fit Omarchy's current sources, not old ones.
+1. **Is the computer up to date?** Compare its `linux-omarchy` version with `kernels` from step 1. When it is behind its channel, ask the owner whether to update. On their yes, run `hw-test ask update`. It opens Omarchy's update in a window for them, where they confirm it, and prints how it ended as JSON (`finished`, `moved`, `restart`, the log's last lines), so they relay nothing. It refuses and gives the reasons in `why` where an update would do harm or cannot persist. That is in a Try Omarchy live session, when a test boot entry stands, the running kernel is not Omarchy's own, or a kernel, device tree or firmware package was built on the computer. Tell the owner the reason then, and leave the decision with them. Never run the update any other way. Leave word with `hw-test resume "Updated. Measure the failing parts again."` before the restart, and measure again after it, since the fault may be fixed already. A patch also has to fit Omarchy's current sources, not old ones.
 2. **Is it known?** Read the check's `finding` and the model's notes (step 6). Search every model's notes too. A fault in the chip shows on all of them.
 3. **Where does the fix live?** Almost always somewhere you can reach, in the device tree, a setting, the kernel, or another of Omarchy's packages (the table below). "Keep going" says how to move from one to the next. Very little is out of reach, like firmware only the maker can sign.
 4. **Take a snapshot** with `hw-test verify before <part>`, as in `hw-test verify before speakers`. It keeps where every check stands, with the kernel and package versions, to measure your change against. The name gives the part a snapshot of its own, so your work is not measured against the snapshot another agent took for another part. Use the same name with `verify after`. Take it once per change. A snapshot that is still in use is not replaced, so after a restart you go on from `PROGRESS.md` and don't take another. `--new` replaces it when you start on another change.
@@ -164,6 +164,7 @@ A device tree switches power, so a wrong one can do more than fail. Three rules.
 | A kernel driver's fault | Omarchy's ARM kernel, in omarchy-pkgs, `pkgbuilds/linux-omarchy-aarch64`. (`pkgbuilds/linux-omarchy` is the x86 kernel. Don't copy that one.) |
 | A firmware file the computer needs | The model's own package, in omarchy-pkgs, `pkgbuilds/<maker>-<model>-firmware`. It says where the files come from and never carries files that may not be passed on |
 | A sound profile | omarchy-pkgs, `pkgbuilds/alsa-ucm-conf` |
+| Camera image tuning (dark, pale, green or noisy webcam) | [Omarchy](https://github.com/omacom/omarchy), `default/camera/tunings/` (managed by `omarchy-camera-tuning`, local overrides in `~/.config/omarchy/camera.conf` and `~/.config/omarchy/camera/ipa/`) |
 | A system setting for one model or a family (a kernel option, a service, a file under `/etc`) | [Omarchy](https://github.com/omacom/omarchy), branch `quattro`, `install/hardware/<family>/`, which runs as root before any user exists |
 | A setting of an application in the user's home (Chromium's switches) | Omarchy, as a `bin/omarchy-install-*` command called from `install/user/hardware/<family>/`, plus a migration for computers already installed. `bin/omarchy-install-video-decode` and `bin/omarchy-chromium-add-feature` show how |
 | Something Omarchy has no place for, or that needs another project to change | That project, as its own contribution guide says ("Sending the fix upstream too"), and a note (step 6) |
@@ -205,9 +206,8 @@ hw-test tree boot        # makes a boot image and a boot menu entry of its own, 
 ```
 
 - `tree start` needs the kernel's headers, which hold the sources. Install them with `sudo pacman -S linux-omarchy-headers`. It fetches Omarchy's packages for their patches, and says whether the sources, compiled unchanged, are the tree the computer starts with. When they are, a test image differs by your change and nothing else. When they are not, the computer is behind. Update it first.
-- `tree boot` needs the owner's password. Run it yourself. Without a terminal it opens a window on their desktop where they type it, and waits until they are through. Tell them a window is coming. It writes what it does to `tree-boot.sh` first, for them to read. It builds an image from the stock kernel and your tree, and adds an entry called `linux-omarchy-hwtest` through the boot menu's own tool.
-- The usual entry stays the default and is not touched. `tree boot` tells the computer's firmware to start the test entry at the next restart, one time, so nobody has to pick it. Its last lines say whether that worked. The start after that is the usual one again, also when the test entry didn't come up. Where the firmware couldn't be told, the entry is listed under Omarchy in the boot menu, after the usual kernel, and the owner picks `linux-omarchy-hwtest` there. Either way tell them that if the screen stays black for a minute, they hold the power button until the computer is off and start it again. After the restart, `hw-test tree status` says which tree is running. Check it before you measure.
-- When Direct Boot is on, the computer starts its image without showing the boot menu, and `tree boot` stops and says so. The owner turns it off in the Omarchy menu under Setup, Direct Boot (or with `omarchy-setup-direct-boot`), and can turn it on again when you're done.
+- `tree boot` needs the owner's password. Run it yourself. Without a terminal it opens a window on their desktop where they type it, and waits until they are through. Tell them a window is coming. It writes what it does to `tree-boot.sh` first, for them to read. It builds an image from the stock kernel and your tree, and installs a standalone test entry on `systemd-boot` (`$ESP/EFI/Linux/hw-test-linux-omarchy-hwtest.efi`) or `Limine` (`limine-entry-tool`).
+- The usual entry stays the default and is not touched. `tree boot` arms one-shot boot (`bootctl set-oneshot` on `systemd-boot`, or `efibootmgr --bootnext`) so the test entry starts by itself at the next restart. Its last lines say whether that worked. The start after that is the usual one again, also when the test entry didn't come up. Where one-shot boot couldn't be armed, the owner picks `Omarchy (hw-test)` or `linux-omarchy-hwtest` in the boot menu. Either way tell them that if the screen stays black for a minute, they hold the power button until the computer is off and start it again. After the restart, `hw-test tree status` says which tree is running. Check it before you measure.
 - After the restart, `hw-test tree status` says for certain which image is running, and `dtc -I fs -O dts /proc/device-tree | grep -A12 <node>` shows your change in the running tree.
 - `hw-test tree remove`, run by the owner, takes the entry and its image away.
 
@@ -221,9 +221,9 @@ It writes the whole change as one patch, with the next free number, under the ow
 
 **Three things that can stop the computer from starting. Don't do them:**
 
-- **Don't edit `/boot/limine.conf` by hand.** Omarchy's boot menu checks its config and files against stored checksums and refuses to start when they differ. Entries are added and removed through `limine-entry-tool`, which `hw-test tree boot` uses.
+- **Don't edit boot menu files (`/boot/limine.conf` or `$ESP/EFI/Linux/omarchy-*.efi`) by hand.** Limine checks stored checksums, and `omarchy-boot-sync` manages Omarchy's `systemd-boot` UKIs. Use `omarchy-boot-cmdline` and `omarchy-boot-rebuild` for kernel options, and `hw-test tree boot` for test entries.
 - **Don't install a rebuilt `linux-omarchy-dtbs`, and don't write under `/boot/dtbs`.** The stock boot image is rebuilt from what is there, so a bad tree would end up in the one image that has to work. The package's own build (`bin/build`) is for seeing that the recipe builds with your patch, which the pull request's checks do as well. What it makes is not for `pacman -U` on the owner's computer.
-- **Don't run `omarchy kernel set`, `limine-update` or `limine-mkinitcpio` while a test is under way.** They rebuild the stock image.
+- **Don't run `omarchy kernel set`, `omarchy-boot-rebuild`, `omarchy-boot-sync`, `limine-update` or `limine-mkinitcpio` while a test is under way.** They rebuild the stock image.
 
 ### Trying a kernel change
 

@@ -203,7 +203,7 @@ checks:
     works: The laptop hibernates and resumes where it was.
     probe: Whether the kernel offers hibernation and has swap to hold it.
     person: Hibernate from the menu and start it again.
-    debug: "`cat /sys/power/state` must list `disk`, and swap must be at least the size of memory. Where `disk` is missing the kernel offers no hibernation on this chip. That can't be fixed from the machine, so tell the owner and go on to the next part."
+    debug: "`cat /sys/power/state` must list `disk`, and swap must be at least the size of memory. On Snapdragon X1, hibernation is supported on recent Omarchy kernels and configured with `omarchy-hibernation-setup`. If `disk` is missing, check whether the computer is behind its channel and update first; if it is already current, the kernel offers no hibernation on this chip yet."
 
   - id: lid
     group: sensors
@@ -256,7 +256,7 @@ checks:
     works: The webcam gives a picture in the browser and in video calls.
     probe: Whether a camera device from the camera subsystem or USB exists.
     person: Open a video call test page in Chromium and say whether the picture looks right.
-    debug: "The webcam is a MIPI sensor, which the tree describes as a sensor node on a camera I2C bus with its clock, reset GPIO and supplies, linked to the camera subsystem in the tree. `cam -l` from libcamera names the sensor, and `journalctl -k -b | grep -iE 'camss|cci|ov0|imx|hi5'` shows one that didn't answer. `hw-test camera`, run by the owner, takes one frame, and the check works when they answer that the picture is real and its colours look right. A picture that is too dark, pale, green or noisy comes from libcamera's processing for that sensor (its tuning file), not from the driver. Omarchy has no place for a tuning fix yet, so don't open a pull request for one. Write a `workaround` note with what you changed, and open an issue on omacom/omarchy."
+    debug: "The webcam is a MIPI sensor, which the tree describes as a sensor node on a camera I2C bus with its clock, reset GPIO and supplies, linked to the camera subsystem in the tree. `cam -l` from libcamera names the sensor, and `journalctl -k -b | grep -iE 'camss|cci|ov0|imx|hi5'` shows one that didn't answer. `hw-test camera`, run by the owner, takes one frame, and the check works when they answer that the picture is real and its colours look right. A picture that is too dark, pale, green or noisy comes from libcamera's processing for that sensor (its tuning file), not from the driver. Omarchy ships per-sensor tuning files under `default/camera/tunings/` in `omacom/omarchy` (managed by `omarchy-camera-tuning`), with local overrides in `~/.config/omarchy/camera.conf` and `~/.config/omarchy/camera/ipa/`. Test an override there first, then open a pull request on `omacom/omarchy` if it improves the picture."
 
   - id: video-decode
     group: media

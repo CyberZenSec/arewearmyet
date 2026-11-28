@@ -67,7 +67,7 @@ body:
     id: run
     attributes:
       label: Test run (Omarchy)
-      description: If Omarchy boots on it, run the test instead of listing what works by hand, and give the run it prints. That is `omarchy-mise-install github:birkskyum/arewearmyet hw-test` and then `hw-test`. It checks the screen, GPU, Wi-Fi, sound, battery, sleep and more, and shows on the model's page.
+      description: If Omarchy boots on it, run the test instead of listing what works by hand, and give the run it prints. That is `curl -fsSL https://arewearmyet.com/install.sh | sh` and then `hw-test`. It checks the screen, GPU, Wi-Fi, sound, battery, sleep and more, and shows on the model's page.
       placeholder: RUN-K7Q2M9XH4P
 
   - type: dropdown

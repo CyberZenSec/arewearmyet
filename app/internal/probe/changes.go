@@ -170,7 +170,7 @@ func FindChanges(sys machine.System, run *report.Run) Changes {
 	}
 	// Settings in the home folder. Omarchy puts its own there by copying them, so a file that is
 	// the same as Omarchy's copy is Omarchy's, and one that differs was changed by the owner
-	var changed []SettingsFile
+	var changed, cameraOverrides []SettingsFile
 	if home, err := homeFolder(); err == nil {
 		config := home + "/.config"
 		var mine []file
@@ -185,6 +185,13 @@ func FindChanges(sys machine.System, run *report.Run) Changes {
 		// and video decoding
 		for _, path := range sys.Glob(config + "/*-flags.conf") {
 			mine = append(mine, file{path, "browser"})
+		}
+		// User overrides for omarchy-camera-tuning live under ~/.config/omarchy/
+		if conf := config + "/omarchy/camera.conf"; sys.Exists(conf) && !sys.IsDir(conf) {
+			cameraOverrides = append(cameraOverrides, SettingsFile{Path: conf, Does: []string{"overrides Omarchy's camera tuning"}})
+		}
+		for _, path := range sys.Files(config+"/omarchy/camera/ipa", 50) {
+			cameraOverrides = append(cameraOverrides, SettingsFile{Path: path, Does: []string{"supplies a custom libcamera tuning file"}})
 		}
 		for _, f := range mine {
 			own := omarchyConfig + strings.TrimPrefix(f.path, config)
@@ -203,7 +210,7 @@ func FindChanges(sys machine.System, run *report.Run) Changes {
 		}
 	}
 	found.Settings = changed
-	if len(loose) == 0 {
+	if len(loose) == 0 && len(cameraOverrides) == 0 {
 		return found
 	}
 	paths := make([]string, 0, len(loose))
@@ -215,6 +222,7 @@ func FindChanges(sys machine.System, run *report.Run) Changes {
 		// Without Omarchy's scripts to look in, its own files can't be told from the owner's
 		return found
 	}
+	found.Settings = append(found.Settings, cameraOverrides...)
 	for _, f := range loose {
 		if fromOmarchy[base(f.path)] || len(found.Settings) >= 60 {
 			continue

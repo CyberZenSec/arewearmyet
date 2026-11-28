@@ -149,7 +149,7 @@ import { SHELL } from '../../lib/shell';
         <p class="mt-2 text-sm text-zinc-300">{edgeStarts(model) ? "Omarchy's edge image starts this model by itself." : "Omarchy's install image can't start this model by itself yet."} <a class={LINK} href={edgeStarts(model) ? '/docs/install' : '/docs/help'}>{edgeStarts(model) ? 'How to install it' : 'How to help it get there'}</a>.</p>
       )}
       <p class="mt-2 text-sm text-zinc-300">On Omarchy, install the hardware test once and run it. It measures what it can by itself (graphics, Wi-Fi and Bluetooth, sound, video decoding, temperatures), tests the rest with you, shows the results and puts them on this page unless you say no. No serial numbers, addresses or names are sent, and a picture or recording it makes never leaves the computer.</p>
-      <pre class={CODE}><code>omarchy-mise-install github:birkskyum/arewearmyet hw-test
+      <pre class={CODE}><code>curl -fsSL https://arewearmyet.com/install.sh | sh
 hw-test</code></pre>
       <p class="mt-3 text-sm text-zinc-300">Something doesn't work? <code class="rounded bg-zinc-800 px-1 py-0.5 text-xs">hw-test fix</code> hands it to your AI agent, with what was measured, where to look and where a fix goes. Any agent can also start from <a class={LINK} href="/docs/agents">arewearmyet.com/agents</a>.</p>
     </section>

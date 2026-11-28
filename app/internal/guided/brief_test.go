@@ -71,7 +71,7 @@ func TestTheBriefSaysWhatFailsWhatIsKnownAndHowToGoAboutIt(t *testing.T) {
 		"Nobody has left a note on this model yet. That means nobody wrote one, not that nothing is known", "api/notes?q=<words>",
 		// One way to go about it, in order, with the commands
 		"## How to go about it", "1. **Find where the fix lives.**", "`hw-test verify before <part>`", "`hw-test tree start`, edit, `hw-test tree build`, then the owner runs `hw-test tree boot`",
-		"Never install a rebuilt `linux-omarchy-dtbs`, write under `/boot/dtbs` or edit `/boot/limine.conf` by hand", "`hw-test resume", "Open it as a draft.",
+		"Never install a rebuilt `linux-omarchy-dtbs`, write under `/boot/dtbs` or hand-edit boot files (`/boot/limine.conf`, `EFI/Linux/omarchy-*.efi`)", "`hw-test resume", "Open it as a draft.",
 		"starts with a line that says only `arm-dragon-msft`, then the block", "`hw-test verify after <part> --pr <its address>", "mark it ready",
 		"`hw-test note --kind problem --check <check>", "`hw-test report --check <check> --state partial", "`hw-test tree remove`",
 		"The owner's data is the line", "hand the owner the exact command to run",

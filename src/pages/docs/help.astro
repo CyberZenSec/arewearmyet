@@ -86,7 +86,7 @@ sed -i '/serial-number/d' tree.dts</code></pre>
       </p>
       <ol>
         <li>Make an Omarchy USB stick. With Windows still on the laptop, the <a href={INSTALLER}>Omarchy Arm Installer</a> makes one and copies the laptop's firmware onto it from Windows' own drivers. <a href="/docs/install">Install Omarchy</a> has every step.</li>
-        <li>Turn off Secure Boot, boot from the stick, and install, or just see how far it gets.</li>
+        <li>Turn off Secure Boot, boot from the stick, and choose Try Omarchy to test the desktop in RAM without touching the disk, or install.</li>
         <li>If it reached the desktop, <a href="#check">run the hardware test</a>. It measures what works and puts it on the model's page, so there's nothing to write up.</li>
         <li>If it didn't get that far, open <a href={FORM}>Add your model</a> and choose how far it got. If you run another distro on it, tell us how that does too.</li>
       </ol>
@@ -97,7 +97,7 @@ sed -i '/serial-number/d' tree.dts</code></pre>
       <p>
         On Omarchy, install the hardware test once and run it. It tests the screen, keyboard, sound, camera, Wi-Fi, sleep and the rest, some of it by itself and some of it with you, and puts the results on your model's page.
       </p>
-      <pre><code>omarchy-mise-install github:birkskyum/arewearmyet hw-test
+      <pre><code>curl -fsSL https://arewearmyet.com/install.sh | sh
 hw-test</code></pre>
       <p>
         <a href="/docs/hw-test">The hardware test</a> says what it tests, what it sends, and how to hand a part that doesn't work to your AI agent.

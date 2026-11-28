@@ -22,6 +22,10 @@ func TestStockOptionsAreNotTheOwners(t *testing.T) {
 	if extra := ExtraOptions(live); len(extra) != 0 {
 		t.Fatalf("the live image's own options were taken for the owner's: %v", extra)
 	}
+	systemdBoot := "rd.luks.name=11111111-2222-3333-4444-555555555555=root rd.luks.options=password-echo=no msm.psr_enabled=1 usbcore.autosuspend=-1"
+	if extra := ExtraOptions(systemdBoot); len(extra) != 0 {
+		t.Fatalf("systemd-boot and hardware quirk options were taken for the owner's: %v", extra)
+	}
 }
 
 func TestOwnersOptionsAreNamed(t *testing.T) {
@@ -164,12 +168,43 @@ func TestSetupNamesAnotherKernelAndARebuiltPackage(t *testing.T) {
 	write(t, root, "usr/lib/modules/"+kernel+"/pkgbase", "linux-omarchy-mine\n")
 	// The fixture's linux-omarchy is 7.3-59 and its linux-firmware-qcom 20261019-1.1
 	write(t, root, "var/lib/pacman/local/linux-omarchy-7.3-59/desc", "%NAME%\nlinux-omarchy\n\n%PACKAGER%\nUnknown Packager\n\n")
-	write(t, root, "var/lib/pacman/local/linux-firmware-qcom-20261019-1.1/desc", "%NAME%\nlinux-firmware-qcom\n\n%PACKAGER%\nOmarchy <build@example.org>\n\n")
+	write(t, root, "var/lib/pacman/local/linux-firmware-qcom-20261019-1.1/desc", "%NAME%\nlinux-firmware-qcom\n\n%PACKAGER%\nArch Linux ARM Build System <builder+n1@archlinuxarm.org>\n\n")
 	run, _, err := Quick(machine.Fixture(root))
 	if err != nil {
 		t.Fatal(err)
 	}
 	want := &report.Setup{Kernel: "linux-omarchy-mine", Rebuilt: []string{"linux-omarchy"}}
+	if !reflect.DeepEqual(run.Setup, want) {
+		t.Fatalf("got %+v\nwant %+v", run.Setup, want)
+	}
+}
+
+func TestSetupRecognisesRepoDKMSAndLiveSession(t *testing.T) {
+	root := copied(t)
+	kernel := kernelOf(t, root)
+	write(t, root, "proc/cmdline", stockCmdline)
+	write(t, root, "run/omarchy-try", "")
+	write(t, root, "proc/modules", strings.Join([]string{
+		"v4l2loopback 53248 0 - Live 0x0000000000000000 (OE)",
+		"local_dkms 16384 0 - Live 0x0000000000000000 (OE)",
+	}, "\n")+"\n")
+	write(t, root, "usr/src/v4l2loopback-0.15.3/dkms.conf", "PACKAGE_NAME=\"v4l2loopback\"\nBUILT_MODULE_NAME[0]=\"$PACKAGE_NAME\"\n")
+	write(t, root, "usr/src/local-dkms-1.0/dkms.conf", "PACKAGE_NAME=\"local-dkms\"\nBUILT_MODULE_NAME[0]=\"local_dkms\"\n")
+	sys := commands(machine.Fixture(root), map[string]string{
+		"pacman -Qm":                              "local-dkms 1.0-1\n",
+		"modinfo -n v4l2loopback":                 "/usr/lib/modules/" + kernel + "/updates/dkms/v4l2loopback.ko.zst\n",
+		"modinfo -n local_dkms":                   "/usr/lib/modules/" + kernel + "/updates/dkms/local_dkms.ko.zst\n",
+		"pacman -Qqo /usr/src/v4l2loopback-0.15.3/dkms.conf": "v4l2loopback-dkms\n",
+		"pacman -Qqo /usr/src/local-dkms-1.0/dkms.conf":      "local-dkms\n",
+	})
+	run, facts, err := Quick(sys)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !facts.Live {
+		t.Fatal("Try Omarchy session was not detected")
+	}
+	want := &report.Setup{Modules: []string{"local_dkms"}, Live: true}
 	if !reflect.DeepEqual(run.Setup, want) {
 		t.Fatalf("got %+v\nwant %+v", run.Setup, want)
 	}

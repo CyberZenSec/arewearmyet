@@ -484,10 +484,10 @@ func (s System) Patch(dir, subject, body string) (Patched, error) {
 // Script is what the owner runs, with their password, to put a compiled tree into a boot
 // image and a menu entry of its own. It is written out for them to read first. It builds an
 // initramfs for the running kernel, packs the stock kernel with it and the changed tree, and
-// hands the image to the boot menu's own tool, which keeps the menu's checksums right.
-// Nothing in it touches the stock image or its entry.
+// adds the image through systemd-boot or Limine. Nothing touches the stock image or its entry.
 func (s System) Script(dtb, cmdline string) string {
 	quote := func(text string) string { return "'" + strings.ReplaceAll(text, "'", `'\''`) + "'" }
+	ukiName := "hw-test-" + Entry + ".efi"
 	return `#!/bin/bash
 # Written by hw-test tree boot. Puts a changed device tree into a boot image and a boot menu
 # entry of its own, "` + Entry + `". The stock image and its entry are not touched.
@@ -497,42 +497,89 @@ dtb=` + quote(dtb) + `
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
-# With Omarchy's Direct Boot the firmware starts the stock image itself and no boot menu
-# shows, so there would be no way to pick the test entry.
-if command -v omarchy-boot-direct >/dev/null && omarchy-boot-direct; then
-  echo "Direct Boot is on, so no boot menu shows at start. Turn it off first under Omarchy menu > Setup > Direct Boot." >&2
+backend=""
+if command -v omarchy-boot-backend >/dev/null; then
+  backend=$(omarchy-boot-backend)
+elif command -v limine-entry-tool >/dev/null; then
+  backend=limine
+elif command -v bootctl >/dev/null; then
+  backend=systemd-boot
+fi
+
+if [ "$backend" != "systemd-boot" ] && [ "$backend" != "limine" ]; then
+  echo "No supported boot menu (systemd-boot or limine) was found." >&2
   exit 1
+fi
+
+esp=/boot
+if [ "$(findmnt -no FSTYPE --mountpoint /efi 2>/dev/null || true)" = vfat ]; then
+  esp=/efi
 fi
 
 # A boot image is about as large as the kernel and its initramfs together. A full boot
 # partition is what breaks a later, ordinary update, so stop well short of it.
-free=$(df --output=avail -m /boot | tail -1)
+free=$(df --output=avail -m "$esp" | tail -1)
 if (( free < 400 )); then
-  echo "The boot partition has only ${free} MB free. Free some first, like old test entries or old kernels." >&2
+  echo "The boot partition ($esp) has only ${free} MB free. Free some first, like old test entries or old kernels." >&2
   exit 1
+fi
+
+vmlinuz="/usr/lib/modules/$kernel/vmlinuz"
+if [ -f "/usr/lib/modules/$kernel/vmlinuz.efi" ]; then
+  vmlinuz="/usr/lib/modules/$kernel/vmlinuz.efi"
 fi
 
 echo "Building an initramfs for $kernel..."
 mkinitcpio -k "$kernel" -g "$work/initramfs.img" >"$work/mkinitcpio.log" 2>&1 || { tail -20 "$work/mkinitcpio.log" >&2; exit 1; }
 
+cat >"$work/os-release" <<EOF
+ID=omarchy
+PRETTY_NAME="Omarchy (hw-test)"
+VERSION_ID="$kernel"
+SORT_KEY=z-hw-test
+EOF
+
 # The system's settings for boot images are left out on purpose. They would add every
 # machine's tree, and the stock one would be picked over the changed one.
 echo "Packing the kernel, the initramfs and the changed tree..."
-ukify build --config /dev/null --linux "/usr/lib/modules/$kernel/vmlinuz" --initrd "$work/initramfs.img" \
-  --cmdline ` + quote(strings.TrimSpace(cmdline)) + ` --devicetree "$dtb" --uname "$kernel" --output "$work/` + Entry + `.efi"
-
-echo "Adding the entry to the boot menu..."
-touch "$work/before"
-limine-entry-tool --add-uki ` + quote(Entry) + ` "$work/` + Entry + `.efi" --comment "hw-test: a changed device tree to try"
+ukify_args=(
+  build --config /dev/null --linux "$vmlinuz" --initrd "$work/initramfs.img"
+  --os-release "@$work/os-release"
+  --cmdline ` + quote(strings.TrimSpace(cmdline)) + ` --devicetree "$dtb" --uname "$kernel"
+  --output "$work/` + Entry + `.efi"
+)
+if [ -f /var/lib/omarchy/boot/keys/db.key ] && [ -f /var/lib/omarchy/boot/keys/db.crt ] && command -v systemd-sbsign >/dev/null; then
+  ukify_args+=(--signtool=systemd-sbsign --secureboot-private-key=/var/lib/omarchy/boot/keys/db.key --secureboot-certificate=/var/lib/omarchy/boot/keys/db.crt)
+fi
+ukify "${ukify_args[@]}"
 
 ` + onceScript + `
+echo "Adding the entry to the boot menu..."
+touch "$work/before"
+armed=0
+if [ "$backend" = "systemd-boot" ]; then
+  mkdir -p "$esp/EFI/Linux"
+  cp "$work/` + Entry + `.efi" "$esp/EFI/Linux/` + ukiName + `.new"
+  mv -f "$esp/EFI/Linux/` + ukiName + `.new" "$esp/EFI/Linux/` + ukiName + `"
+  if command -v bootctl >/dev/null && bootctl set-oneshot ` + quote(ukiName) + ` 2>/dev/null; then
+    armed=1
+  elif once "$esp"; then
+    armed=1
+  fi
+else
+  limine-entry-tool --add-uki ` + quote(Entry) + ` "$work/` + Entry + `.efi" --comment "hw-test: a changed device tree to try"
+  if once "$esp"; then
+    armed=1
+  fi
+fi
+
 echo
-if once; then
+if [ "$armed" = "1" ]; then
   echo "Done. Restart, and the test entry starts by itself, this one time. Nothing has to be picked."
   echo "The start after that is the usual one again, also if the test entry doesn't come up:"
   echo "then hold the power button until the computer is off, and start it again."
 else
-  echo "Done. Restart, and in the boot menu pick ` + Entry + ` (it is listed under Omarchy, after the usual kernel)."
+  echo "Done. Restart, and in the boot menu pick ` + Entry + ` (or Omarchy (hw-test))."
   echo "The usual entry is untouched and still the default. If the test entry doesn't start,"
   echo "hold the power button until the computer is off, start it again and let the usual entry run."
 fi
@@ -548,27 +595,41 @@ const Once = "hw-test once"
 // after that start, whether or not the image came up, and the usual order is never changed.
 const onceScript = `once() {
   command -v efibootmgr >/dev/null || return 1
-  local image part number disk id
-  image=$(find /boot -type f -iname '*hwtest*.efi' -newer "$work/before" 2>/dev/null | head -1)
-  [ -n "$image" ] || image=$(find /boot -type f -iname '*hwtest*.efi' 2>/dev/null | head -1)
+  local esp=$1 image part number disk id
+  image=$(find "$esp" -type f -iname '*hwtest*.efi' -newer "$work/before" 2>/dev/null | head -1)
+  [ -n "$image" ] || image=$(find "$esp" -type f -iname '*hwtest*.efi' 2>/dev/null | head -1)
   [ -n "$image" ] || return 1
-  part=$(findmnt -no SOURCE /boot) || return 1
+  part=$(findmnt -no SOURCE "$esp") || return 1
   number=$(cat "/sys/class/block/$(basename "$part")/partition") || return 1
   disk=/dev/$(lsblk -no PKNAME "$part") || return 1
   for id in $(efibootmgr | sed -n 's/^Boot\([0-9A-Fa-f]\{4\}\)\*\{0,1\} ` + Once + `.*/\1/p'); do
     efibootmgr -q -b "$id" -B || true
   done
-  efibootmgr -q --create-only --disk "$disk" --part "$number" --label '` + Once + `' --loader "$(printf '%s' "${image#/boot}" | tr / '\\')" || return 1
+  efibootmgr -q --create-only --disk "$disk" --part "$number" --label '` + Once + `' --loader "$(printf '%s' "${image#"$esp"}" | tr / '\\')" || return 1
   id=$(efibootmgr | sed -n 's/^Boot\([0-9A-Fa-f]\{4\}\)\*\{0,1\} ` + Once + `.*/\1/p' | head -1)
   [ -n "$id" ] && efibootmgr -q --bootnext "$id"
 }`
 
 // RemoveScript takes the test entry and its image away again.
 func RemoveScript() string {
+	ukiName := "hw-test-" + Entry + ".efi"
 	return `#!/bin/bash
 # Written by hw-test tree remove. Takes the test entry "` + Entry + `" and its boot image away.
 set -euo pipefail
-limine-entry-tool --remove-uki '` + Entry + `'
+esp=/boot
+if [ "$(findmnt -no FSTYPE --mountpoint /efi 2>/dev/null || true)" = vfat ]; then
+  esp=/efi
+fi
+uki="$esp/EFI/Linux/` + ukiName + `"
+if [ -f "$uki" ]; then
+  rm -f "$uki" "$uki.new"
+  if command -v bootctl >/dev/null; then
+    bootctl set-oneshot "" 2>/dev/null || true
+  fi
+fi
+if command -v limine-entry-tool >/dev/null; then
+  limine-entry-tool --remove-uki '` + Entry + `' || true
+fi
 # The firmware's entry for starting it once goes too, and its word to start it next
 if command -v efibootmgr >/dev/null; then
   for id in $(efibootmgr | sed -n 's/^Boot\([0-9A-Fa-f]\{4\}\)\*\{0,1\} ` + Once + `.*/\1/p'); do

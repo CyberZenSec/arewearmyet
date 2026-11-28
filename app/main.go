@@ -689,6 +689,9 @@ func deviceTree(words []string, body string) int {
 		fmt.Fprintf(os.Stderr, "To put it into Omarchy's package, in %s:\n  1. Copy it there.\n  2. In PKGBUILD, add %s to source after the last patch, and its sum at the same place in b2sums: b2sum %s\n  3. Raise pkgrel by one.\n  4. Add a paragraph on it to README.md.\nRunning hw-test tree patch again writes the patch anew from the sources as they are then.\n", patched.Recipe, name, name)
 		return 0
 	case "boot":
+		if probe.Live(machine.Real()) {
+			return fail(fmt.Errorf("this computer is running a Try Omarchy live session in RAM, so there is no installed boot menu to add a test entry to"))
+		}
 		machine := ""
 		if len(words) > 1 {
 			machine = strings.TrimSuffix(words[1], ".dts")
@@ -934,55 +937,6 @@ func comeBack(prompt string, cancel, show, atLogin bool) int {
 		how = "this same conversation goes on, in " + dir
 	}
 	fmt.Fprintf(os.Stderr, "Left for after the restart. At the owner's next login, %s, once, and is told to read BRIEF.md and PROGRESS.md there.\nWrite PROGRESS.md before you restart. hw-test resume --cancel takes this back.\n", how)
-	return 0
-}
-
-// tool is how mise names the app.
-const tool = "github:birkskyum/arewearmyet"
-
-// update gets the newest release through mise, which is how the app is installed.
-func update() int {
-	if !tools.Have("mise") {
-		fmt.Fprintln(os.Stderr, "hw-test is installed through mise, which isn't on this system. The releases are at https://github.com/birkskyum/arewearmyet/releases")
-		return 1
-	}
-	// The version is asked for by its number, since mise remembers what "latest" was for a while and
-	// would answer with the release this already is
-	wanted := report.NewestRelease()
-	switch {
-	case wanted == "":
-		fmt.Fprintln(os.Stderr, "hw-test: the newest release couldn't be looked up. Is the network up? omarchy update also brings hw-test up to date.")
-		return 1
-	case !report.After(wanted, version) && version != "dev":
-		fmt.Fprintf(os.Stderr, "This is the newest release, %s.\n", version)
-		report.ForgetRelease()
-		return 0
-	}
-	// Without mise's waiting time for new releases
-	env := append(os.Environ(), "MISE_MINIMUM_RELEASE_AGE=0")
-	install := func(extra ...string) error {
-		command := exec.Command("mise", "install", tool+"@"+wanted)
-		command.Env, command.Stdout, command.Stderr = append(env, extra...), os.Stderr, os.Stderr
-		return command.Run()
-	}
-	// mise's usual way first, which works from any network. Its list of versions can be a
-	// few minutes behind a release, so a failure is tried once more by asking GitHub itself,
-	// which a network address may only do sixty times an hour.
-	if err := install(); err != nil {
-		if err = install("MISE_USE_VERSIONS_HOST=0"); err != nil {
-			fmt.Fprintln(os.Stderr, "hw-test: the update didn't go through:", err)
-			return 1
-		}
-	}
-	report.ForgetRelease()
-	now := exec.Command("mise", "x", tool+"@"+wanted, "--", "hw-test", "version")
-	now.Env = env
-	out, err := now.Output()
-	if err != nil {
-		fmt.Fprintln(os.Stderr, "Installed. Start hw-test again to use it.")
-		return 0
-	}
-	fmt.Fprintf(os.Stderr, "Now on %s (this run was %s).\n", strings.TrimSpace(string(out)), version)
 	return 0
 }
 

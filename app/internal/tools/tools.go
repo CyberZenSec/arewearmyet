@@ -5,6 +5,7 @@
 package tools
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -193,37 +194,115 @@ func brightness(ppm []byte) (float64, bool) {
 	return float64(sum) / float64(count), true
 }
 
-// Frame runs the first camera until its picture has settled on a brightness, and returns that
+// Frame runs a camera until its picture has settled on a brightness, and returns that
 // frame. A fixed handful of frames is too few, since the picture starts dark and brightens over
 // seconds. cam takes its optional values attached (--capture=450), and a PPM file holds only 24-bit
 // pixels, hence the pixel format. Frames are deleted as they come, so a long wait doesn't fill the
 // folder.
 func Frame(dir string) (Shot, error) {
+	cameras := listCameras()
 	var last error
-	for _, format := range []string{"BGR888", "RGB888"} {
-		shot, out, err := capture(dir, format)
-		if len(shot.PPM) > 0 {
-			return shot, nil
+	busy := false
+	for _, camera := range cameras {
+		for _, format := range []string{"BGR888", "RGB888"} {
+			shot, out, err, raw := capture(dir, camera, format)
+			if len(shot.PPM) > 0 {
+				return shot, nil
+			}
+			if strings.Contains(out, "resource busy") {
+				busy = true
+				break
+			}
+			last = camFailure(out, err, raw)
+			if strings.Contains(out, "not found") {
+				break
+			}
 		}
-		if strings.Contains(out, "resource busy") {
-			return Shot{}, ErrCameraBusy
-		}
-		last = fmt.Errorf("cam gave no frame (%v): %s", err, lastLine(out))
+	}
+	if busy {
+		return Shot{}, ErrCameraBusy
 	}
 	return Shot{}, last
 }
 
-func capture(dir, format string) (Shot, string, error) {
+var (
+	camEntry = regexp.MustCompile(`^\s*(\d+):\s*(.+)$`)
+	irCamera = regexp.MustCompile(`(?i)(^|[^a-z])(ir|infrared|mono|grey|gray|depth)([^a-z]|$)`)
+)
+
+// listCameras returns camera indices from cam -l, putting non-IR cameras ahead of IR sensors.
+func listCameras() []string {
+	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+	defer cancel()
+	out, err := exec.CommandContext(ctx, "cam", "-l").CombinedOutput()
+	if err != nil {
+		return []string{"1"}
+	}
+	var rgb, ir []string
+	for _, line := range strings.Split(string(out), "\n") {
+		m := camEntry.FindStringSubmatch(line)
+		if m == nil {
+			continue
+		}
+		if irCamera.MatchString(m[2]) {
+			ir = append(ir, m[1])
+		} else {
+			rgb = append(rgb, m[1])
+		}
+	}
+	ordered := append(rgb, ir...)
+	if len(ordered) == 0 {
+		return []string{"1"}
+	}
+	return ordered
+}
+
+func camFailure(out string, err error, raw bool) error {
+	detail := camDiagnostic(out)
+	if raw {
+		if detail != "" {
+			return fmt.Errorf("cam wrote non-PPM frames: %s", detail)
+		}
+		return fmt.Errorf("cam wrote non-PPM frames")
+	}
+	if detail == "" {
+		detail = lastLine(out)
+	}
+	return fmt.Errorf("cam gave no frame (%v): %s", err, detail)
+}
+
+func camDiagnostic(out string) string {
+	var hint string
+	for _, line := range strings.Split(strings.TrimSpace(out), "\n") {
+		line = strings.TrimSpace(line)
+		if line == "" {
+			continue
+		}
+		if strings.Contains(line, "Stream configuration") || strings.Contains(line, "ERROR") || strings.Contains(line, "Unable to") || strings.Contains(line, "not found") || strings.Contains(line, "Failed") {
+			hint = line
+		}
+	}
+	last := lastLine(out)
+	if hint != "" && hint != last {
+		if len(hint) > 160 {
+			hint = hint[:160]
+		}
+		return hint
+	}
+	return last
+}
+
+func capture(dir, camera, format string) (Shot, string, error, bool) {
 	ctx, cancel := context.WithTimeout(context.Background(), 25*time.Second)
 	defer cancel()
-	command := exec.CommandContext(ctx, "cam", "-c", "1", "--capture="+strconv.Itoa(settleFrames), "--stream", "pixelformat="+format, "--file="+filepath.Join(dir, "frame-#.ppm"))
+	command := exec.CommandContext(ctx, "cam", "-c", camera, "--capture="+strconv.Itoa(settleFrames), "--stream", "pixelformat="+format, "--file="+filepath.Join(dir, "frame-#.ppm"))
 	// Interrupted, cam stops the camera and finishes the frame it is writing
 	command.Cancel = func() error { return command.Process.Signal(os.Interrupt) }
 	command.WaitDelay = 3 * time.Second
 	var out strings.Builder
 	command.Stdout, command.Stderr = &out, &out
 	if err := command.Start(); err != nil {
-		return Shot{}, "", err
+		return Shot{}, "", err, false
 	}
 	done := make(chan error, 1)
 	go func() { done <- command.Wait() }()
@@ -237,6 +316,7 @@ func capture(dir, format string) (Shot, string, error) {
 	var seen string
 	var started time.Time
 	var err error
+	nonPPM := 0
 	for running := true; running; {
 		select {
 		case err = <-done:
@@ -258,6 +338,14 @@ func capture(dir, format string) (Shot, string, error) {
 		data, readErr := os.ReadFile(found[0])
 		mean, whole := brightness(data)
 		if readErr != nil || !whole {
+			// A sensor that fell back to raw YUV or greyscale writes non-PPM files; stop early.
+			if readErr == nil && started.IsZero() && len(data) >= 16 && !bytes.HasPrefix(data, []byte("P6")) {
+				seen = found[0]
+				nonPPM++
+				if running && nonPPM >= 3 {
+					cancel()
+				}
+			}
 			continue
 		}
 		if started.IsZero() {
@@ -274,7 +362,7 @@ func capture(dir, format string) (Shot, string, error) {
 	for _, frame := range frames() {
 		os.Remove(frame)
 	}
-	return shot, out.String(), err
+	return shot, out.String(), err, nonPPM > 0 && len(shot.PPM) == 0
 }
 
 func lastLine(text string) string {

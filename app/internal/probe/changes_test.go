@@ -180,3 +180,24 @@ func TestNothingIsReadWherePackagesCantBeAsked(t *testing.T) {
 		t.Fatalf("got %+v", found)
 	}
 }
+
+func TestChangesFindsCameraTuningOverrides(t *testing.T) {
+	root, held := ownersComputer(t)
+	write(t, root, "home/owner/.config/omarchy/camera.conf", "tuning=custom\n")
+	write(t, root, "home/owner/.config/omarchy/camera/ipa/ov02e10.yaml", "version: 1\n")
+	sys := packaged(machine.Fixture(root), held, []string{"qualcomm-adsp-nofw.conf", "qcom-firmware.conf"}, "")
+	run, _, err := Quick(sys)
+	if err != nil {
+		t.Fatal(err)
+	}
+	found := FindChanges(sys, run)
+	var paths []string
+	for _, s := range found.Settings {
+		paths = append(paths, s.Path)
+	}
+	for _, want := range []string{"/home/owner/.config/omarchy/camera.conf", "/home/owner/.config/omarchy/camera/ipa/ov02e10.yaml"} {
+		if !strings.Contains(strings.Join(paths, "\n"), want) {
+			t.Errorf("missing camera tuning override %q in %v", want, paths)
+		}
+	}
+}

@@ -202,13 +202,15 @@ func TestTheOwnersScriptMakesAnEntryOfItsOwnAndLeavesTheStockOneAlone(t *testing
 	for _, want := range []string{
 		"set -euo pipefail",
 		// Room on the boot partition is checked before anything is written there
-		"df --output=avail -m /boot", "exit 1",
+		`df --output=avail -m "$esp"`, "exit 1",
+		`vmlinuz.efi`,
 		`mkinitcpio -k "$kernel" -g "$work/initramfs.img"`,
 		// The system's settings are left out, or the stock tree would be picked over the changed one
-		"ukify build --config /dev/null", `--devicetree "$dtb"`, "--cmdline 'root=/dev/mapper/root rw quiet'",
-		// With Direct Boot there is no menu to pick the entry from, so it stops and says so
-		"omarchy-boot-direct", "Direct Boot is on",
-		// Through the boot menu's own tool, under a name that sorts after the stock kernel
+		"build --config /dev/null", `--devicetree "$dtb"`, "--cmdline 'root=/dev/mapper/root rw quiet'",
+		// Supports both systemd-boot and Limine through omarchy-boot-backend
+		"omarchy-boot-backend",
+		`hw-test-linux-omarchy-hwtest.efi`,
+		"bootctl set-oneshot 'hw-test-linux-omarchy-hwtest.efi'",
 		"limine-entry-tool --add-uki 'linux-omarchy-hwtest'",
 		`dtb='/home/o'\''brien/hw-bringup/x1e80100-lenovo-yoga-slim7x.dtb'`,
 	} {
@@ -217,16 +219,17 @@ func TestTheOwnersScriptMakesAnEntryOfItsOwnAndLeavesTheStockOneAlone(t *testing
 		}
 	}
 	// It never edits the menu's file by hand, removes the stock entry or sets a default
-	for _, never := range []string{"limine.conf", "--remove", "omarchy kernel set", "default_entry", "/boot/EFI/Linux/omarchy"} {
+	for _, never := range []string{"limine.conf", "--remove", "omarchy kernel set", "default_entry", "/boot/EFI/Linux/omarchy", "EFI/Linux/omarchy", "omarchy-boot-direct"} {
 		if strings.Contains(script, never) {
 			t.Errorf("the script touches %q", never)
 		}
 	}
-	// It is a script bash accepts
-	file := filepath.Join(t.TempDir(), "entry.sh")
+	// Both boot and remove scripts are accepted by bash
+	dir := t.TempDir()
+	file := filepath.Join(dir, "entry.sh")
 	os.WriteFile(file, []byte(script), 0o755)
 	if out, err := exec.Command("bash", "-n", file).CombinedOutput(); err != nil {
-		t.Errorf("bash doesn't accept it: %v\n%s", err, out)
+		t.Errorf("bash doesn't accept boot script: %v\n%s", err, out)
 	}
 	// The mark in the running tree is how a boot of the test tree is told from the usual one
 	running := t.TempDir()
@@ -238,8 +241,18 @@ func TestTheOwnersScriptMakesAnEntryOfItsOwnAndLeavesTheStockOneAlone(t *testing
 		t.Error("the test tree's mark wasn't seen")
 	}
 	remove := RemoveScript()
-	if !strings.Contains(remove, "limine-entry-tool --remove-uki 'linux-omarchy-hwtest'") || strings.Contains(remove, "limine.conf") {
-		t.Errorf("the removal:\n%s", remove)
+	for _, want := range []string{"hw-test-linux-omarchy-hwtest.efi", "bootctl set-oneshot", "limine-entry-tool --remove-uki 'linux-omarchy-hwtest'"} {
+		if !strings.Contains(remove, want) {
+			t.Errorf("the removal lacks %q:\n%s", want, remove)
+		}
+	}
+	if strings.Contains(remove, "limine.conf") {
+		t.Errorf("the removal touches limine.conf:\n%s", remove)
+	}
+	rmFile := filepath.Join(dir, "remove.sh")
+	os.WriteFile(rmFile, []byte(remove), 0o755)
+	if out, err := exec.Command("bash", "-n", rmFile).CombinedOutput(); err != nil {
+		t.Errorf("bash doesn't accept remove script: %v\n%s", err, out)
 	}
 }
 

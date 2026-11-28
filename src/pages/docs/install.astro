@@ -98,7 +98,7 @@ echo "$(jq -r .sha256 &lt;&lt;&lt;"$latest")  $&#123;url##*/&#125;" | sha256sum 
         <li><strong>Turn off Secure Boot</strong> in the laptop's firmware settings. With it on, the laptop refuses the stick.</li>
         <li><strong>Start from the stick</strong>, through the firmware's boot menu. The screen can stay black for a few minutes before the Omarchy logo shows.</li>
         <li>
-          <strong>For a first look, stop here.</strong> Check the screen, the keyboard, the touchpad and Wi-Fi in the installer without installing anything.
+          <strong>For a first look, choose Try Omarchy.</strong> The Snapdragon edge stick starts a full desktop in RAM without touching the disk, so you can check the screen, keyboard, touchpad, Wi-Fi, sound and camera, or run <code>hw-test</code>, before installing.
         </li>
         <li>
           <strong>Answer the installer's questions and choose where Omarchy goes.</strong> The whole disk, another drive, or free space next to Windows. Omarchy's manual covers <a href="https://omarchy.org/manual/getting-started/">the install step by step</a> and <a href="https://omarchy.org/manual/dual-boot-install/">installing next to Windows</a>.
@@ -113,7 +113,7 @@ echo "$(jq -r .sha256 &lt;&lt;&lt;"$latest")  $&#123;url##*/&#125;" | sha256sum 
         </li>
         <li>
           <strong>See what works, and put it on your model's page.</strong>
-          <pre><code>omarchy-mise-install github:birkskyum/arewearmyet hw-test
+          <pre><code>curl -fsSL https://arewearmyet.com/install.sh | sh
 hw-test</code></pre>
           It tests the hardware with you in about a quarter of an hour. <a href="/docs/help#check">More about the test</a>.
         </li>
@@ -162,7 +162,7 @@ journalctl -k -b --no-hostname | grep -iE 'drm|panel|backlight' | grep -v 'comma
       </ol>
       <p>Why it happens</p>
       <p>
-        The password prompt is drawn from a small boot image, before the disk is open and most drivers are loaded. On these laptops the display driver waits for the drivers of the USB-C ports (which can carry a screen) and of the backlight before it draws. When those aren't in the boot image, the driver waits until the disk is open, which is after the prompt. Omarchy's fix for a model names those drivers in a file under <code>/etc/mkinitcpio.conf.d</code>, so they are in the boot image. The <a href={`${OMARCHY}/blob/quattro/install/hardware/hp/fix-hp-omnibook-x14-boot.sh`}>HP OmniBook X 14's fix</a> is a short example, and the <a href={`${OMARCHY}/tree/quattro/install/hardware`}>folder beside it</a> has every model's.
+        The password prompt is drawn from a small boot image, before the disk is open and most drivers are loaded. On these laptops the display driver waits for the drivers of the USB-C ports (which can carry a screen) and of the backlight before it draws. When those aren't in the boot image, the driver waits until the disk is open, which is after the prompt. Omarchy's fix puts the needed display and panel drivers into the boot image through <code>/etc/mkinitcpio.conf.d</code> (see <a href={`${OMARCHY}/blob/quattro/install/hardware/qualcomm/hamoa-display.sh`}>hamoa-display.sh</a> and <a href={`${OMARCHY}/blob/quattro/install/hardware/qualcomm/glymur-display.sh`}>glymur-display.sh</a>, plus per-model scripts such as the <a href={`${OMARCHY}/blob/quattro/install/hardware/hp/fix-hp-omnibook-x14-boot.sh`}>HP OmniBook X 14's fix</a> in <a href={`${OMARCHY}/tree/quattro/install/hardware`}>install/hardware</a>).
       </p>
 
       <h3 id="other">Something else doesn't work<a class="anchor" aria-label="Link to this section" href="#other">#</a></h3>

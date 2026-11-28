@@ -7,7 +7,7 @@ The first half of this page is for running the test. The second half lists every
 ## Run it
 
 ```sh
-omarchy-mise-install github:birkskyum/arewearmyet hw-test
+curl -fsSL https://arewearmyet.com/install.sh | sh
 hw-test
 ```
 
@@ -17,7 +17,7 @@ It opens on a menu of what it can test on your computer, with where each part st
 - **With you** it tests the keyboard, touchpad, touchscreen, headphones, camera, USB ports, an external screen, the lid and sleep, and hibernation when you ask for it.
 - **The results** are shown to you, and sent to the model's page unless you say no. A recording or a camera picture is only for you to check. It never leaves the computer and is deleted when its step ends.
 
-`hw-test` says at its start when a newer release is out, and `hw-test update` gets it. `hw-test version` prints the one you have. Releases are on [GitHub](https://github.com/birkskyum/arewearmyet/releases), built for Linux on ARM and on x86.
+`hw-test` says at its start when a newer release is out, and `hw-test update` downloads it directly, checks its SHA-256, and replaces the binary. `hw-test version` prints the one you have. Releases are on [GitHub](https://github.com/birkskyum/arewearmyet/releases), built for Linux on ARM and on x86.
 
 ## Commands
 
@@ -30,7 +30,7 @@ It opens on a menu of what it can test on your computer, with where each part st
 | `hw-test STEP...` | One part alone, or a few, like `hw-test camera` or `hw-test wifi bluetooth`. Only those parts are reported |
 | `hw-test status` | The latest result of every check on this computer. Nothing is run |
 | `hw-test facts` | The devices the test found to work with. Nothing is sent |
-| `hw-test changes` | What was changed on this computer for its hardware, as far as files show it. That is the kernel, its modules and its options, your own settings files for kernel modules, device rules and sound, browser switches that differ from Omarchy's, firmware and sound profile files that no package holds, and changed files of hardware packages. It also lists what this computer has recorded with `--needs`. It is for an agent to judge. Nothing is sent. `--json` prints it as data, with `sent` (what a report names), `settings` (each file's `path` and what it `does`), `placed`, `altered`, `packages`, `treeDiff` and `recorded` |
+| `hw-test changes` | What was changed on this computer for its hardware, as far as files show it. That is the kernel, its modules and its options, your own settings files for kernel modules, device rules, sound and camera tuning (`~/.config/omarchy/camera*`), browser switches that differ from Omarchy's, firmware and sound profile files that no package holds, and changed files of hardware packages. It also lists what this computer has recorded with `--needs`. It is for an agent to judge. Nothing is sent. `--json` prints it as data, with `sent` (what a report names), `settings` (each file's `path` and what it `does`), `placed`, `altered`, `packages`, `treeDiff` and `recorded` |
 
 ### Steps
 
@@ -93,7 +93,7 @@ This gives every program you run root on the computer until the time is up, so u
 
 A test ends by showing its report, which is everything that would be sent, in one frame, and asks before it sends it. The report holds the results, the computer's model, BIOS version and hardware IDs, the kernel version and the versions of about fifteen system packages. It sends no serial number, address, name or file, and it needs no account. The computer is told apart by a random token kept in `~/.local/state/arewearmyet/token`, of which the site stores only a hash.
 
-A few things about the computer itself go along, by name, because they change what the hardware does and are never ordinary use. Those are another kernel than Omarchy's, a kernel module from no repository, a kernel option beyond the ones Omarchy sets, and a test device tree. A kernel option is sent by its name, without its value. The report lists them under the computer's model and kernel, as in "Kernel option added on this computer: gpiolib_acpi.ignore_wake".
+A few things about the computer itself go along, by name, because they change what the hardware does and are never ordinary use. Those are another kernel than Omarchy's, a kernel module from no repository, a kernel option beyond the ones Omarchy sets, a test device tree, and whether it ran in a Try Omarchy live session. A kernel option is sent by its name, without its value. The report lists them under the computer's model and kernel, as in "Kernel option added on this computer: gpiolib_acpi.ignore_wake".
 
 Your settings files are not sent, neither their names nor what is in them. Whether a part works because of something you changed takes reading those files, and that is your agent's job on your computer, when you have one. `hw-test changes` lists for it what was changed for the hardware, as far as files show it. The agent then records, for a part that works because of a change, one sentence saying which. That sentence shows under the part's result on the model's page as "works with a change made on this computer". With no agent, nothing more happens.
 
@@ -166,7 +166,7 @@ These commands let an agent run the test without the owner passing results back 
 | `hw-test auto --no-send` | The tests that need nobody. Runs without a terminal, without the sound test |
 | `hw-test speakers --no-send --play` | The sound test without a terminal. `--play` says the owner agreed to the tones |
 | `hw-test ask STEP...` | Opens a step that takes the owner in a window on their desktop, waits up to half an hour, and prints the result as JSON |
-| `hw-test ask update` | Opens Omarchy's update in a window for the owner, who confirms it there, and prints how it ended as JSON, with whether it finished, which packages moved, whether a restart is due, and the last lines of its log. It refuses, with the reasons, where an update would do harm. That is while a test boot entry stands, when the running kernel is not Omarchy's own, or when a kernel, device tree or firmware package was built on the computer |
+| `hw-test ask update` | Opens Omarchy's update in a window for the owner, who confirms it there, and prints how it ended as JSON, with whether it finished, which packages moved, whether a restart is due, and the last lines of its log. It refuses, with the reasons, where an update would do harm or cannot persist. That is in a Try Omarchy live session, while a test boot entry stands, when the running kernel is not Omarchy's own, or when a kernel, device tree or firmware package was built on the computer |
 | `hw-test report --check ID --state works\|partial\|broken\|absent --note TEXT` | Sends a report of one result that no test measured. `absent` is for a part the computer turns out not to have. `--how owner` (the default) is what the owner saw, `--how agent` a reading of logs. `--evidence` holds the line of output that shows it |
 | `hw-test report --check ID --needs TEXT` | Says that the part works on this computer because of a change made on it, in one sentence, like "The kernel option gpiolib_acpi.ignore_wake, which keeps the lid sensor from waking it." It shows under that computer's result and stays until taken back with `--needs none`. `--proved` says that switching the change off and measuring the part again showed it. `--how` is as above. It is refused for a part with no working result on this computer |
 
@@ -201,7 +201,7 @@ These commands let an agent run the test without the owner passing results back 
 | --- | --- |
 | `hw-test tree start` | Fetches the sources Omarchy's device tree package builds from, with its patches, into `./tree` |
 | `hw-test tree build` | Compiles the tree as the package does and writes the change to `./tree.diff` |
-| `hw-test tree boot` | Makes a boot image and a boot menu entry of its own, `linux-omarchy-hwtest`, set to start once by itself at the next restart. Needs the owner's password, asked in a window |
+| `hw-test tree boot` | Makes a boot image and a boot menu entry of its own, `linux-omarchy-hwtest`, set to start once by itself at the next restart on systemd-boot or Limine. Needs the owner's password, asked in a window. Refused in a Try Omarchy live session |
 | `hw-test tree status` | Says whether the test tree or Omarchy's own is running |
 | `hw-test tree patch "arm64: dts: qcom: BOARD: WHAT" --body-file WHY` | Writes the change as the one patch the package takes |
 | `hw-test tree remove` | Takes the test entry and its image away |

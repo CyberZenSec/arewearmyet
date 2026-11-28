@@ -13,6 +13,8 @@ keys:
   - rootfstype
   - cryptdevice
   - cryptkey
+  - rd.luks.name
+  - rd.luks.options
   - resume
   - resume_offset
   - archisobasedir
@@ -61,6 +63,8 @@ exact:
   - accessibility=on
   - modprobe.blacklist=qcom_q6v5_pas
   - omarchy.qcom_early=1
+  - msm.psr_enabled=1
+  - usbcore.autosuspend=-1
 
 # Settings files Omarchy wrote in earlier versions and its scripts no longer name. hw-test reads
 # the settings files that are in no package and that Omarchy's scripts don't name as the owner's,

@@ -496,8 +496,8 @@ test('keeps what a computer ran that Omarchy did not install, by name, and shows
       kernel: 'linux-omarchy-mine',
       rebuilt: ['linux-omarchy-dtbs', 'not a name'],
       modules: ['omnibook_fix', 'omnibook_fix', '../../etc/passwd', 7],
-      // The second is Omarchy's own and the third names a disk, which an older hw-test might still send
-      options: ['regulator_ignore_unused', 'clk_ignore_unused', 'root=UUID=11111111-2222-3333-4444-555555555555', 'luks.key=…', 'a b'],
+      // The second and third are Omarchy's own and the fourth names a disk, which an older hw-test might still send
+      options: ['regulator_ignore_unused', 'clk_ignore_unused', 'msm.psr_enabled=1', 'rd.luks.name=11111111-2222-3333-4444-555555555555=root', 'root=UUID=11111111-2222-3333-4444-555555555555', 'luks.key=…', 'a b'],
       packages: ['my-ucm'],
       // What hw-test reads out of the owner's settings files, and anything of another shape is dropped
       moduleOptions: ['snd_soc_x1e80100 i2s_mode=1', 'hid_apple fnmode=…', 'options hid_apple fnmode=2'],
@@ -508,6 +508,7 @@ test('keeps what a computer ran that Omarchy did not install, by name, and shows
       altered: ['alsa-ucm-conf'],
       sound: ['api.alsa.headroom', 'node.name = "KEF"'],
       testTree: true,
+      live: true,
       note: 'a rule for the speakers, MAC aa:bb:cc:dd:ee:ff',
       serial: 'PF123456',
     },
@@ -527,6 +528,7 @@ test('keeps what a computer ran that Omarchy did not install, by name, and shows
     altered: ['alsa-ucm-conf'],
     sound: ['api.alsa.headroom'],
     testTree: true,
+    live: true,
     note: 'a rule for the speakers, MAC xx:xx:xx:xx:xx:xx',
   };
   assert.deepEqual((await call('GET', `/api/runs/${sent.body.run}`)).body.setup, want);

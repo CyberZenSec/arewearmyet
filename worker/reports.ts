@@ -117,7 +117,7 @@ type ResultRow = { model?: string; check_id: string; state: string; how: string;
 type Setup = {
   kernel?: string; rebuilt?: string[]; modules?: string[]; options?: string[]; packages?: string[];
   moduleOptions?: string[]; blocked?: string[]; loaded?: string[]; rules?: string[]; files?: string[]; altered?: string[]; sound?: string[];
-  testTree?: true; note?: string;
+  testTree?: true; live?: true; note?: string;
 };
 type Change = { machines: number; from: string | null; to: string | null; since: string };
 type Need = { text: string; how: string; proved?: true; created: string };
@@ -399,6 +399,7 @@ function parseSetup(value: unknown): Setup | undefined {
     if (list.length) setup[key] = list;
   }
   if (sent.testTree === true) setup.testTree = true;
+  if (sent.live === true) setup.live = true;
   if (typeof sent.note === 'string' && clean(sent.note, 300)) setup.note = clean(sent.note, 300);
   return Object.keys(setup).length ? setup : undefined;
 }

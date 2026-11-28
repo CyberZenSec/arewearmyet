@@ -359,10 +359,7 @@ func Video(sys machine.System, dir string) []report.Result {
 	case decoded > 0:
 		return []report.Result{result("video-decode", report.Partial, fmt.Sprintf("only %d of 60 frames came out of the hardware decoder", decoded), "")}
 	}
-	why := lastLine(out)
-	if why == "" && err != nil {
-		why = err.Error()
-	}
+	why := decodeError(out, err)
 	return []report.Result{result("video-decode", report.Broken, "the hardware decoder gave no frames ("+why+")", "")}
 }
 
@@ -386,18 +383,42 @@ func videoOnGPU(sys machine.System, clip string) []report.Result {
 		case decoded > 0:
 			return []report.Result{result("video-decode", report.Partial, fmt.Sprintf("only %d of 60 frames came out of the GPU through %s", decoded, way.name), "")}
 		}
-		why := lastLine(out)
-		if why == "" && err != nil {
-			why = err.Error()
-		}
+		why := decodeError(out, err)
 		whys = append(whys, way.name+" ("+why+")")
 	}
 	return []report.Result{result("video-decode", report.Broken, "the GPU gave no frames. "+strings.Join(whys, ", "), "")}
 }
 
-func lastLine(text string) string {
-	lines := strings.Split(strings.TrimSpace(strings.ReplaceAll(text, "\r", "\n")), "\n")
-	return strings.TrimSpace(lines[len(lines)-1])
+func decodeError(text string, err error) string {
+	var lines []string
+	for _, line := range strings.Split(strings.ReplaceAll(text, "\r", "\n"), "\n") {
+		line = strings.TrimSpace(line)
+		if line == "" || strings.HasPrefix(line, "frame=") {
+			continue
+		}
+		lines = append(lines, line)
+	}
+	if len(lines) == 0 {
+		if err != nil {
+			return err.Error()
+		}
+		return ""
+	}
+	last := lines[len(lines)-1]
+	if len(lines) == 1 {
+		return last
+	}
+	first := lines[0]
+	for _, line := range lines[:len(lines)-1] {
+		if strings.Contains(line, "] ") {
+			first = line
+			break
+		}
+	}
+	if first == last {
+		return last
+	}
+	return first + "; " + last
 }
 
 // How the temperature test runs. A warm machine cools first, then every core works until a fan is

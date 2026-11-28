@@ -92,7 +92,7 @@ import { SHELL } from '../../lib/shell';
       <h2 class="text-base font-semibold text-[#9ece6a]">Own one? Test it</h2>
       <p class="mt-2 text-sm text-zinc-300">{boots ? "Omarchy's ARM image starts NVIDIA's machines." : 'Nobody has started Omarchy on this model yet.'} <a class={LINK} href="/docs/install">How to install</a>.</p>
       <p class="mt-2 text-sm text-zinc-300">On Omarchy, install the hardware test once and run it. It measures what it can by itself (graphics, Wi-Fi and Bluetooth, sound, video decoding, temperatures), tests the rest with you, shows the results and puts them on this page. Nothing personal is sent.</p>
-      <pre class={CODE}><code>omarchy-mise-install github:birkskyum/arewearmyet hw-test
+      <pre class={CODE}><code>curl -fsSL https://arewearmyet.com/install.sh | sh
 hw-test</code></pre>
       <p class="mt-3 text-sm text-zinc-300">No NVIDIA machine has results here yet, so the first run on one also shows whether the test itself needs changes for these machines. Every command is in the <a class={LINK} href="/docs/hw-test">The hardware test</a>.</p>
     </section>

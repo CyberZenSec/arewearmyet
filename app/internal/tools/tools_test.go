@@ -81,7 +81,8 @@ func TestFrameWaitsForTheCameraToSettleAndStopsItThen(t *testing.T) {
 		os.WriteFile(filepath.Join(dir, fmt.Sprintf("grey-%d", grey)), ppm(byte(grey)), 0o600)
 	}
 	// Brightens by two a frame for forty frames, then holds at 100
-	fakeCam(t, `trap 'exit 0' INT
+	fakeCam(t, `[ "$1" = "-l" ] && { echo "Available cameras:"; echo "1: Internal front camera"; exit 0; }
+trap 'exit 0' INT
 i=0
 while [ $i -lt 2000 ]; do
   grey=$((20 + i * 2)); [ $grey -gt 100 ] && grey=100
@@ -116,6 +117,66 @@ func TestFrameSaysWhenAnotherProgramHoldsTheCamera(t *testing.T) {
 	fakeCam(t, "echo 'Camera 1 not found' >&2\nexit 1\n")
 	if _, err := Frame(t.TempDir()); err == nil || errors.Is(err, ErrCameraBusy) {
 		t.Errorf("a missing camera gave %v", err)
+	}
+}
+
+func TestFrameSkipsIRCameraAndStopsEarlyOnNonPPM(t *testing.T) {
+	dir := t.TempDir()
+	os.WriteFile(filepath.Join(dir, "good.ppm"), ppm(90), 0o600)
+	os.WriteFile(filepath.Join(dir, "raw.bin"), []byte("RAW-GREYSCALE-NON-PPM-PIXELS-0123456789"), 0o600)
+
+	// Camera 1 is an IR camera listed first; camera 2 is the RGB webcam.
+	fakeCam(t, `if [ "$1" = "-l" ]; then
+  echo "Available cameras:"
+  echo "1: Internal IR camera (/base/soc@0/camera@10)"
+  echo "2: Internal front camera (/base/soc@0/camera@36)"
+  exit 0
+fi
+cam=""
+while [ $# -gt 0 ]; do
+  [ "$1" = "-c" ] && { cam=$2; shift 2; continue; }
+  shift
+done
+if [ "$cam" = "2" ]; then
+  trap 'exit 0' INT
+  for i in 0 1 2 3 4 5 6 7 8 9 10 11 12; do
+    cp "`+dir+`/good.ppm" "$(printf '%s' "$pattern" | sed "s/#/cam0-stream0-$(printf %06d $i)/")"
+    sleep 0.05
+  done
+  exit 0
+fi
+exit 1
+`)
+	shot, err := Frame(t.TempDir())
+	if err != nil {
+		t.Fatalf("IR-first multi-camera failed: %v", err)
+	}
+	if mean, whole := brightness(shot.PPM); !whole || mean != 90 {
+		t.Errorf("unexpected frame: mean=%v whole=%v", mean, whole)
+	}
+
+	// Single camera that negotiates raw non-PPM frames stops quickly and surfaces stream hint.
+	fakeCam(t, `if [ "$1" = "-l" ]; then
+  echo "Available cameras:"
+  echo "1: Internal front camera"
+  exit 0
+fi
+trap 'exit 0' INT
+echo "WARN Camera camera.cpp:123 Stream configuration adjusted to 640x480-R8" >&2
+i=0
+while [ $i -lt 450 ]; do
+  cp "`+dir+`/raw.bin" "$(printf '%s' "$pattern" | sed "s/#/cam0-stream0-$(printf %06d $i)/")"
+  echo "914.56 (30.0 fps) cam0-stream0 seq: $(printf %06d $i) bytesused: 307200"
+  i=$((i + 1)); sleep 0.05
+done
+`)
+	began := time.Now()
+	_, err = Frame(t.TempDir())
+	if err == nil || !strings.Contains(err.Error(), "Stream configuration adjusted") {
+		t.Fatalf("non-PPM error = %v, want Stream configuration adjusted", err)
+	}
+	if took := time.Since(began); took > 5*time.Second {
+		t.Errorf("non-PPM capture did not stop early: took %v", took)
 	}
 }
 

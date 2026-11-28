@@ -1,7 +1,7 @@
 name: Release the app
 
-# A tag like v0.1.0 builds hw-test for Linux on ARM and x86 and publishes it as a release, which
-# mise installs from: mise x github:birkskyum/arewearmyet -- hw-test
+# A tag like v0.1.0 builds hw-test for Linux on ARM and x86 and publishes it as a release,
+# installed by https://arewearmyet.com/install.sh and hw-test update.
 
 on:
   push:
@@ -41,4 +41,4 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" hw-test-*.tar.gz checksums.txt \
             --title "hw-test ${GITHUB_REF_NAME#v}" \
-            --notes "The hardware check for Snapdragon PCs on Omarchy. Run it with \`mise x github:birkskyum/arewearmyet -- hw-test\`."
+            --notes "The hardware check for Snapdragon PCs on Omarchy. Install with \`curl -fsSL https://arewearmyet.com/install.sh | sh\` and run \`hw-test\`."

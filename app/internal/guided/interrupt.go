@@ -33,21 +33,46 @@ func interruptLine(sys machine.System, inputDevice string) string {
 	if pin < 0 {
 		return ""
 	}
-	// Several controllers can have a pin of that number, and the one in use by an input driver is it
-	fallback := ""
+	// Several controllers can have a pin of that number. Match the device name or an input
+	// driver first, then prefer a GPIO/pinctrl chip over PDC or other controllers.
+	dev := filepath.Base(at)
+	gpioFallback, fallback := "", ""
 	for _, line := range sys.Glob("/sys/kernel/irq/*") {
 		if hwirq, ok := sys.Int(line + "/hwirq"); !ok || hwirq != pin {
 			continue
 		}
 		actions := sys.Read(line + "/actions")
-		if strings.Contains(actions, "hid") || strings.Contains(actions, "touch") {
+		if actions == "" {
+			continue
+		}
+		lower := strings.ToLower(actions)
+		if strings.Contains(lower, "hid") || strings.Contains(lower, "touch") || hasAction(actions, dev) {
 			return line
 		}
-		if actions != "" && fallback == "" {
+		chip := strings.ToLower(sys.Read(line + "/chip_name"))
+		if (strings.Contains(chip, "gpio") || strings.Contains(chip, "pinctrl")) && gpioFallback == "" {
+			gpioFallback = line
+		}
+		if fallback == "" {
 			fallback = line
 		}
 	}
+	if gpioFallback != "" {
+		return gpioFallback
+	}
 	return fallback
+}
+
+func hasAction(actions, device string) bool {
+	if device == "" {
+		return false
+	}
+	for _, part := range strings.Split(actions, ",") {
+		if strings.TrimSpace(part) == device {
+			return true
+		}
+	}
+	return false
 }
 
 // interrupts is how often a line has fired, over all processors.

@@ -1,6 +1,7 @@
 package probe
 
 import (
+	"path/filepath"
 	"regexp"
 	"sort"
 	"strings"
@@ -19,7 +20,7 @@ import (
 // ownKeys and ownOptions are the kernel options Omarchy sets by itself, as
 // data/kernel-options.yaml in the repository lists them. An option in ownKeys is Omarchy's
 // whatever its value, and most of those name a disk, so they are never sent.
-var ownKeys = []string{"root", "rootflags", "rootfstype", "cryptdevice", "cryptkey", "resume", "resume_offset",
+var ownKeys = []string{"root", "rootflags", "rootfstype", "cryptdevice", "cryptkey", "rd.luks.name", "rd.luks.options", "resume", "resume_offset",
 	"archisobasedir", "archisosearchuuid", "archisolabel", "archisodevice", "img_dev", "img_loop", "initrd", "BOOT_IMAGE", "omarchy.cmdline_room"}
 
 var ownOptions = []string{"rw", "quiet", "splash", "loglevel=0", "systemd.show_status=false", "rd.udev.log_level=0", "vt.global_cursor_default=0",
@@ -28,10 +29,26 @@ var ownOptions = []string{"rw", "quiet", "splash", "loglevel=0", "systemd.show_s
 	"cma=256M", "acpi=nospcr", "plymouth.enable=0", "efi_reclaim_reserved=58G@8G", "efi_reclaim_reserved=58G@8G,3968M@67712M",
 	"mem_sleep_default=s2idle", "pci=hpbussize=0x20", "pci=hpbussize=0x80,hpmmiosize=32M,hpmmioprefsize=32G", "power_wrap_drv.usb4_release=0",
 	"qcom_aoss.prevent_aoss_sleep=1", "rtc_cmos.use_acpi_alarm=1", "copytoram=n", "initramfs_options=size=90%", "accessibility=on",
-	"modprobe.blacklist=qcom_q6v5_pas", "omarchy.qcom_early=1"}
+	"modprobe.blacklist=qcom_q6v5_pas", "omarchy.qcom_early=1", "msm.psr_enabled=1", "usbcore.autosuspend=-1"}
 
 // rebuildable are the packages a locally built copy of which changes what the hardware does
 var rebuildable = []string{"linux-omarchy", "linux-omarchy-dtbs", "linux-firmware-qcom"}
+
+// Live reports whether the computer is running from a Try Omarchy live session rather than an install.
+func Live(sys machine.System) bool {
+	if sys.Exists("/run/omarchy-try") || sys.IsDir("/usr/local/lib/omarchy-try") {
+		return true
+	}
+	return strings.Contains(sys.ReadAll("/proc/cmdline"), "archisobasedir=")
+}
+
+// OfficialPackager reports whether builder is the expected distro packager for name.
+func OfficialPackager(name, builder string) bool {
+	if strings.HasPrefix(builder, "Omarchy") {
+		return true
+	}
+	return name == "linux-firmware-qcom" && strings.HasPrefix(builder, "Arch Linux")
+}
 
 var (
 	optionKey   = regexp.MustCompile(`^[A-Za-z0-9_.\-]{1,60}$`)
@@ -42,11 +59,12 @@ var (
 	// one, O for one built outside the kernel, E for an unsigned one and F for one loaded by force
 	marked     = regexp.MustCompile(`\(([A-Z+]+)\)\s*$`)
 	simpleName = regexp.MustCompile(`^[A-Za-z0-9_.+@\-]{1,60}$`)
+	dkmsName   = regexp.MustCompile(`(?m)^\s*(?:BUILT_MODULE_NAME(?:\[\d+\])?|PACKAGE_NAME)\s*=\s*["']?([A-Za-z0-9_.\-]+)["']?`)
 )
 
 // setup reads what the computer runs that Omarchy didn't install.
 func setup(sys machine.System, run *report.Run) *report.Setup {
-	found := &report.Setup{Options: ExtraOptions(sys.ReadAll("/proc/cmdline"))}
+	found := &report.Setup{Options: ExtraOptions(sys.ReadAll("/proc/cmdline")), Live: Live(sys)}
 	foreign := foreignPackages(sys)
 
 	// The kernel that is running, by the package it came from
@@ -59,7 +77,7 @@ func setup(sys machine.System, run *report.Run) *report.Setup {
 			continue
 		}
 		_, after, _ := strings.Cut(sys.ReadAll("/var/lib/pacman/local/"+name+"-"+version+"/desc"), "%PACKAGER%\n")
-		if builder, _, _ := strings.Cut(after, "\n"); builder != "" && !strings.HasPrefix(builder, "Omarchy") {
+		if builder, _, _ := strings.Cut(after, "\n"); builder != "" && !OfficialPackager(name, builder) {
 			found.Rebuilt = append(found.Rebuilt, name)
 		}
 	}
@@ -74,6 +92,9 @@ func setup(sys machine.System, run *report.Run) *report.Setup {
 		owner := ""
 		if file := strings.TrimSpace(sys.Run("modinfo", "-n", name)); strings.HasPrefix(file, "/") {
 			owner = strings.TrimSpace(sys.Run("pacman", "-Qqo", file))
+			if owner == "" && strings.Contains(file, "/updates/dkms/") {
+				owner = dkmsOwner(sys, name)
+			}
 		}
 		if owner == "" || foreign[owner] {
 			found.Modules = append(found.Modules, name)
@@ -84,6 +105,29 @@ func setup(sys machine.System, run *report.Run) *report.Setup {
 		return nil
 	}
 	return found
+}
+
+// dkmsOwner finds the package that owns the DKMS source tree for a module built under /updates/dkms/.
+func dkmsOwner(sys machine.System, module string) string {
+	norm := func(s string) string { return strings.ReplaceAll(s, "-", "_") }
+	want := norm(module)
+	for _, conf := range sys.Glob("/usr/src/*/dkms.conf") {
+		matched := strings.HasPrefix(norm(filepath.Base(filepath.Dir(conf))), want+"_")
+		if !matched {
+			for _, m := range dkmsName.FindAllStringSubmatch(sys.ReadAll(conf), -1) {
+				if norm(m[1]) == want {
+					matched = true
+					break
+				}
+			}
+		}
+		if matched {
+			if owner := strings.TrimSpace(sys.Run("pacman", "-Qqo", conf)); owner != "" {
+				return owner
+			}
+		}
+	}
+	return ""
 }
 
 // ExtraOptions are the kernel options in a command line beyond the ones Omarchy sets, by name.

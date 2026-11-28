@@ -20,7 +20,7 @@ type Need = { text: string; how: string; proved?: boolean; created: string };
 type Setup = {
   kernel?: string; rebuilt?: string[]; modules?: string[]; options?: string[]; packages?: string[];
   moduleOptions?: string[]; blocked?: string[]; loaded?: string[]; rules?: string[]; files?: string[]; altered?: string[]; sound?: string[];
-  testTree?: boolean; note?: string;
+  testTree?: boolean; live?: boolean; note?: string;
 };
 type Note = { id: string; check: string | null; kind: string; title: string; status?: string; created: string; replies: number; logs: { name: string }[]; kernel: string | null };
 type Live = { owners: { machines: number; checks: Record<string, Owner> }; fixes: { id: string; check: string | null; url: string; note: string | null; created: string; changes?: { check: string; from: { state: State }; to: { state: State } }[] }[]; notes?: Note[] };
@@ -62,6 +62,7 @@ function setupText(setup?: Setup): string | undefined {
   const files = setup.files ?? [];
   const shown = files.slice(0, 6).join(', ') + (files.length > 6 ? ` and ${files.length - 6} more` : '');
   return [
+    setup.live ? 'This ran in a Try Omarchy live session.' : '',
     parts.length ? `This computer ran with ${parts.join(', ')}.` : '',
     settings.length ? `Its owner's settings files hold ${settings.join(', ')}.` : '',
     files.length ? `It has files that no package holds (${shown}).` : '',

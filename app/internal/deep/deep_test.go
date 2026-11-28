@@ -410,8 +410,12 @@ func TestVideoCountsTheFramesTheHardwareDecoderGave(t *testing.T) {
 		t.Errorf("some frames: %+v", video)
 	}
 	video = one(t, Video(decoder("[h264_v4l2m2m @ 0xaaaa] Could not find a valid device\nError while opening decoder: Invalid argument\n", errors.New("exit status 234")), dir), "video-decode")
-	if video.State != report.Broken || !strings.Contains(video.Evidence, "Error while opening decoder") {
+	if video.State != report.Broken || !strings.Contains(video.Evidence, "Could not find a valid device") || !strings.Contains(video.Evidence, "Error while opening decoder") {
 		t.Errorf("no decoder: %+v", video)
+	}
+	video = one(t, Video(decoder("[h264_v4l2m2m @ 0xaaaa] Could not find a valid device\nError opening output files: Invalid argument\n", errors.New("exit status 234")), dir), "video-decode")
+	if video.State != report.Broken || !strings.Contains(video.Evidence, "Could not find a valid device") {
+		t.Errorf("keeps decoder cause before generic output error: %+v", video)
 	}
 	// Without ffmpeg there is no clip to decode, and nothing to report
 	if results := Video(with(t, nil), dir); results != nil {

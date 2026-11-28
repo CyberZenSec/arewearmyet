@@ -15,7 +15,7 @@ import (
 // kernel of the owner's own, or a package they built themselves that the update would replace.
 func TestAnUpdateIsNotOfferedWhereItWouldDoHarm(t *testing.T) {
 	stock := updateFacts{Kernel: "7.3.0-72-omarchy", Pkgbase: "linux-omarchy", Installed: true,
-		Packagers: map[string]string{"linux-omarchy": "Omarchy <pkgs@omarchy.org>", "linux-omarchy-dtbs": "Omarchy <pkgs@omarchy.org>", "linux-firmware-qcom": "Omarchy <pkgs@omarchy.org>"}}
+		Packagers: map[string]string{"linux-omarchy": "Omarchy <pkgs@omarchy.org>", "linux-omarchy-dtbs": "Omarchy <pkgs@omarchy.org>", "linux-firmware-qcom": "Arch Linux ARM Build System <builder+n1@archlinuxarm.org>"}}
 	if why := updateBlocked(stock); len(why) != 0 {
 		t.Errorf("a stock computer was refused: %v", why)
 	}
@@ -32,11 +32,13 @@ func TestAnUpdateIsNotOfferedWhereItWouldDoHarm(t *testing.T) {
 		facts updateFacts
 		says  string
 	}{
+		"Try Omarchy live session":     {with(func(f *updateFacts) { f.Live = true }), "Try Omarchy"},
 		"a test entry stands":          {with(func(f *updateFacts) { f.TestEntry = true }), "hw-test tree remove"},
 		"the test image is running":    {with(func(f *updateFacts) { f.Running = true }), "test boot entry"},
 		"a kernel of the owner's own":  {with(func(f *updateFacts) { f.Kernel, f.Pkgbase = "7.3.0-13-omarchy-geni3", "linux-omarchy-geni3" }), "linux-omarchy-geni3"},
 		"updated without a restart":    {with(func(f *updateFacts) { f.Installed, f.Pkgbase = false, "" }), "Restart first"},
 		"a device tree package of own": {with(func(f *updateFacts) { f.Packagers["linux-omarchy-dtbs"] = "Unknown Packager" }), "linux-omarchy-dtbs was built"},
+		"a firmware package of own":    {with(func(f *updateFacts) { f.Packagers["linux-firmware-qcom"] = "Unknown Packager" }), "linux-firmware-qcom was built"},
 	} {
 		why := updateBlocked(c.facts)
 		if len(why) != 1 || !strings.Contains(why[0], c.says) {

@@ -224,7 +224,9 @@ func build(run *report.Run, facts probe.Facts, dir string) []step {
 		add("suspend", newSleepAsked(run, facts, sys))
 	}
 	// Not part of the round with everything, as it powers the computer off. It is asked for alone
-	add("hibernate", newHibernate(run, facts, sys))
+	if !facts.Live {
+		add("hibernate", newHibernate(run, facts, sys))
+	}
 	// Where the fan's speed can't be read, only the owner can say when it starts. The
 	// temperature test is then done with them, before the part they can walk away from
 	warm := newHeat(run, sys, dir)

@@ -11,6 +11,8 @@ import (
 	"time"
 
 	"github.com/birkskyum/arewearmyet/app/internal/guided"
+	"github.com/birkskyum/arewearmyet/app/internal/machine"
+	"github.com/birkskyum/arewearmyet/app/internal/probe"
 	"github.com/birkskyum/arewearmyet/app/internal/report"
 	"github.com/birkskyum/arewearmyet/app/internal/tools"
 	"github.com/birkskyum/arewearmyet/app/internal/tree"
@@ -37,6 +39,8 @@ var carried = []string{"linux-omarchy", "linux-omarchy-dtbs", "linux-firmware-qc
 
 // updateFacts is what is looked at before an update is offered.
 type updateFacts struct {
+	// Live is set in a Try Omarchy RAM session
+	Live bool
 	// TestEntry is set while a test boot entry stands, and Running while its image is what started
 	TestEntry, Running bool
 	// Kernel is the running kernel and Pkgbase the package it comes from. Installed says whether
@@ -51,6 +55,9 @@ type updateFacts struct {
 // for the owner. No reason means it can be offered.
 func updateBlocked(f updateFacts) []string {
 	var why []string
+	if f.Live {
+		why = append(why, "This computer is running a Try Omarchy live session in RAM. Updates won't survive a restart, so install Omarchy to disk first.")
+	}
 	if f.TestEntry || f.Running {
 		why = append(why, "A test boot entry ("+tree.Entry+") is installed. It was built from the kernel that is installed now, so an update that brings a new kernel leaves it with one that no longer matches. Finish the test and take the entry away with hw-test tree remove first.")
 	}
@@ -61,7 +68,7 @@ func updateBlocked(f updateFacts) []string {
 		why = append(why, "This computer is running the kernel package "+f.Pkgbase+", not Omarchy's own linux-omarchy. Whether linux-omarchy is behind its channel says nothing about it, so updating is the owner's call here.")
 	}
 	for _, name := range carried {
-		if who := f.Packagers[name]; who != "" && !strings.HasPrefix(who, "Omarchy") {
+		if who := f.Packagers[name]; who != "" && !probe.OfficialPackager(name, who) {
 			why = append(why, name+" was built on this computer or by someone else ("+who+"), not by Omarchy. An update replaces it once Omarchy has a newer version, and what it carried is lost without a word.")
 		}
 	}
@@ -72,7 +79,7 @@ var packagerLine = regexp.MustCompile(`(?m)^Packager\s*:\s*(.+)$`)
 
 // gatherUpdateFacts reads the facts from this computer.
 func gatherUpdateFacts() updateFacts {
-	facts := updateFacts{Running: tree.Running("/proc/device-tree"), Packagers: map[string]string{}}
+	facts := updateFacts{Live: probe.Live(machine.Real()), Running: tree.Running("/proc/device-tree"), Packagers: map[string]string{}}
 	_, facts.TestEntry = report.InstalledTestEntry()
 	if out, err := exec.Command("uname", "-r").Output(); err == nil {
 		facts.Kernel = strings.TrimSpace(string(out))

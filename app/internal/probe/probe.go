@@ -35,6 +35,7 @@ type Facts struct {
 	Camera            string
 	Fingerprint       string // USB vendor:product of a known reader
 	Encrypted         bool   // the root disk asks for a password at startup
+	Live              bool   // running from a Try Omarchy live session
 }
 
 // The last three are what Omarchy installs for the GPU on NVIDIA's ARM machines
@@ -85,7 +86,7 @@ func Quick(sys machine.System) (*report.Run, Facts, error) {
 		}
 	}
 
-	facts := Facts{Laptop: !desktops[sys.Read(dmi+"chassis_type")]}
+	facts := Facts{Laptop: !desktops[sys.Read(dmi+"chassis_type")], Live: Live(sys)}
 	facts.Encrypted = strings.Contains(sys.ReadAll("/proc/cmdline"), "cryptdevice=") || strings.Contains(sys.ReadAll("/proc/cmdline"), "rd.luks")
 	measured := func(check, state, evidence string) { run.Set(check, state, report.Measured, evidence, "") }
 	klog := sys.Run("journalctl", "-k", "-b", "--no-pager", "-q", "-o", "cat")
