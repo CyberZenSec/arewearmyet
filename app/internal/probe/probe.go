@@ -601,8 +601,8 @@ const (
 // Omarchy's own detector first and reads the machine itself where that isn't there.
 //
 // A Snapdragon machine and a Mac name themselves in the device tree they start with. NVIDIA's ARM
-// PCs start through ACPI, with no device tree. An N1x laptop is known by its GPU (PCI 10de:2e06) or
-// by its I2C controllers (ACPI NVDA0200), a GB10 desktop by its GPU (10de:2e12).
+// PCs start through ACPI, with no device tree. An N1x laptop is known by its GPU (PCI 10de:2e06 or
+// 10de:2e03) or by its I2C controllers (ACPI NVDA0200), a GB10 desktop by its GPU (10de:2e12).
 func Platform(sys machine.System) string {
 	if out, err := sys.RunFor(3*time.Second, "omarchy-hw-platform"); err == nil {
 		switch strings.TrimSpace(out) {
@@ -626,7 +626,7 @@ func Platform(sys machine.System) string {
 	}
 	if id, _, found := nvidiaCard(sys); found {
 		switch id {
-		case "10de:2e06":
+		case "10de:2e06", "10de:2e03":
 			return "n1x"
 		case "10de:2e12":
 			return "gb10"

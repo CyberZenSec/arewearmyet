@@ -330,6 +330,12 @@ func TestAnNvidiaLaptopIsKnownAndNotMeasuredAsASnapdragon(t *testing.T) {
 		t.Errorf("gpu without a driver: %+v", gpu)
 	}
 
+	// The second N1x GPU PCI ID (10de:2e03, e.g. Lenovo Yoga Pro 9n) is recognized as n1x too
+	fixture(t, func(r string) { root = r; nvidia(t, r, "0x2e03", "nvidia") })
+	if got := Platform(machine.Fixture(root)); got != "n1x" {
+		t.Errorf("an N1x with 10de:2e03: %q", got)
+	}
+
 	// A GB10 desktop by its own GPU is always treated as a desktop even when chassis_type is unknown
 	gb10Run, gb10Facts := fixture(t, func(r string) {
 		root = r

@@ -5351,7 +5351,7 @@
         },
         {
           "state": "workaround",
-          "note": "An owner has Omarchy running on it, going by the 8 checks written up from it. There, the disk password prompt doesn't work.",
+          "note": "An owner has Omarchy running on it, going by the 11 checks written up from it. There, the disk password prompt doesn't work.",
           "checked": "2026-11",
           "from": "findings"
         }
@@ -5422,7 +5422,7 @@
             },
             {
               "state": "workaround",
-              "note": "An owner has Omarchy running on it, going by the 8 checks written up from it. There, the disk password prompt doesn't work.",
+              "note": "An owner has Omarchy running on it, going by the 11 checks written up from it. There, the disk password prompt doesn't work.",
               "checked": "2026-11",
               "from": "findings"
             }

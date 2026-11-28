@@ -244,12 +244,19 @@ models:
     links:
       - title: Hardware report
         url: https://github.com/turbineBMW/omarchy-hardware-reports/issues/17
+      - title: Front camera support (omarchy-pkgs#3635)
+        url: https://github.com/omacom/omarchy-pkgs/pull/3635
+      - title: Deep sleep and USB runtime PM (omarchy-pkgs#3746)
+        url: https://github.com/omacom/omarchy-pkgs/pull/3746
     checks:
       battery: { state: works, checked: 2026-11 }
       bluetooth: { state: works, checked: 2026-11 }
       gpu: { state: works, checked: 2026-11 }
       adsp: { state: works, checked: 2026-11 }
       cdsp: { state: works, checked: 2026-11 }
+      camera: { state: works, note: "Front OV08X40 RGB camera streams 1080p30 through libcamera and v4l2-relayd since linux-omarchy-dtbs 7.3-70 (omarchy-pkgs#3635, #3640).", version: "7.3.6-4", checked: 2026-11, source: "https://github.com/omacom/omarchy-pkgs/pull/3635", basis: omarchy, where: "Omarchy edge, linux-omarchy 7.3.6-4 and linux-omarchy-dtbs 7.3-70, on Anduril BlueChip, 2026-11-26", quote: "Confirmed live 1920×1080@30fps NV12 capture through libcamera 0.7.2 + Adreno X2-90 GPU software ISP and v4l2-relayd -> /dev/video50 (Front Camera) and PipeWire." }
+      suspend: { state: works, note: "s2idle suspend and wake work cleanly with Wi-Fi 7 and Bluetooth resuming since linux-omarchy-dtbs 7.3-76 and anduril-bluechip-support 1-9 (omarchy-pkgs#3746).", version: "7.3.6-6", checked: 2026-11, source: "https://github.com/omacom/omarchy-pkgs/pull/3746", basis: omarchy, where: "Omarchy edge, linux-omarchy 7.3.6-6, linux-omarchy-dtbs 7.3-76 and anduril-bluechip-support 1-9, 2026-11-27", quote: "zero spurious wakes, clean Wi-Fi 7 (WCN7850) + Bluetooth (Powered: yes) resume." }
+      suspend-drain: { state: works, note: "Reaches 99.99% CXSD/AOSD and 100% DDR deep sleep residency in s2idle since omarchy-pkgs#3746.", version: "7.3.6-6", checked: 2026-11, source: "https://github.com/omacom/omarchy-pkgs/pull/3746", basis: omarchy, where: "Omarchy edge, linux-omarchy 7.3.6-6, linux-omarchy-dtbs 7.3-76 and anduril-bluechip-support 1-9, 2026-11-27", quote: "Verified live open-lid systemctl suspend (1m 45s): apss=102.12 s, cxsd=102.12 s (99.99%), aosd=102.12 s (99.99%), ddr=102.12 s (100%)" }
       speakers: { state: broken, checked: 2026-11 }
       microphones: { state: broken, checked: 2026-11 }
       disk-unlock: { state: broken, note: "The screen stayed dark until the password was typed. The fix is on edge and not yet checked on this machine.", checked: 2026-11 }
@@ -1856,6 +1863,10 @@ models:
         url: https://github.com/omacom/omarchy/pull/16738
       - title: Sleep measurements on the UX3480QA
         url: https://github.com/omacom/omarchy/pull/18478
+      - title: Power tuning and PSCI deep sleep (omarchy#20434)
+        url: https://github.com/omacom/omarchy/pull/20434
+      - title: Speaker volume tuning (omarchy-pkgs#3835)
+        url: https://github.com/omacom/omarchy-pkgs/pull/3835
     checks:
       installer:
         state: works
@@ -1984,23 +1995,22 @@ models:
         quote: With the firmware, battery, charging, speakers, microphones, headset, DP/HDMI audio and video decoding work. The packaged audio profile now runs the laptop's sound.
       suspend:
         state: works
-        note: In suspend to idle, which Omarchy sets for this model, it stays asleep, wakes on the keyboard and resumed every time. The deeper sleep woke by itself about every five minutes and reset in 2 of 10 tries.
-        version: linux-omarchy 7.3-47
+        note: PSCI deep sleep (MemorySleepMode=deep) works cleanly since omacom/omarchy#20434 and linux-omarchy-dtbs 7.3-77 (omacom/omarchy-pkgs#3752), with webcam wakeup disabled and rising-edge lid wakeup dropped so it stays asleep with zero spurious wakes.
+        version: linux-omarchy 7.3.6-6
         checked: 2026-11
-        source: https://github.com/omacom/omarchy/pull/18478
+        source: https://github.com/omacom/omarchy/pull/20434
         basis: omarchy
-        where: Omarchy, kernel 7.3.0-47
-        quote: s2idle costs battery but resumes every time. Deep saves power but can lose work.
+        where: Omarchy edge, linux-omarchy 7.3.6-6 and linux-omarchy-dtbs 7.3-77, on UX3480QAB, 2026-11-27
+        quote: zero spurious wakes, clean resume with Wi-Fi, Bluetooth, audio, webcam, and display working.
       suspend-drain:
-        state: partial
-        note: Asleep in suspend to idle it draws 0.6 to 1.2 W. The deeper sleep draws under 0.3 W but is not reliable.
-        version: linux-omarchy 7.3-47
+        state: works
+        note: Reaches 99.99% APSS, CXSD, AOSD and DDR residency in PSCI deep sleep since omacom/omarchy#20434 and linux-omarchy-dtbs 7.3-77 (replacing the older 0.6 to 1.2 W s2idle setup).
+        version: linux-omarchy 7.3.6-6
         checked: 2026-11
-        source: https://github.com/omacom/omarchy/pull/18478
+        source: https://github.com/omacom/omarchy/pull/20434
         basis: omarchy
-        where: Omarchy, kernel 7.3.0-47
-        quote: "| Sleep draw | 0.6–1.2 W | at most ~0.28 W |"
-        under: "Measured on a UX3480QA with kernel 7.3.0-47:"
+        where: Omarchy edge, linux-omarchy 7.3.6-6 and linux-omarchy-dtbs 7.3-77, on UX3480QAB, 2026-11-27
+        quote: "Real 4m 48s open-lid systemctl suspend (deep): single unbroken entry (Count: 1), APSS 99.99% (283.99 s), CXSD 99.99%, AOSD 99.99%, DDR 99.99%, zero spurious wakes"
       lid:
         state: works
         note: Opening the lid wakes the laptop from suspend to idle, with the keyboard backlight and Wi-Fi coming back.
