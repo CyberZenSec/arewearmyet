@@ -73,6 +73,10 @@ test('finds an NVIDIA machine by the model number in its firmware strings, and n
   assert.equal(laptop.body.family, 'arm-nvidia');
   assert.equal(laptop.body.boot, 'acpi');
   assert.equal((await call('GET', '/api/match?product=NVIDIA%20DGX%20Spark&vendor=NVIDIA')).body.model, 'nvidia-dgx-spark');
+  assert.equal((await call('GET', '/api/match?product=Dell%20Pro%20Max%20with%20GB10&vendor=Dell%20Inc.')).body.model, 'dell-pro-max-gb10');
+  assert.equal((await call('GET', '/api/match?product=ThinkStation%20PGX&vendor=LENOVO')).body.model, 'lenovo-thinkstation-pgx');
+  assert.equal((await call('GET', '/api/match?product=AI%20TOP%20ATOM&vendor=GIGABYTE')).body.model, 'gigabyte-ai-top-atom');
+  assert.equal((await call('GET', '/api/match?product=Surface%20RTX%20Spark%20Dev%20Box&vendor=Microsoft%20Corporation')).body.model, 'microsoft-surface-rtx-spark-dev-box');
   // A run from one is kept under its model, like any other
   const sent = await call('POST', '/api/runs', { mode: 'quick', hardware: { maker: 'NVIDIA', product: 'NVIDIA DGX Spark' }, results: [{ check: 'wifi', state: 'works', how: 'measured' }] }, machine('machine-n-'.padEnd(40, 'n')));
   assert.equal(sent.status, 201);

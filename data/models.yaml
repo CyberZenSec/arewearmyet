@@ -2379,6 +2379,7 @@ nvidia:
   - id: dell-pro-max-gb10
     vendor: "Dell"
     name: "Pro Max with GB10"
+    model_numbers: ["GB10"]
     generation: gb10
     form: desktop
     released: "2025-10"
@@ -2391,6 +2392,7 @@ nvidia:
   - id: gigabyte-ai-top-atom
     vendor: "Gigabyte"
     name: "AI TOP ATOM"
+    model_numbers: ["AI TOP ATOM"]
     generation: gb10
     form: desktop
     released: "2025-10"
@@ -2416,6 +2418,7 @@ nvidia:
   - id: lenovo-thinkstation-pgx
     vendor: "Lenovo"
     name: "ThinkStation PGX"
+    model_numbers: ["ThinkStation PGX"]
     generation: gb10
     form: desktop
     released: "2025-10"
@@ -2539,6 +2542,7 @@ nvidia:
   - id: microsoft-surface-rtx-spark-dev-box
     vendor: "Microsoft"
     name: "Surface RTX Spark Dev Box"
+    model_numbers: ["RTX Spark"]
     generation: n1x
     form: devkit
     released: "2026"

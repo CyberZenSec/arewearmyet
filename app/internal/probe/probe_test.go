@@ -185,6 +185,7 @@ func TestCountsSleepsSinceBoot(t *testing.T) {
 func TestExpectsNoBatteryLidOrCameraOnADesktop(t *testing.T) {
 	run, facts := fixture(t, func(root string) {
 		write(t, root, "sys/class/dmi/id/chassis_type", "3\n")
+		write(t, root, "proc/asound/cards", " 0 [HDMI]: HDA-Intel - HDA NVidia HDMI\n")
 		os.RemoveAll(filepath.Join(root, "sys/class/power_supply"))
 		os.RemoveAll(filepath.Join(root, "sys/class/video4linux"))
 		os.RemoveAll(filepath.Join(root, "sys/class/backlight"))
@@ -192,7 +193,7 @@ func TestExpectsNoBatteryLidOrCameraOnADesktop(t *testing.T) {
 	if facts.Laptop {
 		t.Error("a desktop was taken for a laptop")
 	}
-	expect(t, run, map[string]string{"battery": "", "camera": "", "backlight": "", "video-decode": report.Broken})
+	expect(t, run, map[string]string{"battery": "", "camera": "", "backlight": "", "speakers": "", "microphones": "", "video-decode": report.Broken})
 }
 
 func TestFindsTheCameraByItsSensor(t *testing.T) {
@@ -329,11 +330,21 @@ func TestAnNvidiaLaptopIsKnownAndNotMeasuredAsASnapdragon(t *testing.T) {
 		t.Errorf("gpu without a driver: %+v", gpu)
 	}
 
-	// A GB10 desktop by its own GPU, and an N1x whose GPU isn't on the bus by its I2C controllers
-	fixture(t, func(r string) { root = r; nvidia(t, r, "0x2e12", "nvidia") })
+	// A GB10 desktop by its own GPU is always treated as a desktop even when chassis_type is unknown
+	gb10Run, gb10Facts := fixture(t, func(r string) {
+		root = r
+		nvidia(t, r, "0x2e12", "nvidia")
+		write(t, r, "sys/class/dmi/id/chassis_type", "2\n")
+		write(t, r, "proc/asound/cards", " 0 [HDMI]: HDA-Intel - HDA NVidia HDMI\n")
+		os.RemoveAll(filepath.Join(r, "sys/class/power_supply"))
+	})
 	if got := Platform(machine.Fixture(root)); got != "gb10" {
 		t.Errorf("a GB10 desktop: %q", got)
 	}
+	if gb10Facts.Laptop {
+		t.Error("a GB10 desktop was taken for a laptop")
+	}
+	expect(t, gb10Run, map[string]string{"battery": "", "camera": "", "speakers": "", "microphones": ""})
 	fixture(t, func(r string) {
 		root = r
 		nvidia(t, r, "0x2e06", "")

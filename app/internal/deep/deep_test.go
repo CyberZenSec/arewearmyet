@@ -651,6 +651,22 @@ func TestTheTemperatureTestRunsThroughByItself(t *testing.T) {
 		t.Errorf("why it ended isn't said: %+v", fans)
 	}
 
+	// Machines that expose temperatures only under hwmon still report sensors and respect temp*_crit
+	hwRoot := t.TempDir()
+	file(hwRoot, "sys/class/hwmon/hwmon0/temp1_input", "47000\n")
+	file(hwRoot, "sys/class/hwmon/hwmon0/temp1_crit", "85000\n")
+	hwMachine := machine.Fixture(hwRoot)
+	if deg, n := hottest(hwMachine); deg != 47 || n != 1 {
+		t.Errorf("hwmon hottest: %v, %d", deg, n)
+	}
+	if near(hwMachine, limits(hwMachine)) {
+		t.Error("hwmon at 47 °C was considered near 85 °C limit")
+	}
+	file(hwRoot, "sys/class/hwmon/hwmon0/temp1_input", "78000\n")
+	if !near(hwMachine, limits(hwMachine)) {
+		t.Error("hwmon at 78 °C was not stopped before 85 °C limit")
+	}
+
 	// What the battery gives is what the computer draws only with no charger in
 	power := func(status, online string) float64 {
 		root := t.TempDir()

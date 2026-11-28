@@ -19235,7 +19235,9 @@
         "https://www.dell.com/en-us/blog/how-dell-pro-max-with-gb10-transforms-ai-development/",
         "https://nvidianews.nvidia.com/news/nvidia-dgx-spark-arrives-for-worlds-ai-developers"
       ],
-      "modelNumbers": [],
+      "modelNumbers": [
+        "GB10"
+      ],
       "id": "dell-pro-max-gb10",
       "vendor": "Dell",
       "name": "Pro Max with GB10",
@@ -19253,7 +19255,9 @@
         "https://www.prnewswire.com/news-releases/gigabyte-announces-its-personal-ai-supercomputer-ai-top-atom-will-be-available-globally-on-october-15-302581862.html",
         "https://nvidianews.nvidia.com/news/nvidia-dgx-spark-arrives-for-worlds-ai-developers"
       ],
-      "modelNumbers": [],
+      "modelNumbers": [
+        "AI TOP ATOM"
+      ],
       "id": "gigabyte-ai-top-atom",
       "vendor": "Gigabyte",
       "name": "AI TOP ATOM",
@@ -19291,7 +19295,9 @@
         "https://news.lenovo.com/all-new-lenovo-thinkstation-pgx-big-ai-innovation-in-a-small-form-factor/",
         "https://nvidianews.nvidia.com/news/nvidia-dgx-spark-arrives-for-worlds-ai-developers"
       ],
-      "modelNumbers": [],
+      "modelNumbers": [
+        "ThinkStation PGX"
+      ],
       "id": "lenovo-thinkstation-pgx",
       "vendor": "Lenovo",
       "name": "ThinkStation PGX",
@@ -19483,7 +19489,9 @@
         "https://www.gsmarena.com/microsoft_unveils_the_surface_rtx_spark_dev_box_a_desktop_rtx_sparkpowered_computer-news-73106.php",
         "https://en.wikipedia.org/wiki/Surface_Laptop_Ultra"
       ],
-      "modelNumbers": [],
+      "modelNumbers": [
+        "RTX Spark"
+      ],
       "id": "microsoft-surface-rtx-spark-dev-box",
       "vendor": "Microsoft",
       "name": "Surface RTX Spark Dev Box",

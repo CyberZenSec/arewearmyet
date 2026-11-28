@@ -86,11 +86,11 @@ func Quick(sys machine.System) (*report.Run, Facts, error) {
 		}
 	}
 
-	facts := Facts{Laptop: !desktops[sys.Read(dmi+"chassis_type")], Live: Live(sys)}
+	platform := Platform(sys)
+	facts := Facts{Laptop: platform != "gb10" && !desktops[sys.Read(dmi+"chassis_type")], Live: Live(sys)}
 	facts.Encrypted = strings.Contains(sys.ReadAll("/proc/cmdline"), "cryptdevice=") || strings.Contains(sys.ReadAll("/proc/cmdline"), "rd.luks")
 	measured := func(check, state, evidence string) { run.Set(check, state, report.Measured, evidence, "") }
 	klog := sys.Run("journalctl", "-k", "-b", "--no-pager", "-q", "-o", "cat")
-	platform := Platform(sys)
 
 	// Each part on its own. These machines have half-working drivers and odd values in /sys, and one
 	// part tripping over them mustn't cost the others their results
@@ -428,7 +428,7 @@ func sound(sys machine.System, facts *Facts, measured set) {
 		}
 		facts.SoundCard = strings.TrimSpace(line)
 	}
-	if facts.SoundCard == "" {
+	if facts.SoundCard == "" && facts.Laptop {
 		measured("speakers", report.Broken, "no built-in sound card")
 		measured("microphones", report.Broken, "no built-in sound card")
 	}
@@ -572,7 +572,11 @@ func sensors(sys machine.System, facts *Facts, measured set) {
 		}
 	}
 	if fan != "" {
-		measured("fans", report.Works, fmt.Sprintf("%s, %d temperature sensors", fan, len(sys.Glob("/sys/class/thermal/thermal_zone*/temp"))))
+		temps := len(sys.Glob("/sys/class/thermal/thermal_zone*/temp"))
+		if temps == 0 {
+			temps = len(sys.Glob("/sys/class/hwmon/hwmon*/temp*_input"))
+		}
+		measured("fans", report.Works, fmt.Sprintf("%s, %d temperature sensors", fan, temps))
 	}
 	// Makers of fingerprint readers, by USB vendor
 	readers := map[string]bool{"27c6": true, "06cb": true, "04f3": true, "1c7a": true, "10a5": true, "2808": true, "298d": true}

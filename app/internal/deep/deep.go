@@ -539,6 +539,17 @@ func hottest(sys machine.System) (degrees float64, sensors int) {
 			}
 		}
 	}
+	if sensors > 0 {
+		return degrees, sensors
+	}
+	for _, input := range sys.Glob("/sys/class/hwmon/hwmon*/temp*_input") {
+		if value, ok := sys.Int(input); ok && value > 0 {
+			sensors++
+			if d := float64(value) / 1000; d > degrees {
+				degrees = d
+			}
+		}
+	}
 	return degrees, sensors
 }
 
@@ -551,7 +562,7 @@ func fanSpeed(sys machine.System) (name string, rpm int64) {
 	return "", 0
 }
 
-// limits reads the temperature each sensor's shutdown is set at, by the sensor's folder.
+// limits reads the temperature each sensor's shutdown is set at, by thermal zone folder or hwmon input path.
 func limits(sys machine.System) map[string]float64 {
 	found := map[string]float64{}
 	for _, kind := range sys.Glob("/sys/class/thermal/thermal_zone*/trip_point_*_type") {
@@ -565,17 +576,43 @@ func limits(sys machine.System) map[string]float64 {
 			}
 		}
 	}
+	for _, crit := range sys.Glob("/sys/class/hwmon/hwmon*/temp*_crit") {
+		if value, ok := sys.Int(crit); ok && value > 0 {
+			input := strings.TrimSuffix(crit, "_crit") + "_input"
+			if degrees := float64(value) / 1000; found[input] == 0 || degrees < found[input] {
+				found[input] = degrees
+			}
+		}
+	}
 	return found
 }
 
 // near says whether any sensor is close to the temperature its shutdown is set at.
 func near(sys machine.System, limits map[string]float64) bool {
+	seen := 0
 	for _, zone := range sys.Glob("/sys/class/thermal/thermal_zone*/temp") {
 		value, ok := sys.Int(zone)
 		if !ok || value <= 0 {
 			continue
 		}
+		seen++
 		limit := limits[filepath.Dir(zone)]
+		if limit == 0 {
+			limit = ceiling
+		}
+		if float64(value)/1000 >= limit-margin {
+			return true
+		}
+	}
+	if seen > 0 {
+		return false
+	}
+	for _, input := range sys.Glob("/sys/class/hwmon/hwmon*/temp*_input") {
+		value, ok := sys.Int(input)
+		if !ok || value <= 0 {
+			continue
+		}
+		limit := limits[input]
 		if limit == 0 {
 			limit = ceiling
 		}
