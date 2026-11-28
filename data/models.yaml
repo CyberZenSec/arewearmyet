@@ -879,8 +879,8 @@ models:
     name: "OmniBook 3 14"
     generation: x1
     released: "2026-01"
-    chips: ["X1-26-100"]
-    model_numbers: ["14-hz0xxx"]
+    chips: ["X1-26-100", "X1P-42-100"]
+    model_numbers: ["14-hz0xxx", "8EF1"]
     variants:
       - { chip: "X1-26-100", compatible: "hp,omnibook-3-oled" }
     ids_collected: "https://github.com/jglathe/linux_ms_dev_kit/issues/78"

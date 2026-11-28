@@ -9379,10 +9379,12 @@
       "form": "laptop",
       "released": "2026-01",
       "modelNumbers": [
-        "14-hz0xxx"
+        "14-hz0xxx",
+        "8EF1"
       ],
       "chips": [
-        "X1-26-100"
+        "X1-26-100",
+        "X1P-42-100"
       ],
       "status": null,
       "sources": [
@@ -9395,7 +9397,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner has Omarchy running on it, going by the 2 checks written up from it.",
+          "note": "An owner has Omarchy running on it, going by the 11 checks written up from it. There, the installer from a USB stick works.",
           "checked": "2026-11",
           "from": "findings"
         }
@@ -9470,7 +9472,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner has Omarchy running on it, going by the 2 checks written up from it.",
+              "note": "An owner has Omarchy running on it, going by the 11 checks written up from it. There, the installer from a USB stick works.",
               "checked": "2026-11",
               "from": "findings"
             }

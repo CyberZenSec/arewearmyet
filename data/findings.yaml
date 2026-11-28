@@ -3913,39 +3913,81 @@ models:
         url: https://github.com/omacom/omarchy-pkgs/pull/2756
       - title: "Omarchy packages issue on the touchpad at a second address on some units"
         url: https://github.com/omacom/omarchy-pkgs/issues/2755
+      - title: "Omarchy install report on 14-hz0xxx (omarchy#18209)"
+        url: https://github.com/omacom/omarchy/issues/18209#issuecomment-7245850328
     checks:
-      backlight:
+      installer:
         state: works
-        note: Owners running this device tree report screen brightness working.
+        note: Installs from the edge image to the internal disk (LUKS/btrfs, Limine) and boots into Hyprland on the X1P-42-100 14-hz0xxx variant, and poweroff cuts power cleanly on 7.3.6-14-omarchy.
+        version: linux-omarchy 7.3.6-14
         checked: 2026-11
-        source: https://github.com/omacom/omarchy-pkgs/pull/2263
-        basis: other-distro
-        where: Ubuntu with jglathe's kernel, relayed in an Omarchy pull request, 2026-11
-        quote: Its owners run it on jglathe's Ubuntu kernel with the keyboard, Wi-Fi, screen brightness, USB-C, USB-A, sound and video working.
+        source: https://github.com/omacom/omarchy/issues/18209#issuecomment-7245850328
+        basis: omarchy
+        where: Omarchy 4.0 (BUILD_ID=4.0.0.r8585.g95a1c34), kernel 7.3.6-14-omarchy, on HP OmniBook 3 14-hz0xxx (X1P-42-100, board 8EF1), 2026-11-28
+        quote: I have now installed Omarchy on this machine and it is my working system.
+      display:
+        state: works
+        note: The built-in 1920x1200 Samsung OLED eDP panel runs with the msm/DPU driver bound in Hyprland.
+        version: linux-omarchy 7.3.6-14
+        checked: 2026-11
+        source: https://github.com/omacom/omarchy/issues/18209#issuecomment-7245850328
+        basis: omarchy
+        where: Omarchy 4.0 (BUILD_ID=4.0.0.r8585.g95a1c34), kernel 7.3.6-14-omarchy, on HP OmniBook 3 14-hz0xxx (X1P-42-100, board 8EF1), 2026-11-28
+        quote: "internal display 1920x1200 on eDP, msm/DPU driver bound;"
+      backlight:
+        state: broken
+        note: No /sys/class/backlight device appears and brightness keys do nothing on an OLED 14-hz0xxx unit running 7.3.6-14-omarchy. Owners on Ubuntu with jglathe's kernel previously reported screen brightness working.
+        version: linux-omarchy 7.3.6-14
+        checked: 2026-11
+        source: https://github.com/omacom/omarchy/issues/18209#issuecomment-7245850328
+        basis: omarchy
+        where: Omarchy 4.0 (BUILD_ID=4.0.0.r8585.g95a1c34), kernel 7.3.6-14-omarchy, on HP OmniBook 3 14-hz0xxx (X1P-42-100, board 8EF1), 2026-11-28
+        quote: "backlight: the Fn brightness hotkeys do nothing, and there is no /sys/class/backlight device."
       keyboard:
         state: works
-        note: Owners running Ubuntu with a community kernel report the keyboard working with this device tree.
+        note: The built-in keyboard (0B05:4543) works on Omarchy.
+        version: linux-omarchy 7.3.6-14
         checked: 2026-11
-        source: https://github.com/omacom/omarchy-pkgs/pull/2263
-        basis: other-distro
-        where: Ubuntu with jglathe's kernel, relayed in an Omarchy pull request, 2026-11
-        quote: Its owners run it on jglathe's Ubuntu kernel with the keyboard, Wi-Fi, screen brightness, USB-C, USB-A, sound and video working.
+        source: https://github.com/omacom/omarchy/issues/18209#issuecomment-7245850328
+        basis: omarchy
+        where: Omarchy 4.0 (BUILD_ID=4.0.0.r8585.g95a1c34), kernel 7.3.6-14-omarchy, on HP OmniBook 3 14-hz0xxx (X1P-42-100, board 8EF1), 2026-11-28
+        quote: "Wi-Fi wlo1 and Bluetooth hci0; - internal keyboard (0B05:4543); - touchscreen (ELAN 04F3:45F7);"
       touchpad:
         state: partial
-        note: One owner's touchpad stayed dead until the device tree pointed at a second touchpad part at another address. Omarchy's tree describes only the first part, so units with the second one have no touchpad.
+        note: Units with the Synaptics 06CB:CFC5 touchpad sit at I2C 0x2c (HID descriptor 0x20) while Omarchy's tree only describes the ELAN part at 0x15 (0x1). Patching the DTB to 0x2c/0x20 makes the touchpad work.
+        version: linux-omarchy 7.3.6-14
         checked: 2026-11
-        source: https://github.com/omacom/omarchy-pkgs/issues/2755
-        basis: other-distro
-        where: Owner's report of 31 October 2026 on jglathe's kernel tracker, relayed in an Omarchy issue
-        quote: that the touchpad is dead on his unit until the node is moved to I2C address
+        source: https://github.com/omacom/omarchy/issues/18209#issuecomment-7245850328
+        basis: omarchy
+        where: Omarchy 4.0 (BUILD_ID=4.0.0.r8585.g95a1c34), kernel 7.3.6-14-omarchy, on HP OmniBook 3 14-hz0xxx (X1P-42-100, board 8EF1), 2026-11-28
+        quote: "this SKU has a Synaptics 06CB:CFC5 at i2c address 0x2C (HID descriptor register 0x20), while the stock OmniBook 3 DTB describes the ELAN variant at 0x15. I patched the DTB (reg 0x15 -> 0x2c, hid-descr-addr 1 -> 0x20) and rebuilt the UKI; the touchpad then works."
       wifi:
-        state: partial
-        note: linux-firmware has no board data for its Wi-Fi card, so Wi-Fi does not come up. An owner got a working link by pointing the card at a matching entry. A stand-in package now covers the card, but it had not been run on this laptop.
+        state: works
+        note: Wi-Fi (wlo1) works after install on Omarchy.
+        version: linux-omarchy 7.3.6-14
         checked: 2026-11
-        source: https://github.com/omacom/omarchy-pkgs/pull/2753
-        basis: other-distro
-        where: Owner's boot log on jglathe's kernel tracker, relayed in an Omarchy pull request, 2026-11
-        quote: got a working link by aliasing the card's board string to a chip 18, board 255 entry with
+        source: https://github.com/omacom/omarchy/issues/18209#issuecomment-7245850328
+        basis: omarchy
+        where: Omarchy 4.0 (BUILD_ID=4.0.0.r8585.g95a1c34), kernel 7.3.6-14-omarchy, on HP OmniBook 3 14-hz0xxx (X1P-42-100, board 8EF1), 2026-11-28
+        quote: "Working after install: - boot, installer and first boot; Hyprland desktop session; - Wi-Fi wlo1 and Bluetooth hci0;"
+      bluetooth:
+        state: works
+        note: Bluetooth (hci0) works after install on Omarchy.
+        version: linux-omarchy 7.3.6-14
+        checked: 2026-11
+        source: https://github.com/omacom/omarchy/issues/18209#issuecomment-7245850328
+        basis: omarchy
+        where: Omarchy 4.0 (BUILD_ID=4.0.0.r8585.g95a1c34), kernel 7.3.6-14-omarchy, on HP OmniBook 3 14-hz0xxx (X1P-42-100, board 8EF1), 2026-11-28
+        quote: "Working after install: - boot, installer and first boot; Hyprland desktop session; - Wi-Fi wlo1 and Bluetooth hci0;"
+      battery:
+        state: works
+        note: Battery and thermal zones work on Omarchy.
+        version: linux-omarchy 7.3.6-14
+        checked: 2026-11
+        source: https://github.com/omacom/omarchy/issues/18209#issuecomment-7245850328
+        basis: omarchy
+        where: Omarchy 4.0 (BUILD_ID=4.0.0.r8585.g95a1c34), kernel 7.3.6-14-omarchy, on HP OmniBook 3 14-hz0xxx (X1P-42-100, board 8EF1), 2026-11-28
+        quote: "audio card X1E80100-HP-OMNIBOOK-3 enumerates (headset/DP jacks present); - battery and thermal zones;"
       speakers:
         state: works
         note: With Omarchy's sound package both speakers play on the correct sides, tested at moderate volume. Another owner, on his own setup, reported the amplifiers cutting out when pushed hard.
@@ -3981,13 +4023,14 @@ models:
         where: Ubuntu with jglathe's kernel, relayed in an Omarchy pull request, 2026-11
         quote: Its owners run it on jglathe's Ubuntu kernel with the keyboard, Wi-Fi, screen brightness, USB-C, USB-A, sound and video working.
       touchscreen:
-        state: untested
-        note: A touchscreen is on some configurations.
+        state: works
+        note: The ELAN touchscreen (04F3:45F7) works on Omarchy.
+        version: linux-omarchy 7.3.6-14
         checked: 2026-11
-        source: https://kaas.hpcloud.hp.com/pdf-public/pdf_13221419_en-US-1.pdf
-        basis: maker-spec
-        where: HP Maintenance and Service Guide, HP OmniBook 3 14 inch Laptop Next Gen AI PC, model number 14-hz0xxx, first edition 2026-02
-        quote: Touch on panel, antiglare, LED, UWVA, 62.5% sRGB color coverage, True 8-bit color depth, 400 nits, 60 Hz
+        source: https://github.com/omacom/omarchy/issues/18209#issuecomment-7245850328
+        basis: omarchy
+        where: Omarchy 4.0 (BUILD_ID=4.0.0.r8585.g95a1c34), kernel 7.3.6-14-omarchy, on HP OmniBook 3 14-hz0xxx (X1P-42-100, board 8EF1), 2026-11-28
+        quote: "touchscreen (ELAN 04F3:45F7); - internal display 1920x1200 on eDP, msm/DPU driver bound;"
       usb4:
         state: absent
         note: It has no USB4 or Thunderbolt port.
