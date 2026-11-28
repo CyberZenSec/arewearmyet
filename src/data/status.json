@@ -9444,6 +9444,7 @@
       },
       "variants": [
         {
+          "model": "OLED",
           "chip": "X1-26-100",
           "compatible": "hp,omnibook-3-oled",
           "computed": "should",
@@ -9458,6 +9459,42 @@
             "inNext": false,
             "upstream": false,
             "patch": "linux-omarchy-aarch64/2742-arm64-dts-qcom-Add-the-HP-OmniBook-3-14.patch"
+          },
+          "firmwareNeeded": [
+            "qcom/x1p42100/hp/omnibook-3/qcdxkmsucpurwa.mbn",
+            "qcom/x1p42100/hp/omnibook-3/qcadsp8380.mbn",
+            "qcom/x1p42100/hp/omnibook-3/adsp_dtbs.elf",
+            "qcom/x1p42100/hp/omnibook-3/qccdsp8380.mbn",
+            "qcom/x1p42100/hp/omnibook-3/cdsp_dtbs.elf"
+          ],
+          "ids": [],
+          "stubble": [],
+          "outcome": "works",
+          "reports": [
+            {
+              "state": "works",
+              "note": "An owner has Omarchy running on it, going by the 11 checks written up from it. There, the installer from a USB stick works.",
+              "checked": "2026-11",
+              "from": "findings"
+            }
+          ]
+        },
+        {
+          "model": "LCD",
+          "chip": "X1P-42-100",
+          "compatible": "hp,omnibook-3-lcd",
+          "computed": "should",
+          "treeChannel": "rc",
+          "idsChannel": "rc",
+          "bootChannel": "rc",
+          "treePull": null,
+          "idsPull": null,
+          "deviceTree": {
+            "file": "x1p42100-hp-omnibook-3-lcd.dts",
+            "firstRelease": null,
+            "inNext": false,
+            "upstream": false,
+            "patch": "linux-omarchy-dtbs/0033-arm64-dts-qcom-Add-the-HP-OmniBook-3-14-LCD.patch"
           },
           "firmwareNeeded": [
             "qcom/x1p42100/hp/omnibook-3/qcdxkmsucpurwa.mbn",

@@ -3917,6 +3917,8 @@ models:
         url: https://github.com/omacom/omarchy/issues/18209#issuecomment-7245850328
       - title: "Synaptics touchpad at 0x2c in linux-omarchy-dtbs 7.3-82 (omarchy-pkgs#3960)"
         url: https://github.com/omacom/omarchy-pkgs/pull/3960
+      - title: "hid-asus dropping Fn brightness keys on 0B05:4543 (omarchy#20684)"
+        url: https://github.com/omacom/omarchy/issues/20684
     checks:
       installer:
         state: works
@@ -3929,22 +3931,22 @@ models:
         quote: I have now installed Omarchy on this machine and it is my working system.
       display:
         state: works
-        note: The built-in 1920x1200 Samsung OLED eDP panel runs with the msm/DPU driver bound in Hyprland.
+        note: The built-in 1920x1200 LCD eDP panel (AUO 0xe3ba) runs at 60 Hz with the msm/DPU driver bound in Hyprland (panel-edp falls back to conservative timings because AUO 0xe3ba is not yet in its panel table).
         version: linux-omarchy 7.3.6-14
         checked: 2026-11
-        source: https://github.com/omacom/omarchy/issues/18209#issuecomment-7245850328
+        source: https://github.com/omacom/omarchy/issues/18209#issuecomment-7246264199
         basis: omarchy
-        where: Omarchy 4.0 (BUILD_ID=4.0.0.r8585.g95a1c34), kernel 7.3.6-14-omarchy, on HP OmniBook 3 14-hz0xxx (X1P-42-100, board 8EF1), 2026-11-28
-        quote: "internal display 1920x1200 on eDP, msm/DPU driver bound;"
+        where: Omarchy 4.0 (BUILD_ID=4.0.0.r8585.g95a1c34), kernel 7.3.6-14-omarchy, on HP OmniBook 3 14-hz0xxx LCD (X1P-42-100, board 8EF1), 2026-11-28
+        quote: "This unit is the LCD variant — hp,omnibook-3-lcd, EDID AUO 0xe3ba, 1920x1200."
       backlight:
-        state: broken
-        note: No /sys/class/backlight device appears and brightness keys do nothing on an OLED 14-hz0xxx unit running 7.3.6-14-omarchy. Owners on Ubuntu with jglathe's kernel previously reported screen brightness working.
+        state: partial
+        note: Screen brightness works via pwm-backlight on the LCD variant once booting x1p42100-hp-omnibook-3-lcd.dtb. SKUs not yet in x1p42100-hp-omnibook-3-lcd.json fall back to the OLED tree without /sys/class/backlight unless DeviceTree= is pinned, and Fn brightness keys need a hid-asus fix (omarchy#20684).
         version: linux-omarchy 7.3.6-14
         checked: 2026-11
-        source: https://github.com/omacom/omarchy/issues/18209#issuecomment-7245850328
+        source: https://github.com/omacom/omarchy/issues/18209#issuecomment-7246264199
         basis: omarchy
-        where: Omarchy 4.0 (BUILD_ID=4.0.0.r8585.g95a1c34), kernel 7.3.6-14-omarchy, on HP OmniBook 3 14-hz0xxx (X1P-42-100, board 8EF1), 2026-11-28
-        quote: "backlight: the Fn brightness hotkeys do nothing, and there is no /sys/class/backlight device."
+        where: Omarchy 4.0 (BUILD_ID=4.0.0.r8585.g95a1c34), kernel 7.3.6-14-omarchy, on HP OmniBook 3 14-hz0xxx LCD (X1P-42-100, board 8EF1), 2026-11-28
+        quote: "The packaged x1p42100-hp-omnibook-3-lcd.dtb gives pwm-backlight on pmk8550_pwm, and brightness works."
       keyboard:
         state: works
         note: The built-in keyboard (0B05:4543) works on Omarchy.

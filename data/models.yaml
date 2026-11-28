@@ -882,7 +882,8 @@ models:
     chips: ["X1-26-100", "X1P-42-100"]
     model_numbers: ["14-hz0xxx", "8EF1"]
     variants:
-      - { chip: "X1-26-100", compatible: "hp,omnibook-3-oled" }
+      - { model: "OLED", chip: "X1-26-100", compatible: "hp,omnibook-3-oled" }
+      - { model: "LCD", chip: "X1P-42-100", compatible: "hp,omnibook-3-lcd" }
     ids_collected: "https://github.com/jglathe/linux_ms_dev_kit/issues/78"
     devicetree_out_of_tree: "https://github.com/omacom/omarchy-pkgs/pull/2263"
     devicetree_files:
