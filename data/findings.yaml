@@ -3915,6 +3915,8 @@ models:
         url: https://github.com/omacom/omarchy-pkgs/issues/2755
       - title: "Omarchy install report on 14-hz0xxx (omarchy#18209)"
         url: https://github.com/omacom/omarchy/issues/18209#issuecomment-7245850328
+      - title: "Synaptics touchpad at 0x2c in linux-omarchy-dtbs 7.3-82 (omarchy-pkgs#3960)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/3960
     checks:
       installer:
         state: works
@@ -3954,7 +3956,7 @@ models:
         quote: "Wi-Fi wlo1 and Bluetooth hci0; - internal keyboard (0B05:4543); - touchscreen (ELAN 04F3:45F7);"
       touchpad:
         state: partial
-        note: Units with the Synaptics 06CB:CFC5 touchpad sit at I2C 0x2c (HID descriptor 0x20) while Omarchy's tree only describes the ELAN part at 0x15 (0x1). Patching the DTB to 0x2c/0x20 makes the touchpad work.
+        note: Units with the Synaptics 06CB:CFC5 touchpad sit at I2C 0x2c (HID descriptor 0x20) and needed a manual DTB patch on 7.3.6-14. omarchy-pkgs#3960 merged touchpad@2c alongside touchpad@15 in linux-omarchy-dtbs 7.3-82, awaiting retest on the built package.
         version: linux-omarchy 7.3.6-14
         checked: 2026-11
         source: https://github.com/omacom/omarchy/issues/18209#issuecomment-7245850328
