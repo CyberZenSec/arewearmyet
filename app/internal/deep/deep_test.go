@@ -103,14 +103,20 @@ func browser(t *testing.T, plain, switched string) machine.System {
 		if name != "chromium" {
 			return "", os.ErrNotExist
 		}
-		answer, url, profile := plain, args[len(args)-1], ""
+		answer, url, profile, gpu := plain, args[len(args)-1], "", false
 		for _, arg := range args {
 			if arg == "--enable-unsafe-webgpu" {
 				answer = switched
 			}
+			if arg == "--enable-gpu" {
+				gpu = true
+			}
 			if dir, ok := strings.CutPrefix(arg, "--user-data-dir="); ok {
 				profile = dir
 			}
+		}
+		if !gpu {
+			t.Errorf("headless browser started without --enable-gpu: %v", args)
 		}
 		// A profile of its own, and never the owner's
 		if info, err := os.Stat(profile); err != nil || !info.IsDir() {
@@ -123,8 +129,8 @@ func browser(t *testing.T, plain, switched string) machine.System {
 		}
 		body, _ := io.ReadAll(got.Body)
 		got.Body.Close()
-		if !strings.Contains(string(body), "requestAdapter") {
-			t.Errorf("the page doesn't ask for WebGPU: %s", body)
+		if !strings.Contains(string(body), "requestAdapter") || !strings.Contains(string(body), "getImageData") {
+			t.Errorf("the page doesn't ask for WebGPU and read back a canvas: %s", body)
 		}
 		if answer != "" {
 			sent, err := http.Post(url+"result", "text/plain", strings.NewReader(answer))
@@ -220,8 +226,21 @@ func TestTheBrowserReportsWebGLAndWhetherWebGPUNeedsSwitchingOn(t *testing.T) {
 	}
 
 	// WebGPU as the browser comes
-	if webgpu = one(t, Browser(browser(t, `{`+onGPU+`,`+adapter+`}`, `{}`), chromium, dir), "webgpu"); webgpu.State != report.Works || !strings.Contains(webgpu.Evidence, "qualcomm adreno-7xx") {
+	if webgpu = one(t, Browser(browser(t, `{`+onGPU+`,`+adapter+`,"present":true}`, `{}`), chromium, dir), "webgpu"); webgpu.State != report.Works || !strings.Contains(webgpu.Evidence, "qualcomm adreno-7xx") {
 		t.Errorf("webgpu by itself: %+v", webgpu)
+	}
+
+	// An adapter and device that fail to draw and read back a canvas don't count as working
+	badPresent := `{` + onGPU + `,` + adapter + `,"presentWhy":"canvas readback was rgba(0,0,0,0)"}`
+	if webgpu = one(t, Browser(browser(t, badPresent, `{`+onGPU+`,`+adapter+`,"present":true}`), chromium, dir), "webgpu"); webgpu.State != report.Partial || !strings.Contains(webgpu.Evidence, "canvas readback was rgba(0,0,0,0)") {
+		t.Errorf("broken plain present fixed by switches: %+v", webgpu)
+	}
+	if webgpu = one(t, Browser(browser(t, badPresent, badPresent), chromium, dir), "webgpu"); webgpu.State != report.Broken || !strings.Contains(webgpu.Evidence, "canvas readback was rgba(0,0,0,0)") {
+		t.Errorf("broken present also with switches: %+v", webgpu)
+	}
+	soft := `{"webgl":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0)), SwiftShader driver)","webglVersion":"WebGL 2.0","webgpu":"google swiftshader","fallback":true,"device":true}`
+	if webgpu = one(t, Browser(browser(t, soft, badPresent), chromium, dir), "webgpu"); webgpu.State != report.Broken || !strings.Contains(webgpu.Evidence, "canvas readback was rgba(0,0,0,0)") {
+		t.Errorf("software plain with broken GPU present on switches: %+v", webgpu)
 	}
 
 	// No GPU behind either. WebGL runs on the processor, and an adapter on the processor isn't WebGPU
@@ -705,7 +724,7 @@ func TestTheTemperatureTestRunsThroughByItself(t *testing.T) {
 	select {
 	case args := <-started:
 		joined := strings.Join(args, " ")
-		if !strings.Contains(joined, "drawArrays") || !strings.Contains(joined, "--user-data-dir="+dir) || !strings.Contains(joined, "--headless=new") {
+		if !strings.Contains(joined, "drawArrays") || !strings.Contains(joined, "--user-data-dir="+dir) || !strings.Contains(joined, "--headless=new") || !strings.Contains(joined, "--enable-gpu") {
 			t.Errorf("the GPU's load: %s", joined)
 		}
 	case <-time.After(2 * time.Second):

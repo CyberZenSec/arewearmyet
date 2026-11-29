@@ -67,15 +67,33 @@ func Graphics(sys machine.System) []report.Result {
 	return []report.Result{result("gpu", report.Works, "Vulkan draws on "+name+" ("+fields["driverName"]+")", "")}
 }
 
-// The page the browser is given. It makes a WebGL context and asks for a WebGPU adapter and device,
-// and sends what it got back to the test.
+// The page the browser is given. It makes a WebGL context, asks for a WebGPU adapter and device,
+// clears a tiny WebGPU canvas to green and reads one pixel back through a 2D canvas, and sends
+// what it got back to the test. Drawing and reading back catches broken presentation or interop
+// where an adapter and device are returned but nothing reaches a canvas.
 const browserPage = `<!doctype html><meta charset=utf-8><title>hw-test</title><script>
 (async()=>{const r={};
 try{const c=document.createElement("canvas");const gl=c.getContext("webgl2")||c.getContext("webgl");
  if(gl){const e=gl.getExtension("WEBGL_debug_renderer_info");r.webgl=e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER);r.webglVersion=gl.getParameter(gl.VERSION)}else r.webgl=""}catch(x){r.webglWhy=String(x)}
 try{if(!navigator.gpu){r.webgpuWhy="navigator.gpu is missing"}else{const a=await navigator.gpu.requestAdapter();
  if(!a){r.webgpuWhy="no adapter"}else{const i=a.info||{};r.webgpu=[i.vendor,i.architecture,i.device,i.description].filter(Boolean).join(" ")||"an adapter";r.fallback=!!a.isFallbackAdapter;
- try{await a.requestDevice();r.device=true}catch(x){r.webgpuWhy=String(x)}}}}catch(x){r.webgpuWhy=String(x)}
+ try{const d=await a.requestDevice();r.device=true;
+  try{let err="";d.addEventListener("uncapturederror",e=>{if(!err)err=(e.error&&e.error.message||"uncaptured error").split("\n")[0]});
+   const wc=document.createElement("canvas");wc.width=wc.height=2;const g=wc.getContext("webgpu");
+   if(!g){r.presentWhy="no webgpu canvas context"}else{
+    g.configure({device:d,format:navigator.gpu.getPreferredCanvasFormat()});
+    const ce=d.createCommandEncoder();
+    ce.beginRenderPass({colorAttachments:[{view:g.getCurrentTexture().createView(),loadOp:"clear",storeOp:"store",clearValue:{r:0,g:1,b:0,a:1}}]}).end();
+    d.queue.submit([ce.finish()]);
+    const c2=document.createElement("canvas");c2.width=c2.height=2;const x2=c2.getContext("2d");
+    if(!x2){r.presentWhy="no 2d canvas context"}else{
+     x2.drawImage(wc,0,0);
+     const p=Array.from(x2.getImageData(0,0,1,1).data);
+     await Promise.race([d.queue.onSubmittedWorkDone().catch(x=>{if(!err)err=String(x).split("\n")[0]}),new Promise(t=>setTimeout(t,5000))]);
+     if(p[1]>200&&p[0]<50&&p[2]<50&&p[3]>200){if(err)r.presentWhy=err;else r.present=true}else{r.presentWhy="canvas readback was rgba("+p.join(",")+")"+(err?" ("+err+")":"")}
+    }
+   }}catch(x){r.presentWhy=String(x)}
+ }catch(x){r.webgpuWhy=String(x)}}}}catch(x){r.webgpuWhy=String(x)}
 fetch("/result",{method:"POST",body:JSON.stringify(r)})})();
 </script>`
 
@@ -87,6 +105,8 @@ type Page struct {
 	WebGPU       string `json:"webgpu"`
 	Fallback     bool   `json:"fallback"`
 	Device       bool   `json:"device"`
+	Present      bool   `json:"present"`
+	PresentWhy   string `json:"presentWhy"`
 	WebGPUWhy    string `json:"webgpuWhy"`
 }
 
@@ -178,7 +198,9 @@ func ask(sys machine.System, command, dir string, extra ...string) (Page, bool) 
 		return Page{}, false
 	}
 	defer os.RemoveAll(profile)
-	args := append([]string{"--headless=new", "--no-first-run", "--disable-extensions", "--user-data-dir=" + profile}, extra...)
+	// --enable-gpu stops Linux headless mode from forcing SwiftShader or disabling the GPU,
+	// letting Chromium use its normal GPU selection logic.
+	args := append([]string{"--headless=new", "--enable-gpu", "--no-first-run", "--disable-extensions", "--user-data-dir=" + profile}, extra...)
 	stop, gone := make(chan struct{}), make(chan struct{})
 	go func() {
 		sys.RunUntil(stop, answerWait+10*time.Second, command, append(args, "http://"+listener.Addr().String()+"/")...)
@@ -229,20 +251,23 @@ func Browser(sys machine.System, engine Engine, dir string) []report.Result {
 		results = append(results, result("webgl", report.Works, name+" on "+plain.WebGL+", "+plain.WebGLVersion, noted("")))
 	}
 
-	// An adapter that runs on the processor isn't the GPU doing WebGPU, whatever it calls itself
+	// An adapter that runs on the processor isn't the GPU doing WebGPU, whatever it calls itself,
+	// and a device that fails to draw and read back a canvas isn't usable either.
 	onProcessor := func(page Page) bool { return page.WebGPU != "" && (page.Fallback || software(page.WebGPU)) }
-	usable := func(page Page) bool { return page.WebGPU != "" && page.Device && !onProcessor(page) }
+	usable := func(page Page) bool {
+		return page.WebGPU != "" && page.Device && page.PresentWhy == "" && !onProcessor(page)
+	}
 	if usable(plain) {
 		return append(results, result("webgpu", report.Works, name+" offers WebGPU on "+plain.WebGPU, noted("")))
 	}
 	switches := strings.Join(webgpuFlags, " ")
 	switched, ok := ask(sys, engine.Command, dir, webgpuFlags...)
 	if ok && usable(switched) {
-		return append(results, result("webgpu", report.Partial, name+" has WebGPU on "+switched.WebGPU+" with "+switches+", and without them "+first(plain.WebGPUWhy, "only "+plain.WebGPU),
+		return append(results, result("webgpu", report.Partial, name+" has WebGPU on "+switched.WebGPU+" with "+switches+", and without them "+first(plain.PresentWhy, plain.WebGPUWhy, "only "+plain.WebGPU),
 			noted(name+" doesn't offer WebGPU by itself here. It works when started with "+switches+".")))
 	}
-	why := first(switched.WebGPUWhy, plain.WebGPUWhy, "no answer")
-	if onProcessor(plain) || onProcessor(switched) {
+	why := first(switched.PresentWhy, switched.WebGPUWhy, plain.PresentWhy, plain.WebGPUWhy, "no answer")
+	if onProcessor(switched) || (switched.WebGPU == "" && onProcessor(plain)) {
 		why = "only an adapter that runs on the processor (" + first(switched.WebGPU, plain.WebGPU) + ")"
 	}
 	return append(results, result("webgpu", report.Broken, name+" offers no WebGPU, also with "+switches+" ("+why+")", noted("")))
@@ -752,7 +777,7 @@ func (w *Warming) graphics(dir string) {
 	go func() {
 		defer os.Remove(page)
 		defer os.RemoveAll(profile)
-		w.sys.RunUntil(w.stop, MaxLoad+30*time.Second, engine.Command, "--headless=new", "--no-first-run", "--disable-extensions", "--user-data-dir="+profile, "file://"+page)
+		w.sys.RunUntil(w.stop, MaxLoad+30*time.Second, engine.Command, "--headless=new", "--enable-gpu", "--no-first-run", "--disable-extensions", "--user-data-dir="+profile, "file://"+page)
 	}()
 }
 
