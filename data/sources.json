@@ -1,5 +1,5 @@
 {
-  "collected": "2026-11-28T05:27:22.114Z",
+  "collected": "2026-11-29T05:27:35.231Z",
   "kernelReleases": [
     "v5.10",
     "v5.11",
@@ -4068,6 +4068,87 @@
       ]
     },
     {
+      "file": "msm8998-asus-novago-tp370ql.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/119",
+      "name": "ASUS NovaGo TP370QL",
+      "compatible": "asus,novago-tp370ql",
+      "hwids": [
+        "524eb73d-710c-51c5-a550-5c6cf7e651aa",
+        "aa820a13-919a-5d09-bb80-cc4f8ed69e4f"
+      ]
+    },
+    {
+      "file": "msm8998-hp-envy-x2.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/118",
+      "name": "HP ENVY x2 Detachable 12-e0xx (board 84E1)",
+      "compatible": "hp,envy-x2",
+      "hwids": [
+        "13f15895-720f-5e1a-8634-9df8af80dc3e",
+        "d86c40e3-965b-5caa-aa9c-f9d488ff2e71",
+        "e0eacfb1-de5f-5a4b-bfcd-41f85d593acb",
+        "fbdb7107-9deb-5955-95df-702736878e53"
+      ]
+    },
+    {
+      "file": "sdm850-huawei-matebook-e-2019.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/117",
+      "name": "HUAWEI MateBook E (2019), PAK-AL09",
+      "compatible": "huawei,planck",
+      "hwids": [
+        "b6566119-02f8-59ec-b14c-711ddf5f5fcc",
+        "71389a98-6ffd-57a0-9c54-f908a5dac8a1",
+        "e3b915e6-1cfa-5a6a-a97f-3e69c7792a60",
+        "f8f9e5cb-16e4-5d28-a099-b28ec87a6b00",
+        "df5020fa-24d6-55a4-852f-485906936352",
+        "47783037-4c5c-527c-9d47-af0efb5edbfa"
+      ]
+    },
+    {
+      "file": "glymur-asus-ascent-qn10.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/116",
+      "name": "ASUS Ascent QN10",
+      "compatible": "asus,ascent-qn10",
+      "hwids": [
+        "f6189706-7dd6-5524-a5e8-3ab0f23d82ae"
+      ]
+    },
+    {
+      "file": "x1e80100-microsoft-denali-5g.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/115",
+      "name": "Microsoft Surface Pro with 5G, 11th Edition",
+      "compatible": "microsoft,denali-oled",
+      "hwids": [
+        "3347040e-e50e-5507-8dbf-37ce08075624",
+        "3c0cdf6b-5c95-5f62-8dac-49a7f920ef8b",
+        "b4a7ee53-da84-5be4-82b2-0085557645fd",
+        "cffb5663-ee35-5530-9947-c0c5acc3fa4c",
+        "b66e46e8-55bc-50f5-9edf-506880eef090",
+        "4cd9b0b4-cce3-58e5-acf4-c28c6584fe6e",
+        "10b0d934-d716-5716-a5ee-1908347fd053",
+        "3da454e8-be5a-5f1a-bab9-b64f7f3d9c57",
+        "0fa3738c-30ab-5da9-9c62-3660ec93b3d9",
+        "8fbf395f-c95a-5822-9f81-83b22a404ed3",
+        "4a0072e8-1606-5421-9cdf-e9886d052186"
+      ]
+    },
+    {
+      "file": "x1p64100-microsoft-denali.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/114",
+      "name": "Microsoft Surface Pro 11th Edition (LCD)",
+      "compatible": "microsoft,denali-lcd",
+      "hwids": [
+        "26f0f85f-48fb-5d0b-b671-9e70dc8e83d5",
+        "dac465e6-ddc3-5777-a3f7-a0ce47d41e1d",
+        "3ae5702b-a1d9-50d5-83d8-4aa34e371123"
+      ]
+    },
+    {
       "file": "x1p64100-dell-inspiron-14-plus-5441.json",
       "state": "open",
       "url": "https://github.com/ubuntu/stubble/pull/109",
@@ -4559,6 +4640,8 @@
     "qcom/glymur/soccp.mbn",
     "qcom/glymur/soccp_dtb.mbn",
     "qcom/glymur/soccpr.jsn",
+    "qcom/glymur/usb4.bin",
+    "qcom/glymur/usb4_v2.bin",
     "qcom/sc8280xp/LENOVO/21BX/adspr.jsn",
     "qcom/sc8280xp/LENOVO/21BX/adspua.jsn",
     "qcom/sc8280xp/LENOVO/21BX/audioreach-tplg.bin",
@@ -5186,6 +5269,42 @@
       "dir": "misc/xiaomi-book-s"
     },
     {
+      "folder": "acer-aspire-14-ai-a14-11m",
+      "url": "https://github.com/aarch64-laptops/build/pull/179",
+      "repo": "aarch64-laptops/build",
+      "ref": "d96a725d1ac102871764b41ef994663103704106",
+      "dir": "misc/acer-aspire-14-ai-a14-11m",
+      "pull": {
+        "number": 179,
+        "state": "open",
+        "by": "birkskyum"
+      }
+    },
+    {
+      "folder": "acer-aspire-16-ai-a16-11m",
+      "url": "https://github.com/aarch64-laptops/build/pull/179",
+      "repo": "aarch64-laptops/build",
+      "ref": "d96a725d1ac102871764b41ef994663103704106",
+      "dir": "misc/acer-aspire-16-ai-a16-11m",
+      "pull": {
+        "number": 179,
+        "state": "open",
+        "by": "birkskyum"
+      }
+    },
+    {
+      "folder": "acer-swift-14-ai-sf14-11",
+      "url": "https://github.com/aarch64-laptops/build/pull/179",
+      "repo": "aarch64-laptops/build",
+      "ref": "d96a725d1ac102871764b41ef994663103704106",
+      "dir": "misc/acer-swift-14-ai-sf14-11",
+      "pull": {
+        "number": 179,
+        "state": "open",
+        "by": "birkskyum"
+      }
+    },
+    {
       "folder": "acer-swift-sfa14-11",
       "url": "https://github.com/aarch64-laptops/build/pull/163",
       "repo": "aarch64-laptops/build",
@@ -5198,6 +5317,30 @@
       }
     },
     {
+      "folder": "anduril-bluechip",
+      "url": "https://github.com/aarch64-laptops/build/pull/182",
+      "repo": "aarch64-laptops/build",
+      "ref": "bb7192571a8c37153e74ac3b4f283c17e8de3de3",
+      "dir": "misc/anduril-bluechip",
+      "pull": {
+        "number": 182,
+        "state": "open",
+        "by": "birkskyum"
+      }
+    },
+    {
+      "folder": "asus-proart-pz14-ht7407na",
+      "url": "https://github.com/aarch64-laptops/build/pull/180",
+      "repo": "aarch64-laptops/build",
+      "ref": "8aa4220522cce9960f94834e5b1d821d133608bd",
+      "dir": "misc/asus-proart-pz14-ht7407na",
+      "pull": {
+        "number": 180,
+        "state": "open",
+        "by": "birkskyum"
+      }
+    },
+    {
       "folder": "asus-qn10-16e",
       "url": "https://github.com/aarch64-laptops/build/pull/175",
       "repo": "aarch64-laptops/build",
@@ -5207,6 +5350,42 @@
         "number": 175,
         "state": "open",
         "by": "Sonicadvance1"
+      }
+    },
+    {
+      "folder": "asus-vivobook-14-x1407qa",
+      "url": "https://github.com/aarch64-laptops/build/pull/180",
+      "repo": "aarch64-laptops/build",
+      "ref": "8aa4220522cce9960f94834e5b1d821d133608bd",
+      "dir": "misc/asus-vivobook-14-x1407qa",
+      "pull": {
+        "number": 180,
+        "state": "open",
+        "by": "birkskyum"
+      }
+    },
+    {
+      "folder": "asus-vivobook-s14-s3407qa",
+      "url": "https://github.com/aarch64-laptops/build/pull/180",
+      "repo": "aarch64-laptops/build",
+      "ref": "8aa4220522cce9960f94834e5b1d821d133608bd",
+      "dir": "misc/asus-vivobook-s14-s3407qa",
+      "pull": {
+        "number": 180,
+        "state": "open",
+        "by": "birkskyum"
+      }
+    },
+    {
+      "folder": "asus-vivobook-s16-s3607qa",
+      "url": "https://github.com/aarch64-laptops/build/pull/180",
+      "repo": "aarch64-laptops/build",
+      "ref": "8aa4220522cce9960f94834e5b1d821d133608bd",
+      "dir": "misc/asus-vivobook-s16-s3607qa",
+      "pull": {
+        "number": 180,
+        "state": "open",
+        "by": "birkskyum"
       }
     },
     {
@@ -5234,6 +5413,66 @@
       }
     },
     {
+      "folder": "hp-omnibook-3-14-hz0xxx",
+      "url": "https://github.com/aarch64-laptops/build/pull/181",
+      "repo": "aarch64-laptops/build",
+      "ref": "2be3a5a770517b6030459d6600468933df3256d4",
+      "dir": "misc/hp-omnibook-3-14-hz0xxx",
+      "pull": {
+        "number": 181,
+        "state": "open",
+        "by": "birkskyum"
+      }
+    },
+    {
+      "folder": "hp-omnibook-3-16-bz0xxx",
+      "url": "https://github.com/aarch64-laptops/build/pull/181",
+      "repo": "aarch64-laptops/build",
+      "ref": "2be3a5a770517b6030459d6600468933df3256d4",
+      "dir": "misc/hp-omnibook-3-16-bz0xxx",
+      "pull": {
+        "number": 181,
+        "state": "open",
+        "by": "birkskyum"
+      }
+    },
+    {
+      "folder": "hp-omnibook-3-16-ct0xxx",
+      "url": "https://github.com/aarch64-laptops/build/pull/181",
+      "repo": "aarch64-laptops/build",
+      "ref": "2be3a5a770517b6030459d6600468933df3256d4",
+      "dir": "misc/hp-omnibook-3-16-ct0xxx",
+      "pull": {
+        "number": 181,
+        "state": "open",
+        "by": "birkskyum"
+      }
+    },
+    {
+      "folder": "hp-omnibook-ultra-14-kg0xxx",
+      "url": "https://github.com/aarch64-laptops/build/pull/181",
+      "repo": "aarch64-laptops/build",
+      "ref": "2be3a5a770517b6030459d6600468933df3256d4",
+      "dir": "misc/hp-omnibook-ultra-14-kg0xxx",
+      "pull": {
+        "number": 181,
+        "state": "open",
+        "by": "birkskyum"
+      }
+    },
+    {
+      "folder": "hp-omnibook-x-14-kr1xxx",
+      "url": "https://github.com/aarch64-laptops/build/pull/181",
+      "repo": "aarch64-laptops/build",
+      "ref": "2be3a5a770517b6030459d6600468933df3256d4",
+      "dir": "misc/hp-omnibook-x-14-kr1xxx",
+      "pull": {
+        "number": 181,
+        "state": "open",
+        "by": "birkskyum"
+      }
+    },
+    {
       "folder": "lenovo-ideapad-5g",
       "url": "https://github.com/aarch64-laptops/build/pull/87",
       "repo": "aarch64-laptops/build",
@@ -5255,6 +5494,30 @@
         "number": 176,
         "state": "open",
         "by": "ggarmidi"
+      }
+    },
+    {
+      "folder": "samsung-galaxy-book4-edge-16-np960xmb",
+      "url": "https://github.com/aarch64-laptops/build/pull/182",
+      "repo": "aarch64-laptops/build",
+      "ref": "bb7192571a8c37153e74ac3b4f283c17e8de3de3",
+      "dir": "misc/samsung-galaxy-book4-edge-16-np960xmb",
+      "pull": {
+        "number": 182,
+        "state": "open",
+        "by": "birkskyum"
+      }
+    },
+    {
+      "folder": "samsung-galaxy-book6-edge-16",
+      "url": "https://github.com/aarch64-laptops/build/pull/182",
+      "repo": "aarch64-laptops/build",
+      "ref": "bb7192571a8c37153e74ac3b4f283c17e8de3de3",
+      "dir": "misc/samsung-galaxy-book6-edge-16",
+      "pull": {
+        "number": 182,
+        "state": "open",
+        "by": "birkskyum"
       }
     },
     {
@@ -5394,6 +5657,18 @@
     {
       "folder": "hardware-reports/unknown/unknown/94bdf4be",
       "url": "https://github.com/turbineBMW/omarchy-hardware-reports/tree/main/reports/unknown/unknown/94bdf4be"
+    },
+    {
+      "folder": "hardware-reports/asus/zenbook-a14-ux3407na",
+      "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/65",
+      "repo": "turbineBMW/omarchy-hardware-reports",
+      "ref": "51a6ebc6086951f32a77fdfd27a1a78f5ecc84bc",
+      "dir": "reports/asus/zenbook-a14-ux3407na/32666605",
+      "pull": {
+        "number": 65,
+        "state": "open",
+        "by": "github-actions[bot]"
+      }
     },
     {
       "folder": "arewearmyet/asus-vivobook-s14-s3407qa",
@@ -6953,7 +7228,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.6-10",
+        "kernel": "7.3.6-16",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -10690,11 +10965,34 @@
       }
     ],
     "image": {
-      "version": "2026.11.27.510",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.11.27.510/omarchy-edge-2026.11.27.510-snapdragon.iso",
-      "kernel": "7.3.6-6-omarchy"
+      "version": "2026.11.28.516",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.11.28.516/omarchy-edge-2026.11.28.516-snapdragon.iso",
+      "kernel": "7.3.6-14-omarchy"
+    },
+    "armImage": {
+      "version": "2026.11.28.516",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.11.28.516/omarchy-edge-2026.11.28.516-aarch64.iso",
+      "kernel": "7.3.6-14-omarchy"
     },
     "pulls": [
+      {
+        "number": 3989,
+        "title": "Add the Dell XPS 13 9345 Googlebook (Snapdragon X1E80100, Chrome OS firmware)",
+        "url": "https://github.com/omacom/omarchy-pkgs/pull/3989",
+        "draft": true,
+        "deviceTrees": [
+          {
+            "file": "x1e80100-google-mica.dts",
+            "model": "Dell XPS 13 9345 Googlebook",
+            "compatible": [
+              "google,mica",
+              "qcom,x1e80100"
+            ]
+          }
+        ],
+        "ids": [],
+        "firmware": []
+      },
       {
         "number": 3305,
         "title": "asus-vivobook-s15-firmware: install the ADSP image signed for each board",
@@ -10727,11 +11025,6 @@
           "qcom/x1p42100/ASUSTeK/vivobook-s15/qcvss8380.mbn"
         ]
       }
-    ],
-    "armImage": {
-      "version": "2026.11.28.516",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.11.28.516/omarchy-edge-2026.11.28.516-aarch64.iso",
-      "kernel": "7.3.6-14-omarchy"
-    }
+    ]
   }
 }

@@ -1,0 +1,15 @@
+{
+  "type": "devicetree",
+  "name": "ASUS Zenbook A14 UX3407NA",
+  "compatible": "",
+  "hwids": [
+    "41f6764b-4ac0-513e-95e0-e628afb76335",
+    "674ec741-b879-5d32-aff7-ec8d0c4f41eb",
+    "b680d605-b115-5d67-b413-93f44ff3220a",
+    "16ae4df2-f7ce-59fb-82be-33464322d7ee",
+    "7a71569d-bdb8-5feb-bf86-3c17d3eece44",
+    "c0717bbf-62ca-5ab1-a76b-75f3fd1bc013",
+    "104cf5dc-2b5c-53b6-8764-9b2624103508",
+    "2eb268d7-7b56-5d64-947f-439bfa3d7a7d"
+  ]
+}

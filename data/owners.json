@@ -547,8 +547,6 @@
        "run": "RUN-M3D6K85JFS",
        "setup": {
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "module_blacklist"
         ]
        }
@@ -575,8 +573,6 @@
        "run": "RUN-8RHQB4WDNC",
        "setup": {
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "module_blacklist"
         ]
        }
@@ -609,8 +605,6 @@
        "run": "RUN-8XR9QTNASZ",
        "setup": {
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "module_blacklist"
         ]
        }
@@ -637,8 +631,6 @@
        "run": "RUN-DB36X5CQWX",
        "setup": {
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "module_blacklist"
         ]
        }
@@ -665,8 +657,6 @@
        "run": "RUN-H7Z9BEYBMV",
        "setup": {
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "module_blacklist"
         ]
        }
@@ -693,8 +683,6 @@
        "run": "RUN-B46YNCV9JB",
        "setup": {
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "module_blacklist"
         ]
        }
@@ -721,8 +709,6 @@
        "run": "RUN-V2JVHK8YDF",
        "setup": {
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "module_blacklist"
         ]
        }
@@ -749,8 +735,6 @@
        "run": "RUN-DCQY4WFFTJ",
        "setup": {
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "module_blacklist"
         ]
        }
@@ -777,8 +761,6 @@
        "run": "RUN-VQ82ENK7WX",
        "setup": {
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "module_blacklist"
         ]
        }
@@ -805,8 +787,6 @@
        "run": "RUN-XJVHCAMA2Z",
        "setup": {
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "module_blacklist"
         ]
        }
@@ -833,8 +813,6 @@
        "run": "RUN-K4DP8DFNRG",
        "setup": {
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "module_blacklist"
         ]
        }
@@ -861,8 +839,6 @@
        "run": "RUN-NPCPB95QPS",
        "setup": {
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "module_blacklist"
         ]
        }
@@ -889,8 +865,6 @@
        "run": "RUN-GFJTNAR8CX",
        "setup": {
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "module_blacklist"
         ]
        }
@@ -917,8 +891,6 @@
        "run": "RUN-NFDQBYE2M4",
        "setup": {
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "module_blacklist"
         ]
        }
@@ -945,8 +917,6 @@
        "run": "RUN-J74KZGBQC3",
        "setup": {
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "module_blacklist"
         ]
        }
@@ -973,8 +943,6 @@
        "run": "RUN-TDXW43SKS3",
        "setup": {
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "module_blacklist"
         ]
        }
@@ -1007,8 +975,6 @@
        "run": "RUN-4AJ8HHG5DP",
        "setup": {
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "module_blacklist"
         ]
        }
@@ -1035,8 +1001,6 @@
        "run": "RUN-XYRM8JYFEF",
        "setup": {
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "module_blacklist"
         ]
        }
@@ -1063,8 +1027,6 @@
        "run": "RUN-EHVP5FMSPG",
        "setup": {
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "module_blacklist"
         ]
        }
@@ -1091,8 +1053,6 @@
        "run": "RUN-AQ8C3C8HJC",
        "setup": {
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "module_blacklist"
         ]
        }
@@ -1119,8 +1079,6 @@
        "run": "RUN-5TYTCXGXN8",
        "setup": {
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "module_blacklist"
         ]
        }
@@ -1147,8 +1105,6 @@
        "run": "RUN-ADCGAK88AW",
        "setup": {
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "module_blacklist"
         ]
        }
@@ -1175,8 +1131,6 @@
        "run": "RUN-ADCGAK88AW",
        "setup": {
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "module_blacklist"
         ]
        }
@@ -1203,8 +1157,6 @@
        "run": "RUN-ADCGAK88AW",
        "setup": {
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "module_blacklist"
         ]
        }
@@ -1231,8 +1183,6 @@
        "run": "RUN-ADCGAK88AW",
        "setup": {
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "module_blacklist"
         ]
        }
@@ -1259,8 +1209,6 @@
        "run": "RUN-ACYQQ2SYZT",
        "setup": {
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "module_blacklist"
         ]
        }
@@ -1287,8 +1235,6 @@
        "run": "RUN-ACYQQ2SYZT",
        "setup": {
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "module_blacklist"
         ]
        }
@@ -1315,8 +1261,6 @@
        "run": "RUN-ACYQQ2SYZT",
        "setup": {
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "module_blacklist"
         ]
        }
@@ -1343,8 +1287,6 @@
        "run": "RUN-ACYQQ2SYZT",
        "setup": {
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "module_blacklist"
         ]
        }
@@ -1374,13 +1316,7 @@
        "kernel": "7.3.0-72-omarchy",
        "os": "Omarchy",
        "created": "2026-11-22T22:28:47.118Z",
-       "run": "RUN-TJBK9FKXN4",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-TJBK9FKXN4"
       }
      ]
     },
@@ -1402,13 +1338,7 @@
        "kernel": "7.3.0-72-omarchy",
        "os": "Omarchy",
        "created": "2026-11-22T22:28:47.118Z",
-       "run": "RUN-TJBK9FKXN4",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-TJBK9FKXN4"
       }
      ]
     },
@@ -1430,13 +1360,7 @@
        "kernel": "7.3.0-72-omarchy",
        "os": "Omarchy",
        "created": "2026-11-22T22:28:47.118Z",
-       "run": "RUN-TJBK9FKXN4",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-TJBK9FKXN4"
       }
      ]
     },
@@ -1458,13 +1382,7 @@
        "kernel": "7.3.0-72-omarchy",
        "os": "Omarchy",
        "created": "2026-11-22T22:28:47.118Z",
-       "run": "RUN-TJBK9FKXN4",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-TJBK9FKXN4"
       }
      ]
     },
@@ -1486,13 +1404,7 @@
        "kernel": "7.3.0-72-omarchy",
        "os": "Omarchy",
        "created": "2026-11-22T22:28:47.118Z",
-       "run": "RUN-TJBK9FKXN4",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-TJBK9FKXN4"
       }
      ]
     },
@@ -1514,13 +1426,7 @@
        "kernel": "7.3.0-72-omarchy",
        "os": "Omarchy",
        "created": "2026-11-22T22:28:47.118Z",
-       "run": "RUN-TJBK9FKXN4",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-TJBK9FKXN4"
       }
      ]
     },
@@ -1542,13 +1448,7 @@
        "kernel": "7.3.0-72-omarchy",
        "os": "Omarchy",
        "created": "2026-11-22T22:28:47.118Z",
-       "run": "RUN-TJBK9FKXN4",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-TJBK9FKXN4"
       }
      ]
     },
@@ -1570,13 +1470,7 @@
        "kernel": "7.3.0-72-omarchy",
        "os": "Omarchy",
        "created": "2026-11-22T22:28:47.118Z",
-       "run": "RUN-TJBK9FKXN4",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-TJBK9FKXN4"
       }
      ]
     },
@@ -1598,13 +1492,7 @@
        "kernel": "7.3.0-72-omarchy",
        "os": "Omarchy",
        "created": "2026-11-22T22:28:47.118Z",
-       "run": "RUN-TJBK9FKXN4",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-TJBK9FKXN4"
       }
      ]
     },
@@ -1626,13 +1514,7 @@
        "kernel": "7.3.0-72-omarchy",
        "os": "Omarchy",
        "created": "2026-11-22T22:28:47.118Z",
-       "run": "RUN-TJBK9FKXN4",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-TJBK9FKXN4"
       }
      ]
     },
@@ -1654,13 +1536,7 @@
        "kernel": "7.3.0-72-omarchy",
        "os": "Omarchy",
        "created": "2026-11-22T22:28:47.118Z",
-       "run": "RUN-TJBK9FKXN4",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-TJBK9FKXN4"
       }
      ]
     },
@@ -1682,13 +1558,7 @@
        "kernel": "7.3.0-72-omarchy",
        "os": "Omarchy",
        "created": "2026-11-22T22:28:47.118Z",
-       "run": "RUN-TJBK9FKXN4",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-TJBK9FKXN4"
       }
      ]
     },
@@ -1710,13 +1580,7 @@
        "kernel": "7.3.0-72-omarchy",
        "os": "Omarchy",
        "created": "2026-11-22T22:28:47.118Z",
-       "run": "RUN-TJBK9FKXN4",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-TJBK9FKXN4"
       }
      ]
     },
@@ -1738,13 +1602,7 @@
        "kernel": "7.3.0-72-omarchy",
        "os": "Omarchy",
        "created": "2026-11-22T22:28:47.118Z",
-       "run": "RUN-TJBK9FKXN4",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-TJBK9FKXN4"
       }
      ]
     },
@@ -1766,13 +1624,7 @@
        "kernel": "7.3.0-72-omarchy",
        "os": "Omarchy",
        "created": "2026-11-22T22:28:47.118Z",
-       "run": "RUN-TJBK9FKXN4",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-TJBK9FKXN4"
       }
      ]
     },
@@ -1794,13 +1646,7 @@
        "kernel": "7.3.0-72-omarchy",
        "os": "Omarchy",
        "created": "2026-11-22T22:28:47.118Z",
-       "run": "RUN-TJBK9FKXN4",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-TJBK9FKXN4"
       }
      ]
     },
@@ -1822,13 +1668,7 @@
        "kernel": "7.3.0-72-omarchy",
        "os": "Omarchy",
        "created": "2026-11-22T22:28:47.118Z",
-       "run": "RUN-TJBK9FKXN4",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-TJBK9FKXN4"
       }
      ]
     },
@@ -1850,13 +1690,7 @@
        "kernel": "7.3.0-72-omarchy",
        "os": "Omarchy",
        "created": "2026-11-22T22:28:47.118Z",
-       "run": "RUN-TJBK9FKXN4",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-TJBK9FKXN4"
       }
      ]
     },
@@ -1878,13 +1712,7 @@
        "kernel": "7.3.0-72-omarchy",
        "os": "Omarchy",
        "created": "2026-11-22T22:28:47.118Z",
-       "run": "RUN-TJBK9FKXN4",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-TJBK9FKXN4"
       }
      ]
     },
@@ -1906,13 +1734,7 @@
        "kernel": "7.3.0-72-omarchy",
        "os": "Omarchy",
        "created": "2026-11-22T22:28:47.118Z",
-       "run": "RUN-TJBK9FKXN4",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-TJBK9FKXN4"
       }
      ]
     },
@@ -1934,13 +1756,7 @@
        "kernel": "7.3.0-72-omarchy",
        "os": "Omarchy",
        "created": "2026-11-22T22:28:47.118Z",
-       "run": "RUN-TJBK9FKXN4",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-TJBK9FKXN4"
       }
      ]
     },
@@ -1962,13 +1778,7 @@
        "kernel": "7.3.0-72-omarchy",
        "os": "Omarchy",
        "created": "2026-11-22T22:28:47.118Z",
-       "run": "RUN-TJBK9FKXN4",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-TJBK9FKXN4"
       }
      ]
     },
@@ -1990,13 +1800,7 @@
        "kernel": "7.3.0-72-omarchy",
        "os": "Omarchy",
        "created": "2026-11-22T22:28:47.118Z",
-       "run": "RUN-TJBK9FKXN4",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-TJBK9FKXN4"
       }
      ]
     }
@@ -2554,12 +2358,6 @@
        "os": "Omarchy",
        "created": "2026-11-23T10:38:34.805Z",
        "run": "RUN-PS9KPMDQEW",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       },
        "needs": {
         "text": "A custom device tree pinned in /etc/kernel/uki.conf that enables CAMSS and the ov02c10 (disabled in the stock x1e80100-asus-vivobook-s15.dtb) and leaves out the IR sensor himax,hm1092, which has no driver and keeps CAMSS from linking ov02c10; browsers also need --enable-features=WebRtcPipeWireCamera",
         "how": "owner",
@@ -2593,13 +2391,7 @@
        "kernel": "7.3.0-60-omarchy",
        "os": "Omarchy",
        "created": "2026-11-23T10:21:06.847Z",
-       "run": "RUN-ARZVCQVHG6",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-ARZVCQVHG6"
       }
      ]
     },
@@ -2621,13 +2413,7 @@
        "kernel": "7.3.0-60-omarchy",
        "os": "Omarchy",
        "created": "2026-11-23T10:21:06.847Z",
-       "run": "RUN-ARZVCQVHG6",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-ARZVCQVHG6"
       }
      ]
     },
@@ -2649,13 +2435,7 @@
        "kernel": "7.3.0-60-omarchy",
        "os": "Omarchy",
        "created": "2026-11-23T10:21:06.847Z",
-       "run": "RUN-ARZVCQVHG6",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-ARZVCQVHG6"
       }
      ]
     },
@@ -2677,13 +2457,7 @@
        "kernel": "7.3.0-60-omarchy",
        "os": "Omarchy",
        "created": "2026-11-23T10:21:06.847Z",
-       "run": "RUN-ARZVCQVHG6",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-ARZVCQVHG6"
       }
      ]
     },
@@ -2706,12 +2480,6 @@
        "os": "Omarchy",
        "created": "2026-11-23T10:21:06.847Z",
        "run": "RUN-ARZVCQVHG6",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       },
        "needs": {
         "text": "s15-fan.service feeds the SoC temperature to the EC over I2C 0x76 (20 01 02 lo hi) twice a second; without it the fans do not follow load",
         "how": "owner",
@@ -2740,12 +2508,6 @@
        "os": "Omarchy",
        "created": "2026-11-23T10:20:24.266Z",
        "run": "RUN-WBS4DNGPD3",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       },
        "needs": {
         "text": "A custom device tree (stock + sound card node) pinned in /etc/kernel/uki.conf, since the stock x1e80100-asus-vivobook-s15.dtb has no sound card, plus a udev rule keeping the LPASS macro codecs at power/control=on",
         "how": "owner",
@@ -2774,12 +2536,6 @@
        "os": "Omarchy",
        "created": "2026-11-23T10:20:24.266Z",
        "run": "RUN-WBS4DNGPD3",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       },
        "needs": {
         "text": "The custom device tree with the sound card node pinned in /etc/kernel/uki.conf (the stock tree has no sound card)",
         "how": "owner",
@@ -2807,13 +2563,7 @@
        "kernel": "7.3.0-60-omarchy",
        "os": "Omarchy",
        "created": "2026-11-23T10:20:12.748Z",
-       "run": "RUN-SVA2RSWFWA",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-SVA2RSWFWA"
       }
      ]
     },
@@ -2835,13 +2585,7 @@
        "kernel": "7.3.0-60-omarchy",
        "os": "Omarchy",
        "created": "2026-11-23T10:20:12.748Z",
-       "run": "RUN-SVA2RSWFWA",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-SVA2RSWFWA"
       }
      ]
     },
@@ -2863,13 +2607,7 @@
        "kernel": "7.3.0-60-omarchy",
        "os": "Omarchy",
        "created": "2026-11-23T10:20:12.748Z",
-       "run": "RUN-SVA2RSWFWA",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-SVA2RSWFWA"
       }
      ]
     },
@@ -2891,13 +2629,7 @@
        "kernel": "7.3.0-60-omarchy",
        "os": "Omarchy",
        "created": "2026-11-23T10:20:12.748Z",
-       "run": "RUN-SVA2RSWFWA",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-SVA2RSWFWA"
       }
      ]
     },
@@ -2919,13 +2651,7 @@
        "kernel": "7.3.0-60-omarchy",
        "os": "Omarchy",
        "created": "2026-11-23T10:20:12.748Z",
-       "run": "RUN-SVA2RSWFWA",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-SVA2RSWFWA"
       }
      ]
     },
@@ -2948,12 +2674,6 @@
        "os": "Omarchy",
        "created": "2026-11-23T10:20:12.748Z",
        "run": "RUN-SVA2RSWFWA",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       },
        "needs": {
         "text": "Windows copies of qcadsp8380.mbn and adsp_dtbs.elf in /usr/lib/firmware/updates; the ADSP image in asus-vivobook-s15-firmware 20261102-2 is rejected with error -22",
         "how": "owner",
@@ -2981,13 +2701,7 @@
        "kernel": "7.3.0-60-omarchy",
        "os": "Omarchy",
        "created": "2026-11-23T10:20:12.748Z",
-       "run": "RUN-SVA2RSWFWA",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-SVA2RSWFWA"
       }
      ]
     },
@@ -3010,12 +2724,6 @@
        "os": "Omarchy",
        "created": "2026-11-23T10:20:12.748Z",
        "run": "RUN-SVA2RSWFWA",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       },
        "needs": {
         "text": "Battery is read through the ADSP, so it needs the Windows ADSP firmware (qcadsp8380.mbn, adsp_dtbs.elf) in /usr/lib/firmware/updates; with the packaged image it reads 0%",
         "how": "owner",
@@ -3043,13 +2751,232 @@
        "kernel": "7.3.0-60-omarchy",
        "os": "Omarchy",
        "created": "2026-11-23T10:20:12.748Z",
-       "run": "RUN-SVA2RSWFWA",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-SVA2RSWFWA"
+      }
+     ]
+    }
+   }
+  },
+  "asus-zenbook-14-ux3480qa": {
+   "machines": 1,
+   "checks": {
+    "display": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "eDP-1 connected, 1920x1200",
+       "depth": "look",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T03:39:02.050Z",
+       "run": "RUN-2PMTTVYRA6"
+      }
+     ]
+    },
+    "gpu": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "adreno bound to 3d00000.gpu, render node from msm_dpu",
+       "depth": "look",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T03:39:02.050Z",
+       "run": "RUN-2PMTTVYRA6"
+      }
+     ]
+    },
+    "disk-unlock": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "the screen came up at 0.9 s, and the encrypted disk opened at 28.6 s",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T03:39:02.050Z",
+       "run": "RUN-2PMTTVYRA6"
+      }
+     ]
+    },
+    "wifi-address": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "wlP4p1s0 (ath11k_pci) has an address set by the system (not from the card)",
+       "depth": "look",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T03:39:02.050Z",
+       "run": "RUN-2PMTTVYRA6"
+      }
+     ]
+    },
+    "bluetooth": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "hci0 powered",
+       "depth": "look",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T03:39:02.050Z",
+       "run": "RUN-2PMTTVYRA6"
+      }
+     ]
+    },
+    "adsp": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "adsp running (qcom/x1p42100/ASUSTeK/zenbook-14-ux3480qa/qcadsp8380.mbn)",
+       "depth": "look",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T03:39:02.050Z",
+       "run": "RUN-2PMTTVYRA6"
+      }
+     ]
+    },
+    "cdsp": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "cdsp running (qcom/x1p42100/ASUSTeK/zenbook-14-ux3480qa/qccdsp8380.mbn)",
+       "depth": "look",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T03:39:02.050Z",
+       "run": "RUN-2PMTTVYRA6"
+      }
+     ]
+    },
+    "battery": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "qcom-battmgr-bat at 100%, Full",
+       "depth": "look",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T03:39:02.050Z",
+       "run": "RUN-2PMTTVYRA6"
+      }
+     ]
+    },
+    "charging": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "ucsi-source-psy-pmic_glink.ucsi.01 PD, 3000 mA",
+       "depth": "look",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T03:39:02.050Z",
+       "run": "RUN-2PMTTVYRA6"
+      }
+     ]
+    },
+    "external-display": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "DP-1 1920x1080 connected",
+       "depth": "look",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T03:39:02.050Z",
+       "run": "RUN-2PMTTVYRA6"
       }
      ]
     }
@@ -3076,13 +3003,7 @@
        "kernel": "7.3.6-2-omarchy",
        "os": "Omarchy",
        "created": "2026-11-27T14:13:28.967Z",
-       "run": "RUN-JWJT46PZDW",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-JWJT46PZDW"
       },
       {
        "state": "works",
@@ -3114,13 +3035,7 @@
        "kernel": "7.3.6-2-omarchy",
        "os": "Omarchy",
        "created": "2026-11-27T14:13:28.967Z",
-       "run": "RUN-JWJT46PZDW",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-JWJT46PZDW"
       },
       {
        "state": "works",
@@ -3152,13 +3067,7 @@
        "kernel": "7.3.6-2-omarchy",
        "os": "Omarchy",
        "created": "2026-11-27T14:13:28.967Z",
-       "run": "RUN-JWJT46PZDW",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-JWJT46PZDW"
       }
      ]
     },
@@ -3180,13 +3089,7 @@
        "kernel": "7.3.6-2-omarchy",
        "os": "Omarchy",
        "created": "2026-11-27T14:13:28.967Z",
-       "run": "RUN-JWJT46PZDW",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-JWJT46PZDW"
       },
       {
        "state": "works",
@@ -3218,13 +3121,7 @@
        "kernel": "7.3.6-2-omarchy",
        "os": "Omarchy",
        "created": "2026-11-27T14:13:28.967Z",
-       "run": "RUN-JWJT46PZDW",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-JWJT46PZDW"
       },
       {
        "state": "works",
@@ -3256,13 +3153,7 @@
        "kernel": "7.3.6-2-omarchy",
        "os": "Omarchy",
        "created": "2026-11-27T14:13:28.967Z",
-       "run": "RUN-JWJT46PZDW",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-JWJT46PZDW"
       },
       {
        "state": "works",
@@ -3294,13 +3185,7 @@
        "kernel": "7.3.6-2-omarchy",
        "os": "Omarchy",
        "created": "2026-11-27T14:13:28.967Z",
-       "run": "RUN-JWJT46PZDW",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-JWJT46PZDW"
       },
       {
        "state": "works",
@@ -3332,13 +3217,7 @@
        "kernel": "7.3.6-2-omarchy",
        "os": "Omarchy",
        "created": "2026-11-27T14:13:28.967Z",
-       "run": "RUN-JWJT46PZDW",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-JWJT46PZDW"
       },
       {
        "state": "works",
@@ -3370,13 +3249,7 @@
        "kernel": "7.3.6-2-omarchy",
        "os": "Omarchy",
        "created": "2026-11-27T14:13:28.967Z",
-       "run": "RUN-JWJT46PZDW",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-JWJT46PZDW"
       },
       {
        "state": "works",
@@ -3408,13 +3281,7 @@
        "kernel": "7.3.6-2-omarchy",
        "os": "Omarchy",
        "created": "2026-11-27T14:13:28.967Z",
-       "run": "RUN-JWJT46PZDW",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-JWJT46PZDW"
       }
      ]
     },
@@ -3436,13 +3303,7 @@
        "kernel": "7.3.6-2-omarchy",
        "os": "Omarchy",
        "created": "2026-11-27T14:13:28.967Z",
-       "run": "RUN-JWJT46PZDW",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-JWJT46PZDW"
       }
      ]
     },
@@ -3464,13 +3325,7 @@
        "kernel": "7.3.6-2-omarchy",
        "os": "Omarchy",
        "created": "2026-11-27T14:13:28.967Z",
-       "run": "RUN-JWJT46PZDW",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-JWJT46PZDW"
       }
      ]
     },
@@ -3492,13 +3347,7 @@
        "kernel": "7.3.6-2-omarchy",
        "os": "Omarchy",
        "created": "2026-11-27T14:13:28.967Z",
-       "run": "RUN-JWJT46PZDW",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-JWJT46PZDW"
       },
       {
        "state": "broken",
@@ -3530,13 +3379,7 @@
        "kernel": "7.3.6-2-omarchy",
        "os": "Omarchy",
        "created": "2026-11-27T14:13:28.967Z",
-       "run": "RUN-JWJT46PZDW",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-JWJT46PZDW"
       }
      ]
     },
@@ -3558,13 +3401,7 @@
        "kernel": "7.3.6-2-omarchy",
        "os": "Omarchy",
        "created": "2026-11-27T14:13:28.967Z",
-       "run": "RUN-JWJT46PZDW",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-JWJT46PZDW"
       }
      ]
     },
@@ -3586,13 +3423,7 @@
        "kernel": "7.3.6-2-omarchy",
        "os": "Omarchy",
        "created": "2026-11-27T14:13:28.967Z",
-       "run": "RUN-JWJT46PZDW",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-JWJT46PZDW"
       }
      ]
     },
@@ -3614,13 +3445,7 @@
        "kernel": "7.3.6-2-omarchy",
        "os": "Omarchy",
        "created": "2026-11-27T14:13:28.967Z",
-       "run": "RUN-JWJT46PZDW",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-JWJT46PZDW"
       }
      ]
     },
@@ -3642,13 +3467,7 @@
        "kernel": "7.3.6-2-omarchy",
        "os": "Omarchy",
        "created": "2026-11-27T14:13:28.967Z",
-       "run": "RUN-JWJT46PZDW",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-JWJT46PZDW"
       }
      ]
     },
@@ -3670,13 +3489,7 @@
        "kernel": "7.3.6-2-omarchy",
        "os": "Omarchy",
        "created": "2026-11-27T14:13:28.967Z",
-       "run": "RUN-JWJT46PZDW",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-JWJT46PZDW"
       }
      ]
     },
@@ -3698,13 +3511,7 @@
        "kernel": "7.3.6-2-omarchy",
        "os": "Omarchy",
        "created": "2026-11-27T14:13:28.967Z",
-       "run": "RUN-JWJT46PZDW",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-JWJT46PZDW"
       }
      ]
     },
@@ -3726,13 +3533,7 @@
        "kernel": "7.3.6-2-omarchy",
        "os": "Omarchy",
        "created": "2026-11-27T14:13:28.967Z",
-       "run": "RUN-JWJT46PZDW",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-JWJT46PZDW"
       }
      ]
     },
@@ -3754,13 +3555,7 @@
        "kernel": "7.3.6-2-omarchy",
        "os": "Omarchy",
        "created": "2026-11-27T14:13:28.967Z",
-       "run": "RUN-JWJT46PZDW",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-JWJT46PZDW"
       }
      ]
     },
@@ -3782,13 +3577,7 @@
        "kernel": "7.3.6-2-omarchy",
        "os": "Omarchy",
        "created": "2026-11-27T14:13:28.967Z",
-       "run": "RUN-JWJT46PZDW",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-JWJT46PZDW"
       }
      ]
     },
@@ -3810,13 +3599,7 @@
        "kernel": "7.3.6-2-omarchy",
        "os": "Omarchy",
        "created": "2026-11-27T14:13:28.967Z",
-       "run": "RUN-JWJT46PZDW",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-JWJT46PZDW"
       }
      ]
     },
@@ -3846,6 +3629,33 @@
   "asus-zenbook-a16-ux3607oa": {
    "machines": 1,
    "checks": {
+    "video-decode": {
+     "machines": 1,
+     "states": {
+      "broken": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": null,
+       "evidence": "the hardware decoder gave no frames (Error opening output files: Invalid argument)",
+       "depth": "test",
+       "kernel": "7.3.6-12-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-28T12:48:25.112Z",
+       "run": "RUN-XQN2R4J29D",
+       "setup": {
+        "options": [
+         "msm.psr_enabled"
+        ]
+       }
+      }
+     ]
+    },
     "display": {
      "machines": 1,
      "states": {
@@ -3861,17 +3671,12 @@
        "note": null,
        "evidence": "eDP-1 connected, 2880x1800",
        "depth": "look",
-       "kernel": "7.3.6-7-omarchy",
+       "kernel": "7.3.6-10-omarchy",
        "os": "Omarchy",
-       "created": "2026-11-27T22:30:07.541Z",
-       "run": "RUN-NYSY7TTBAC",
+       "created": "2026-11-28T09:29:27.364Z",
+       "run": "RUN-92WTREBFDZ",
        "setup": {
-        "modules": [
-         "v4l2loopback"
-        ],
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "msm.psr_enabled"
         ]
        }
@@ -3893,17 +3698,12 @@
        "note": null,
        "evidence": "adreno bound to 3d00000.gpu, render node from msm_dpu",
        "depth": "look",
-       "kernel": "7.3.6-7-omarchy",
+       "kernel": "7.3.6-10-omarchy",
        "os": "Omarchy",
-       "created": "2026-11-27T22:30:07.541Z",
-       "run": "RUN-NYSY7TTBAC",
+       "created": "2026-11-28T09:29:27.364Z",
+       "run": "RUN-92WTREBFDZ",
        "setup": {
-        "modules": [
-         "v4l2loopback"
-        ],
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "msm.psr_enabled"
         ]
        }
@@ -3923,19 +3723,14 @@
        "state": "works",
        "how": "measured",
        "note": null,
-       "evidence": "the screen came up at 0.2 s, and the encrypted disk opened at 44.3 s",
+       "evidence": "the screen came up at 0.2 s, and the encrypted disk opened at 55.8 s",
        "depth": "test",
-       "kernel": "7.3.6-7-omarchy",
+       "kernel": "7.3.6-10-omarchy",
        "os": "Omarchy",
-       "created": "2026-11-27T22:30:07.541Z",
-       "run": "RUN-NYSY7TTBAC",
+       "created": "2026-11-28T09:29:27.364Z",
+       "run": "RUN-92WTREBFDZ",
        "setup": {
-        "modules": [
-         "v4l2loopback"
-        ],
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "msm.psr_enabled"
         ]
        }
@@ -3957,17 +3752,12 @@
        "note": null,
        "evidence": "wlan0 (ath12k_wifi7_pci) has an address set by the system (not from the card)",
        "depth": "look",
-       "kernel": "7.3.6-7-omarchy",
+       "kernel": "7.3.6-10-omarchy",
        "os": "Omarchy",
-       "created": "2026-11-27T22:30:07.541Z",
-       "run": "RUN-NYSY7TTBAC",
+       "created": "2026-11-28T09:29:27.364Z",
+       "run": "RUN-92WTREBFDZ",
        "setup": {
-        "modules": [
-         "v4l2loopback"
-        ],
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "msm.psr_enabled"
         ]
        }
@@ -3989,17 +3779,12 @@
        "note": null,
        "evidence": "hci0 powered",
        "depth": "look",
-       "kernel": "7.3.6-7-omarchy",
+       "kernel": "7.3.6-10-omarchy",
        "os": "Omarchy",
-       "created": "2026-11-27T22:30:07.541Z",
-       "run": "RUN-NYSY7TTBAC",
+       "created": "2026-11-28T09:29:27.364Z",
+       "run": "RUN-92WTREBFDZ",
        "setup": {
-        "modules": [
-         "v4l2loopback"
-        ],
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "msm.psr_enabled"
         ]
        }
@@ -4021,17 +3806,12 @@
        "note": null,
        "evidence": "adsp running (qcom/glymur/ASUSTeK/UX3607OA/qcadsp8480.mbn)",
        "depth": "look",
-       "kernel": "7.3.6-7-omarchy",
+       "kernel": "7.3.6-10-omarchy",
        "os": "Omarchy",
-       "created": "2026-11-27T22:30:07.541Z",
-       "run": "RUN-NYSY7TTBAC",
+       "created": "2026-11-28T09:29:27.364Z",
+       "run": "RUN-92WTREBFDZ",
        "setup": {
-        "modules": [
-         "v4l2loopback"
-        ],
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "msm.psr_enabled"
         ]
        }
@@ -4053,49 +3833,12 @@
        "note": null,
        "evidence": "cdsp running (qcom/glymur/ASUSTeK/UX3607OA/qccdsp8480.mbn)",
        "depth": "look",
-       "kernel": "7.3.6-7-omarchy",
+       "kernel": "7.3.6-10-omarchy",
        "os": "Omarchy",
-       "created": "2026-11-27T22:30:07.541Z",
-       "run": "RUN-NYSY7TTBAC",
+       "created": "2026-11-28T09:29:27.364Z",
+       "run": "RUN-92WTREBFDZ",
        "setup": {
-        "modules": [
-         "v4l2loopback"
-        ],
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
-         "msm.psr_enabled"
-        ]
-       }
-      }
-     ]
-    },
-    "video-decode": {
-     "machines": 1,
-     "states": {
-      "broken": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "broken",
-       "how": "measured",
-       "note": null,
-       "evidence": "no iris or venus video decoder",
-       "depth": "look",
-       "kernel": "7.3.6-7-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-27T22:30:07.541Z",
-       "run": "RUN-NYSY7TTBAC",
-       "setup": {
-        "modules": [
-         "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "msm.psr_enabled"
         ]
        }
@@ -4117,17 +3860,39 @@
        "note": null,
        "evidence": "the computer started fresh instead of coming back from hibernation, and this start found the saved session and couldn't restore it (PM: hibernation: Failed to load image, recovering.)",
        "depth": "test",
-       "kernel": "7.3.6-7-omarchy",
+       "kernel": "7.3.6-10-omarchy",
        "os": "Omarchy",
-       "created": "2026-11-27T22:30:07.541Z",
-       "run": "RUN-NYSY7TTBAC",
+       "created": "2026-11-28T09:29:27.364Z",
+       "run": "RUN-92WTREBFDZ",
        "setup": {
-        "modules": [
-         "v4l2loopback"
-        ],
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
+         "msm.psr_enabled"
+        ]
+       }
+      }
+     ]
+    },
+    "headphones": {
+     "machines": 1,
+     "states": {
+      "broken": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "broken",
+       "how": "owner",
+       "note": "With headphones plugged in, the sound stays on the speakers.",
+       "evidence": "the sound server offers no headphone output on the built-in sound card",
+       "depth": "test",
+       "kernel": "7.3.6-10-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-28T09:19:34.256Z",
+       "run": "RUN-PNRNNYX8SQ",
+       "setup": {
+        "options": [
          "msm.psr_enabled"
         ]
        }
@@ -4158,8 +3923,6 @@
          "v4l2loopback"
         ],
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "msm.psr_enabled"
         ]
        }
@@ -4190,8 +3953,6 @@
          "v4l2loopback"
         ],
         "options": [
-         "rd.luks.name",
-         "rd.luks.options",
          "msm.psr_enabled"
         ]
        }
@@ -4220,10 +3981,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -4251,10 +4008,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -4288,10 +4041,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -4315,13 +4064,7 @@
        "kernel": "7.3.0-78-omarchy",
        "os": "Omarchy",
        "created": "2026-11-23T21:23:52.653Z",
-       "run": "RUN-RQN88YKV35",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-RQN88YKV35"
       }
      ]
     },
@@ -4343,13 +4086,7 @@
        "kernel": "7.3.0-78-omarchy",
        "os": "Omarchy",
        "created": "2026-11-23T21:23:52.653Z",
-       "run": "RUN-RQN88YKV35",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-RQN88YKV35"
       }
      ]
     },
@@ -4371,13 +4108,7 @@
        "kernel": "7.3.0-78-omarchy",
        "os": "Omarchy",
        "created": "2026-11-23T21:23:52.653Z",
-       "run": "RUN-RQN88YKV35",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-RQN88YKV35"
       }
      ]
     },
@@ -4399,13 +4130,7 @@
        "kernel": "7.3.0-78-omarchy",
        "os": "Omarchy",
        "created": "2026-11-23T21:23:52.653Z",
-       "run": "RUN-RQN88YKV35",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-RQN88YKV35"
       }
      ]
     },
@@ -4427,13 +4152,7 @@
        "kernel": "7.3.0-78-omarchy",
        "os": "Omarchy",
        "created": "2026-11-23T21:23:52.653Z",
-       "run": "RUN-RQN88YKV35",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-RQN88YKV35"
       }
      ]
     },
@@ -4455,13 +4174,7 @@
        "kernel": "7.3.0-78-omarchy",
        "os": "Omarchy",
        "created": "2026-11-23T21:23:52.653Z",
-       "run": "RUN-RQN88YKV35",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-RQN88YKV35"
       }
      ]
     },
@@ -4483,13 +4196,7 @@
        "kernel": "7.3.0-78-omarchy",
        "os": "Omarchy",
        "created": "2026-11-23T21:23:52.653Z",
-       "run": "RUN-RQN88YKV35",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-RQN88YKV35"
       }
      ]
     },
@@ -4511,41 +4218,7 @@
        "kernel": "7.3.0-78-omarchy",
        "os": "Omarchy",
        "created": "2026-11-23T21:23:52.653Z",
-       "run": "RUN-RQN88YKV35",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
-      }
-     ]
-    },
-    "headphones": {
-     "machines": 1,
-     "states": {
-      "broken": 1
-     },
-     "how": {
-      "owner": 1
-     },
-     "latest": [
-      {
-       "state": "broken",
-       "how": "owner",
-       "note": "With headphones plugged in, the sound stays on the speakers.",
-       "evidence": "the sound server offers no headphone output on the built-in sound card",
-       "depth": "test",
-       "kernel": "7.3.0-78-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-23T21:23:52.653Z",
-       "run": "RUN-RQN88YKV35",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-RQN88YKV35"
       }
      ]
     },
@@ -4567,13 +4240,7 @@
        "kernel": "7.3.0-78-omarchy",
        "os": "Omarchy",
        "created": "2026-11-23T21:23:52.653Z",
-       "run": "RUN-RQN88YKV35",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-RQN88YKV35"
       }
      ]
     },
@@ -4595,13 +4262,7 @@
        "kernel": "7.3.0-78-omarchy",
        "os": "Omarchy",
        "created": "2026-11-23T21:23:52.653Z",
-       "run": "RUN-RQN88YKV35",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-RQN88YKV35"
       }
      ]
     },
@@ -4623,13 +4284,7 @@
        "kernel": "7.3.0-78-omarchy",
        "os": "Omarchy",
        "created": "2026-11-23T21:23:52.653Z",
-       "run": "RUN-RQN88YKV35",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-RQN88YKV35"
       }
      ]
     },
@@ -4651,13 +4306,7 @@
        "kernel": "7.3.0-78-omarchy",
        "os": "Omarchy",
        "created": "2026-11-23T21:23:52.653Z",
-       "run": "RUN-RQN88YKV35",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-RQN88YKV35"
       }
      ]
     }
@@ -4688,10 +4337,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -4719,10 +4364,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -4750,10 +4391,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -4781,10 +4418,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -4812,10 +4445,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -4843,10 +4472,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -4874,10 +4499,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -4905,10 +4526,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -4936,10 +4553,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -4967,10 +4580,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -4998,10 +4607,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -5029,10 +4634,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -5060,10 +4661,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -5091,10 +4688,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -5122,10 +4715,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -5153,10 +4742,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -5184,10 +4769,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -5215,10 +4796,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -5246,10 +4823,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -5277,10 +4850,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -5314,10 +4883,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        },
        "needs": {
@@ -5351,10 +4916,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -5382,10 +4943,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -5413,10 +4970,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -5444,10 +4997,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -5478,10 +5027,6 @@
         ],
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -5957,13 +5502,7 @@
        "kernel": "7.3.0-74-omarchy",
        "os": "Omarchy",
        "created": "2026-11-21T09:21:13.441Z",
-       "run": "RUN-EHWC3D8YQF",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-EHWC3D8YQF"
       }
      ]
     },
@@ -5985,13 +5524,7 @@
        "kernel": "7.3.0-74-omarchy",
        "os": "Omarchy",
        "created": "2026-11-21T09:21:12.130Z",
-       "run": "RUN-NXBHQSMSX9",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-NXBHQSMSX9"
       }
      ],
      "fixed": {
@@ -6019,13 +5552,7 @@
        "kernel": "7.3.0-74-omarchy",
        "os": "Omarchy",
        "created": "2026-11-21T09:21:10.721Z",
-       "run": "RUN-5N7WD38ASC",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-5N7WD38ASC"
       }
      ]
     },
@@ -6047,13 +5574,7 @@
        "kernel": "7.3.0-74-omarchy",
        "os": "Omarchy",
        "created": "2026-11-21T09:21:09.387Z",
-       "run": "RUN-43QFQ9RXK6",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-43QFQ9RXK6"
       }
      ]
     },
@@ -6075,13 +5596,7 @@
        "kernel": "7.3.0-74-omarchy",
        "os": "Omarchy",
        "created": "2026-11-21T09:21:08.063Z",
-       "run": "RUN-6CJ9BVGF6E",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-6CJ9BVGF6E"
       }
      ]
     },
@@ -6103,13 +5618,7 @@
        "kernel": "7.3.0-74-omarchy",
        "os": "Omarchy",
        "created": "2026-11-21T09:21:06.760Z",
-       "run": "RUN-T3Q5PPW82G",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-T3Q5PPW82G"
       }
      ]
     },
@@ -6131,13 +5640,7 @@
        "kernel": "7.3.0-74-omarchy",
        "os": "Omarchy",
        "created": "2026-11-21T09:21:05.465Z",
-       "run": "RUN-74YTJA8M5J",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-74YTJA8M5J"
       }
      ]
     },
@@ -6159,13 +5662,7 @@
        "kernel": "7.3.0-74-omarchy",
        "os": "Omarchy",
        "created": "2026-11-21T09:21:04.175Z",
-       "run": "RUN-ZXF4CGDTYP",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-ZXF4CGDTYP"
       }
      ],
      "fixed": {
@@ -6193,13 +5690,7 @@
        "kernel": "7.3.0-74-omarchy",
        "os": "Omarchy",
        "created": "2026-11-21T09:16:35.894Z",
-       "run": "RUN-BCAYCJPV55",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-BCAYCJPV55"
       }
      ]
     },
@@ -6221,13 +5712,7 @@
        "kernel": "7.3.0-74-omarchy",
        "os": "Omarchy",
        "created": "2026-11-21T09:16:35.894Z",
-       "run": "RUN-BCAYCJPV55",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-BCAYCJPV55"
       }
      ]
     },
@@ -6249,13 +5734,7 @@
        "kernel": "7.3.0-74-omarchy",
        "os": "Omarchy",
        "created": "2026-11-21T09:16:35.894Z",
-       "run": "RUN-BCAYCJPV55",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-BCAYCJPV55"
       }
      ]
     },
@@ -6277,13 +5756,7 @@
        "kernel": "7.3.0-74-omarchy",
        "os": "Omarchy",
        "created": "2026-11-21T09:16:35.894Z",
-       "run": "RUN-BCAYCJPV55",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-BCAYCJPV55"
       }
      ]
     },
@@ -6305,13 +5778,7 @@
        "kernel": "7.3.0-74-omarchy",
        "os": "Omarchy",
        "created": "2026-11-21T09:16:35.894Z",
-       "run": "RUN-BCAYCJPV55",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-BCAYCJPV55"
       }
      ]
     },
@@ -6333,13 +5800,7 @@
        "kernel": "7.3.0-74-omarchy",
        "os": "Omarchy",
        "created": "2026-11-21T09:16:35.894Z",
-       "run": "RUN-BCAYCJPV55",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-BCAYCJPV55"
       }
      ]
     },
@@ -7365,10 +6826,6 @@
          "qcom_glink_smem",
          "v4l2loopback",
          "msm"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -7398,10 +6855,6 @@
          "qcom_glink_smem",
          "v4l2loopback",
          "msm"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -7431,10 +6884,6 @@
          "qcom_glink_smem",
          "v4l2loopback",
          "msm"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -7464,10 +6913,6 @@
          "qcom_glink_smem",
          "v4l2loopback",
          "msm"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -7497,10 +6942,6 @@
          "qcom_glink_smem",
          "v4l2loopback",
          "msm"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -7530,10 +6971,6 @@
          "qcom_glink_smem",
          "v4l2loopback",
          "msm"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -7563,10 +7000,6 @@
          "qcom_glink_smem",
          "v4l2loopback",
          "msm"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -7596,10 +7029,6 @@
          "qcom_glink_smem",
          "v4l2loopback",
          "msm"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -7625,10 +7054,6 @@
        "created": "2026-11-22T09:15:39.725Z",
        "run": "RUN-WAPGMVRBEH",
        "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ],
         "testTree": true
        }
       }
@@ -7654,10 +7079,6 @@
        "created": "2026-11-22T09:15:38.011Z",
        "run": "RUN-H8QT5WBKKV",
        "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ],
         "testTree": true
        },
        "needs": {
@@ -7690,10 +7111,6 @@
        "created": "2026-11-22T09:13:24.868Z",
        "run": "RUN-QM2S3G2RDD",
        "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ],
         "testTree": true
        }
       }
@@ -7719,10 +7136,6 @@
        "created": "2026-11-22T09:13:24.868Z",
        "run": "RUN-QM2S3G2RDD",
        "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ],
         "testTree": true
        }
       }
@@ -7748,10 +7161,6 @@
        "created": "2026-11-22T09:13:24.868Z",
        "run": "RUN-QM2S3G2RDD",
        "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ],
         "testTree": true
        }
       }
@@ -7777,10 +7186,6 @@
        "created": "2026-11-22T09:13:24.868Z",
        "run": "RUN-QM2S3G2RDD",
        "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ],
         "testTree": true
        }
       }
@@ -7806,10 +7211,6 @@
        "created": "2026-11-22T09:13:24.868Z",
        "run": "RUN-QM2S3G2RDD",
        "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ],
         "testTree": true
        }
       }
@@ -7835,10 +7236,6 @@
        "created": "2026-11-22T09:09:36.609Z",
        "run": "RUN-77Z5VBFTEP",
        "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ],
         "testTree": true
        }
       }
@@ -7864,10 +7261,6 @@
        "created": "2026-11-22T08:40:22.017Z",
        "run": "RUN-DFJJ4S3VBD",
        "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ],
         "testTree": true
        }
       }
@@ -7899,10 +7292,6 @@
        "created": "2026-11-22T08:40:21.071Z",
        "run": "RUN-D775ADDDWT",
        "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ],
         "testTree": true
        }
       }
@@ -7935,10 +7324,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       },
@@ -7955,10 +7340,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -7986,10 +7367,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       },
@@ -8006,10 +7383,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -8037,10 +7410,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       },
@@ -8057,10 +7426,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -8088,10 +7453,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       },
@@ -8108,10 +7469,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -8139,10 +7496,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       },
@@ -8159,10 +7512,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -8190,10 +7539,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       },
@@ -8210,10 +7555,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -8241,10 +7582,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       },
@@ -8261,10 +7598,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -8292,10 +7625,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       },
@@ -8312,10 +7641,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -8343,10 +7668,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       },
@@ -8363,10 +7684,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -8395,10 +7712,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       },
@@ -8415,10 +7728,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -8446,10 +7755,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       },
@@ -8466,10 +7771,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -8497,10 +7798,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -8528,10 +7825,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        },
        "needs": {
@@ -8572,10 +7865,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -8603,10 +7892,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -8634,10 +7919,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -8665,10 +7946,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -8696,10 +7973,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -8727,10 +8000,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -8758,10 +8027,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -8789,10 +8054,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -8820,10 +8081,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -8851,10 +8108,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -8882,10 +8135,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -8913,10 +8162,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -8944,10 +8189,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -8975,10 +8216,6 @@
        "setup": {
         "modules": [
          "v4l2loopback"
-        ],
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
         ]
        }
       }
@@ -10079,13 +9316,7 @@
        "kernel": "7.3.0-79-omarchy",
        "os": "Omarchy",
        "created": "2026-11-26T07:31:53.913Z",
-       "run": "RUN-PC2BCA94Y3",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-PC2BCA94Y3"
       }
      ]
     },
@@ -10107,13 +9338,7 @@
        "kernel": "7.3.0-79-omarchy",
        "os": "Omarchy",
        "created": "2026-11-26T07:31:53.913Z",
-       "run": "RUN-PC2BCA94Y3",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-PC2BCA94Y3"
       }
      ]
     },
@@ -10135,13 +9360,7 @@
        "kernel": "7.3.0-79-omarchy",
        "os": "Omarchy",
        "created": "2026-11-26T07:31:53.913Z",
-       "run": "RUN-PC2BCA94Y3",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-PC2BCA94Y3"
       }
      ]
     },
@@ -10163,13 +9382,7 @@
        "kernel": "7.3.0-79-omarchy",
        "os": "Omarchy",
        "created": "2026-11-26T07:31:53.913Z",
-       "run": "RUN-PC2BCA94Y3",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-PC2BCA94Y3"
       }
      ]
     },
@@ -10191,13 +9404,7 @@
        "kernel": "7.3.0-79-omarchy",
        "os": "Omarchy",
        "created": "2026-11-26T07:31:53.913Z",
-       "run": "RUN-PC2BCA94Y3",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-PC2BCA94Y3"
       }
      ]
     },
@@ -10219,13 +9426,7 @@
        "kernel": "7.3.0-79-omarchy",
        "os": "Omarchy",
        "created": "2026-11-26T07:31:53.913Z",
-       "run": "RUN-PC2BCA94Y3",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-PC2BCA94Y3"
       }
      ]
     },
@@ -10247,13 +9448,7 @@
        "kernel": "7.3.0-79-omarchy",
        "os": "Omarchy",
        "created": "2026-11-26T07:31:53.913Z",
-       "run": "RUN-PC2BCA94Y3",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-PC2BCA94Y3"
       }
      ]
     },
@@ -10275,13 +9470,7 @@
        "kernel": "7.3.0-79-omarchy",
        "os": "Omarchy",
        "created": "2026-11-26T07:31:53.913Z",
-       "run": "RUN-PC2BCA94Y3",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-PC2BCA94Y3"
       }
      ]
     },
@@ -10303,13 +9492,7 @@
        "kernel": "7.3.0-79-omarchy",
        "os": "Omarchy",
        "created": "2026-11-26T07:31:53.913Z",
-       "run": "RUN-PC2BCA94Y3",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-PC2BCA94Y3"
       }
      ]
     },
@@ -10331,13 +9514,7 @@
        "kernel": "7.3.0-79-omarchy",
        "os": "Omarchy",
        "created": "2026-11-26T07:31:53.913Z",
-       "run": "RUN-PC2BCA94Y3",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-PC2BCA94Y3"
       }
      ]
     },
@@ -10359,13 +9536,7 @@
        "kernel": "7.3.0-79-omarchy",
        "os": "Omarchy",
        "created": "2026-11-26T07:31:53.913Z",
-       "run": "RUN-PC2BCA94Y3",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-PC2BCA94Y3"
       }
      ]
     },
@@ -10387,13 +9558,7 @@
        "kernel": "7.3.0-79-omarchy",
        "os": "Omarchy",
        "created": "2026-11-26T07:31:53.913Z",
-       "run": "RUN-PC2BCA94Y3",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-PC2BCA94Y3"
       },
       {
        "state": "works",
@@ -10438,13 +9603,7 @@
        "kernel": "7.3.0-79-omarchy",
        "os": "Omarchy",
        "created": "2026-11-26T07:31:53.913Z",
-       "run": "RUN-PC2BCA94Y3",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-PC2BCA94Y3"
       },
       {
        "state": "works",
@@ -10489,13 +9648,7 @@
        "kernel": "7.3.0-79-omarchy",
        "os": "Omarchy",
        "created": "2026-11-26T07:31:53.913Z",
-       "run": "RUN-PC2BCA94Y3",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-PC2BCA94Y3"
       },
       {
        "state": "works",
@@ -10540,13 +9693,7 @@
        "kernel": "7.3.0-79-omarchy",
        "os": "Omarchy",
        "created": "2026-11-26T07:31:53.913Z",
-       "run": "RUN-PC2BCA94Y3",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-PC2BCA94Y3"
       },
       {
        "state": "works",
@@ -10593,13 +9740,7 @@
        "kernel": "7.3.0-79-omarchy",
        "os": "Omarchy",
        "created": "2026-11-26T07:31:53.913Z",
-       "run": "RUN-PC2BCA94Y3",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-PC2BCA94Y3"
       },
       {
        "state": "partial",
@@ -10645,13 +9786,7 @@
        "kernel": "7.3.0-79-omarchy",
        "os": "Omarchy",
        "created": "2026-11-26T07:31:53.913Z",
-       "run": "RUN-PC2BCA94Y3",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-PC2BCA94Y3"
       },
       {
        "state": "partial",
@@ -10696,13 +9831,7 @@
        "kernel": "7.3.0-79-omarchy",
        "os": "Omarchy",
        "created": "2026-11-26T07:31:53.913Z",
-       "run": "RUN-PC2BCA94Y3",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-PC2BCA94Y3"
       },
       {
        "state": "works",
@@ -10747,13 +9876,7 @@
        "kernel": "7.3.0-79-omarchy",
        "os": "Omarchy",
        "created": "2026-11-26T07:31:53.913Z",
-       "run": "RUN-PC2BCA94Y3",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-PC2BCA94Y3"
       },
       {
        "state": "works",
@@ -10804,13 +9927,7 @@
        "kernel": "7.3.0-79-omarchy",
        "os": "Omarchy",
        "created": "2026-11-26T07:31:53.913Z",
-       "run": "RUN-PC2BCA94Y3",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-PC2BCA94Y3"
       }
      ]
     },
@@ -10832,13 +9949,7 @@
        "kernel": "7.3.0-79-omarchy",
        "os": "Omarchy",
        "created": "2026-11-26T07:31:53.913Z",
-       "run": "RUN-PC2BCA94Y3",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-PC2BCA94Y3"
       }
      ]
     },
@@ -10862,13 +9973,7 @@
        "kernel": "7.3.0-79-omarchy",
        "os": "Omarchy",
        "created": "2026-11-26T07:31:53.913Z",
-       "run": "RUN-PC2BCA94Y3",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-PC2BCA94Y3"
       },
       {
        "state": "works",
@@ -10914,13 +10019,7 @@
        "kernel": "7.3.0-79-omarchy",
        "os": "Omarchy",
        "created": "2026-11-26T07:31:53.913Z",
-       "run": "RUN-PC2BCA94Y3",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-PC2BCA94Y3"
       },
       {
        "state": "partial",
@@ -10966,13 +10065,7 @@
        "kernel": "7.3.0-79-omarchy",
        "os": "Omarchy",
        "created": "2026-11-26T07:31:53.913Z",
-       "run": "RUN-PC2BCA94Y3",
-       "setup": {
-        "options": [
-         "rd.luks.name",
-         "rd.luks.options"
-        ]
-       }
+       "run": "RUN-PC2BCA94Y3"
       },
       {
        "state": "broken",

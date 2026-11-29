@@ -1,18 +1,18 @@
 {
-  "collected": "2026-11-28T05:27:22.114Z",
+  "collected": "2026-11-29T05:27:35.231Z",
   "stale": [],
   "linuxNext": "20261127",
   "firmwareRelease": "20261124",
   "omarchy": {
     "channel": "edge",
-    "kernel": "7.3.6-10",
+    "kernel": "7.3.6-16",
     "systemd": "262.2-1",
     "kernelBase": "v7.3",
     "systemdRelease": "v262",
     "image": {
-      "version": "2026.11.27.510",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.11.27.510/omarchy-edge-2026.11.27.510-snapdragon.iso",
-      "kernel": "7.3.6-6-omarchy"
+      "version": "2026.11.28.516",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.11.28.516/omarchy-edge-2026.11.28.516-snapdragon.iso",
+      "kernel": "7.3.6-14-omarchy"
     },
     "armImage": {
       "version": "2026.11.28.516",
@@ -1471,7 +1471,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.6-10",
+        "kernel": "7.3.6-16",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -7257,9 +7257,9 @@
         "devicetreePosted": "https://patchwork.kernel.org/project/linux-arm-msm/patch/20261113-qn10-v1-2-e09b2aa7ccbe@oss.qualcomm.com/",
         "devicetreeOutOfTree": "https://github.com/omacom/omarchy-pkgs/pull/2854",
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/asus-ascent-qn10",
-        "ids": "collected",
+        "ids": "posted",
         "idsCollected": "https://gist.github.com/Sonicadvance1/3e8e7ba00d388d9da88a5f394b350adc",
-        "idsStubble": null,
+        "idsStubble": "https://github.com/ubuntu/stubble/pull/116",
         "firmware": "windows",
         "firmwareMissing": [
           "qcadsp8480.mbn",
@@ -7302,7 +7302,13 @@
             "qcom/glymur/ASUSTeK/QN10/cdsp_dtbs.elf"
           ],
           "ids": [],
-          "stubble": [],
+          "stubble": [
+            {
+              "file": "glymur-asus-ascent-qn10.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/116"
+            }
+          ],
           "outcome": "should",
           "reports": []
         }
@@ -7657,7 +7663,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-7. There, the installer from a USB stick works, and the disk password prompt works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-12. There, the installer from a USB stick works, and the disk password prompt works.",
           "checked": "2026-11",
           "from": "hw-test"
         }
@@ -7747,7 +7753,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-7. There, the installer from a USB stick works, and the disk password prompt works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-12. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-11",
               "from": "hw-test"
             }
@@ -8460,7 +8466,11 @@
       "machine": "omarchy",
       "omarchy": {
         "deviceTree": null,
-        "deviceTreePull": null,
+        "deviceTreePull": {
+          "url": "https://github.com/omacom/omarchy-pkgs/pull/3989",
+          "number": 3989,
+          "title": "Add the Dell XPS 13 9345 Googlebook (Snapdragon X1E80100, Chrome OS firmware)"
+        },
         "ids": null,
         "idsPull": null,
         "firmware": "windows",
@@ -8469,7 +8479,7 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "elsewhere",
+        "deviceTree": "pr",
         "ids": "none",
         "firmware": "none"
       },
@@ -8504,7 +8514,11 @@
           "treeChannel": null,
           "idsChannel": null,
           "bootChannel": null,
-          "treePull": null,
+          "treePull": {
+            "url": "https://github.com/omacom/omarchy-pkgs/pull/3989",
+            "number": 3989,
+            "title": "Add the Dell XPS 13 9345 Googlebook (Snapdragon X1E80100, Chrome OS firmware)"
+          },
           "idsPull": null,
           "deviceTree": null,
           "firmwareNeeded": [],
@@ -14564,6 +14578,11 @@
               "file": "x1e80100-microsoft-denali.json",
               "state": "merged",
               "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/x1e80100-microsoft-denali.json"
+            },
+            {
+              "file": "x1e80100-microsoft-denali-5g.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/115"
             }
           ],
           "outcome": "works",
@@ -14602,7 +14621,13 @@
             "qcom/x1e80100/microsoft/Denali/cdsp_dtb.mbn"
           ],
           "ids": [],
-          "stubble": [],
+          "stubble": [
+            {
+              "file": "x1p64100-microsoft-denali.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/114"
+            }
+          ],
           "outcome": "should",
           "reports": []
         }
@@ -17214,9 +17239,9 @@
         "devicetreePosted": null,
         "devicetreeOutOfTree": null,
         "devicetreeArchive": null,
-        "ids": "missing",
+        "ids": "posted",
         "idsCollected": null,
-        "idsStubble": null,
+        "idsStubble": "https://github.com/ubuntu/stubble/pull/119",
         "firmware": "windows",
         "firmwareMissing": [],
         "firmwareAudioOnly": false,
@@ -17248,7 +17273,13 @@
           },
           "firmwareNeeded": [],
           "ids": [],
-          "stubble": [],
+          "stubble": [
+            {
+              "file": "msm8998-asus-novago-tp370ql.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/119"
+            }
+          ],
           "outcome": "should",
           "reports": []
         }
@@ -17681,9 +17712,9 @@
         "devicetreePosted": null,
         "devicetreeOutOfTree": null,
         "devicetreeArchive": null,
-        "ids": "missing",
+        "ids": "posted",
         "idsCollected": null,
-        "idsStubble": null,
+        "idsStubble": "https://github.com/ubuntu/stubble/pull/118",
         "firmware": "download",
         "firmwareMissing": [],
         "firmwareAudioOnly": false,
@@ -17721,7 +17752,13 @@
             "qcom/msm8998/hp/envy-x2/qcvss8998.mbn"
           ],
           "ids": [],
-          "stubble": [],
+          "stubble": [
+            {
+              "file": "msm8998-hp-envy-x2.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/118"
+            }
+          ],
           "outcome": "should",
           "reports": []
         }
@@ -17777,9 +17814,9 @@
         "devicetreePosted": null,
         "devicetreeOutOfTree": null,
         "devicetreeArchive": null,
-        "ids": "missing",
+        "ids": "posted",
         "idsCollected": null,
-        "idsStubble": null,
+        "idsStubble": "https://github.com/ubuntu/stubble/pull/117",
         "firmware": "download",
         "firmwareMissing": [],
         "firmwareAudioOnly": false,
@@ -17820,7 +17857,13 @@
             "qcom/sdm850/HUAWEI/AL09/qcvss850.mbn"
           ],
           "ids": [],
-          "stubble": [],
+          "stubble": [
+            {
+              "file": "sdm850-huawei-matebook-e-2019.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/117"
+            }
+          ],
           "outcome": "should",
           "reports": []
         }
@@ -19723,6 +19766,23 @@
     ],
     "ids": [],
     "firmware": [],
-    "acpi": []
+    "acpi": [
+      "acer-aspire-14-ai-a14-11m",
+      "acer-aspire-16-ai-a16-11m",
+      "acer-swift-14-ai-sf14-11",
+      "anduril-bluechip",
+      "asus-proart-pz14-ht7407na",
+      "asus-vivobook-14-x1407qa",
+      "asus-vivobook-s14-s3407qa",
+      "asus-vivobook-s16-s3607qa",
+      "hp-omnibook-3-14-hz0xxx",
+      "hp-omnibook-3-16-bz0xxx",
+      "hp-omnibook-3-16-ct0xxx",
+      "hp-omnibook-ultra-14-kg0xxx",
+      "hp-omnibook-x-14-kr1xxx",
+      "samsung-galaxy-book4-edge-16-np960xmb",
+      "samsung-galaxy-book6-edge-16",
+      "hardware-reports/asus/zenbook-a14-ux3407na"
+    ]
   }
 }

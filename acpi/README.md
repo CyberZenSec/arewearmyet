@@ -58,7 +58,7 @@ is zeroed, and MSDM and SLIC, which hold the Windows product key, are left out. 
 | HP OmniBook X 14 (2026) | [hardware-reports/hp/hp-omnibook-x-laptop-14-kr1xxx](../reports/hp/hp-omnibook-x-laptop-14-kr1xxx) |
 | Lenovo IdeaCentre Mini x | [lenovo-ideacentre-01q8x10](aarch64-laptops/lenovo-ideacentre-01q8x10) |
 | Lenovo IdeaPad 5x 2-in-1 | [lenovo-ideapad-5-2in1-83GH-14Q8X9](aarch64-laptops/lenovo-ideapad-5-2in1-83GH-14Q8X9) |
-| Lenovo IdeaPad Slim 3x | [lenovo-ideapad-slim3x-15q8x10-WCN7850](aarch64-laptops/lenovo-ideapad-slim3x-15q8x10-WCN7850) |
+| Lenovo IdeaPad Slim 3x | [lenovo-ideapad-slim3x-15q8x10-WCN7850](aarch64-laptops/lenovo-ideapad-slim3x-15q8x10-WCN7850), [hardware-reports/lenovo/83n3](../reports/lenovo/83n3) |
 | Lenovo IdeaPad Slim 5x | [lenovo-ideapad-5-slim-14Q8X9](aarch64-laptops/lenovo-ideapad-5-slim-14Q8X9), [lenovo-xiaoxin-14-q8x9](aarch64-laptops/lenovo-xiaoxin-14-q8x9) |
 | Lenovo IdeaPad Vibe | [firmware/lenovo-ideapad-vibe-14q8x12](firmware/lenovo-ideapad-vibe-14q8x12) |
 | Lenovo IdeaPad Vibe 15 | [firmware/lenovo-ideapad-vibe-14q8x12](firmware/lenovo-ideapad-vibe-14q8x12) |
@@ -137,4 +137,19 @@ is zeroed, and MSDM and SLIC, which hold the Windows product key, are left out. 
 
 ## Not matched to a model yet
 
-- [hardware-reports/lenovo/83n3](../reports/lenovo/83n3)
+- [acer-aspire-14-ai-a14-11m](aarch64-laptops/acer-aspire-14-ai-a14-11m)
+- [acer-aspire-16-ai-a16-11m](aarch64-laptops/acer-aspire-16-ai-a16-11m)
+- [acer-swift-14-ai-sf14-11](aarch64-laptops/acer-swift-14-ai-sf14-11)
+- [anduril-bluechip](aarch64-laptops/anduril-bluechip)
+- [asus-proart-pz14-ht7407na](aarch64-laptops/asus-proart-pz14-ht7407na)
+- [asus-vivobook-14-x1407qa](aarch64-laptops/asus-vivobook-14-x1407qa)
+- [asus-vivobook-s14-s3407qa](aarch64-laptops/asus-vivobook-s14-s3407qa)
+- [asus-vivobook-s16-s3607qa](aarch64-laptops/asus-vivobook-s16-s3607qa)
+- [hp-omnibook-3-14-hz0xxx](aarch64-laptops/hp-omnibook-3-14-hz0xxx)
+- [hp-omnibook-3-16-bz0xxx](aarch64-laptops/hp-omnibook-3-16-bz0xxx)
+- [hp-omnibook-3-16-ct0xxx](aarch64-laptops/hp-omnibook-3-16-ct0xxx)
+- [hp-omnibook-ultra-14-kg0xxx](aarch64-laptops/hp-omnibook-ultra-14-kg0xxx)
+- [hp-omnibook-x-14-kr1xxx](aarch64-laptops/hp-omnibook-x-14-kr1xxx)
+- [samsung-galaxy-book4-edge-16-np960xmb](aarch64-laptops/samsung-galaxy-book4-edge-16-np960xmb)
+- [samsung-galaxy-book6-edge-16](aarch64-laptops/samsung-galaxy-book6-edge-16)
+- [hardware-reports/asus/zenbook-a14-ux3407na](../reports/asus/zenbook-a14-ux3407na)
