@@ -12,7 +12,7 @@ For every model in [`data/models.yaml`](data/models.yaml):
 - **Firmware**: whether every firmware file its device tree loads (its `firmware-name` lines) is in linux-firmware's newest release, merged for the next one, sent to linux-firmware as a merge request, only partly there, or available as a known vendor download, so the laptop's own Windows isn't needed.
 - **ACPI dump**: whether the aarch64-laptops project has the model's ACPI tables, which a device tree is written from.
 
-[`data/firmware-sources.yaml`](data/firmware-sources.yaml) lists, for the firmware linux-firmware doesn't ship yet, which maker download holds each file, where inside it, and each file's SHA-256, with no firmware in it. The site shows it at `/firmware` and serves it as `/firmware-sources.json` for tools on any distro. [`scripts/snapdragon-firmware-recipes.py`](scripts/snapdragon-firmware-recipes.py) writes Omarchy's firmware packages from it, one recipe per machine in omacom/omarchy-pkgs: `scripts/snapdragon-firmware-recipes.py --pkgbuilds <omarchy-pkgs>/pkgbuilds`. [`scripts/mbn-soc.py`](scripts/mbn-soc.py) reads an MBN hash segment and prints the SoC ids its signature is bound to.
+[`data/firmware-sources.yaml`](data/firmware-sources.yaml) lists, for the firmware linux-firmware doesn't ship yet, which maker download holds each file, where inside it, and each file's SHA-256, with no firmware in it. The site shows it at `/firmware` and serves it as `/firmware-sources.json` (`schemaVersion: 1`) for tools on any distro, including [`armpc-firmware`](https://github.com/birkskyum/armpc-firmware) and [`wudrivers`](https://github.com/birkskyum/wudrivers) (for `wu://` Windows Update packages). An auto-generated upstream punch list ranking missing `linux-firmware` folders and `ath12k`/`ath11k` `board-2.bin` calibration gaps is published at `/firmware-gaps.json` and shown at `/firmware#upstream-punch-list`. [`scripts/snapdragon-firmware-recipes.py`](scripts/snapdragon-firmware-recipes.py) writes Omarchy's firmware packages from it, one recipe per machine in omacom/omarchy-pkgs: `scripts/snapdragon-firmware-recipes.py --pkgbuilds <omarchy-pkgs>/pkgbuilds`. [`scripts/mbn-soc.py`](scripts/mbn-soc.py) reads an MBN hash segment and prints the SoC ids its signature is bound to.
 
 ## What it keeps
 
@@ -73,11 +73,12 @@ Then run `pnpm status` and check that the model no longer shows up under `unmatc
 
 ## Reporting how a model runs
 
-Owners' reports go under the model, one per report. A report applies to every variant unless it names one:
+Owners' reports go under the model, one per report. A report applies to every variant unless it names one. Add `distro` (for example `Ubuntu 26.10`, `Fedora 44`, `NixOS`, `Arch`, `Debian`, or `Omarchy`) to tag which distribution it was tested on. Reports without `distro` default to Omarchy, and only Omarchy reports drive Omarchy's own `Bootable` status while all distro reports appear on the model's page:
 
 ```yaml
   reports:
-    - { state: "works", note: "In daily use on Omarchy's kernel 7.2.8.", checked: "2026-10" }
+    - { state: "works", distro: "Omarchy", note: "In daily use on Omarchy's kernel 7.2.8.", checked: "2026-10" }
+    - { state: "works", distro: "Ubuntu 26.10", note: "Boots cleanly with stubble and linux-firmware.", checked: "2026-11" }
     - { state: "problems", variant: "LCD", note: "The screen stays dark after install.", checked: "2026-10" }
 ```
 

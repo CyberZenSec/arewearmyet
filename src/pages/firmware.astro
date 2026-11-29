@@ -2,6 +2,7 @@
 import { parse } from 'yaml';
 import Layout from '../layouts/Layout.astro';
 import ExportButton from '../components/ExportButton';
+import { buildFirmwareGaps } from '../lib/firmware-gaps';
 import sourcesRaw from '../../data/firmware-sources.yaml?raw';
 import modelsRaw from '../../data/models.yaml?raw';
 
@@ -30,6 +31,8 @@ function downloads(folder: Folder): Package[] {
 
 const folders = [...sources.folders].sort((a, b) => (modelName.get(a.models[0]) ?? a.path).localeCompare(modelName.get(b.models[0]) ?? b.path));
 const fileCount = sources.folders.reduce((n, f) => n + (f.files?.length ?? 0), 0);
+const gaps = buildFirmwareGaps();
+const topGaps = gaps.folders.slice(0, 20);
 
 // The spreadsheet download, with one row per file, the package that has it first and any others after
 const exportHeader = ['Models', 'Folder', 'File', 'Size (bytes)', 'SHA-256', 'Maker', 'Package', 'Path in the package', 'Download', 'Page', 'Also in', 'Note'];
@@ -56,12 +59,80 @@ import { SHELL } from '../lib/shell';
       Most Snapdragon laptops load signed firmware for their audio and compute DSPs and their GPU that linux-firmware doesn't ship yet. Their makers publish it inside their Windows driver packages. This list says which package holds each file, where inside it, and each file's checksum, so you or your distro can get it from the maker even after Windows is gone. Nothing here is firmware, only links and checksums.
     </p>
     <p class="mt-4">
-      {sources.folders.length} firmware folders, {fileCount} files, from {sources.packages.length} maker downloads. Tools can read the same list as <a class={LINK} href="/firmware-sources.json">firmware-sources.json</a>. It's kept in <a class={LINK} href={`${REPO}/blob/main/data/firmware-sources.yaml`}>data/firmware-sources.yaml</a>. Packages unpack with 7-Zip, except Lenovo's (<code class={INLINE}>innoextract</code>) and Microsoft's MSIs (<code class={INLINE}>msiextract</code>). ASUS's are executables with a 7-Zip archive appended, and the SoC control processor images in HP's and ASUS's packages are XZ-compressed inside their BIOS images.
+      {sources.folders.length} firmware folders, {fileCount} files, from {sources.packages.length} maker downloads. Tools on any distro can read the versioned catalog at <a class={LINK} href="/firmware-sources.json">firmware-sources.json</a> (<code class={INLINE}>schemaVersion: 1</code>) or install directly with <a class={LINK} href="https://github.com/birkskyum/armpc-firmware">armpc-firmware</a> and <a class={LINK} href="https://github.com/birkskyum/wudrivers">wudrivers</a>. The source table lives in <a class={LINK} href={`${REPO}/blob/main/data/firmware-sources.yaml`}>data/firmware-sources.yaml</a>. Packages unpack with 7-Zip, except Lenovo's (<code class={INLINE}>innoextract</code>) and Microsoft's MSIs (<code class={INLINE}>msiextract</code>). ASUS's are executables with a 7-Zip archive appended, nested archives use <code class={INLINE}>!/</code>, and SoC control processor images inside HP's and ASUS's BIOS images use <code class={INLINE}>!xz@N</code> byte offsets.
     </p>
 
-    <div class="mt-6">
+    <div class="mt-6 flex flex-wrap items-center gap-3">
       <ExportButton client:visible name="arewearmyet-firmware" title="Firmware from the makers" header={exportHeader} rows={exportRows} />
+      <a href="/firmware-sources.json" class="rounded-md px-3 py-1.5 text-sm text-zinc-200 ring-1 ring-zinc-700 hover:bg-zinc-800">firmware-sources.json</a>
+      <a href="/firmware-gaps.json" class="rounded-md px-3 py-1.5 text-sm text-zinc-200 ring-1 ring-zinc-700 hover:bg-zinc-800">firmware-gaps.json</a>
     </div>
+
+    <section class={`${CARD} mt-6`} id="upstream-punch-list">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="text-base font-semibold text-zinc-100">Upstream linux-firmware punch list</h2>
+        <a class={`${LINK} text-xs`} href="/firmware-gaps.json">Machine-readable JSON</a>
+      </div>
+      <p class="mt-2 text-sm">
+        Across {gaps.summary.uefiModels} UEFI Snapdragon models tracked against linux-firmware {gaps.firmwareRelease}: {gaps.summary.released} are complete in a release, {gaps.summary.posted} have open merge requests, {gaps.summary.partial} are partial, and {gaps.summary.missing} still lack upstream DSP/GPU files across {gaps.summary.missingFolders} firmware folders ({gaps.summary.sourcedFolders} of them already mapped in <a class={LINK} href="/firmware-sources.json">firmware-sources.json</a>). Another {gaps.summary.wifiBoardGaps} models have documented missing Wi-Fi calibration (<code class={INLINE}>board-2.bin</code>) records.
+      </p>
+      <div class="mt-3 flex flex-wrap gap-2 text-xs">
+        {gaps.byVendor.slice(0, 10).map((v) => (
+          <span class="rounded-full bg-zinc-800/80 px-2.5 py-1 text-zinc-300 ring-1 ring-zinc-700">
+            {v.vendor}: {v.missingModels + v.partialModels + v.postedModels} models ({v.missingFolders} folders)
+          </span>
+        ))}
+      </div>
+      <details class="mt-4 text-xs">
+        <summary class="cursor-pointer text-zinc-300">Top {topGaps.length} missing linux-firmware folders by model impact (and {gaps.wifiBoardData.length} Wi-Fi board-2.bin gaps)</summary>
+        <div class="mt-3 overflow-x-auto">
+          <table class="w-full text-left">
+            <thead>
+              <tr class="border-b border-zinc-800 text-zinc-500">
+                <th class="py-1.5 pr-3 font-medium">Folder</th>
+                <th class="py-1.5 pr-3 font-medium">Models</th>
+                <th class="py-1.5 pr-3 font-medium">Missing files</th>
+                <th class="py-1.5 font-medium">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {topGaps.map((g) => (
+                <tr class="border-t border-zinc-800 align-top">
+                  <td class="py-1.5 pr-3 font-mono text-zinc-200">{g.path}</td>
+                  <td class="py-1.5 pr-3 text-zinc-300">{g.modelCount}</td>
+                  <td class="py-1.5 pr-3 text-zinc-400">{g.missingFiles.join(', ')}</td>
+                  <td class="py-1.5 text-zinc-400">
+                    {g.upstreamPosted ? <a class={LINK} href={g.upstreamPosted}>MR open</a> : g.inFirmwareSources ? <a class={LINK} href={`#${g.path.replaceAll('/', '-')}`}>In maker catalog</a> : 'Needs OEM package'}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {gaps.wifiBoardData.length > 0 && (
+          <div class="mt-4 border-t border-zinc-800 pt-3">
+            <h3 class="font-semibold text-zinc-200">Missing Wi-Fi board-2.bin / calibration records</h3>
+            <ul class="mt-2 space-y-1 text-zinc-400">
+              {gaps.wifiBoardData.map((w) => (
+                <li>
+                  <a class={LINK} href={`/models/${w.modelId}`}>{w.vendor} {w.name}</a>: {w.note}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </details>
+    </section>
+
+    <details class={`${CARD} mt-4 text-sm`} id="schema">
+      <summary class="cursor-pointer font-semibold text-zinc-100">Cross-distro schema for /firmware-sources.json (schemaVersion 1)</summary>
+      <div class="mt-3 space-y-2 text-xs text-zinc-400">
+        <p><code class={INLINE}>schemaVersion</code> is <code class={INLINE}>1</code>. Additive fields may be introduced without bumping the major version.</p>
+        <p><code class={INLINE}>folders[]</code> entries contain <code class={INLINE}>path</code> (relative to <code class={INLINE}>/usr/lib/firmware</code>), <code class={INLINE}>models[]</code> (board model IDs), <code class={INLINE}>files[]</code> (<code class={INLINE}>name</code>, <code class={INLINE}>size</code>, <code class={INLINE}>sha256</code>, <code class={INLINE}>from: [{'{ package, member }'}]</code>), and optional <code class={INLINE}>links[]</code> (<code class={INLINE}>{'{ name, target }'}</code> relative symlinks).</p>
+        <p><code class={INLINE}>packages[]</code> entries contain <code class={INLINE}>id</code>, <code class={INLINE}>maker</code>, <code class={INLINE}>title</code>, <code class={INLINE}>url</code> (<code class={INLINE}>https://</code> or <code class={INLINE}>wu://&lt;update-id&gt;/&lt;revision&gt;/&lt;sha1&gt;</code> resolved via <code class={INLINE}>wudrivers fetch</code>), optional <code class={INLINE}>page</code>, <code class={INLINE}>size</code>, <code class={INLINE}>sha256</code>, <code class={INLINE}>fetched</code>, optional <code class={INLINE}>note</code>, and optional <code class={INLINE}>manual: true</code>.</p>
+        <p>Nested archive members join layers with <code class={INLINE}>!/</code>. Embedded XZ streams inside BIOS images end with <code class={INLINE}>!xz@&lt;byte-offset&gt;</code>.</p>
+      </div>
+    </details>
 
     <div class="mt-6 space-y-4">
       {folders.map((folder) => (

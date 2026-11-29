@@ -5,7 +5,7 @@
 
 // `from` says a report is what owners' hw-test runs found, or what the model's written-up checks
 // (data/findings.yaml) imply, not one written up in data/models.yaml
-export type Report = { state: 'works' | 'workaround' | 'problems'; variant?: string; note: string; checked?: string; from?: 'hw-test' | 'findings' };
+export type Report = { state: 'works' | 'workaround' | 'problems'; variant?: string; distro?: string; note: string; checked?: string; from?: 'hw-test' | 'findings' };
 export type OwnerResult = { state: string; kernel: string | null; os?: string | null; created?: string; needs?: unknown };
 export type OwnerModel = { machines: number; checks?: Record<string, { latest?: OwnerResult[] }> };
 

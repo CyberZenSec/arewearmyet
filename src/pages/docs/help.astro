@@ -72,10 +72,14 @@ sudo dnf install dtc fwupd                   # Fedora</code></pre>
 sed -i '/serial-number/d' tree.dts</code></pre>
         </li>
         <li>
-          Save its hardware IDs.
-          <pre><code>sudo fwupdtool hwids &gt; hwids.txt</code></pre>
+          Save its hardware IDs (including eDP panel EDID when applicable).
+          <pre><code>systemd-analyze chid &gt; hwids.txt       # systemd 258+, no root needed
+# or, in ubuntu/stubble's format (with EDID):
+wudrivers chids --stubble &gt; hwids.txt
+# or with fwupd:
+sudo fwupdtool hwids &gt; hwids.txt</code></pre>
         </li>
-        <li>Open <a href={FORM}>Add your model</a>, drag in both files, and say which device tree you started from and what you changed. A patch or a link to your branch is even better.</li>
+        <li>Open <a href={FORM}>Add your model</a>, drag in both files, and say which distro (Ubuntu, Fedora, NixOS, Arch, Debian, Omarchy, or another), which device tree you started from, and what you changed. A patch or a link to your branch is even better.</li>
       </ol>
     </section>
 

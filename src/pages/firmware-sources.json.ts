@@ -3,7 +3,7 @@ import { parse } from 'yaml';
 import raw from '../../data/firmware-sources.yaml?raw';
 
 export function GET() {
-  return new Response(JSON.stringify(parse(raw), null, 1) + '\n', {
+  return new Response(JSON.stringify({ schemaVersion: 1, ...parse(raw) }, null, 1) + '\n', {
     headers: { 'Content-Type': 'application/json' },
   });
 }

@@ -38,7 +38,7 @@ body:
     attributes:
       label: Hardware IDs
       description: |
-        Not needed with a hardware report. On Linux, the output of `systemd-analyze chid` (systemd 258 or later, no root needed) or `sudo fwupdtool hwids`. On Windows, the output of this in PowerShell, which shows the strings the IDs are made from:
+        Not needed with a hardware report. On Linux, the output of `systemd-analyze chid` (systemd 258 or later, no root needed), `wudrivers chids --stubble` (includes EDID panel IDs), or `sudo fwupdtool hwids`. On Windows, the output of this in PowerShell, which shows the strings the IDs are made from:
         `Get-CimInstance Win32_ComputerSystem | fl Manufacturer,Model,SystemFamily,SystemSKUNumber; Get-CimInstance Win32_BaseBoard | fl Manufacturer,Product; Get-CimInstance Win32_BIOS | fl Manufacturer,SMBIOSBIOSVersion,SystemBiosMajorVersion,SystemBiosMinorVersion; Get-CimInstance Win32_SystemEnclosure | fl ChassisTypes`
       render: text
 
@@ -60,8 +60,8 @@ body:
     id: distro
     attributes:
       label: Distro
-      description: What you ran on it, if anything
-      placeholder: Omarchy RC, Ubuntu 26.10, Fedora 44
+      description: Which Linux distribution you ran on it, if anything (Ubuntu, Fedora, NixOS, Arch, Debian, Omarchy, etc.)
+      placeholder: Ubuntu 26.10, Fedora 44, NixOS, Arch, Debian, Omarchy RC
 
   - type: input
     id: run

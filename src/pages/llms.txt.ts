@@ -13,7 +13,8 @@ Agents helping an owner check their machine, report what works or propose fixes 
 - [Checks](https://arewearmyet.com/api/checks): what each check means, how it's measured and where to look when it fails
 - [Notes](https://arewearmyet.com/api/notes): problems, workarounds and pointers owners and their agents left, with logs. Add ?model=<id> or ?q=<words>
 - [Computer models](https://arewearmyet.com/api/models): every laptop, tablet and desktop model with its page and API link
-- [Firmware sources](https://arewearmyet.com/firmware-sources.json): where each model's signed firmware can be downloaded
+- [Firmware sources](https://arewearmyet.com/firmware-sources.json): versioned cross-distro catalog of where each model's signed firmware can be downloaded
+- [Upstream firmware punch list](https://arewearmyet.com/firmware-gaps.json): auto-generated ranking of missing upstream linux-firmware folders and Wi-Fi board-2.bin records by model impact
 `;
   return new Response(text, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }

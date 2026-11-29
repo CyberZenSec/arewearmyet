@@ -366,7 +366,8 @@ const rows = models.map((model) => {
   const variants = (model.variants?.length ? model.variants : [{}]).map((variant: Variant) => {
     const status = variantStatus(variant);
     const own = reports.filter((r) => !r.variant || r.variant === variant.model);
-    return { ...status, outcome: outcome(status.computed, own), reports: own };
+    const omarchyOwn = own.filter((r) => !r.distro || /^omarchy/i.test(r.distro));
+    return { ...status, outcome: outcome(status.computed, omarchyOwn), reports: own };
   });
   const firmware = (model.firmware ?? []).map((path) => firmwareFolders.find((folder) => folder.path === path)).filter(Boolean) as typeof firmwareFolders;
   const fromTrees = [...new Set(variants.flatMap((v) => v.firmwareNeeded))];
