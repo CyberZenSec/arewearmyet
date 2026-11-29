@@ -454,7 +454,7 @@ func TestCameraTakesItsPictureOnlyWhenToldAndShowsItInTheTerminal(t *testing.T) 
 	}
 	asked := &report.Run{}
 	c = without(asked)
-	if view := c.view(80, 30); c.phase != "ask" || !strings.Contains(view, "cam tool, which isn't installed") || !strings.Contains(view, "sudo pacman -S libcamera-tools") || !strings.Contains(view, "It works in an app") {
+	if view := c.view(80, 30); c.phase != "ask" || !strings.Contains(view, "cam tool, which isn't installed") || !strings.Contains(view, tools.InstallHint("libcamera-tools")) || !strings.Contains(view, "It works in an app") {
 		t.Errorf("without cam, phase %q:\n%s", c.phase, view)
 	}
 	if c.update(press('1')) != nil || c.phase != "ask" || !strings.Contains(c.view(80, 30), "still isn't installed") {
