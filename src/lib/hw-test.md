@@ -1,6 +1,6 @@
 # The hardware test
 
-`hw-test` is the hardware test for ARM computers on Omarchy. It checks the screen, keyboard, sound, camera, Wi-Fi, sleep and the rest, some of it by itself and some of it with your help, and puts the results on your model's page on arewearmyet.com. When a part doesn't work, it hands that part to your AI agent with what was measured and where a fix goes.
+`hw-test` is the hardware test for ARM computers running Linux (Ubuntu, Fedora, NixOS, Debian, Arch, Omarchy, and others). It checks the screen, keyboard, sound, camera, Wi-Fi, sleep and the rest, some of it by itself and some of it with your help, and puts the results on your model's page on arewearmyet.com tagged with your distro and kernel. On Omarchy, when a part doesn't work, it can also hand that part to your AI agent with what was measured and where a fix goes (`hw-test fix`, `hw-test tree`, `hw-test kernel`, and `hw-test ask update` remain Omarchy-specific).
 
 The first half of this page is for running the test. The second half lists every command. An agent reads the [guide for agents](https://arewearmyet.com/agents.md), which says what to do with these commands and in which order.
 

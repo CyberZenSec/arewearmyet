@@ -34,12 +34,28 @@ var ownOptions = []string{"rw", "quiet", "splash", "loglevel=0", "systemd.show_s
 // rebuildable are the packages a locally built copy of which changes what the hardware does
 var rebuildable = []string{"linux-omarchy", "linux-omarchy-dtbs", "linux-firmware-qcom"}
 
-// Live reports whether the computer is running from a Try Omarchy live session rather than an install.
+// Live reports whether the computer is running from a live session (Omarchy, Ubuntu/Debian casper,
+// or Fedora live image) rather than an installed system.
 func Live(sys machine.System) bool {
 	if sys.Exists("/run/omarchy-try") || sys.IsDir("/usr/local/lib/omarchy-try") {
 		return true
 	}
-	return strings.Contains(sys.ReadAll("/proc/cmdline"), "archisobasedir=")
+	cmdline := sys.ReadAll("/proc/cmdline")
+	return strings.Contains(cmdline, "archisobasedir=") ||
+		strings.Contains(cmdline, "boot=casper") ||
+		strings.Contains(cmdline, "rd.live.image")
+}
+
+// isOmarchy reports whether the run comes from Omarchy, where Omarchy's kernel and boot options
+// are the baseline for Setup.
+func isOmarchy(run *report.Run) bool {
+	if run == nil {
+		return false
+	}
+	if run.OS != "" {
+		return strings.HasPrefix(strings.ToLower(run.OS), "omarchy")
+	}
+	return strings.Contains(run.Kernel, "-omarchy")
 }
 
 // OfficialPackager reports whether builder is the expected distro packager for name.
@@ -62,23 +78,29 @@ var (
 	dkmsName   = regexp.MustCompile(`(?m)^\s*(?:BUILT_MODULE_NAME(?:\[\d+\])?|PACKAGE_NAME)\s*=\s*["']?([A-Za-z0-9_.\-]+)["']?`)
 )
 
-// setup reads what the computer runs that Omarchy didn't install.
+// setup reads what the computer runs that its distro didn't install.
 func setup(sys machine.System, run *report.Run) *report.Setup {
-	found := &report.Setup{Options: ExtraOptions(sys.ReadAll("/proc/cmdline")), Live: Live(sys)}
+	omarchy := isOmarchy(run)
+	found := &report.Setup{Live: Live(sys)}
+	if omarchy {
+		found.Options = ExtraOptions(sys.ReadAll("/proc/cmdline"))
+	}
 	foreign := foreignPackages(sys)
 
-	// The kernel that is running, by the package it came from
-	if base := sys.Read("/usr/lib/modules/" + run.Kernel + "/pkgbase"); base != "" && base != "linux-omarchy" && simpleName.MatchString(base) {
-		found.Kernel = base
-	}
-	for _, name := range rebuildable {
-		version := run.Packages[name]
-		if version == "" {
-			continue
+	if omarchy {
+		// The kernel that is running, by the package it came from
+		if base := sys.Read("/usr/lib/modules/" + run.Kernel + "/pkgbase"); base != "" && base != "linux-omarchy" && simpleName.MatchString(base) {
+			found.Kernel = base
 		}
-		_, after, _ := strings.Cut(sys.ReadAll("/var/lib/pacman/local/"+name+"-"+version+"/desc"), "%PACKAGER%\n")
-		if builder, _, _ := strings.Cut(after, "\n"); builder != "" && !OfficialPackager(name, builder) {
-			found.Rebuilt = append(found.Rebuilt, name)
+		for _, name := range rebuildable {
+			version := run.Packages[name]
+			if version == "" {
+				continue
+			}
+			_, after, _ := strings.Cut(sys.ReadAll("/var/lib/pacman/local/"+name+"-"+version+"/desc"), "%PACKAGER%\n")
+			if builder, _, _ := strings.Cut(after, "\n"); builder != "" && !OfficialPackager(name, builder) {
+				found.Rebuilt = append(found.Rebuilt, name)
+			}
 		}
 	}
 
@@ -88,10 +110,10 @@ func setup(sys machine.System, run *report.Run) *report.Setup {
 		if mark == nil || !strings.ContainsAny(mark[1], "POEF") || !simpleName.MatchString(name) || len(found.Modules) >= 20 {
 			continue
 		}
-		// Omarchy ships such modules too, like NVIDIA's, and those come in a package from its repository
+		// Official distro repositories ship out-of-tree modules too (such as NVIDIA's)
 		owner := ""
 		if file := strings.TrimSpace(sys.Run("modinfo", "-n", name)); strings.HasPrefix(file, "/") {
-			owner = strings.TrimSpace(sys.Run("pacman", "-Qqo", file))
+			owner = packageOwner(sys, file)
 			if owner == "" && strings.Contains(file, "/updates/dkms/") {
 				owner = dkmsOwner(sys, name)
 			}
@@ -105,6 +127,26 @@ func setup(sys machine.System, run *report.Run) *report.Setup {
 		return nil
 	}
 	return found
+}
+
+// packageOwner returns the distro package owning file across pacman, dpkg-query, and rpm.
+func packageOwner(sys machine.System, file string) string {
+	if owner := strings.TrimSpace(sys.Run("pacman", "-Qqo", file)); owner != "" {
+		return owner
+	}
+	if sys.Has("dpkg-query") {
+		if line := strings.TrimSpace(sys.Run("dpkg-query", "-S", file)); line != "" {
+			if pkg, _, ok := strings.Cut(line, ":"); ok {
+				return strings.TrimSpace(pkg)
+			}
+		}
+	}
+	if sys.Has("rpm") {
+		if owner := strings.TrimSpace(sys.Run("rpm", "-qf", "--qf", "%{NAME}", file)); owner != "" && !strings.Contains(owner, " ") {
+			return owner
+		}
+	}
+	return ""
 }
 
 // dkmsOwner finds the package that owns the DKMS source tree for a module built under /updates/dkms/.
@@ -122,7 +164,7 @@ func dkmsOwner(sys machine.System, module string) string {
 			}
 		}
 		if matched {
-			if owner := strings.TrimSpace(sys.Run("pacman", "-Qqo", conf)); owner != "" {
+			if owner := packageOwner(sys, conf); owner != "" {
 				return owner
 			}
 		}

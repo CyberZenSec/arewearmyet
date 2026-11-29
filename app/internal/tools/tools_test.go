@@ -630,3 +630,26 @@ func TestAWindowThatNeverComesUpIsNoWindow(t *testing.T) {
 	}
 	t.Error("the program didn't run in the window")
 }
+
+func TestInstallHintMatchesDistroPackageManager(t *testing.T) {
+	cases := []struct {
+		bin  string
+		want string
+	}{
+		{"apt-get", "sudo apt install libcamera-tools"},
+		{"dnf", "sudo dnf install libcamera-tools"},
+		{"zypper", "sudo zypper install libcamera-tools"},
+		{"nix-shell", "nix-shell -p libcamera"},
+		{"pacman", "sudo pacman -S libcamera-tools"},
+	}
+	for _, tc := range cases {
+		bin := t.TempDir()
+		if err := os.WriteFile(filepath.Join(bin, tc.bin), []byte("#!/bin/sh\nexit 0\n"), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		t.Setenv("PATH", bin)
+		if got := InstallHint("libcamera-tools"); got != tc.want {
+			t.Errorf("with %s: InstallHint = %q, want %q", tc.bin, got, tc.want)
+		}
+	}
+}

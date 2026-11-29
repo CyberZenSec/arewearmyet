@@ -104,7 +104,9 @@ type Engine struct {
 var engines = []struct{ entry, name, command string }{
 	{"google-chrome", "Chrome", "google-chrome-stable"},
 	{"com.google.chrome", "Chrome", "google-chrome-stable"},
+	{"google-chrome", "Chrome", "google-chrome"},
 	{"chromium", "Chromium", "chromium"},
+	{"chromium-browser", "Chromium", "chromium-browser"},
 	{"brave-browser", "Brave", "brave"},
 	{"vivaldi-stable", "Vivaldi", "vivaldi-stable"},
 	{"microsoft-edge", "Edge", "microsoft-edge-stable"},
@@ -125,13 +127,15 @@ func Which(sys machine.System) (Engine, bool) {
 			return Engine{Name: known.name, Command: known.command}, true
 		}
 	}
-	for _, known := range engines[2:] {
+	for _, known := range engines[3:] {
 		if sys.Has(known.command) {
 			return Engine{Name: known.name, Command: known.command, Instead: entry}, true
 		}
 	}
-	if sys.Has(engines[0].command) {
-		return Engine{Name: engines[0].name, Command: engines[0].command, Instead: entry}, true
+	for _, known := range engines[:3] {
+		if sys.Has(known.command) {
+			return Engine{Name: known.name, Command: known.command, Instead: entry}, true
+		}
 	}
 	return Engine{}, false
 }

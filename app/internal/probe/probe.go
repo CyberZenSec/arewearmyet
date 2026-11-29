@@ -39,16 +39,17 @@ type Facts struct {
 }
 
 // The last three are what Omarchy installs for the GPU on NVIDIA's ARM machines
-var packages = []string{"linux-omarchy", "linux-omarchy-dtbs", "linux-firmware", "linux-firmware-qcom", "mesa", "systemd", "omarchy", "hyprland", "pipewire", "alsa-ucm-conf", "bluez", "libcamera", "linux-omarchy-nvidia-open", "nvidia-utils", "libva-nvidia-driver"}
+var packages = []string{"linux-omarchy", "linux-omarchy-dtbs", "linux", "linux-firmware", "linux-firmware-qcom", "mesa", "systemd", "omarchy", "hyprland", "pipewire", "alsa-ucm-conf", "bluez", "libcamera", "linux-omarchy-nvidia-open", "nvidia-utils", "libva-nvidia-driver"}
 
 // Desktops, mini PCs and all-in-ones, by SMBIOS chassis type, with no battery, lid or built-in
 // keyboard to expect.
 var desktops = map[string]bool{"3": true, "4": true, "5": true, "6": true, "7": true, "13": true, "15": true, "16": true, "35": true, "36": true}
 
 var (
-	chidLine = regexp.MustCompile(`^\s*(\S+)\s+\S+\s+([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\s*$`)
-	sensor   = regexp.MustCompile(`^[a-z0-9]+ [0-9]+-[0-9a-f]{4}$`)
-	selected = regexp.MustCompile(`\[([^\]]*)\]`)
+	chidLine        = regexp.MustCompile(`^\s*(\S+)\s+\S+\s+([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\s*$`)
+	stubbleChidLine = regexp.MustCompile(`^\{([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})\}\s*<-\s*#(\d+)\b`)
+	sensor          = regexp.MustCompile(`^[a-z0-9]+ [0-9]+-[0-9a-f]{4}$`)
+	selected        = regexp.MustCompile(`\[([^\]]*)\]`)
 )
 
 // Quick measures the machine. It fails only when the machine isn't an ARM one.
@@ -74,15 +75,23 @@ func Quick(sys machine.System) (*report.Run, Facts, error) {
 	run.Compatible = sys.Read("/proc/device-tree/compatible")
 	run.Kernel = strings.TrimSpace(sys.Run("uname", "-r"))
 	run.OS = osName(sys)
-	for _, name := range packages {
-		if fields := strings.Fields(sys.Run("pacman", "-Q", name)); len(fields) == 2 {
-			run.Packages[name] = fields[1]
-		}
-	}
-	// The machine's hardware IDs, most specific first, which name its model exactly
+	run.Packages = installedPackages(sys, run.Kernel)
+	// The machine's hardware IDs, most specific first, which name its model exactly.
+	// Falls back to wudrivers on older systemd (< 258) without systemd-analyze chid.
 	for _, line := range strings.Split(sys.Run("systemd-analyze", "chid"), "\n") {
 		if m := chidLine.FindStringSubmatch(line); m != nil {
 			run.Chids = append(run.Chids, m[1]+":"+m[2])
+		}
+	}
+	if len(run.Chids) == 0 && sys.Has("wudrivers") {
+		for _, line := range strings.Split(sys.Run("wudrivers", "chids", "--stubble"), "\n") {
+			if m := stubbleChidLine.FindStringSubmatch(strings.TrimSpace(line)); m != nil {
+				kind := m[2]
+				if n, err := strconv.Atoi(kind); err == nil && n >= 15 {
+					kind = "ext" + strconv.Itoa(n-15)
+				}
+				run.Chids = append(run.Chids, kind+":"+strings.ToLower(m[1]))
+			}
 		}
 	}
 

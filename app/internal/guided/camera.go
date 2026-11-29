@@ -59,7 +59,7 @@ type camera struct {
 var errNoCam = errors.New("libcamera's cam tool isn't installed, so the test took no picture")
 
 func newCamera(run *report.Run, dir string) *camera {
-	return &camera{run: run, dir: dir, phase: "intro", open: tools.View, canOpen: tools.Have("imv"), inTerminal: picture.InTerminal(),
+	return &camera{run: run, dir: dir, phase: "intro", open: tools.View, canOpen: tools.CanView(), inTerminal: picture.InTerminal(),
 		found: func() bool { return tools.Have("cam") }}
 }
 
@@ -305,7 +305,7 @@ func (c *camera) view(width, height int) string {
 			return c.ask.view(width)
 		}
 		if errors.Is(c.err, errNoCam) {
-			return c.ask.view(width) + "\n\n" + wrap("It's in the libcamera-tools package:", width) + "\n\n  " + accent.Render("sudo pacman -S libcamera-tools")
+			return c.ask.view(width) + "\n\n" + wrap("It's in the libcamera-tools package:", width) + "\n\n  " + accent.Render(tools.InstallHint("libcamera-tools"))
 		}
 		return c.ask.view(width) + "\n\n" + wrap("The test measured "+c.evidence()+".", width)
 	}

@@ -426,13 +426,32 @@ type Viewer struct {
 	Closed chan struct{}
 }
 
-// View opens a picture in imv, Omarchy's image viewer, where q closes it. It returns nil
-// when there is no viewer to open it in.
+var imageViewers = []string{"imv", "loupe", "eog", "gwenview", "feh", "nsxiv", "sxiv", "ristretto", "xdg-open"}
+
+// CanView reports whether an image viewer is available to show a camera frame at full size.
+func CanView() bool {
+	for _, viewer := range imageViewers {
+		if Have(viewer) {
+			return true
+		}
+	}
+	return false
+}
+
+// View opens a picture in imv (Omarchy's viewer) or the first installed Linux image viewer.
+// It returns nil when no viewer is available.
 func View(file string) *Viewer {
-	if !Have("imv") {
+	chosen := ""
+	for _, viewer := range imageViewers {
+		if Have(viewer) {
+			chosen = viewer
+			break
+		}
+	}
+	if chosen == "" {
 		return nil
 	}
-	command := exec.Command("imv", file)
+	command := exec.Command(chosen, file)
 	if command.Start() != nil {
 		return nil
 	}
@@ -442,6 +461,28 @@ func View(file string) *Viewer {
 		close(viewer.Closed)
 	}()
 	return viewer
+}
+
+// InstallHint returns a distro-appropriate install command for a helper package.
+func InstallHint(pkg string) string {
+	switch {
+	case Have("pacman"):
+		return "sudo pacman -S " + pkg
+	case Have("apt-get"):
+		return "sudo apt install " + pkg
+	case Have("dnf"):
+		return "sudo dnf install " + pkg
+	case Have("zypper"):
+		return "sudo zypper install " + pkg
+	case Have("nix-shell"):
+		nixPkg := pkg
+		if pkg == "libcamera-tools" {
+			nixPkg = "libcamera"
+		}
+		return "nix-shell -p " + nixPkg
+	default:
+		return "sudo pacman -S " + pkg
+	}
 }
 
 // Close shuts the viewer's window if it is still open.
@@ -486,6 +527,26 @@ func TerminalIn(dir, program string, args ...string) error {
 		line = []string{"omarchy-launch-tui", "--app-id=org.omarchy.hw-test"}
 	case Have("xdg-terminal-exec"):
 		line = []string{"xdg-terminal-exec", "-e"}
+	case Have("kitty"):
+		line = []string{"kitty", "--"}
+	case Have("alacritty"):
+		line = []string{"alacritty", "-e"}
+	case Have("ghostty"):
+		line = []string{"ghostty", "-e"}
+	case Have("foot"):
+		line = []string{"foot", "--"}
+	case Have("konsole"):
+		line = []string{"konsole", "-e"}
+	case Have("ptyxis"):
+		line = []string{"ptyxis", "--"}
+	case Have("kgx"):
+		line = []string{"kgx", "-e"}
+	case Have("gnome-terminal"):
+		line = []string{"gnome-terminal", "--"}
+	case Have("xfce4-terminal"):
+		line = []string{"xfce4-terminal", "-x"}
+	case Have("xterm"):
+		line = []string{"xterm", "-e"}
 	default:
 		return ErrNoTerminal
 	}
