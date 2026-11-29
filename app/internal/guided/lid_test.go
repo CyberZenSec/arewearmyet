@@ -6,6 +6,8 @@ import (
 	"testing"
 	"time"
 
+	tea "charm.land/bubbletea/v2"
+
 	"github.com/birkskyum/arewearmyet/app/internal/machine"
 	"github.com/birkskyum/arewearmyet/app/internal/report"
 )
@@ -70,8 +72,21 @@ func TestTheLidIsWatchedClosingAndOpening(t *testing.T) {
 	h.down = "b false"
 	h.look(l, 300*time.Millisecond)
 	result, _ := run.Get("lid")
-	if !l.done() || result.State != report.Works || result.How != report.Measured || strings.Contains(result.Evidence, "slept") {
-		t.Errorf("done %v, result %+v", l.done(), result)
+	if l.done() || l.phase != "done" || result.State != report.Works || result.How != report.Measured || strings.Contains(result.Evidence, "slept") {
+		t.Errorf("before Enter: done %v, phase %q, result %+v", l.done(), l.phase, result)
+	}
+	if view := l.view(90, 30); !strings.Contains(view, "Press Enter to go on") {
+		t.Errorf("waiting for Enter:\n%s", view)
+	}
+	// Stray s or n after the switch already succeeded doesn't discard the result
+	l.update(press('n'))
+	l.update(press('s'))
+	if l.done() || run.State("lid") != report.Works {
+		t.Fatalf("stray key changed finished lid: done %v, state %q", l.done(), run.State("lid"))
+	}
+	l.update(press(tea.KeyEnter))
+	if !l.done() {
+		t.Error("Enter didn't move on from the lid step")
 	}
 }
 
@@ -86,8 +101,15 @@ func TestALidThatPutTheComputerToSleepIsReadFromTheLog(t *testing.T) {
 	h.log = "Lid closed.\nSuspending...\nLid opened.\n"
 	h.look(l, 20*time.Second)
 	result, _ := run.Get("lid")
-	if !l.done() || result.State != report.Works || !strings.Contains(result.Evidence, "slept 20 s while it was down") {
-		t.Errorf("done %v, result %+v", l.done(), result)
+	if l.done() || l.phase != "done" || result.State != report.Works || !strings.Contains(result.Evidence, "slept 20 s while it was down") {
+		t.Errorf("before Enter: done %v, phase %q, result %+v", l.done(), l.phase, result)
+	}
+	if !strings.Contains(l.view(90, 30), "slept 20 s") {
+		t.Errorf("slept duration missing from view:\n%s", l.view(90, 30))
+	}
+	l.update(press(tea.KeyEnter))
+	if !l.done() {
+		t.Error("Enter didn't move on after waking from sleep")
 	}
 
 	// An opening from before the closing doesn't count as the lid coming back up
@@ -147,5 +169,10 @@ func lids(run *report.Run) []step {
 	closed := h.lid(run)
 	closed.start()
 	h.look(closed, 300*time.Millisecond)
-	return []step{waiting, closed}
+	h2 := &hinge{down: "b false"}
+	opened := h2.lid(run)
+	opened.start()
+	h2.log = "Lid closed.\nLid opened.\n"
+	h2.look(opened, 20*time.Second)
+	return []step{waiting, closed, opened}
 }

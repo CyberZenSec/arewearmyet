@@ -55,7 +55,7 @@ func (u *usb) keys() string {
 	if len(u.plugs)+u.dead == 0 {
 		return "Plug a USB stick or any USB device into a port · n if you plug one in and nothing shows here · s to skip"
 	}
-	return "Next port, or the same USB-C plug the other way round · n if nothing shows · Enter when that was every port"
+	return "Next port, or the same USB-C plug the other way round · n if nothing shows · r to start over · Enter when that was every port"
 }
 
 func (u *usb) devices() map[string]bool {
@@ -99,6 +99,12 @@ func (u *usb) update(msg tea.Msg) tea.Cmd {
 		switch msg.String() {
 		case "n":
 			u.dead++
+		case "r":
+			if len(u.plugs)+u.dead > 0 {
+				u.plugs = nil
+				u.dead = 0
+				u.present = u.devices()
+			}
 		case "s":
 			u.over = true
 		case "enter":

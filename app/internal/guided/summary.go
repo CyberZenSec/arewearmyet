@@ -67,6 +67,10 @@ type summary struct {
 	// once ends the test here without a screen. The steps were opened for the owner by an agent, which
 	// gets their result.
 	once bool
+	// scroll is the first body line shown when the report is taller than the window.
+	scroll    int
+	maxScroll int
+	pageSize  int
 }
 
 // Report draws everything that would be sent in one frame, which is the computer's model and
@@ -144,12 +148,16 @@ func (s *summary) hand(check string) tea.Cmd {
 	return handOver(s.run, s.options, report.Model{ID: s.sent.Model, Page: s.sent.Page}, []string{check})
 }
 
-func (s *summary) name() string { return "Send" }
-func (s *summary) done() bool   { return s.over }
+func (s *summary) name() string     { return "Send" }
+func (s *summary) done() bool       { return s.over }
+func (s *summary) wantsMouse() bool { return s.maxScroll > 0 }
 
 func (s *summary) keys() string {
 	if s.phase == "sending" {
 		return "Sending…"
+	}
+	if s.maxScroll > 0 {
+		return choiceKeys + " · PgUp/PgDn to scroll"
 	}
 	return choiceKeys
 }
@@ -243,7 +251,41 @@ func (s *summary) update(msg tea.Msg) tea.Cmd {
 			question = "Report sent as " + s.sent.Run + ". The board doesn't know this computer yet, so the run shows on no page. A form with its name and hardware IDs filled in adds it."
 		}
 		s.end(question)
+	case tea.MouseWheelMsg:
+		if s.maxScroll > 0 {
+			s.scroll = min(max(0, s.scroll), s.maxScroll)
+			switch msg.Button {
+			case tea.MouseWheelUp:
+				s.scroll = max(0, s.scroll-3)
+			case tea.MouseWheelDown:
+				s.scroll = min(s.maxScroll, s.scroll+3)
+			}
+		}
 	case tea.KeyPressMsg:
+		if s.maxScroll > 0 {
+			s.scroll = min(max(0, s.scroll), s.maxScroll)
+			step := max(1, s.pageSize-1)
+			switch msg.String() {
+			case "pgup", "ctrl+b":
+				s.scroll = max(0, s.scroll-step)
+				return nil
+			case "pgdown", "ctrl+f":
+				s.scroll = min(s.maxScroll, s.scroll+step)
+				return nil
+			case "ctrl+u":
+				s.scroll = max(0, s.scroll-max(1, s.pageSize/2))
+				return nil
+			case "ctrl+d":
+				s.scroll = min(s.maxScroll, s.scroll+max(1, s.pageSize/2))
+				return nil
+			case "home":
+				s.scroll = 0
+				return nil
+			case "end":
+				s.scroll = s.maxScroll
+				return nil
+			}
+		}
 		picked := s.ask.update(msg)
 		if picked < 0 {
 			return nil
@@ -294,42 +336,120 @@ func (s *summary) update(msg tea.Msg) tea.Cmd {
 	return nil
 }
 
+// reportView draws the report, clipped to at most maxRows lines when the window is shorter than
+// the report, so the prompt below it always stays in view. No limit when maxRows is 0.
+func (s *summary) reportView(width, maxRows int) string {
+	var raw string
+	framed := false
+	if s.options.Send {
+		raw = Report(s.run, width)
+		framed = width >= 56
+	} else {
+		raw = resultsTable(s.run.Results, width)
+	}
+	lines := strings.Split(raw, "\n")
+	if maxRows <= 0 || len(lines) <= maxRows {
+		s.scroll, s.maxScroll, s.pageSize = 0, 0, 0
+		return raw
+	}
+	if framed && len(lines) >= 3 {
+		inner := width - 4
+		body := lines[1 : len(lines)-1]
+		visible := max(1, maxRows-2)
+		s.pageSize = visible
+		s.maxScroll = max(0, len(body)-visible)
+		offset := min(max(0, s.scroll), s.maxScroll)
+		top := lines[0]
+		if offset > 0 {
+			top = "╭─ " + title.Render("Report") + " " + strings.Repeat("─", max(1, inner-16)) + " ↑ more ─╮"
+		}
+		bot := lines[len(lines)-1]
+		if offset < s.maxScroll {
+			bot = "╰" + strings.Repeat("─", max(1, inner-7)) + " ↓ more ─╯"
+		}
+		return top + "\n" + strings.Join(body[offset:offset+visible], "\n") + "\n" + bot
+	}
+	head := ""
+	body := lines
+	if s.options.Send && len(lines) > 1 {
+		head, body = lines[0], lines[1:]
+	}
+	budget := maxRows
+	if head != "" {
+		budget--
+	}
+	visible := max(1, budget-2)
+	if budget <= 2 {
+		visible = max(1, budget)
+	}
+	s.pageSize = visible
+	s.maxScroll = max(0, len(body)-visible)
+	offset := min(max(0, s.scroll), s.maxScroll)
+	var out []string
+	if head != "" {
+		out = append(out, head)
+	}
+	if budget > 2 && offset > 0 {
+		out = append(out, "  ↑ more")
+	}
+	out = append(out, body[offset:offset+visible]...)
+	if budget > 2 && offset < s.maxScroll {
+		out = append(out, "  ↓ more")
+	}
+	return strings.Join(out, "\n")
+}
+
 func (s *summary) view(width, height int) string {
 	if s.phase == "sending" {
+		s.scroll, s.maxScroll, s.pageSize = 0, 0, 0
 		if s.waiting {
 			return accent.Render("● Sending to arewearmyet.com") + "\n\n" +
 				wrap("Waiting for the network. After sleep or a closed lid, Wi-Fi takes a few seconds to come back. It keeps trying for a minute.", width)
 		}
 		return accent.Render("● Sending to arewearmyet.com")
 	}
-	text := ""
-	// The results stay in view until they have been sent
+	// Build the prompt and any notes first so they always stay in view, and let the report take
+	// whatever height remains above them.
+	bottom := ""
 	if s.sent.Run == "" {
-		// Where the question is whether to send, everything that would go is in one frame, the report
-		if s.options.Send {
-			text = Report(s.run, width) + "\n\n"
-		} else {
-			text = resultsTable(s.run.Results, width) + "\n\n"
-		}
 		// Said plainly, so a step that was passed over isn't taken for one that found nothing
 		for name, fault := range s.failed {
-			text += close_.Render(wrap("The "+name+" step ran into a problem of the test's own and was passed over ("+fault+"). Nothing is reported for it.", width)) + "\n\n"
+			bottom += close_.Render(wrap("The "+name+" step ran into a problem of the test's own and was passed over ("+fault+"). Nothing is reported for it.", width)) + "\n\n"
 		}
 		if s.options.Send && s.phase == "review" {
 			// What goes and what doesn't, said where the decision is made
-			text += wrap("The report is everything that is sent.", width) + "\n"
+			bottom += wrap("The report is everything that is sent.", width) + "\n"
 			// Said only after a round that made a picture or a recording
 			if s.recorded {
-				text += good.Render("🔒 ") + wrap("No picture and no recording is sent. They were only for you to check, and are already deleted.", width-3) + "\n"
+				bottom += good.Render("🔒 ") + wrap("No picture and no recording is sent. They were only for you to check, and are already deleted.", width-3) + "\n"
 			}
-			text += "\n"
+			bottom += "\n"
 		}
 	}
-	text += s.ask.view(width)
-	if s.handed != "" {
-		text += "\n\n" + accent.Render(wrap(s.handed, width))
+	askText := s.ask.view(width)
+	if height > 0 {
+		askRoom := height
+		if s.sent.Run == "" {
+			askRoom = max(6, height/2)
+		}
+		if strings.Count(askText, "\n")+1 > askRoom {
+			askText = s.ask.viewIn(width, askRoom)
+		}
 	}
-	return text
+	bottom += askText
+	if s.handed != "" {
+		bottom += "\n\n" + accent.Render(wrap(s.handed, width))
+	}
+	if s.sent.Run != "" {
+		s.scroll, s.maxScroll, s.pageSize = 0, 0, 0
+		return bottom
+	}
+	reportRoom := 0
+	if height > 0 {
+		bottomRows := strings.Count(bottom, "\n") + 1
+		reportRoom = max(3, height-bottomRows-1)
+	}
+	return s.reportView(width, reportRoom) + "\n\n" + bottom
 }
 
 // farewell is what's left in the terminal after the test closes.

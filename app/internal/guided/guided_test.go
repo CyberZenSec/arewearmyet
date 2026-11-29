@@ -952,6 +952,35 @@ func TestUSBPlugInsAreSeenWithTheirSpeed(t *testing.T) {
 	if run.State("usb") != report.Broken {
 		t.Errorf("nothing appeared: %q", run.State("usb"))
 	}
+
+	// Pressing r tosses flaky plug-ins and dead counts so the owner can start the USB step over
+	run = &report.Run{}
+	u = newUSB(run, machine.Fixture(root))
+	u.start()
+	u.update(press('r')) // safe no-op before anything was recorded
+	device("3-1", "480", "1111")
+	u.update(usbMsg{u.devices()})
+	u.update(press('n'))
+	if len(u.plugs) != 1 || u.dead != 1 || !strings.Contains(u.keys(), "r to start over") {
+		t.Fatalf("before reset: plugs=%+v dead=%d keys=%q", u.plugs, u.dead, u.keys())
+	}
+	// Reset while the flaky device is still plugged in shouldn't immediately re-count it
+	u.update(press('r'))
+	if len(u.plugs) != 0 || u.dead != 0 {
+		t.Fatalf("after reset: plugs=%+v dead=%d", u.plugs, u.dead)
+	}
+	u.update(usbMsg{u.devices()})
+	if len(u.plugs) != 0 {
+		t.Fatalf("device already plugged in at reset was re-counted: %+v", u.plugs)
+	}
+	unplug("3-1")
+	u.update(usbMsg{u.devices()})
+	device("4-1", "10000", "2222")
+	u.update(usbMsg{u.devices()})
+	u.update(press(tea.KeyEnter))
+	if result, _ := run.Get("usb"); result.State != report.Works || !strings.Contains(result.Evidence, "1 plug-ins detected, on 4-1 at 10 Gb/s") {
+		t.Errorf("after retry: %+v", result)
+	}
 }
 
 func TestAnExternalScreenIsReadWhenItIsPluggedIn(t *testing.T) {
@@ -2007,5 +2036,74 @@ func TestTheReportIsFramedWithWhatIsSent(t *testing.T) {
 		for _, width := range []int{80, 56, 40} {
 			fmt.Println(ansi.ReplaceAllString(Report(run, width), ""))
 		}
+	}
+}
+
+func TestALongSummaryScrollsAndKeepsThePromptInView(t *testing.T) {
+	run := &report.Run{
+		Kernel:   "7.3.6-16-omarchy",
+		Hardware: map[string]string{"maker": "ASUS", "product": "Zenbook A14 UX3407NA"},
+	}
+	checks := []string{
+		"installer", "disk-unlock", "display", "gpu", "webgl", "webgpu", "backlight",
+		"keyboard", "touchpad", "touchscreen", "wifi", "wifi-address", "bluetooth",
+		"speakers", "microphones", "headphones", "adsp", "battery", "charging",
+		"suspend", "lid", "usb", "external-display", "camera", "video-decode", "cdsp",
+	}
+	for _, check := range checks {
+		run.Set(check, report.Works, report.Measured, check+" measured ok", "")
+	}
+	last := &summary{run: run, options: Options{Send: true}, recorded: true}
+	last.start()
+	steps := []step{&welcome{run: run}, newKeyboard(run), newTouchpad(run, "pad"), newUSB(run, machine.Fixture(t.TempDir())), last}
+	m := &model{run: run, summary: last, failed: map[string]string{}, steps: steps, at: len(steps) - 1, width: 90, height: 24}
+
+	view := m.View()
+	plain := ansi.ReplaceAllString(view.Content, "")
+	if got := strings.Count(plain, "\n") + 1; got > m.height {
+		t.Errorf("rendered %d lines in a %d-row window:\n%s", got, m.height, plain)
+	}
+	for _, want := range []string{"Send this report to arewearmyet.com?", "Send report", "↓ more", "PgUp/PgDn to scroll"} {
+		if !strings.Contains(plain, want) {
+			t.Errorf("tall summary lacks %q:\n%s", want, plain)
+		}
+	}
+	if !last.wantsMouse() || view.MouseMode != tea.MouseModeAllMotion {
+		t.Errorf("mouse scrolling wasn't enabled: wantsMouse=%v mode=%v", last.wantsMouse(), view.MouseMode)
+	}
+	// Page Down and mouse wheel advance through the report and show "↑ more"
+	m.Update(press(tea.KeyPgDown))
+	if last.scroll == 0 {
+		t.Fatal("PgDown didn't scroll")
+	}
+	scrolled := ansi.ReplaceAllString(m.View().Content, "")
+	if !strings.Contains(scrolled, "↑ more") || !strings.Contains(scrolled, "Send this report to arewearmyet.com?") {
+		t.Errorf("after PgDown:\n%s", scrolled)
+	}
+	beforeWheel := last.scroll
+	m.Update(tea.MouseWheelMsg{Button: tea.MouseWheelDown})
+	if last.scroll <= beforeWheel {
+		t.Errorf("MouseWheelDown didn't advance scroll (%d -> %d)", beforeWheel, last.scroll)
+	}
+	// End jumps to the bottom where the last check is visible and "↓ more" is gone
+	m.Update(press(tea.KeyEnd))
+	atEnd := ansi.ReplaceAllString(m.View().Content, "")
+	if !strings.Contains(atEnd, "Compute DSP (NPU)") || strings.Contains(atEnd, "↓ more") {
+		t.Errorf("at End:\n%s", atEnd)
+	}
+	// Every line stays within width at both framed and narrow unframed sizes
+	for _, width := range []int{90, 60, 50} {
+		m.width = width
+		for _, line := range strings.Split(m.View().Content, "\n") {
+			if got := lipgloss.Width(line); got > width {
+				t.Errorf("at width %d, line has width %d: %q", width, got, strings.TrimSpace(line))
+			}
+		}
+	}
+	// Once sent, scrolling turns off again
+	m.Update(sentMsg{sent: report.Sent{Run: "RUN-CCCCCCCCCC", Page: "https://arewearmyet.com/models/x"}})
+	_ = m.View()
+	if last.wantsMouse() || last.maxScroll != 0 {
+		t.Errorf("scrolling stayed on after sending: maxScroll=%d", last.maxScroll)
 	}
 }

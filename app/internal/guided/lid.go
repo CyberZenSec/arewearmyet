@@ -20,7 +20,7 @@ type lidTick struct{}
 type lid struct {
 	run   *report.Run
 	sys   machine.System
-	phase string // closing, opening
+	phase string // closing, opening, done
 	began time.Time
 	// last is when the test last looked, by which a sleep in between shows.
 	last  time.Time
@@ -42,6 +42,9 @@ func (l *lid) name() string { return "Lid" }
 func (l *lid) done() bool   { return l.over }
 
 func (l *lid) keys() string {
+	if l.phase == "done" {
+		return "Enter to go on"
+	}
 	return "Close the lid, count to three, open it · n if you did and nothing shows here · s to skip"
 }
 
@@ -86,19 +89,19 @@ func (l *lid) start() tea.Cmd {
 	return l.tick()
 }
 
-func (l *lid) finish() {
+func (l *lid) record() {
 	evidence := "the lid switch reported closed and then open again"
 	if l.slept > 0 {
 		evidence += fmt.Sprintf(", and the computer slept %.0f s while it was down", l.slept.Seconds())
 	}
 	l.run.Set("lid", report.Works, report.Measured, evidence, "")
-	l.over = true
+	l.phase = "done"
 }
 
 func (l *lid) update(msg tea.Msg) tea.Cmd {
 	switch msg := msg.(type) {
 	case lidTick:
-		if l.over {
+		if l.over || l.phase == "done" {
 			return nil
 		}
 		// A long gap between two looks is the computer having slept with the lid down
@@ -125,11 +128,19 @@ func (l *lid) update(msg tea.Msg) tea.Cmd {
 			}
 		}
 		if l.closed && l.opened {
-			l.finish()
+			// Wait for Enter before moving on so the screen has time to wake and the owner sees the result
+			l.record()
 			return nil
 		}
 		return l.tick()
 	case tea.KeyPressMsg:
+		if l.phase == "done" {
+			switch msg.String() {
+			case "enter", "space":
+				l.over = true
+			}
+			return nil
+		}
 		switch msg.String() {
 		case "s":
 			l.over = true
@@ -146,9 +157,16 @@ func (l *lid) update(msg tea.Msg) tea.Cmd {
 }
 
 func (l *lid) view(width, height int) string {
-	text := "Now the lid. Close it, count to three, and open it again. The computer may go to sleep while it is down. Unlock it if it asks, and this screen will be here."
-	if l.phase == "opening" {
+	switch l.phase {
+	case "opening":
 		return good.Render("✓ The lid switch reported closed.") + " " + accent.Render("Now open it.")
+	case "done":
+		text := "The lid switch reported closed and open again."
+		if l.slept > 0 {
+			text = fmt.Sprintf("The lid switch reported closed and open again, and the computer slept %.0f s while it was down.", l.slept.Seconds())
+		}
+		return good.Render(wrap("✓ "+text, width)) + "\n\nPress Enter to go on."
 	}
+	text := "Now the lid. Close it, count to three, and open it again. The computer may go to sleep while it is down. Unlock it if it asks, and this screen will be here."
 	return wrap(text, width) + "\n\n  ○ Waiting for the lid to close…"
 }

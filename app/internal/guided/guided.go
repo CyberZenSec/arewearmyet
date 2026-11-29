@@ -551,7 +551,6 @@ func (m *model) View() tea.View {
 		}
 	}
 	machineName := strings.TrimSpace(m.run.Hardware["maker"] + " " + first(m.run.Hardware["family"], m.run.Hardware["product"]))
-	body, hint := m.draw(current, width-4, m.height-8)
 	lines := []string{title.Render("Are we ARM yet?") + "  " + machineName}
 	skip := m.skipHint()
 	if start, ok := current.(opening); ok && start.isOpening() {
@@ -561,7 +560,24 @@ func (m *model) View() tea.View {
 	} else {
 		lines = append(lines, wrapProgress(progress, width-4))
 	}
-	lines = append(lines, "", body, "", wrapHint(hint+skip+" · Ctrl+C to stop", width-4))
+	// Exact rows left for the step body after the padding, title, progress bar, blank lines and hint
+	overhead := 4 // Padding(1, 2) takes 2 rows and the blank lines around body take 2
+	for _, line := range lines {
+		overhead += strings.Count(line, "\n") + 1
+	}
+	bodyHeight := func(hintRows int) int {
+		if m.height <= 0 {
+			return 0
+		}
+		return max(6, m.height-overhead-hintRows)
+	}
+	body, hint := m.draw(current, width-4, bodyHeight(1))
+	wrappedHint := wrapHint(hint+skip+" · Ctrl+C to stop", width-4)
+	if hintRows := strings.Count(wrappedHint, "\n") + 1; hintRows > 1 && m.height > 0 {
+		body, hint = m.draw(current, width-4, bodyHeight(hintRows))
+		wrappedHint = wrapHint(hint+skip+" · Ctrl+C to stop", width-4)
+	}
+	lines = append(lines, "", body, "", wrappedHint)
 	content := lipgloss.JoinVertical(lipgloss.Left, lines...)
 	view := tea.NewView(lipgloss.NewStyle().Padding(1, 2).Render(content))
 	view.AltScreen = true
