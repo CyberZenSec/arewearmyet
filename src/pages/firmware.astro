@@ -71,37 +71,37 @@ import { SHELL } from '../lib/shell';
     <section class={`${CARD} mt-6`} id="install">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
         <h2 class="text-base font-semibold text-zinc-100">Install missing firmware on any distro</h2>
-        <a class={`${LINK} text-xs`} href="https://github.com/birkskyum/armpc-firmware/releases/tag/v0.1.0">armpc-firmware v0.1.0</a>
+        <a class={`${LINK} text-xs`} href="https://github.com/birkskyum/armpc-firmware/releases/tag/v0.2.0">armpc-firmware v0.2.0</a>
       </div>
       <p class="mt-2 text-sm">
-        <a class={LINK} href="https://github.com/birkskyum/armpc-firmware">armpc-firmware</a> inspects your device tree, downloads and verifies only the missing blobs from <a class={LINK} href="/firmware-sources.json">firmware-sources.json</a> (with optional <a class={LINK} href="https://github.com/birkskyum/wudrivers">wudrivers</a> fallback), installs them into <code class={INLINE}>/lib/firmware/updates/</code>, updates <code class={INLINE}>initramfs-tools</code>, <code class={INLINE}>dracut</code>, or <code class={INLINE}>mkinitcpio</code>, and retires local copies once packaged <code class={INLINE}>linux-firmware</code> catches up.
+        <a class={LINK} href="https://github.com/birkskyum/armpc-firmware">armpc-firmware</a> inspects your device tree, downloads and verifies only the missing blobs from <a class={LINK} href="/firmware-sources.json">firmware-sources.json</a> (with optional <a class={LINK} href="https://github.com/birkskyum/wudrivers">wudrivers</a> fallback), installs Qualcomm <code class={INLINE}>ath12k</code>/<code class={INLINE}>ath11k</code> Wi-Fi <code class={INLINE}>board.bin</code> fallbacks from your installed <code class={INLINE}>linux-firmware</code> when a PCI subsystem ID is missing from <code class={INLINE}>board-2.bin</code>, updates <code class={INLINE}>initramfs-tools</code>, <code class={INLINE}>dracut</code>, or <code class={INLINE}>mkinitcpio</code>, and retires local copies once packaged <code class={INLINE}>linux-firmware</code> catches up.
       </p>
       <div class="mt-4 grid gap-3 text-xs sm:grid-cols-2">
         <div class="rounded-lg bg-zinc-950/70 p-3 ring-1 ring-zinc-800">
           <div class="font-medium text-zinc-200">Ubuntu and Debian</div>
-          <pre class="mt-1.5 overflow-x-auto text-zinc-300"><code>curl -fLO https://github.com/birkskyum/armpc-firmware/releases/download/v0.1.0/armpc-firmware_0.1.0-1_all.deb
-sudo apt install ./armpc-firmware_0.1.0-1_all.deb
+          <pre class="mt-1.5 overflow-x-auto text-zinc-300"><code>curl -fLO https://github.com/birkskyum/armpc-firmware/releases/download/v0.2.0/armpc-firmware_0.2.0-1_all.deb
+sudo apt install ./armpc-firmware_0.2.0-1_all.deb
 sudo armpc-firmware install</code></pre>
         </div>
         <div class="rounded-lg bg-zinc-950/70 p-3 ring-1 ring-zinc-800">
           <div class="font-medium text-zinc-200">Fedora and openSUSE</div>
-          <pre class="mt-1.5 overflow-x-auto text-zinc-300"><code>sudo dnf install https://github.com/birkskyum/armpc-firmware/releases/download/v0.1.0/armpc-firmware-0.1.0-1.noarch.rpm
+          <pre class="mt-1.5 overflow-x-auto text-zinc-300"><code>sudo dnf install https://github.com/birkskyum/armpc-firmware/releases/download/v0.2.0/armpc-firmware-0.2.0-1.noarch.rpm
 sudo armpc-firmware install</code></pre>
         </div>
         <div class="rounded-lg bg-zinc-950/70 p-3 ring-1 ring-zinc-800">
           <div class="font-medium text-zinc-200">Arch Linux and Omarchy</div>
-          <pre class="mt-1.5 overflow-x-auto text-zinc-300"><code>curl -fLO https://github.com/birkskyum/armpc-firmware/releases/download/v0.1.0/armpc-firmware-0.1.0-1-any.pkg.tar.zst
-sudo pacman -U ./armpc-firmware-0.1.0-1-any.pkg.tar.zst
+          <pre class="mt-1.5 overflow-x-auto text-zinc-300"><code>curl -fLO https://github.com/birkskyum/armpc-firmware/releases/download/v0.2.0/armpc-firmware-0.2.0-1-any.pkg.tar.zst
+sudo pacman -U ./armpc-firmware-0.2.0-1-any.pkg.tar.zst
 sudo armpc-firmware install</code></pre>
         </div>
         <div class="rounded-lg bg-zinc-950/70 p-3 ring-1 ring-zinc-800">
           <div class="font-medium text-zinc-200">NixOS (rootless staging)</div>
-          <pre class="mt-1.5 overflow-x-auto text-zinc-300"><code>nix run github:birkskyum/armpc-firmware -- install --stage-dir ./firmware</code></pre>
+          <pre class="mt-1.5 overflow-x-auto text-zinc-300"><code>nix run github:birkskyum/armpc-firmware -- install --stage-dir ./firmware --nix</code></pre>
           <p class="mt-1.5 text-zinc-400">Prints the <code class={INLINE}>hardware.firmware</code> snippet to add to your NixOS config.</p>
         </div>
       </div>
       <p class="mt-3 text-xs text-zinc-400">
-        After a distro <code class={INLINE}>linux-firmware</code> update, run <code class={INLINE}>sudo armpc-firmware retire</code> to remove any local copies that upstream now ships (such as Qualcomm's newly upstreamed Glymur USB4 firmware).
+        After a distro <code class={INLINE}>linux-firmware</code> update, run <code class={INLINE}>sudo armpc-firmware retire</code> to remove any DSP, GPU, or Wi-Fi <code class={INLINE}>board.bin</code> fallbacks that upstream now ships.
       </p>
     </section>
 
