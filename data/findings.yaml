@@ -5487,7 +5487,7 @@ models:
     checks:
       touchpad:
         state: partial
-        note: The ELAN06FA touchpad (04f3:327e) at I2C 0x15 works on TLMM GPIO 19 with the DTB patch in openresearchtools/omarchy-slim3x, showing the May 2026 GPIO 67 IRQ mux note does not apply. omarchy-pkgs#4110 ports the TLMM 19 fix and all four DSDT touchpad addresses to linux-omarchy-dtbs 7.3-84, awaiting merge and testing on stock Omarchy.
+        note: The ELAN06FA touchpad (04f3:327e) at I2C 0x15 works on TLMM GPIO 19 with the DTB patch in openresearchtools/omarchy-slim3x, showing the May 2026 GPIO 67 IRQ mux note does not apply. omarchy-pkgs#4110 merged the TLMM 19 fix and all four DSDT touchpad addresses into linux-omarchy-dtbs 7.3-84 on edge, awaiting retest on stock Omarchy.
         version: linux-omarchy 7.3.6-13
         checked: 2026-11
         source: https://gitlab.com/openresearchtools/omarchy-slim3x/-/raw/main/patches/native-input.patch
@@ -5504,7 +5504,7 @@ models:
         quote: Touchscreen • Capacitive-type multi-touch, supports 10-point touch • Non-touch
       speakers:
         state: partial
-        note: The two WSA8845 speakers work on Omarchy with the ThinkPad T14s AudioReach topology and the Slim 3 ALSA UCM profile in openresearchtools/omarchy-slim3x. omarchy-pkgs#4110 ports the topology selection and UCM profile to linux-omarchy-dtbs 7.3-84 and alsa-ucm-conf, awaiting merge.
+        note: The two WSA8845 speakers work on Omarchy with the ThinkPad T14s AudioReach topology and the Slim 3 ALSA UCM profile in openresearchtools/omarchy-slim3x. omarchy-pkgs#4110 merged the topology selection and UCM profile into linux-omarchy-dtbs 7.3-84 and alsa-ucm-conf 1.2.16.1.r45.gd260eed-9 on edge, awaiting retest on stock Omarchy.
         version: linux-omarchy 7.3.6-13
         checked: 2026-11
         source: https://gitlab.com/openresearchtools/omarchy-slim3x/-/raw/main/README.md
@@ -5513,7 +5513,7 @@ models:
         quote: "speakers and internal microphones, including the microphone power fix."
       microphones:
         state: partial
-        note: The internal DMICs record zeros on stock Omarchy because vdd-micb is not routed in the device tree. Routing VA DMIC0 and VA DMIC1 to vdd-micb in openresearchtools/omarchy-slim3x gives working two-channel capture at +16 dB, and omarchy-pkgs#4110 ports that fix to linux-omarchy-dtbs 7.3-84.
+        note: The internal DMICs recorded zeros on stock Omarchy because vdd-micb was not routed in the device tree. Routing VA DMIC0 and VA DMIC1 to vdd-micb in openresearchtools/omarchy-slim3x gives working two-channel capture at +16 dB, and omarchy-pkgs#4110 merged that fix into linux-omarchy-dtbs 7.3-84 on edge, awaiting retest on stock Omarchy.
         version: linux-omarchy 7.3.6-13
         checked: 2026-11
         source: https://gitlab.com/openresearchtools/omarchy-slim3x/-/raw/main/docs/technical.md
@@ -5558,7 +5558,7 @@ models:
         quote: "Local fan governor for Lenovo Slim 3 15Q8X10 EC firmware 1.24.0."
       fingerprint:
         state: partial
-        note: The palm-rest Goodix reader (27c6:650a) enrolls and matches on Omarchy once Jens Glathe's usb_1_ss1 and eUSB2 repeater reset fixes from openresearchtools/omarchy-slim3x are applied. omarchy-pkgs#4110 ports that DTS patch to linux-omarchy-dtbs 7.3-84, awaiting merge.
+        note: The palm-rest Goodix reader (27c6:650a) enrolls and matches on Omarchy once Jens Glathe's usb_1_ss1 and eUSB2 repeater reset fixes from openresearchtools/omarchy-slim3x are applied. omarchy-pkgs#4110 merged that DTS patch into linux-omarchy-dtbs 7.3-84 on edge, awaiting retest on stock Omarchy.
         version: linux-omarchy 7.3.6-13
         checked: 2026-11
         source: https://gitlab.com/openresearchtools/omarchy-slim3x/-/raw/main/docs/technical.md
