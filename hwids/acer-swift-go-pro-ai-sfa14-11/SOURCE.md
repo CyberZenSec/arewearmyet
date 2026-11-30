@@ -2,6 +2,6 @@
 
 Hardware IDs systemd's list doesn't have yet, in stubble's format.
 
-- x1e78100-acer-sfa14-11.json (acer,swift-go-sfa14-11, 13 IDs): from Omarchy's device tree package, https://github.com/omacom/omarchy-pkgs/blob/master/pkgbuilds/linux-omarchy-dtbs/x1e78100-acer-sfa14-11.json; Ubuntu's stubble, merged: https://github.com/ubuntu/stubble/blob/main/hwids/json/x1e78100-acer-sfa14-11.json
+- x1e78100-acer-sfa14-11.json (acer,swift-go-sfa14-11, 11 IDs): from Ubuntu's stubble, pull request: https://github.com/ubuntu/stubble/pull/125
 
 Copied by scripts/archive.ts.

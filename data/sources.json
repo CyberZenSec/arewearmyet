@@ -1,5 +1,5 @@
 {
-  "collected": "2026-11-29T05:27:35.231Z",
+  "collected": "2026-11-30T05:30:58.258Z",
   "kernelReleases": [
     "v5.10",
     "v5.11",
@@ -1856,7 +1856,10 @@
         "19fe40b5-1900-5d4a-a48f-b9f9938f3e69",
         "4c84c882-b54c-58d5-b412-26bcdf254c3e",
         "24c45613-de19-5b89-9fa1-9e269daf079d",
-        "93f84748-c854-5d6b-b78a-13c2361e0758"
+        "93f84748-c854-5d6b-b78a-13c2361e0758",
+        "5ce6d34d-2de2-5128-8ead-c46904ca37aa",
+        "4972c5ee-a499-5605-8323-eef033e2b343",
+        "d988d261-d18d-54dc-b132-cd674b61ebd3"
       ]
     },
     {
@@ -1881,6 +1884,52 @@
         "51ae1f74-c06a-5ada-a4d3-57c5b050aa9c",
         "4d7e2d2e-d9b8-54e5-a859-89fe74ceb38c",
         "c98707aa-1249-5670-b3d8-3c560d008628"
+      ]
+    },
+    {
+      "file": "kalambo-hp-elitebook-x-g2q-lcd.json",
+      "firstRelease": null,
+      "inMain": true,
+      "name": "HP 103C_5336AN HP EliteBook",
+      "compatible": "hp,kalambo-elitebook-x-g2q-lcd",
+      "hwids": [
+        "a8eb125e-80bb-5eb6-a448-8b9a73a9fda4",
+        "2111654e-fca0-5191-adf1-a341304be9ac",
+        "547910dc-38d6-509e-af6a-1bac70567950",
+        "6778dcb3-7a6c-5aa9-90fe-4b131dc2076a",
+        "1f684671-96d7-5c00-a060-54604fe83c55",
+        "02de9849-4c7c-5a0e-acda-f575977ecb10",
+        "b0d41b70-a607-5e5e-9da8-cce48044dfaf",
+        "99590fa9-8fc9-5066-80b8-49e1dbf06f4d",
+        "19fe40b5-1900-5d4a-a48f-b9f9938f3e69",
+        "4c84c882-b54c-58d5-b412-26bcdf254c3e",
+        "24c45613-de19-5b89-9fa1-9e269daf079d",
+        "93f84748-c854-5d6b-b78a-13c2361e0758",
+        "ae9ede4a-6f09-5da5-af26-f8d7029d130f",
+        "38de2df7-847d-5db4-9e36-d17b052a8a29",
+        "0c505c21-5c47-50e9-b2e9-16fd7ab3820f"
+      ]
+    },
+    {
+      "file": "mahua-lenovo-thinkpad-t14s-gen7-lcd.json",
+      "firstRelease": null,
+      "inMain": true,
+      "name": "LENOVO ThinkPad T14s Gen 7",
+      "compatible": "lenovo,thinkpad-t14s-gen7-lcd",
+      "hwids": [
+        "758672bf-65be-5f10-96e4-719df8ca161e",
+        "25498703-3c8e-58c9-be3e-38e8dfd7cb73",
+        "4f33046c-af30-5424-8674-8b6ba5592552",
+        "04a3bbfc-f7c3-5ce2-8c58-c06b844535fa",
+        "9df8e52b-85b3-5978-ac17-7493fab6b05d",
+        "94107b37-66dd-5424-817d-577d57719b0a",
+        "fc3fa17e-a472-5913-87a2-d849d0131a83",
+        "bf388658-4b99-5264-bf8d-2aa30c293a81",
+        "038c565b-5fec-5b37-b798-6614ceb99865",
+        "5cfe7f3b-8c25-581b-a46e-8320e794fd5c",
+        "9891628b-598a-5ea6-bb16-1a260a065bc6",
+        "05971a07-7799-5be2-b976-7904e308fdd2",
+        "c59ec72f-56bb-514e-9854-3e7ace90c684"
       ]
     },
     {
@@ -2017,7 +2066,6 @@
         "e1b94e53-0f20-5d01-abfc-cfb348544a31",
         "b866fc5c-261b-56d8-99e8-03ea0646af8f",
         "d8846172-f0a0-55ba-bf41-55641f588ea7",
-        "7ea8b73b-2cbb-562b-aecc-7f0f64c42630",
         "3eb6683b-0153-5365-81c6-cc599783e9c7",
         "e5a0ed2b-7fed-5e2d-94ed-43dbaf0b9ccc",
         "0c78ef16-4fe0-5e33-908e-b038949ee608",
@@ -2212,8 +2260,8 @@
       "file": "x1e78100-acer-sfa14-11.json",
       "firstRelease": "v260",
       "inMain": true,
-      "name": "Acer Swift 14 Go Pro AI",
-      "compatible": "acer,swift-sfa14-11",
+      "name": "Acer Swift Go Pro AI (SFA14-11)",
+      "compatible": "acer,swift-go-sfa14-11",
       "hwids": [
         "730dea6f-efd9-5686-a975-656c9b8423f1",
         "97f3186d-0ad3-5f8a-98bb-72674271590d",
@@ -2633,6 +2681,26 @@
       ]
     },
     {
+      "file": "x1p42100-asus-vivobook-16.json",
+      "firstRelease": null,
+      "inMain": true,
+      "name": "ASUSTeK COMPUTER INC. ASUS Vivobook 16",
+      "compatible": "asus,vivobook-s15-x1p4",
+      "hwids": [
+        "575f89c7-eaa4-5bf8-a571-1b9615ea78e4",
+        "9d6bac45-8ab0-5789-b5df-15c064e0b54f",
+        "dff2d806-454f-5a52-996f-ec31d55fe370",
+        "24e7639a-98e4-5818-8110-89f6c9644653",
+        "0907e64a-f34d-5e39-8b5f-c72367b31c36",
+        "9895604a-d3b3-52b5-ad37-a5c741de1b0b",
+        "21532707-d3e4-57d9-a215-4a02d90abe39",
+        "24652d54-00f4-59ae-96fb-f7adbfa4a939",
+        "9ddffa55-b50a-59a2-85f8-3fe038d9fd22",
+        "ef3ad04c-cb6b-5981-a15a-71c7ee95190e",
+        "f8d95087-670f-5015-987f-7cad2ecde912"
+      ]
+    },
+    {
       "file": "x1p42100-asus-vivobook-s15.json",
       "firstRelease": "v260",
       "inMain": true,
@@ -2793,7 +2861,7 @@
       "firstRelease": "v260",
       "inMain": true,
       "name": "Microsoft Corporation Surface",
-      "compatible": "microsoft,sp12",
+      "compatible": "microsoft,surface-pro-12in",
       "hwids": [
         "38f75a5d-c3fc-5306-bb2e-bbb516e1ea91",
         "57ba7c1d-8e88-59a9-82c9-044e765788e7",
@@ -2856,6 +2924,23 @@
     }
   ],
   "stubble": [
+    {
+      "file": "glymur-asus-ascent-qn10.json",
+      "state": "merged",
+      "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/glymur-asus-ascent-qn10.json",
+      "name": "ASUS Ascent QN10",
+      "compatible": "asus,ascent-qn10",
+      "hwids": [
+        "22a0366d-6b67-58f3-845b-d43d65c8471d",
+        "908b2e9f-2751-5274-89d9-fe71a6d1c29c",
+        "101b1b43-2930-5284-9a8d-4dbe3ee5a13d",
+        "466788af-381a-52e3-868b-db638cbbd334",
+        "571f8442-4bdc-57a7-b87c-a2a80a361091",
+        "cc9ad3f7-c9d8-51c2-85c9-5f50a61bdfba",
+        "f6189706-7dd6-5524-a5e8-3ab0f23d82ae",
+        "0bb11154-a369-56ae-8cac-20a65f39ece7"
+      ]
+    },
     {
       "file": "glymur-asus-zenbook-a14-ux3407na.json",
       "state": "merged",
@@ -3007,6 +3092,30 @@
         "9891628b-598a-5ea6-bb16-1a260a065bc6",
         "05971a07-7799-5be2-b976-7904e308fdd2",
         "c59ec72f-56bb-514e-9854-3e7ace90c684"
+      ]
+    },
+    {
+      "file": "msm8998-asus-novago-tp370ql.json",
+      "state": "merged",
+      "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/msm8998-asus-novago-tp370ql.json",
+      "name": "ASUS NovaGo TP370QL",
+      "compatible": "asus,novago-tp370ql",
+      "hwids": [
+        "524eb73d-710c-51c5-a550-5c6cf7e651aa",
+        "aa820a13-919a-5d09-bb80-cc4f8ed69e4f"
+      ]
+    },
+    {
+      "file": "msm8998-hp-envy-x2.json",
+      "state": "merged",
+      "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/msm8998-hp-envy-x2.json",
+      "name": "HP ENVY x2 Detachable 12-e0xx (board 84E1)",
+      "compatible": "hp,envy-x2",
+      "hwids": [
+        "13f15895-720f-5e1a-8634-9df8af80dc3e",
+        "d86c40e3-965b-5caa-aa9c-f9d488ff2e71",
+        "e0eacfb1-de5f-5a4b-bfcd-41f85d593acb",
+        "fbdb7107-9deb-5955-95df-702736878e53"
       ]
     },
     {
@@ -3269,6 +3378,21 @@
         "fc3f2e5b-9d50-5e13-9002-b9765dcc78e5",
         "67ae360a-59f4-5f6a-9100-15270232f899",
         "5c83a423-e471-5160-be87-bf824c48b38c"
+      ]
+    },
+    {
+      "file": "sdm850-huawei-matebook-e-2019.json",
+      "state": "merged",
+      "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/sdm850-huawei-matebook-e-2019.json",
+      "name": "HUAWEI MateBook E (2019), PAK-AL09",
+      "compatible": "huawei,planck",
+      "hwids": [
+        "b6566119-02f8-59ec-b14c-711ddf5f5fcc",
+        "71389a98-6ffd-57a0-9c54-f908a5dac8a1",
+        "e3b915e6-1cfa-5a6a-a97f-3e69c7792a60",
+        "f8f9e5cb-16e4-5d28-a099-b28ec87a6b00",
+        "df5020fa-24d6-55a4-852f-485906936352",
+        "47783037-4c5c-527c-9d47-af0efb5edbfa"
       ]
     },
     {
@@ -3731,6 +3855,26 @@
       ]
     },
     {
+      "file": "x1e80100-microsoft-denali-5g.json",
+      "state": "merged",
+      "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/x1e80100-microsoft-denali-5g.json",
+      "name": "Microsoft Surface Pro with 5G, 11th Edition",
+      "compatible": "microsoft,denali-oled",
+      "hwids": [
+        "3347040e-e50e-5507-8dbf-37ce08075624",
+        "3c0cdf6b-5c95-5f62-8dac-49a7f920ef8b",
+        "b4a7ee53-da84-5be4-82b2-0085557645fd",
+        "cffb5663-ee35-5530-9947-c0c5acc3fa4c",
+        "b66e46e8-55bc-50f5-9edf-506880eef090",
+        "4cd9b0b4-cce3-58e5-acf4-c28c6584fe6e",
+        "10b0d934-d716-5716-a5ee-1908347fd053",
+        "3da454e8-be5a-5f1a-bab9-b64f7f3d9c57",
+        "0fa3738c-30ab-5da9-9c62-3660ec93b3d9",
+        "8fbf395f-c95a-5822-9f81-83b22a404ed3",
+        "4a0072e8-1606-5421-9cdf-e9886d052186"
+      ]
+    },
+    {
       "file": "x1e80100-microsoft-denali.json",
       "state": "merged",
       "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/x1e80100-microsoft-denali.json",
@@ -4068,58 +4212,411 @@
       ]
     },
     {
-      "file": "msm8998-asus-novago-tp370ql.json",
-      "state": "open",
-      "url": "https://github.com/ubuntu/stubble/pull/119",
-      "name": "ASUS NovaGo TP370QL",
-      "compatible": "asus,novago-tp370ql",
+      "file": "x1p64100-microsoft-denali.json",
+      "state": "merged",
+      "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/x1p64100-microsoft-denali.json",
+      "name": "Microsoft Surface Pro 11th Edition (LCD)",
+      "compatible": "microsoft,denali-lcd",
       "hwids": [
-        "524eb73d-710c-51c5-a550-5c6cf7e651aa",
-        "aa820a13-919a-5d09-bb80-cc4f8ed69e4f"
+        "26f0f85f-48fb-5d0b-b671-9e70dc8e83d5",
+        "dac465e6-ddc3-5777-a3f7-a0ce47d41e1d",
+        "3ae5702b-a1d9-50d5-83d8-4aa34e371123"
       ]
     },
     {
-      "file": "msm8998-hp-envy-x2.json",
+      "file": "glymur-asus-zenbook-a14-ux3407na.json",
       "state": "open",
-      "url": "https://github.com/ubuntu/stubble/pull/118",
-      "name": "HP ENVY x2 Detachable 12-e0xx (board 84E1)",
-      "compatible": "hp,envy-x2",
+      "url": "https://github.com/ubuntu/stubble/pull/125",
+      "name": "ASUS Zenbook A14 UX3407NA",
+      "compatible": "asus,zenbook-a14-ux3407na",
       "hwids": [
-        "13f15895-720f-5e1a-8634-9df8af80dc3e",
-        "d86c40e3-965b-5caa-aa9c-f9d488ff2e71",
-        "e0eacfb1-de5f-5a4b-bfcd-41f85d593acb",
-        "fbdb7107-9deb-5955-95df-702736878e53"
+        "f83b2743-4d7a-5fc5-ab29-8f7c3955ce91",
+        "239dac86-8b01-592b-b89d-405153e44194",
+        "a44af168-a1f5-59cb-9af2-451316f4fe3d",
+        "1a80da71-97b3-50c6-a8c2-5c8c4356cbd1",
+        "889cd77f-34a1-541f-a95f-6566c8fcda20",
+        "b680d605-b115-5d67-b413-93f44ff3220a",
+        "16ae4df2-f7ce-59fb-82be-33464322d7ee",
+        "7a71569d-bdb8-5feb-bf86-3c17d3eece44",
+        "c0717bbf-62ca-5ab1-a76b-75f3fd1bc013"
       ]
     },
     {
-      "file": "sdm850-huawei-matebook-e-2019.json",
+      "file": "glymur-asus-zenbook-a16-ux3607oa.json",
       "state": "open",
-      "url": "https://github.com/ubuntu/stubble/pull/117",
-      "name": "HUAWEI MateBook E (2019), PAK-AL09",
-      "compatible": "huawei,planck",
+      "url": "https://github.com/ubuntu/stubble/pull/125",
+      "name": "ASUS Zenbook A16 UX3607OA",
+      "compatible": "asus,zenbook-a16-ux3607oa",
       "hwids": [
-        "b6566119-02f8-59ec-b14c-711ddf5f5fcc",
-        "71389a98-6ffd-57a0-9c54-f908a5dac8a1",
-        "e3b915e6-1cfa-5a6a-a97f-3e69c7792a60",
-        "f8f9e5cb-16e4-5d28-a099-b28ec87a6b00",
-        "df5020fa-24d6-55a4-852f-485906936352",
-        "47783037-4c5c-527c-9d47-af0efb5edbfa"
+        "5b6d366d-9a43-536d-9637-8e47abfb8e63",
+        "40ce3633-a61c-59ae-8336-6d861b933733",
+        "9aca06aa-73c1-5b12-9bdb-d88c0111910c",
+        "ef65dda1-fabb-5a20-9f5b-173b9876cf17",
+        "176f35e1-a53c-5823-85ec-0e69ddccc718",
+        "aa97280b-2a64-5146-8cf5-1ab4cff4f4f7",
+        "ab022687-b75a-5f75-a1c3-b3996e227c96",
+        "d8bcee6b-2797-55ca-86b7-d69170e86bbb"
       ]
     },
     {
-      "file": "glymur-asus-ascent-qn10.json",
+      "file": "glymur-hp-elitebook-x-g2q.json",
       "state": "open",
-      "url": "https://github.com/ubuntu/stubble/pull/116",
-      "name": "ASUS Ascent QN10",
-      "compatible": "asus,ascent-qn10",
+      "url": "https://github.com/ubuntu/stubble/pull/125",
+      "name": "HP 103C_5336AN HP EliteBook",
+      "compatible": "hp,elitebook-x-g2q",
       "hwids": [
-        "f6189706-7dd6-5524-a5e8-3ab0f23d82ae"
+        "a8eb125e-80bb-5eb6-a448-8b9a73a9fda4",
+        "2111654e-fca0-5191-adf1-a341304be9ac",
+        "547910dc-38d6-509e-af6a-1bac70567950",
+        "6778dcb3-7a6c-5aa9-90fe-4b131dc2076a",
+        "1f684671-96d7-5c00-a060-54604fe83c55",
+        "02de9849-4c7c-5a0e-acda-f575977ecb10",
+        "b0d41b70-a607-5e5e-9da8-cce48044dfaf",
+        "99590fa9-8fc9-5066-80b8-49e1dbf06f4d",
+        "5ce6d34d-2de2-5128-8ead-c46904ca37aa",
+        "4972c5ee-a499-5605-8323-eef033e2b343",
+        "d988d261-d18d-54dc-b132-cd674b61ebd3"
+      ]
+    },
+    {
+      "file": "glymur-lenovo-yoga-slim7x.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/125",
+      "name": "LENOVO Yoga Slim 7 14Q8Y11",
+      "compatible": "lenovo,yoga-slim7x-gen11",
+      "hwids": [
+        "7859b01c-8448-5fce-bc9c-3ef5b6fcd5c7",
+        "4caf4999-fe35-5dd4-a32f-fe0ad2bbd139",
+        "229ef25c-5932-58ac-9f2d-1d0ce7f73f28",
+        "c9a98d97-803d-5f57-b68a-3bf9183764b3",
+        "fb337336-053c-55be-a877-2f1537ee6d51",
+        "ef043aee-e791-5919-ab57-409a5e063228",
+        "54ea1316-e372-5801-a3dd-a69ce58da3b5",
+        "7822b8e3-4c2b-58f7-b5d5-1bec836f09ec",
+        "51ae1f74-c06a-5ada-a4d3-57c5b050aa9c",
+        "4d7e2d2e-d9b8-54e5-a859-89fe74ceb38c",
+        "c98707aa-1249-5670-b3d8-3c560d008628"
+      ]
+    },
+    {
+      "file": "kalambo-hp-elitebook-x-g2q-lcd.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/125",
+      "name": "HP 103C_5336AN HP EliteBook",
+      "compatible": "hp,kalambo-elitebook-x-g2q-lcd",
+      "hwids": [
+        "a8eb125e-80bb-5eb6-a448-8b9a73a9fda4",
+        "2111654e-fca0-5191-adf1-a341304be9ac",
+        "547910dc-38d6-509e-af6a-1bac70567950",
+        "6778dcb3-7a6c-5aa9-90fe-4b131dc2076a",
+        "1f684671-96d7-5c00-a060-54604fe83c55",
+        "02de9849-4c7c-5a0e-acda-f575977ecb10",
+        "b0d41b70-a607-5e5e-9da8-cce48044dfaf",
+        "99590fa9-8fc9-5066-80b8-49e1dbf06f4d",
+        "ae9ede4a-6f09-5da5-af26-f8d7029d130f",
+        "38de2df7-847d-5db4-9e36-d17b052a8a29",
+        "0c505c21-5c47-50e9-b2e9-16fd7ab3820f"
+      ]
+    },
+    {
+      "file": "sc7180-acer-aspire1.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/125",
+      "name": "Acer Aspire 1",
+      "compatible": "acer,aspire1",
+      "hwids": [
+        "45d37dbe-40fb-57bd-a257-55f422d4dc0a",
+        "373bfde5-ffaa-504c-84f3-f8f5357dfc29",
+        "e12521bf-0ed8-5406-af87-adad812c57c5",
+        "faa12ed4-bd49-5471-8f74-75c2267c3b46",
+        "965e3681-de3b-5e39-bb62-7d4917d7e36f",
+        "82fe1869-361c-56b2-b853-631747e64aa7",
+        "68b38fff-aadc-512c-937b-99d9c13eb484",
+        "260192d4-06d4-5124-ab46-ba210f4c14d7",
+        "175f000b-3d05-5c01-aedd-817b1a141f93"
+      ]
+    },
+    {
+      "file": "spacemit-k3-com260-ifx.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/125",
+      "name": "SpacemiT K3 CoM260 IFX",
+      "compatible": "spacemit,k3-com260-ifx",
+      "hwids": [
+        "6004a1b0-306c-5ab7-b173-88435f86b7ce",
+        "38bf9b48-ebb1-541c-9418-4453a6f13595",
+        "4f8487e9-73f8-5764-b54b-8487c1d93ba5",
+        "285de26f-d9e7-594b-9bca-09e0dea8659b",
+        "e78eab86-70ba-5023-b368-5f30f4fc7a5f",
+        "2a2fc9f1-6396-548d-975f-eb0460230307",
+        "255d28d0-39c0-5651-b5e8-3d3506d32845",
+        "00a02b12-5411-5b63-844a-92b7635669c1",
+        "a55ebcd1-0089-5a58-ad38-92f062040f0a",
+        "871c6dfa-1c65-504f-9b40-bbc15f245fd2",
+        "d1a23c21-bf83-5420-8aae-3fc7f69d0758"
+      ]
+    },
+    {
+      "file": "spacemit-k3-pico-itx.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/125",
+      "name": "SpacemiT K3 Pico-ITX",
+      "compatible": "spacemit,k3-pico-itx",
+      "hwids": [
+        "9aeac2a1-4fdd-579d-8c89-d3daa24d3cec",
+        "eeafca70-ba60-5339-b118-1094a42d8cdc",
+        "3dbeeeb7-2c7b-5351-a812-c76d5c5aa5d4",
+        "b0ae3ea4-8972-5d5e-9180-262b3b962f33",
+        "ad85f599-6734-5e57-a52e-0ffe1381a42e",
+        "7ba0d5a2-aa65-5861-9f5d-26918c908aa1",
+        "bc741b1f-c75a-5c65-a84d-c44986790500",
+        "00a02b12-5411-5b63-844a-92b7635669c1",
+        "9a882f98-62f1-5e8e-8005-8144a6eba91d",
+        "affcfd06-63cb-542a-bd39-a5f464403030",
+        "418d6c3c-8f02-5c39-8959-231226252338"
+      ]
+    },
+    {
+      "file": "x126100-lenovo-ideapad-slim3.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/125",
+      "name": "LENOVO IdeaPad Slim 3 15Q8X10",
+      "compatible": "lenovo,ideapad-slim3",
+      "hwids": [
+        "d0a73ed7-fc46-5f8c-bfaa-62375492a303",
+        "14d6f910-fb4f-5ff1-87e4-03a16448a255",
+        "57530352-2dd8-5087-8350-77d82bdc984d",
+        "4f6c85c4-b6e2-5cd9-9a22-91b839f31474",
+        "0549a586-ab3b-5606-a55a-f9374515909c",
+        "1bee74fc-5f4d-53a1-92a3-f532d4170a95",
+        "b59e5273-1ed4-51d7-9beb-da0e48f96459",
+        "123d7adb-792e-5e3e-9044-3d5eec53b59d",
+        "67f92433-2c48-5d27-8423-afe79c8f86e1",
+        "0b1ba81f-8f6b-5ba3-aebc-a6e71b280d83",
+        "f9f59b59-b3f3-5b8a-a65a-84bc573ee694",
+        "9c54c867-8153-5607-8f22-413c8f17fc13",
+        "5963a641-1d3e-5431-86a8-5d0d98f90e3e"
+      ]
+    },
+    {
+      "file": "x1e78100-acer-sfa14-11.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/125",
+      "name": "Acer Swift Go Pro AI (SFA14-11)",
+      "compatible": "acer,swift-go-sfa14-11",
+      "hwids": [
+        "730dea6f-efd9-5686-a975-656c9b8423f1",
+        "97f3186d-0ad3-5f8a-98bb-72674271590d",
+        "39379ca2-ff12-5f56-b54f-05064dc42166",
+        "c6d7090e-7535-5a11-aa9e-c61e2bf3e21c",
+        "b4835065-fd33-5d49-99d2-4e8a16147c23",
+        "74439855-9bdf-5cf1-9bf8-4057ee0fb250",
+        "7e4796fa-aa40-55f4-ac92-7350759fe5b7",
+        "eb342e11-e7f8-5b4b-b193-d379f676ec8b",
+        "3e7aed1f-e80e-59b9-a0e7-0011d93d05ba",
+        "dace3a5d-f5c6-5b0b-b15c-ff1ebfc2f5c2",
+        "c97fd9d6-efec-54e0-a6e2-3ba4cadd9655"
+      ]
+    },
+    {
+      "file": "x1e80100-asus-zenbook-a14.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/125",
+      "name": "ASUSTeK COMPUTER INC. ASUS Zenbook A14",
+      "compatible": "asus,zenbook-a14-ux3407ra",
+      "hwids": [
+        "c41d2cda-fda7-522c-b1a7-4a835c15c43d",
+        "0bfddfaf-e393-5dfe-a805-39b8b1098c81",
+        "f0bb1cd4-995a-5c90-946b-9bb958f35f42",
+        "2d610a5e-ef69-5e60-b15e-7786d0ebd79e",
+        "6f892377-a51e-5f99-a363-b79f28fc55f9",
+        "0c3f5e9c-eddb-5ba2-88ee-06ae0221a53d",
+        "5c9fc73f-f915-52bf-a82d-9c7fe2274ecc",
+        "3884ad58-4d63-589a-be98-b8ab1ddf3b93",
+        "cedbcc19-3a5a-5bae-9973-f8e158188de7",
+        "1f2f1045-a811-5e42-b31e-b433e384fc79",
+        "b307ab54-c79d-58ca-a3b2-d1b1e325bfc3"
+      ]
+    },
+    {
+      "file": "x1p42100-acer-swift-go14-01.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/125",
+      "name": "Acer Swift Go 14 AI",
+      "compatible": "acer,swift-go14-01",
+      "hwids": [
+        "795d7de3-0e1e-5976-b0d2-2216375df442",
+        "327e7f1e-4a10-5fe1-8b4f-3c235ea128d9",
+        "627edbb7-fbdb-5de7-8382-f7abcbf9928a",
+        "79dd27da-6d6b-57da-8fba-b97b489be61d",
+        "3bd63b6b-dfa3-5314-9846-76363ae49445",
+        "03f8cc3c-5d61-5ea0-aeb1-b3142528bce2",
+        "2e71fd01-d5f5-5c67-9abc-c47c10f08626",
+        "6abb9980-4909-5d87-95a4-871129047302",
+        "a07b1705-c904-5a73-b97a-f46bc2dd8400",
+        "e66990c4-b390-59c3-a580-149c73cfe585",
+        "69670c5e-509d-5193-9f0a-882a00180b1a"
+      ]
+    },
+    {
+      "file": "x1p42100-asus-vivobook-16.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/125",
+      "name": "ASUSTeK COMPUTER INC. ASUS Vivobook 16",
+      "compatible": "asus,vivobook-s15-x1p4",
+      "hwids": [
+        "575f89c7-eaa4-5bf8-a571-1b9615ea78e4",
+        "9d6bac45-8ab0-5789-b5df-15c064e0b54f",
+        "dff2d806-454f-5a52-996f-ec31d55fe370",
+        "24e7639a-98e4-5818-8110-89f6c9644653",
+        "0907e64a-f34d-5e39-8b5f-c72367b31c36",
+        "9895604a-d3b3-52b5-ad37-a5c741de1b0b",
+        "9ddffa55-b50a-59a2-85f8-3fe038d9fd22",
+        "ef3ad04c-cb6b-5981-a15a-71c7ee95190e",
+        "f8d95087-670f-5015-987f-7cad2ecde912"
+      ]
+    },
+    {
+      "file": "x1p42100-asus-vivobook-s15.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/125",
+      "name": "ASUSTeK COMPUTER INC. ASUS Vivobook S 15",
+      "compatible": "asus,vivobook-s15-x1p4",
+      "hwids": [
+        "c4575028-e938-504d-850d-f36fbb6b300d",
+        "920bc3d2-69f0-5705-83d8-3e0019ab5223",
+        "ac5b6293-c2ac-5e82-98f2-0475efbc11fc",
+        "0c926a29-b883-5482-aea7-ddda46084840",
+        "c5fed9eb-6a7b-5378-b093-484d9322150b",
+        "c9cd4052-8d61-5a5b-ad16-b9f12a993822",
+        "52499218-2ce9-5d3c-b276-e3cee52f2f7a",
+        "172515ff-feb1-5f61-bc14-116a23ea70da",
+        "f6b44a44-c913-572c-8c9c-0ff0f9c010f0",
+        "2ad07794-e07a-55da-b1a1-b9b56ed4cdcd",
+        "ab36b5d3-4e77-58be-9d55-939c7e6734c6"
+      ]
+    },
+    {
+      "file": "x1p42100-asus-zenbook-a14.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/125",
+      "name": "ASUSTeK COMPUTER INC. ASUS Zenbook A14",
+      "compatible": "asus,zenbook-a14-ux3407qa-lcd",
+      "hwids": [
+        "c6d100b1-9de7-5636-a3cc-f28fa46fb926",
+        "85f50d27-f4cb-54df-9aae-f6f09700b132",
+        "8a72a2ea-3971-55e3-b982-cb6b82868f0e",
+        "a034eff6-2891-5de0-b0db-9c5ff350b968",
+        "a5b5becc-2a55-5017-b159-087f3846da26",
+        "59793319-4344-5755-9194-17f29f030d5d",
+        "a8425d85-573a-56f8-9d9d-98a196d712fa",
+        "7e6d3df4-bf5f-59ab-ad7b-e00677c0ae5a",
+        "00bc5418-646d-5bab-b772-4efb06f4e7f1",
+        "3ca4e2d9-50df-51a5-a87f-4636d425e97d",
+        "0b8b84da-462b-5620-bdb5-70272e0ddd94"
+      ]
+    },
+    {
+      "file": "x1p42100-lenovo-ideapad-5-2in1.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/125",
+      "name": "LENOVO IdeaPad 5 2-in-1 14Q8X9",
+      "compatible": "lenovo,ideapad-5-2in1",
+      "hwids": [
+        "db0cb253-2dc7-5164-8ce7-6ed312c1dd9b",
+        "72fe9329-cc32-5032-8714-d7ec08a9d441",
+        "aa4cb99b-c4ff-56a4-8b63-ab59db887972",
+        "d622845f-0305-5b33-b081-b7519488ed65",
+        "9b723570-d493-5541-ae58-49087512f816",
+        "eb458c6d-45b2-5299-95b7-87723235240e",
+        "920bf110-b027-51fc-97e5-bb9b46e78c75",
+        "9276913a-a9da-5237-b4e8-c8502197264a",
+        "a8a28ecb-200f-59c6-8fe3-62fa670fb80d",
+        "24248bed-dbd2-5e4f-ba41-4e03a09b904a",
+        "68320834-1316-5dad-babf-ae31cc3ff58c",
+        "63fd3926-001c-5392-9c34-fdd477025bd8",
+        "4ff87ce0-b6ce-5e37-899b-389129fc099e"
+      ]
+    },
+    {
+      "file": "x1p64100-acer-swift-sf14-11.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/125",
+      "name": "Acer Swift 14 AI",
+      "compatible": "acer,swift-sf14-11",
+      "hwids": [
+        "27d2dba8-e6f1-5c19-ba1c-c25a4744c161",
+        "676172cd-d185-53ed-aac6-245d0caa02c4",
+        "20c2cf2f-231c-5d02-ae9b-c837ab5653ed",
+        "f2ea7095-999d-5e5b-8f2a-4b636a1e399f",
+        "331d7526-8b88-5923-bf98-450cf3ea82a4",
+        "98ad068a-f812-5f13-920c-3ff3d34d263f",
+        "6a12c9bc-bcfa-5448-9f66-4159dbe8c326",
+        "f55122fb-303f-58bc-b342-6ef653956d1d",
+        "ee8fa049-e5f4-51e4-89d8-89a0140b8f38",
+        "058c0739-1843-5a10-bab7-fae8aaf30add",
+        "100917f4-9c0a-5ac3-a297-794222da9bc9"
+      ]
+    },
+    {
+      "file": "sc8180x-microsoft-cambria.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/124",
+      "name": "Microsoft Surface Pro X (1876)",
+      "compatible": "microsoft,cambria",
+      "hwids": [
+        "21c23c53-98d5-5f92-8e8b-60bbea3509fe",
+        "1dc8ec42-9eeb-51b1-9490-0cb33bd7d23a",
+        "cfd77e02-45cc-5a46-9102-bf5881241933",
+        "38d5909b-b425-5db8-b533-1133e81465e8",
+        "c2deca53-d7d4-5d00-876c-98c5c7eb3cc2"
+      ]
+    },
+    {
+      "file": "sc8180x-microsoft-caspar.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/124",
+      "name": "Microsoft Surface Pro X Wi-Fi (2010)",
+      "compatible": "microsoft,caspar",
+      "hwids": [
+        "75b4817e-50ec-5e63-a904-1175cd1abff6",
+        "cdf510a8-d41c-54bf-b2c5-61ba10957019",
+        "69c2fd0d-8593-575f-b6af-5f70f0299ea4",
+        "aa2c30e9-117c-5aeb-a8aa-4b01761cf493"
+      ]
+    },
+    {
+      "file": "x1e84100-samsung-galaxy-book4-edge-16.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/123",
+      "name": "SAMSUNG ELECTRONICS CO., LTD. Galaxy Book4 Edge 16 (NP960XMB)",
+      "compatible": "samsung,galaxy-book4-edge-16",
+      "hwids": [
+        "adde1ac8-800d-531b-8358-335f24308e6f",
+        "1518cf55-bd92-5038-8add-a122b0335fe0",
+        "45153613-8171-51b1-930b-8aea3ab5c055"
+      ]
+    },
+    {
+      "file": "glymur-hp-omnibook-ultra-kg0xxx.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/122",
+      "name": "HP OmniBook Ultra 14-kg0xxx",
+      "compatible": "hp,omnibook-ultra-kg0xxx",
+      "hwids": [
+        "4a4f3a5c-5ded-51e3-bea2-09563fd84065",
+        "0a9900f4-236e-51f2-99c9-3162e1bd84f0",
+        "a243b96c-9c2e-5d2f-bed3-1155c3b4cb20",
+        "68c0b0d8-4b5f-551a-9ecc-88290240a58d",
+        "fa0d3d50-7864-5cf1-a59b-4a45669589eb",
+        "40c8966a-ec70-5366-99a3-d3a37e7c0a82",
+        "3c83b4be-1505-57b0-9486-690c1473aa4e"
       ]
     },
     {
       "file": "x1e80100-microsoft-denali-5g.json",
       "state": "open",
-      "url": "https://github.com/ubuntu/stubble/pull/115",
+      "url": "https://github.com/ubuntu/stubble/pull/120",
       "name": "Microsoft Surface Pro with 5G, 11th Edition",
       "compatible": "microsoft,denali-oled",
       "hwids": [
@@ -4133,19 +4630,49 @@
         "3da454e8-be5a-5f1a-bab9-b64f7f3d9c57",
         "0fa3738c-30ab-5da9-9c62-3660ec93b3d9",
         "8fbf395f-c95a-5822-9f81-83b22a404ed3",
-        "4a0072e8-1606-5421-9cdf-e9886d052186"
+        "4a0072e8-1606-5421-9cdf-e9886d052186",
+        "964ebd66-d7b1-58f3-a3d0-8a47d0e018ed",
+        "f8245a4a-19ec-57a7-8efe-6e0175e94cca"
       ]
     },
     {
-      "file": "x1p64100-microsoft-denali.json",
+      "file": "x1e80100-microsoft-denali.json",
       "state": "open",
-      "url": "https://github.com/ubuntu/stubble/pull/114",
-      "name": "Microsoft Surface Pro 11th Edition (LCD)",
-      "compatible": "microsoft,denali-lcd",
+      "url": "https://github.com/ubuntu/stubble/pull/120",
+      "name": "Microsoft Corporation Surface",
+      "compatible": "microsoft,denali-oled",
       "hwids": [
-        "26f0f85f-48fb-5d0b-b671-9e70dc8e83d5",
-        "dac465e6-ddc3-5777-a3f7-a0ce47d41e1d",
-        "3ae5702b-a1d9-50d5-83d8-4aa34e371123"
+        "66f9d954-5c66-5577-b3e4-e3f14f87d2ff",
+        "5a384f15-464d-5da8-9311-a2c021759afc",
+        "14b96570-4bc4-541a-9aef-1b7e2b61d7cd",
+        "aca467c0-5fc2-59ad-8ed5-1b7a0988d11c",
+        "95971fb3-d478-591f-9ea3-eb0af0d1dfb5",
+        "c9c14db9-2b61-597a-a4ba-84397fe75f63",
+        "7cef06f5-e7e6-56d7-b123-a6d640a5d302",
+        "48b86a5e-1955-5799-9577-150f9e1a69e4",
+        "06128fee-87dc-50f6-8a3f-97cd9a6d8bf6",
+        "84b2e1d1-e695-5f41-8c41-cf1f059c616a",
+        "16a47337-1f8b-5bd3-b3bd-8e50b31cb1c9",
+        "01bf1e61-d2e0-518b-bb46-eb4d1f2b1af1",
+        "584a5084-15f2-5d20-917b-57f299e61f7e",
+        "64fbb7cb-3c5b-5fd7-a361-41d1d0ef2ff2",
+        "fa26249f-6748-5ff3-8f78-b9cf9ab4ed2f",
+        "a362faea-8d41-5642-a48e-c0349d96ad60",
+        "fdc060ef-c134-5735-8b51-bfb157640a5c",
+        "d752a22b-1fd8-53c3-89ef-8ca95618134a",
+        "ca2ff828-b404-5253-9e0e-579c93bfb059",
+        "2ea92a70-ac64-51f7-a395-dc86b06f4e0a",
+        "65bc7507-3ca6-5afa-9ea1-9fd1c099a3e7"
+      ]
+    },
+    {
+      "file": "glymur-asus-ascent-qn10.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/116",
+      "name": "ASUS Ascent QN10",
+      "compatible": "asus,ascent-qn10",
+      "hwids": [
+        "f6189706-7dd6-5524-a5e8-3ab0f23d82ae"
       ]
     },
     {
@@ -5482,6 +6009,18 @@
         "number": 87,
         "state": "closed",
         "by": "sjentsch"
+      }
+    },
+    {
+      "folder": "lenovo-thinkcentre-neo-50q-qc",
+      "url": "https://github.com/aarch64-laptops/build/pull/183",
+      "repo": "aarch64-laptops/build",
+      "ref": "af50fca49108c496e771bb8c5b64a112e06d5e02",
+      "dir": "misc/lenovo-thinkcentre-neo-50q-qc",
+      "pull": {
+        "number": 183,
+        "state": "open",
+        "by": "birkskyum"
       }
     },
     {
@@ -10965,14 +11504,14 @@
       }
     ],
     "image": {
-      "version": "2026.11.28.516",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.11.28.516/omarchy-edge-2026.11.28.516-snapdragon.iso",
-      "kernel": "7.3.6-14-omarchy"
+      "version": "2026.11.29.519",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.11.29.519/omarchy-edge-2026.11.29.519-snapdragon.iso",
+      "kernel": "7.3.6-16-omarchy"
     },
     "armImage": {
-      "version": "2026.11.28.516",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.11.28.516/omarchy-edge-2026.11.28.516-aarch64.iso",
-      "kernel": "7.3.6-14-omarchy"
+      "version": "2026.11.29.519",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.11.29.519/omarchy-edge-2026.11.29.519-aarch64.iso",
+      "kernel": "7.3.6-16-omarchy"
     },
     "pulls": [
       {

@@ -1,0 +1,15 @@
+{
+    "type": "devicetree",
+    "name": "ASUS Zenbook A16 UX3607OA",
+    "compatible": "asus,zenbook-a16-ux3607oa",
+    "hwids": [
+        "5b6d366d-9a43-536d-9637-8e47abfb8e63",
+        "40ce3633-a61c-59ae-8336-6d861b933733",
+        "9aca06aa-73c1-5b12-9bdb-d88c0111910c",
+        "ef65dda1-fabb-5a20-9f5b-173b9876cf17",
+        "176f35e1-a53c-5823-85ec-0e69ddccc718",
+        "aa97280b-2a64-5146-8cf5-1ab4cff4f4f7",
+        "ab022687-b75a-5f75-a1c3-b3996e227c96",
+        "d8bcee6b-2797-55ca-86b7-d69170e86bbb"
+    ]
+}

@@ -150,6 +150,7 @@ is zeroed, and MSDM and SLIC, which hold the Windows product key, are left out. 
 - [hp-omnibook-3-16-ct0xxx](aarch64-laptops/hp-omnibook-3-16-ct0xxx)
 - [hp-omnibook-ultra-14-kg0xxx](aarch64-laptops/hp-omnibook-ultra-14-kg0xxx)
 - [hp-omnibook-x-14-kr1xxx](aarch64-laptops/hp-omnibook-x-14-kr1xxx)
+- [lenovo-thinkcentre-neo-50q-qc](aarch64-laptops/lenovo-thinkcentre-neo-50q-qc)
 - [samsung-galaxy-book4-edge-16-np960xmb](aarch64-laptops/samsung-galaxy-book4-edge-16-np960xmb)
 - [samsung-galaxy-book6-edge-16](aarch64-laptops/samsung-galaxy-book6-edge-16)
 - [hardware-reports/asus/zenbook-a14-ux3407na](../reports/asus/zenbook-a14-ux3407na)

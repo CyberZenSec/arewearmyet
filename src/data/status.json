@@ -1,5 +1,5 @@
 {
-  "collected": "2026-11-29T05:27:35.231Z",
+  "collected": "2026-11-30T05:30:58.258Z",
   "stale": [],
   "linuxNext": "20261127",
   "firmwareRelease": "20261124",
@@ -10,14 +10,14 @@
     "kernelBase": "v7.3",
     "systemdRelease": "v262",
     "image": {
-      "version": "2026.11.28.516",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.11.28.516/omarchy-edge-2026.11.28.516-snapdragon.iso",
-      "kernel": "7.3.6-14-omarchy"
+      "version": "2026.11.29.519",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.11.29.519/omarchy-edge-2026.11.29.519-snapdragon.iso",
+      "kernel": "7.3.6-16-omarchy"
     },
     "armImage": {
-      "version": "2026.11.28.516",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.11.28.516/omarchy-edge-2026.11.28.516-aarch64.iso",
-      "kernel": "7.3.6-14-omarchy"
+      "version": "2026.11.29.519",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.11.29.519/omarchy-edge-2026.11.29.519-aarch64.iso",
+      "kernel": "7.3.6-16-omarchy"
     },
     "channels": [
       {
@@ -2735,8 +2735,8 @@
     "nvidia": 22,
     "nvidiaWorks": 6,
     "nvidiaExpected": 16,
-    "works": 24,
-    "should": 48,
+    "works": 25,
+    "should": 47,
     "workaround": 7,
     "problems": 2,
     "notYet": 7,
@@ -2749,8 +2749,8 @@
     "acpiWanted": 4,
     "machine": {
       "team": 7,
-      "omarchy": 32,
-      "linux": 43,
+      "omarchy": 33,
+      "linux": 42,
       "nobody": 6
     },
     "byPiece": {
@@ -2862,19 +2862,20 @@
       },
       "ids": {
         "omarchy": 81,
-        "fromUpstream": 28,
-        "added": 53,
+        "fromUpstream": 30,
+        "added": 51,
         "pull": 0,
         "available": 0,
-        "upstream": 28,
+        "upstream": 30,
         "channels": {
-          "stable": 28,
+          "stable": 30,
           "rc": 81,
           "edge": 81
         },
         "models": {
           "fromUpstream": [
             "acer-swift-14-ai-sf14-11",
+            "acer-swift-go-pro-ai-sfa14-11",
             "acer-swift-go-14-ai-sfg14-01",
             "asus-vivobook-s15-s5507",
             "asus-zenbook-a14-ux3407",
@@ -2901,12 +2902,12 @@
             "microsoft-surface-laptop-7-13",
             "microsoft-surface-laptop-7-15",
             "microsoft-surface-pro-11",
+            "microsoft-surface-pro-12in-1st-edition",
             "qualcomm-snapdragon-dev-kit-for-windows"
           ],
           "added": [
             "acer-aspire-14-ai-a14-11m",
             "acer-aspire-16-ai-a16-11m",
-            "acer-swift-go-pro-ai-sfa14-11",
             "acer-swift-spin-14-ai-sfsp14-q51t",
             "anduril-bluechip",
             "asus-proart-pz13-ht5306",
@@ -2946,7 +2947,6 @@
             "lenovo-thinkbook-14-gen-9-q8y",
             "lenovo-thinkpad-t14s-gen-7-snapdragon",
             "microsoft-surface-laptop-13in-1st-edition",
-            "microsoft-surface-pro-12in-1st-edition",
             "microsoft-surface-laptop-13in-2nd-edition",
             "microsoft-surface-laptop-8-13",
             "microsoft-surface-laptop-8-15",
@@ -4950,6 +4950,11 @@
               "file": "x1p64100-acer-swift-sf14-11.json",
               "state": "merged",
               "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/x1p64100-acer-swift-sf14-11.json"
+            },
+            {
+              "file": "x1p64100-acer-swift-sf14-11.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/125"
             }
           ],
           "outcome": "should",
@@ -4993,6 +4998,11 @@
               "file": "x1p64100-acer-swift-sf14-11.json",
               "state": "merged",
               "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/x1p64100-acer-swift-sf14-11.json"
+            },
+            {
+              "file": "x1p64100-acer-swift-sf14-11.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/125"
             }
           ],
           "outcome": "should",
@@ -5031,7 +5041,7 @@
       "omarchy": {
         "deviceTree": "rc",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
         "firmwareChannel": "rc",
@@ -5042,7 +5052,7 @@
       },
       "pieces": {
         "deviceTree": "rc",
-        "ids": "rc",
+        "ids": "stable",
         "firmware": "rc"
       },
       "upstream": {
@@ -5051,9 +5061,9 @@
         "devicetreePosted": "https://patchwork.kernel.org/project/linux-arm-msm/patch/20261030064149.14736-3-kaipeng94@gmail.com/",
         "devicetreeOutOfTree": "https://github.com/omacom/omarchy-pkgs/blob/master/pkgbuilds/linux-omarchy-aarch64/2581-arm64-dts-qcom-Add-support-for-Acer-Swift-Go-Pro-AI-.patch",
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/acer-swift-go-pro-ai-sfa14-11",
-        "ids": "ubuntu",
+        "ids": "listed",
         "idsCollected": null,
-        "idsStubble": "https://github.com/ubuntu/stubble/blob/main/hwids/json/x1e78100-acer-sfa14-11.json",
+        "idsStubble": null,
         "firmware": "download",
         "firmwareMissing": [],
         "firmwareAudioOnly": false,
@@ -5078,13 +5088,13 @@
               "file": "x1e78100-acer-sfa14-11.json",
               "firstRelease": "v260",
               "inMain": true,
-              "matches": false,
-              "compatible": "acer,swift-sfa14-11"
+              "matches": true,
+              "compatible": "acer,swift-go-sfa14-11"
             }
           ],
           "computed": "should",
           "treeChannel": "rc",
-          "idsChannel": "rc",
+          "idsChannel": "stable",
           "bootChannel": "rc",
           "treePull": null,
           "idsPull": null,
@@ -5108,6 +5118,11 @@
               "file": "x1e78100-acer-sfa14-11.json",
               "state": "merged",
               "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/x1e78100-acer-sfa14-11.json"
+            },
+            {
+              "file": "x1e78100-acer-sfa14-11.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/125"
             }
           ],
           "outcome": "should",
@@ -5219,6 +5234,11 @@
               "file": "x1p42100-acer-swift-go14-01.json",
               "state": "merged",
               "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/x1p42100-acer-swift-go14-01.json"
+            },
+            {
+              "file": "x1p42100-acer-swift-go14-01.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/125"
             }
           ],
           "outcome": "should",
@@ -5906,7 +5926,7 @@
         "devicetreePosted": "https://patchwork.kernel.org/project/linux-arm-msm/patch/6ffb6f7ab9794a49a50771d23b3a1e1f@gmail.com/",
         "devicetreeOutOfTree": "https://github.com/jglathe/linux_ms_dev_kit/blob/52e2c99056465d931592030e03bb9e1973deead4/arch/arm64/boot/dts/qcom/x126100-asus-vivobook-16.dts",
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/asus-vivobook-16-x1607qa",
-        "ids": "collected",
+        "ids": "mismatch",
         "idsCollected": "https://github.com/ubuntu/stubble/pull/100",
         "idsStubble": null,
         "firmware": "download",
@@ -5926,7 +5946,15 @@
         {
           "chip": "X1-26-100",
           "compatible": "asus,vivobook-x16",
-          "ids": [],
+          "ids": [
+            {
+              "file": "x1p42100-asus-vivobook-16.json",
+              "firstRelease": null,
+              "inMain": true,
+              "matches": false,
+              "compatible": "asus,vivobook-s15-x1p4"
+            }
+          ],
           "computed": "should",
           "treeChannel": "rc",
           "idsChannel": "rc",
@@ -6112,6 +6140,13 @@
           ],
           "ids": [
             {
+              "file": "x1p42100-asus-vivobook-16.json",
+              "firstRelease": null,
+              "inMain": true,
+              "matches": true,
+              "compatible": "asus,vivobook-s15-x1p4"
+            },
+            {
               "file": "x1p42100-asus-vivobook-s15.json",
               "firstRelease": "v260",
               "inMain": true,
@@ -6129,6 +6164,16 @@
               "file": "x1p42100-asus-vivobook-s15.json",
               "state": "merged",
               "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/x1p42100-asus-vivobook-s15.json"
+            },
+            {
+              "file": "x1p42100-asus-vivobook-16.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/125"
+            },
+            {
+              "file": "x1p42100-asus-vivobook-s15.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/125"
             }
           ],
           "outcome": "works",
@@ -7093,6 +7138,11 @@
               "file": "x1e80100-asus-zenbook-a14.json",
               "state": "merged",
               "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/x1e80100-asus-zenbook-a14.json"
+            },
+            {
+              "file": "x1e80100-asus-zenbook-a14.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/125"
             }
           ],
           "outcome": "works",
@@ -7193,6 +7243,11 @@
               "file": "x1p42100-asus-zenbook-a14.json",
               "state": "merged",
               "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/x1p42100-asus-zenbook-a14.json"
+            },
+            {
+              "file": "x1p42100-asus-zenbook-a14.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/125"
             }
           ],
           "outcome": "works",
@@ -7257,9 +7312,9 @@
         "devicetreePosted": "https://patchwork.kernel.org/project/linux-arm-msm/patch/20261113-qn10-v1-2-e09b2aa7ccbe@oss.qualcomm.com/",
         "devicetreeOutOfTree": "https://github.com/omacom/omarchy-pkgs/pull/2854",
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/asus-ascent-qn10",
-        "ids": "posted",
+        "ids": "ubuntu",
         "idsCollected": "https://gist.github.com/Sonicadvance1/3e8e7ba00d388d9da88a5f394b350adc",
-        "idsStubble": "https://github.com/ubuntu/stubble/pull/116",
+        "idsStubble": "https://github.com/ubuntu/stubble/blob/main/hwids/json/glymur-asus-ascent-qn10.json",
         "firmware": "windows",
         "firmwareMissing": [
           "qcadsp8480.mbn",
@@ -7303,6 +7358,11 @@
           ],
           "ids": [],
           "stubble": [
+            {
+              "file": "glymur-asus-ascent-qn10.json",
+              "state": "merged",
+              "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/glymur-asus-ascent-qn10.json"
+            },
             {
               "file": "glymur-asus-ascent-qn10.json",
               "state": "open",
@@ -7544,10 +7604,17 @@
         "https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/tree/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a14-ux3407na.dts"
       ],
       "notes": null,
-      "outcome": "should",
+      "outcome": "works",
       "bootable": "rc",
-      "reports": [],
-      "machine": "linux",
+      "reports": [
+        {
+          "state": "works",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-16. There, the installer from a USB stick works.",
+          "checked": "2026-11",
+          "from": "hw-test"
+        }
+      ],
+      "machine": "omarchy",
       "omarchy": {
         "deviceTree": "rc",
         "deviceTreePull": null,
@@ -7626,10 +7693,22 @@
               "file": "glymur-asus-zenbook-a14-ux3407na.json",
               "state": "merged",
               "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/glymur-asus-zenbook-a14-ux3407na.json"
+            },
+            {
+              "file": "glymur-asus-zenbook-a14-ux3407na.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/125"
             }
           ],
-          "outcome": "should",
-          "reports": []
+          "outcome": "works",
+          "reports": [
+            {
+              "state": "works",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-16. There, the installer from a USB stick works.",
+              "checked": "2026-11",
+              "from": "hw-test"
+            }
+          ]
         }
       ],
       "boot": "uefi",
@@ -7747,6 +7826,11 @@
               "file": "glymur-asus-zenbook-a16-ux3607oa.json",
               "state": "merged",
               "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/glymur-asus-zenbook-a16-ux3607oa.json"
+            },
+            {
+              "file": "glymur-asus-zenbook-a16-ux3607oa.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/125"
             }
           ],
           "outcome": "works",
@@ -10421,6 +10505,11 @@
               "file": "glymur-hp-elitebook-x-g2q.json",
               "state": "merged",
               "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/glymur-hp-elitebook-x-g2q.json"
+            },
+            {
+              "file": "glymur-hp-elitebook-x-g2q.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/125"
             }
           ],
           "outcome": "should",
@@ -10702,9 +10791,9 @@
         "devicetreePosted": "https://patchwork.kernel.org/project/linux-arm-msm/patch/20261108-hp-omnibook-v2-v3-2-f489fd0bdf33@oss.qualcomm.com/",
         "devicetreeOutOfTree": "https://github.com/omacom/omarchy-pkgs/blob/master/pkgbuilds/linux-omarchy-aarch64/2631-arm64-dts-qcom-add-HP-OmniBook-Ultra-14-kg0xxx.patch",
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/hp-omnibook-ultra-14-kg0",
-        "ids": "collected",
+        "ids": "posted",
         "idsCollected": "https://github.com/birkskyum/arewearmyet/tree/main/acpi/hp-omnibook-ultra-14-kg0",
-        "idsStubble": null,
+        "idsStubble": "https://github.com/ubuntu/stubble/pull/122",
         "firmware": "download",
         "firmwareMissing": [],
         "firmwareAudioOnly": false,
@@ -10741,7 +10830,13 @@
             "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/cdsp_dtbs.elf"
           ],
           "ids": [],
-          "stubble": [],
+          "stubble": [
+            {
+              "file": "glymur-hp-omnibook-ultra-kg0xxx.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/122"
+            }
+          ],
           "outcome": "workaround",
           "reports": [
             {
@@ -11935,6 +12030,11 @@
               "file": "x1p42100-lenovo-ideapad-5-2in1.json",
               "state": "merged",
               "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/x1p42100-lenovo-ideapad-5-2in1.json"
+            },
+            {
+              "file": "x1p42100-lenovo-ideapad-5-2in1.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/125"
             }
           ],
           "outcome": "should",
@@ -12050,6 +12150,11 @@
               "file": "x126100-lenovo-ideapad-slim3.json",
               "state": "merged",
               "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/x126100-lenovo-ideapad-slim3.json"
+            },
+            {
+              "file": "x126100-lenovo-ideapad-slim3.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/125"
             }
           ],
           "outcome": "should",
@@ -13485,9 +13590,9 @@
         "devicetreePosted": "https://patchwork.kernel.org/project/linux-arm-msm/patch/20260929221821.505551-3-srinivas.kandagatla@oss.qualcomm.com/",
         "devicetreeOutOfTree": null,
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/lenovo-thinkpad-t14s-gen-7-snapdragon",
-        "ids": "ubuntu",
+        "ids": "listed",
         "idsCollected": null,
-        "idsStubble": "https://github.com/ubuntu/stubble/blob/main/hwids/json/mahua-lenovo-thinkpad-t14s-gen7-lcd.json",
+        "idsStubble": null,
         "firmware": "download",
         "firmwareMissing": [],
         "firmwareAudioOnly": false,
@@ -13524,7 +13629,15 @@
             "qcom/glymur/LENOVO/22A8/qccdsp8480.mbn",
             "qcom/glymur/LENOVO/22A8/cdsp_dtbs.elf"
           ],
-          "ids": [],
+          "ids": [
+            {
+              "file": "mahua-lenovo-thinkpad-t14s-gen7-lcd.json",
+              "firstRelease": null,
+              "inMain": true,
+              "matches": true,
+              "compatible": "lenovo,thinkpad-t14s-gen7-lcd"
+            }
+          ],
           "stubble": [
             {
               "file": "mahua-lenovo-thinkpad-t14s-gen7-lcd.json",
@@ -13647,6 +13760,11 @@
               "file": "glymur-lenovo-yoga-slim7x.json",
               "state": "merged",
               "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/glymur-lenovo-yoga-slim7x.json"
+            },
+            {
+              "file": "glymur-lenovo-yoga-slim7x.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/125"
             }
           ],
           "outcome": "should",
@@ -14575,6 +14693,11 @@
           ],
           "stubble": [
             {
+              "file": "x1e80100-microsoft-denali-5g.json",
+              "state": "merged",
+              "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/x1e80100-microsoft-denali-5g.json"
+            },
+            {
               "file": "x1e80100-microsoft-denali.json",
               "state": "merged",
               "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/x1e80100-microsoft-denali.json"
@@ -14582,7 +14705,12 @@
             {
               "file": "x1e80100-microsoft-denali-5g.json",
               "state": "open",
-              "url": "https://github.com/ubuntu/stubble/pull/115"
+              "url": "https://github.com/ubuntu/stubble/pull/120"
+            },
+            {
+              "file": "x1e80100-microsoft-denali.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/120"
             }
           ],
           "outcome": "works",
@@ -14624,8 +14752,8 @@
           "stubble": [
             {
               "file": "x1p64100-microsoft-denali.json",
-              "state": "open",
-              "url": "https://github.com/ubuntu/stubble/pull/114"
+              "state": "merged",
+              "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/x1p64100-microsoft-denali.json"
             }
           ],
           "outcome": "should",
@@ -14659,13 +14787,13 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
         "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
         "firmwareChannel": "rc",
@@ -14676,7 +14804,7 @@
       },
       "pieces": {
         "deviceTree": "stable",
-        "ids": "rc",
+        "ids": "stable",
         "firmware": "rc"
       },
       "upstream": {
@@ -14685,9 +14813,9 @@
         "devicetreePosted": null,
         "devicetreeOutOfTree": null,
         "devicetreeArchive": null,
-        "ids": "ubuntu",
+        "ids": "listed",
         "idsCollected": null,
-        "idsStubble": "https://github.com/ubuntu/stubble/blob/main/hwids/json/x1p42100-microsoft-surface-pro-12in.json",
+        "idsStubble": null,
         "firmware": "download",
         "firmwareMissing": [],
         "firmwareAudioOnly": false,
@@ -14710,14 +14838,14 @@
               "file": "x1p42100-microsoft-surface-pro-12in.json",
               "firstRelease": "v260",
               "inMain": true,
-              "matches": false,
-              "compatible": "microsoft,sp12"
+              "matches": true,
+              "compatible": "microsoft,surface-pro-12in"
             }
           ],
           "computed": "should",
           "treeChannel": "stable",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -15910,9 +16038,9 @@
         "devicetreePosted": "https://patchwork.kernel.org/project/linux-arm-msm/patch/20260930212421.4810-4-mstoretv@cern.ch/",
         "devicetreeOutOfTree": "https://github.com/omacom/omarchy-pkgs/blob/master/pkgbuilds/linux-omarchy-aarch64/2592-arm64-dts-qcom-Add-hamoa-Samsung-Galaxy-Book4-Edge-d.patch",
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/samsung-galaxy-book4-edge-16",
-        "ids": "collected",
+        "ids": "posted",
         "idsCollected": "https://github.com/anatase-org/kernel-anatase/blob/anatase-7.0/x1e84100-samsung-galaxy-book4-edge-16.json",
-        "idsStubble": null,
+        "idsStubble": "https://github.com/ubuntu/stubble/pull/123",
         "firmware": "download",
         "firmwareMissing": [],
         "firmwareAudioOnly": false,
@@ -15950,7 +16078,13 @@
             "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/cdsp_dtbs.elf"
           ],
           "ids": [],
-          "stubble": [],
+          "stubble": [
+            {
+              "file": "x1e84100-samsung-galaxy-book4-edge-16.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/123"
+            }
+          ],
           "outcome": "workaround",
           "reports": [
             {
@@ -16995,6 +17129,11 @@
               "file": "sc7180-acer-aspire1.json",
               "state": "merged",
               "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/sc7180-acer-aspire1.json"
+            },
+            {
+              "file": "sc7180-acer-aspire1.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/125"
             }
           ],
           "outcome": "should",
@@ -17239,9 +17378,9 @@
         "devicetreePosted": null,
         "devicetreeOutOfTree": null,
         "devicetreeArchive": null,
-        "ids": "posted",
+        "ids": "ubuntu",
         "idsCollected": null,
-        "idsStubble": "https://github.com/ubuntu/stubble/pull/119",
+        "idsStubble": "https://github.com/ubuntu/stubble/blob/main/hwids/json/msm8998-asus-novago-tp370ql.json",
         "firmware": "windows",
         "firmwareMissing": [],
         "firmwareAudioOnly": false,
@@ -17276,8 +17415,8 @@
           "stubble": [
             {
               "file": "msm8998-asus-novago-tp370ql.json",
-              "state": "open",
-              "url": "https://github.com/ubuntu/stubble/pull/119"
+              "state": "merged",
+              "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/msm8998-asus-novago-tp370ql.json"
             }
           ],
           "outcome": "should",
@@ -17712,9 +17851,9 @@
         "devicetreePosted": null,
         "devicetreeOutOfTree": null,
         "devicetreeArchive": null,
-        "ids": "posted",
+        "ids": "ubuntu",
         "idsCollected": null,
-        "idsStubble": "https://github.com/ubuntu/stubble/pull/118",
+        "idsStubble": "https://github.com/ubuntu/stubble/blob/main/hwids/json/msm8998-hp-envy-x2.json",
         "firmware": "download",
         "firmwareMissing": [],
         "firmwareAudioOnly": false,
@@ -17755,8 +17894,8 @@
           "stubble": [
             {
               "file": "msm8998-hp-envy-x2.json",
-              "state": "open",
-              "url": "https://github.com/ubuntu/stubble/pull/118"
+              "state": "merged",
+              "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/msm8998-hp-envy-x2.json"
             }
           ],
           "outcome": "should",
@@ -17814,9 +17953,9 @@
         "devicetreePosted": null,
         "devicetreeOutOfTree": null,
         "devicetreeArchive": null,
-        "ids": "posted",
+        "ids": "ubuntu",
         "idsCollected": null,
-        "idsStubble": "https://github.com/ubuntu/stubble/pull/117",
+        "idsStubble": "https://github.com/ubuntu/stubble/blob/main/hwids/json/sdm850-huawei-matebook-e-2019.json",
         "firmware": "download",
         "firmwareMissing": [],
         "firmwareAudioOnly": false,
@@ -17860,8 +17999,8 @@
           "stubble": [
             {
               "file": "sdm850-huawei-matebook-e-2019.json",
-              "state": "open",
-              "url": "https://github.com/ubuntu/stubble/pull/117"
+              "state": "merged",
+              "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/sdm850-huawei-matebook-e-2019.json"
             }
           ],
           "outcome": "should",
@@ -18467,9 +18606,9 @@
         "devicetreePosted": "https://patchwork.kernel.org/project/linux-arm-msm/patch/20261104070441.74127-3-val@packett.cool/",
         "devicetreeOutOfTree": "https://github.com/omacom/omarchy-pkgs/pull/2859",
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/microsoft-surface-pro-x",
-        "ids": "collected",
+        "ids": "posted",
         "idsCollected": "https://github.com/turbineBMW/omarchy-hardware-reports/issues/47",
-        "idsStubble": null,
+        "idsStubble": "https://github.com/ubuntu/stubble/pull/124",
         "firmware": "download",
         "firmwareMissing": [],
         "firmwareAudioOnly": false,
@@ -18512,7 +18651,13 @@
             "qcom/sc8180x/microsoft/cambria/qcslpi8180.mbn"
           ],
           "ids": [],
-          "stubble": [],
+          "stubble": [
+            {
+              "file": "sc8180x-microsoft-cambria.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/124"
+            }
+          ],
           "outcome": "workaround",
           "reports": [
             {
@@ -18590,7 +18735,13 @@
             "qcom/sc8180x/microsoft/caspar/qcslpi8180.mbn"
           ],
           "ids": [],
-          "stubble": [],
+          "stubble": [
+            {
+              "file": "sc8180x-microsoft-caspar.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/124"
+            }
+          ],
           "outcome": "workaround",
           "reports": [
             {
@@ -19764,7 +19915,13 @@
         "file": "sc7180-trogdor-wormdingler-rev0-inx.dts"
       }
     ],
-    "ids": [],
+    "ids": [
+      {
+        "file": "kalambo-hp-elitebook-x-g2q-lcd.json",
+        "name": "HP 103C_5336AN HP EliteBook",
+        "compatible": "hp,kalambo-elitebook-x-g2q-lcd"
+      }
+    ],
     "firmware": [],
     "acpi": [
       "acer-aspire-14-ai-a14-11m",
@@ -19780,6 +19937,7 @@
       "hp-omnibook-3-16-ct0xxx",
       "hp-omnibook-ultra-14-kg0xxx",
       "hp-omnibook-x-14-kr1xxx",
+      "lenovo-thinkcentre-neo-50q-qc",
       "samsung-galaxy-book4-edge-16-np960xmb",
       "samsung-galaxy-book6-edge-16",
       "hardware-reports/asus/zenbook-a14-ux3407na"
