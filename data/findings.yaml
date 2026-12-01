@@ -5467,16 +5467,22 @@ models:
         url: https://gitlab.com/openresearchtools/omarchy-slim3x
       - title: "Touchpad, PCIe3 speed, sound, mic and fingerprint fixes (omarchy-pkgs#4110)"
         url: https://github.com/omacom/omarchy-pkgs/pull/4110
+      - title: "Stock Omarchy 7.3.6-20 / 7.3-90 fixes and hardware test notes"
+        url: https://gitlab.com/openresearchtools/omarchy-slim3x/-/tree/main/stock-fixes
+      - title: "Right speaker LPASS GPIO13 reset fix (omarchy-pkgs#4320)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/4320
+      - title: "Kernel-native qcom-hamoa-ec fan cooling and F4 mic-mute draft (omarchy-pkgs#4322)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/4322
     checks:
       touchpad:
-        state: partial
-        note: The ELAN06FA touchpad (04f3:327e) at I2C 0x15 works on TLMM GPIO 19 with the DTB patch in openresearchtools/omarchy-slim3x, showing the May 2026 GPIO 67 IRQ mux note does not apply. omarchy-pkgs#4110 merged the TLMM 19 fix and all four DSDT touchpad addresses into linux-omarchy-dtbs 7.3-84 on edge, awaiting retest on stock Omarchy.
-        version: linux-omarchy 7.3.6-13
-        checked: 2026-11
-        source: https://gitlab.com/openresearchtools/omarchy-slim3x/-/raw/main/patches/native-input.patch
+        state: works
+        note: The ELAN06FA touchpad (04f3:327e) at I2C 0x15 works out of the box on stock Omarchy after omarchy-pkgs#4110 merged the TLMM GPIO 19 fix and DSDT touchpad addresses into linux-omarchy-dtbs, confirmed on stock 7.3.6-20 / 7.3-90 without the third-party package.
+        version: linux-omarchy 7.3.6-20
+        checked: 2026-12
+        source: https://x.com/coproductionist/status/2127764729762660472
         basis: omarchy
-        where: Open Research Tools on Omarchy (linux-omarchy 7.3.6-13), Lenovo IdeaPad Slim 3 15Q8X10 (83N3), November 2026
-        quote: "The Lenovo 83N3 tested with ELAN HID 04f3:327e uses TLMM GPIO 19 for its touchpad at I2C address 0x15."
+        where: Open Research Tools (@coproductionist) on stock Omarchy (linux-omarchy 7.3.6-20, linux-omarchy-dtbs 7.3-90), Lenovo IdeaPad Slim 3 15Q8X10 (83N3), December 2026
+        quote: "I tested the new version today. Three further fixes needed: the fan not running automatically, only the left speaker working and f4 mute button not working. All tested on hardware and after reboot. The rest now works on stock!"
       touchscreen:
         state: untested
         note: A touchscreen is on some configurations.
@@ -5487,22 +5493,22 @@ models:
         quote: Touchscreen • Capacitive-type multi-touch, supports 10-point touch • Non-touch
       speakers:
         state: partial
-        note: The two WSA8845 speakers work on Omarchy with the ThinkPad T14s AudioReach topology and the Slim 3 ALSA UCM profile in openresearchtools/omarchy-slim3x. omarchy-pkgs#4110 merged the topology selection and UCM profile into linux-omarchy-dtbs 7.3-84 and alsa-ucm-conf 1.2.16.1.r45.gd260eed-9 on edge, awaiting retest on stock Omarchy.
-        version: linux-omarchy 7.3.6-13
-        checked: 2026-11
-        source: https://gitlab.com/openresearchtools/omarchy-slim3x/-/raw/main/README.md
+        note: Only the left WSA8845 speaker played on stock linux-omarchy-dtbs 7.3-90 because the inherited DTS assigned both amplifiers' reset lines to LPASS GPIO12, leaving the right amplifier unattached. Reassigning the right amplifier reset to LPASS GPIO13 restores stereo playback on stock Omarchy; omarchy-pkgs#4320 merged that fix into linux-omarchy-dtbs 7.3-92 on edge, awaiting retest on stock Omarchy.
+        version: linux-omarchy 7.3.6-20
+        checked: 2026-12
+        source: https://gitlab.com/openresearchtools/omarchy-slim3x/-/raw/main/stock-fixes/speakers/README.md
         basis: omarchy
-        where: Open Research Tools on Omarchy (linux-omarchy 7.3.6-13), Lenovo IdeaPad Slim 3 15Q8X10 (83N3), November 2026
-        quote: "speakers and internal microphones, including the microphone power fix."
+        where: Open Research Tools on stock Omarchy (linux-omarchy 7.3.6-20, linux-omarchy-dtbs 7.3-90), Lenovo IdeaPad Slim 3 15Q8X10 (83N3), December 2026
+        quote: "On December 1, stock Omarchy 7.3.6-20 / DTBs 7.3-90 showed left Attached and right UNATTACHED. Temporarily deasserting GPIO13 immediately attached the right amplifier as device 2"
       microphones:
-        state: partial
-        note: The internal DMICs recorded zeros on stock Omarchy because vdd-micb was not routed in the device tree. Routing VA DMIC0 and VA DMIC1 to vdd-micb in openresearchtools/omarchy-slim3x gives working two-channel capture at +16 dB, and omarchy-pkgs#4110 merged that fix into linux-omarchy-dtbs 7.3-84 on edge, awaiting retest on stock Omarchy.
-        version: linux-omarchy 7.3.6-13
-        checked: 2026-11
-        source: https://gitlab.com/openresearchtools/omarchy-slim3x/-/raw/main/docs/technical.md
+        state: works
+        note: Two-channel internal DMIC capture works out of the box on stock Omarchy after omarchy-pkgs#4110 routed VA DMIC0 and VA DMIC1 to vdd-micb in linux-omarchy-dtbs, confirmed on stock 7.3.6-20 / 7.3-90. The F4 microphone-mute key reports through EC event 0x04 and is not wired on stock yet (drafted in omarchy-pkgs#4322).
+        version: linux-omarchy 7.3.6-20
+        checked: 2026-12
+        source: https://x.com/coproductionist/status/2127764729762660472
         basis: omarchy
-        where: Open Research Tools on Omarchy (linux-omarchy 7.3.6-13), Lenovo IdeaPad Slim 3 15Q8X10 (83N3), November 2026
-        quote: "passes ADSP/CDSP attachment, battery reporting, two-channel internal microphone capture at +16 dB, and KVM VM creation."
+        where: Open Research Tools (@coproductionist) on stock Omarchy (linux-omarchy 7.3.6-20, linux-omarchy-dtbs 7.3-90), Lenovo IdeaPad Slim 3 15Q8X10 (83N3), December 2026
+        quote: "I tested the new version today. Three further fixes needed: the fan not running automatically, only the left speaker working and f4 mute button not working. All tested on hardware and after reboot. The rest now works on stock!"
       adsp:
         state: works
         note: Attaches with Omarchy's lenovo-ideapad-slim-3x-firmware package (20261115-1).
@@ -5532,22 +5538,22 @@ models:
         quote: "passes ADSP/CDSP attachment, battery reporting, two-channel internal microphone capture at +16 dB, and KVM VM creation."
       fans:
         state: partial
-        note: No kernel EC fan driver ships in Omarchy yet. The third-party openresearchtools/omarchy-slim3x package drives volatile fan PWM and a Cooler Boost toggle from userspace over I2C on EC firmware 1.24.0.
-        version: linux-omarchy 7.3.6-13
-        checked: 2026-11
-        source: https://gitlab.com/openresearchtools/omarchy-slim3x/-/raw/main/lib/fan-daemon.py
+        note: Stock linux-omarchy 7.3.6-20 leaves CONFIG_EC_QCOM_HAMOA disabled and embedded-controller@76 commented out in the Slim 3x DTS, so the fan does not ramp automatically out of the box. A userspace I2C governor in openresearchtools/omarchy-slim3x works on EC firmware 1.24.0, and a kernel-native qcom-hamoa-ec fan and F4 mic-mute implementation is open for hardware testing in omarchy-pkgs#4322.
+        version: linux-omarchy 7.3.6-20
+        checked: 2026-12
+        source: https://gitlab.com/openresearchtools/omarchy-slim3x/-/raw/main/stock-fixes/fan/README.md
         basis: omarchy
-        where: Open Research Tools on Omarchy, Lenovo IdeaPad Slim 3 15Q8X10 (83N3), November 2026
-        quote: "Local fan governor for Lenovo Slim 3 15Q8X10 EC firmware 1.24.0."
+        where: Open Research Tools on stock Omarchy (linux-omarchy 7.3.6-20), Lenovo IdeaPad Slim 3 15Q8X10 (83N3), December 2026
+        quote: "Stock 7.3.6-20 has CONFIG_EC_QCOM_HAMOA disabled. The board's embedded-controller@76 node is commented out in the header DTS and absent from the running tree."
       fingerprint:
-        state: partial
-        note: The palm-rest Goodix reader (27c6:650a) enrolls and matches on Omarchy once Jens Glathe's usb_1_ss1 and eUSB2 repeater reset fixes from openresearchtools/omarchy-slim3x are applied. omarchy-pkgs#4110 merged that DTS patch into linux-omarchy-dtbs 7.3-84 on edge, awaiting retest on stock Omarchy.
-        version: linux-omarchy 7.3.6-13
-        checked: 2026-11
-        source: https://gitlab.com/openresearchtools/omarchy-slim3x/-/raw/main/docs/technical.md
+        state: works
+        note: The palm-rest Goodix reader (27c6:650a) works out of the box on stock Omarchy after omarchy-pkgs#4110 merged the usb_1_ss1 and eUSB2 repeater reset fixes into linux-omarchy-dtbs, confirmed on stock 7.3.6-20 / 7.3-90 without the third-party package.
+        version: linux-omarchy 7.3.6-20
+        checked: 2026-12
+        source: https://x.com/coproductionist/status/2127764729762660472
         basis: omarchy
-        where: Open Research Tools on Omarchy (linux-omarchy 7.3.6-13), Lenovo IdeaPad Slim 3 15Q8X10 (83N3), November 2026
-        quote: "On the installed EL2 system, the Goodix `27c6:650a` reader completed enrollment and returned `verify-match`."
+        where: Open Research Tools (@coproductionist) on stock Omarchy (linux-omarchy 7.3.6-20, linux-omarchy-dtbs 7.3-90), Lenovo IdeaPad Slim 3 15Q8X10 (83N3), December 2026
+        quote: "I tested the new version today. Three further fixes needed: the fan not running automatically, only the left speaker working and f4 mute button not working. All tested on hardware and after reboot. The rest now works on stock!"
       usb4:
         state: absent
         note: It has no USB4 or Thunderbolt port.
