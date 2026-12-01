@@ -197,14 +197,6 @@ checks:
     person: Note the charge before closing the lid for the night and after opening it.
     debug: "Compare `cat /sys/class/power_supply/*/energy_now` before and after an hour asleep. High drain in s2idle means the chip never reached its lowest state, and a device kept awake is the usual cause."
 
-  - id: hibernate
-    group: power
-    title: Hibernation
-    works: The laptop hibernates and resumes where it was.
-    probe: Whether the kernel offers hibernation and has swap to hold it.
-    person: Hibernate from the menu and start it again.
-    debug: "`cat /sys/power/state` must list `disk`, and swap must be at least the size of memory. On Snapdragon X1, hibernation is supported on recent Omarchy kernels and configured with `omarchy-hibernation-setup`. If `disk` is missing, check whether the computer is behind its channel and update first; if it is already current, the kernel offers no hibernation on this chip yet."
-
   - id: lid
     group: sensors
     title: Lid switch

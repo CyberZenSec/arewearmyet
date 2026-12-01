@@ -27,10 +27,10 @@ func yoga() Briefing {
 			Hardware: map[string]string{"maker": "LENOVO", "product": "83ED", "family": "Yoga Slim 7 14Q8X9", "bios": "NHCN60WW"},
 			Packages: map[string]string{"linux-omarchy": "7.3-59", "mesa": "26.2.3"}},
 		Kept: map[string]report.Kept{
-			"speakers":  kept("speakers", report.Partial, report.Owner, "by the microphones at half volume: left speaker heard at -31 dB, right speaker heard at -38 dB", "Both speakers play, but the left is louder than the right."),
-			"hibernate": kept("hibernate", report.Broken, report.Measured, "the kernel offers no hibernation", ""),
-			"wifi":      kept("wifi", report.Works, report.Measured, "connected at 5180 MHz", ""),
-			"webgpu":    kept("webgpu", report.Partial, report.Measured, "WebGPU on qualcomm adreno-7xx with --enable-unsafe-webgpu", ""),
+			"speakers": kept("speakers", report.Partial, report.Owner, "by the microphones at half volume: left speaker heard at -31 dB, right speaker heard at -38 dB", "Both speakers play, but the left is louder than the right."),
+			"suspend":  kept("suspend", report.Broken, report.Measured, "sleep ended in a restart", ""),
+			"wifi":     kept("wifi", report.Works, report.Measured, "connected at 5180 MHz", ""),
+			"webgpu":   kept("webgpu", report.Partial, report.Measured, "WebGPU on qualcomm adreno-7xx with --enable-unsafe-webgpu", ""),
 		},
 		Model: report.Model{ID: "lenovo-yoga-slim-7x-14q8x9", Page: "https://arewearmyet.com/models/lenovo-yoga-slim-7x-14q8x9", Family: "arm-dragon-msft"},
 		Checks: map[string]report.Check{
@@ -45,8 +45,8 @@ func TestTheBriefSaysWhatFailsWhatIsKnownAndHowToGoAboutIt(t *testing.T) {
 	b.TreeSource = "x1e80100-lenovo-yoga-slim7x"
 	b.Model.Kernels = map[string]string{"stable": "7.3-3.1", "edge": "7.3-71"}
 	b.Findings = map[string]report.Finding{
-		"hibernate": {State: report.Broken, Note: "Waking from hibernation restarts the laptop.", Checked: "2026-10", Source: "https://github.com/omacom/omarchy/discussions/11823"},
-		"wifi":      {State: report.Works, Note: "Fine."},
+		"suspend": {State: report.Broken, Note: "Waking from sleep restarts the laptop.", Checked: "2026-10", Source: "https://github.com/omacom/omarchy/discussions/11823"},
+		"wifi":    {State: report.Works, Note: "Fine."},
 	}
 	brief := Brief(b)
 	for _, text := range []string{
@@ -63,9 +63,9 @@ func TestTheBriefSaysWhatFailsWhatIsKnownAndHowToGoAboutIt(t *testing.T) {
 		"### Speakers (check `speakers`), partly", "Measured on 19 November 2026 with kernel 7.3.0-59-omarchy, seen by the owner", "left speaker heard at -31 dB", "the left is louder than the right",
 		"**What working means.** Both speakers play at a usable volume.", "**Where to look.** Sound runs through the audio DSP.",
 		// What the site has written up goes beside what was measured, with its source
-		"### Hibernation (check `hibernate`), broken", "**Already known on the site, on Omarchy** (broken, 2026-10). Waking from hibernation restarts the laptop. Source: https://github.com/omacom/omarchy/discussions/11823",
+		"### Sleep and wake (check `suspend`), broken", "**Already known on the site, on Omarchy** (broken, 2026-10). Waking from sleep restarts the laptop. Source: https://github.com/omacom/omarchy/discussions/11823",
 		// A part that takes the owner is said to, and one that runs by itself has its command
-		"**Measure again.** `hw-test speakers --no-send --play`, which you run yourself, also without a terminal, once the owner has said yes", "**Measure again.** `hw-test graphics --no-send`, which runs by itself", "**Measure again.** `hw-test ask hibernate`, which opens the test in a window for the owner",
+		"**Measure again.** `hw-test speakers --no-send --play`, which you run yourself, also without a terminal, once the owner has said yes", "**Measure again.** `hw-test graphics --no-send`, which runs by itself", "**Measure again.** `hw-test ask sleep`, which opens the test in a window for the owner",
 		"- **Works.** wifi", "- **Not tested.**",
 		// No notes yet isn't the same as nothing known
 		"Nobody has left a note on this model yet. That means nobody wrote one, not that nothing is known", "api/notes?q=<words>",
@@ -80,7 +80,7 @@ func TestTheBriefSaysWhatFailsWhatIsKnownAndHowToGoAboutIt(t *testing.T) {
 			t.Errorf("the brief lacks %q", text)
 		}
 	}
-	if broken, partly := strings.Index(brief, "### Hibernation"), strings.Index(brief, "### Speakers"); broken > partly {
+	if broken, partly := strings.Index(brief, "### Sleep and wake"), strings.Index(brief, "### Speakers"); broken > partly {
 		t.Error("what is broken doesn't come before what partly works")
 	}
 	// What was seen on another distro is told apart from what was seen on Omarchy
@@ -214,7 +214,7 @@ func TestWhatFailsIsHandedToTheOwnersAgentWithTheBrief(t *testing.T) {
 	if !handed.Opened || handed.File != filepath.Join(dir, "BRIEF.md") || !strings.Contains(string(written), "### Speakers") || where != dir {
 		t.Fatalf("handed %+v, started in %q", handed, where)
 	}
-	for _, text := range []string{"Read BRIEF.md in this folder", "hibernation, speakers, webgpu in the browser", "https://arewearmyet.com/agents.md"} {
+	for _, text := range []string{"Read BRIEF.md in this folder", "sleep and wake, speakers, webgpu in the browser", "https://arewearmyet.com/agents.md"} {
 		if !strings.Contains(prompt, text) {
 			t.Errorf("the agent's first message lacks %q: %s", text, prompt)
 		}
@@ -236,13 +236,13 @@ func TestWhatFailsIsHandedToTheOwnersAgentWithTheBrief(t *testing.T) {
 	}
 	for _, text := range []string{
 		"A copy of the guide is in GUIDE.md beside this file", "hw-test 0.9.0 is at `/home/owner/.local/share/mise/installs/hw/0.16.0/hw-test`. If plain `hw-test` doesn't start",
-		"## One part at a time", "Stay on it until it works", "Also failing or worth a look on this computer are `hibernate`, `webgpu`, `camera`.", "`hw-test brief <check>` prints the brief for one of them from the results already here, without testing anything again",
+		"## One part at a time", "Stay on it until it works", "Also failing or worth a look on this computer are `suspend`, `webgpu`, `camera`.", "`hw-test brief <check>` prints the brief for one of them from the results already here, without testing anything again",
 	} {
 		if !strings.Contains(string(written), text) {
 			t.Errorf("the brief for one part lacks %q:\n%s", text, written)
 		}
 	}
-	if strings.Contains(string(written), "### Hibernation") || strings.Contains(string(written), "### Webcam") {
+	if strings.Contains(string(written), "### Sleep and wake") || strings.Contains(string(written), "### Webcam") {
 		t.Error("the brief for one part goes into the others")
 	}
 	// A part that works with something worth a look is briefed as that
@@ -358,8 +358,8 @@ func TestTheScreensOfferTheAgentOnlyWhenSomethingFails(t *testing.T) {
 	}
 
 	// With several to look into, the owner picks one, and the offer is there again for the next, so a
-	// part that can't be fixed, like hibernation here, holds up nothing
-	run.Set("hibernate", report.Broken, report.Measured, "the kernel offers no hibernation", "")
+	// part that can't be fixed, like sleep here, holds up nothing
+	run.Set("suspend", report.Broken, report.Measured, "sleep ended in a restart", "")
 	run.Set("speakers", report.Works, report.Measured, "left -47 dB, right -55 dB", "")
 	run.Flag("speakers", "The right speaker measures 8 dB quieter than the other.")
 	s = &summary{run: run, options: options}
@@ -370,7 +370,7 @@ func TestTheScreensOfferTheAgentOnlyWhenSomethingFails(t *testing.T) {
 	if s.update(press('2')) != nil || s.phase != "pick" {
 		t.Fatalf("choosing the agent with several: phase %q", s.phase)
 	}
-	if got := strings.Join(s.ask.options, " | "); got != "WebGPU in the browser (partly). WebGPU only with switches | Hibernation (broken). the kernel offers no hibernation | Speakers (works, with something to look into). The right speaker measures 8 dB quieter than the other | Back" ||
+	if got := strings.Join(s.ask.options, " | "); got != "WebGPU in the browser (partly). WebGPU only with switches | Sleep and wake (broken). sleep ended in a restart | Speakers (works, with something to look into). The right speaker measures 8 dB quieter than the other | Back" ||
 		!strings.Contains(s.ask.question, "one part at a time") {
 		t.Fatalf("what to pick from: %s\n%s", got, s.ask.question)
 	}
@@ -380,7 +380,7 @@ func TestTheScreensOfferTheAgentOnlyWhenSomethingFails(t *testing.T) {
 		t.Fatalf("after picking: phase %q", s.phase)
 	}
 	s.update(cmd())
-	if !strings.Contains(asked, "on my computer. It is about speakers, and says") || strings.Contains(asked, "hibernation") || !strings.Contains(strings.Join(s.ask.options, "|"), "Let an agent look into one of them") {
+	if !strings.Contains(asked, "on my computer. It is about speakers, and says") || strings.Contains(asked, "sleep and wake") || !strings.Contains(strings.Join(s.ask.options, "|"), "Let an agent look into one of them") {
 		t.Errorf("asked %q, then offered %v", asked, s.ask.options)
 	}
 	// Back from the list leaves everything as it was
@@ -571,12 +571,12 @@ func TestAnAgentAtWorkKeepsItsBriefUntilTheOwnerSaysNow(t *testing.T) {
 	launch := func(string, string) error { opened++; return nil }
 	b := yoga()
 	b.ByOwner = true
-	b.Only = []string{"hibernate"}
+	b.Only = []string{"suspend"}
 	if handed := HandOver(b, dir, launch); !handed.Opened || opened != 1 {
 		t.Fatalf("the first part: %+v, opened %d", handed, opened)
 	}
 	// The agent now has the folder and calls hw-test from it
-	_ = report.KeepThread(dir, report.Thread{Kind: "codex", ID: "c-1", When: time.Now(), Checks: []string{"hibernate"}})
+	_ = report.KeepThread(dir, report.Thread{Kind: "codex", ID: "c-1", When: time.Now(), Checks: []string{"suspend"}})
 	first, _ := os.ReadFile(filepath.Join(dir, "BRIEF.md"))
 
 	// Another part, handed over by the owner while it works, changes nothing and says why
@@ -586,17 +586,17 @@ func TestAnAgentAtWorkKeepsItsBriefUntilTheOwnerSaysNow(t *testing.T) {
 	if handed.Opened || opened != 1 || string(after) != string(first) {
 		t.Errorf("the brief of work in progress was replaced: %+v, opened %d", handed, opened)
 	}
-	for _, want := range []string{"at work on hibernation", "nothing was changed", "hw-test fix speakers --now"} {
+	for _, want := range []string{"at work on sleep and wake", "nothing was changed", "hw-test fix speakers --now"} {
 		if !strings.Contains(handed.Said, want) {
 			t.Errorf("what the owner is told lacks %q: %s", want, handed.Said)
 		}
 	}
-	if kept, _ := report.ThreadFor(dir); len(kept.Checks) != 1 || kept.Checks[0] != "hibernate" {
+	if kept, _ := report.ThreadFor(dir); len(kept.Checks) != 1 || kept.Checks[0] != "suspend" {
 		t.Errorf("the agent's work was noted as another part: %+v", kept.Checks)
 	}
 
 	// The same part again is the same work, and the agent moving itself on isn't held back
-	b.Only = []string{"hibernate"}
+	b.Only = []string{"suspend"}
 	if busy, _ := AtWork(dir, b.Only, time.Now()); busy {
 		t.Error("the same part counts as other work")
 	}

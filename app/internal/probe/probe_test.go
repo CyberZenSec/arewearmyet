@@ -113,7 +113,7 @@ func TestMeasuresAYogaBootedWithItsGPUOff(t *testing.T) {
 	run, _ := fixture(t, nil)
 	expect(t, run, map[string]string{
 		"display": report.Works, "gpu": report.Broken, "wifi": report.Works, "wifi-address": report.Works, "bluetooth": report.Works,
-		"adsp": report.Works, "cdsp": report.Works, "battery": report.Works, "charging": report.Works, "hibernate": report.Broken,
+		"adsp": report.Works, "cdsp": report.Works, "battery": report.Works, "charging": report.Works,
 		// What needs a person is left out, even though the hardware is there
 		"keyboard": "", "touchpad": "", "speakers": "", "microphones": "", "camera": "", "backlight": "", "lid": "",
 	})

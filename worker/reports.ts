@@ -19,6 +19,8 @@ import { DOCS, ROUTES } from './routes.ts';
 type Index = { checks: string[]; kernels?: Record<string, string>; options?: { keys: string[]; exact: string[] }; chids: Record<string, number[]>; models: { id: string; vendor: string; name: string; generation: string; boot: string; compatibles: string[]; modelNumbers: string[] }[] };
 const INDEX = index as Index;
 const CHECKS = new Set(INDEX.checks);
+// Retired checks older hw-test clients may still send; dropped on ingest and omitted from summaries
+const RETIRED_CHECKS = new Set(['hibernate']);
 const MODELS = new Map(INDEX.models.map((m) => [m.id, m]));
 
 // The kernel options Omarchy sets by itself (data/kernel-options.yaml). A run's setup leaves them out
@@ -163,6 +165,7 @@ function summarize(rows: ResultRow[], needed: Map<string, Need> = new Map()) {
   // Every machine's results for a check, newest first
   const history = new Map<string, ResultRow[]>();
   for (const row of rows) {
+    if (!CHECKS.has(row.check_id)) continue;
     const key = `${row.machine} ${row.check_id}`;
     const list = history.get(key);
     if (list) list.push(row);
@@ -788,6 +791,7 @@ function parseResults(value: unknown): Result[] | string {
   const seen = new Set<string>();
   for (const item of value) {
     const { check, state, how, note, evidence, depth } = (item ?? {}) as Record<string, unknown>;
+    if (typeof check === 'string' && RETIRED_CHECKS.has(check)) continue;
     if (typeof check !== 'string' || !CHECKS.has(check)) return `Unknown check ${String(check)}. GET /api/checks lists them.`;
     if (seen.has(check)) return `${check} appears twice.`;
     seen.add(check);

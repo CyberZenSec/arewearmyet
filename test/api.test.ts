@@ -287,21 +287,37 @@ test("a later measurement that finds a thing working doesn't take back the owner
     await tick();
     await call('POST', '/api/runs', { ...run(results), model, kernel }, machine(token));
   };
-  const hibernate = async () => (await call('GET', `/api/models/${model}`)).body.owners.checks.hibernate;
+  const lid = async () => (await call('GET', `/api/models/${model}`)).body.owners.checks.lid;
 
   // The owner saw it fail, and a quick check the next day only measures that it ran once
-  await send('7.3.0-72-omarchy', [{ check: 'hibernate', state: 'partial', how: 'owner', note: 'The second one ended in a restart.' }]);
-  await send('7.3.0-72-omarchy', [{ check: 'hibernate', state: 'works', how: 'measured', evidence: '1 since boot' }]);
-  assert.deepEqual((await hibernate()).states, { partial: 1 });
-  assert.equal((await hibernate()).latest[0].note, 'The second one ended in a restart.');
+  await send('7.3.0-72-omarchy', [{ check: 'lid', state: 'partial', how: 'owner', note: 'The second close missed an event.' }]);
+  await send('7.3.0-72-omarchy', [{ check: 'lid', state: 'works', how: 'measured', evidence: '1 since boot' }]);
+  assert.deepEqual((await lid()).states, { partial: 1 });
+  assert.equal((await lid()).latest[0].note, 'The second close missed an event.');
 
   // A measured failure does replace it, and so does the owner testing again
-  await send('7.3.0-75-omarchy', [{ check: 'hibernate', state: 'broken', how: 'measured', evidence: 'failed' }]);
-  assert.deepEqual((await hibernate()).states, { broken: 1 });
-  await send('7.3.0-80-omarchy', [{ check: 'hibernate', state: 'works', how: 'owner' }]);
-  const fixed = await hibernate();
+  await send('7.3.0-75-omarchy', [{ check: 'lid', state: 'broken', how: 'measured', evidence: 'failed' }]);
+  assert.deepEqual((await lid()).states, { broken: 1 });
+  await send('7.3.0-80-omarchy', [{ check: 'lid', state: 'works', how: 'owner' }]);
+  const fixed = await lid();
   assert.deepEqual(fixed.states, { works: 1 });
   assert.equal(fixed.fixed.to, '7.3.0-80-omarchy');
+});
+
+test('retired hibernate check from older clients is ignored without rejecting the run', async () => {
+  const token = 'machine-h-'.padEnd(40, 'h');
+  const model = 'hp-omnibook-x-14-fe';
+  const sent = await call('POST', '/api/runs', {
+    ...run([
+      { check: 'wifi', state: 'works', how: 'measured', evidence: 'connected' },
+      { check: 'hibernate', state: 'broken', how: 'measured', evidence: 'the kernel offers no hibernation' },
+    ]),
+    model,
+  }, machine(token));
+  assert.equal(sent.status, 201);
+  assert.equal(sent.body.stored, 1);
+  const page = await call('GET', `/api/models/${model}`);
+  assert.equal(page.body.owners.checks.hibernate, undefined);
 });
 
 test("a look at a part doesn't replace what a test of it found, working or failing", async () => {

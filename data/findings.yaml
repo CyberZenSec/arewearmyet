@@ -46,14 +46,6 @@ families:
         basis: omarchy
         where: linux-omarchy 7.2.8 with the sleep changes of 7.3, on a Yoga Slim 7x, October 2026
         quote: With the lid open the system resumes by itself every time the SoC leaves CXPC.
-      hibernate:
-        state: partial
-        note: Hibernation works on the Lenovo Yoga Slim 7x since linux-omarchy 7.3-78 and linux-omarchy-dtbs 7.3-62 (omarchy-pkgs#3304, omarchy#19901). Fixed GIC LPI tables and the hibernation service rolled out to every Snapdragon X1 laptop in omarchy-pkgs#3468 and omarchy#20078, and other models are still being tested.
-        source: https://github.com/omacom/omarchy-pkgs/pull/3468
-        checked: 2026-11
-        basis: omarchy
-        where: linux-omarchy-dtbs 7.3-65, 25 November 2026
-        quote: "The other X1 laptops haven't hibernated with the region yet."
       video-decode:
         state: works
         note: Omarchy's kernel ships the video chip's driver, and Omarchy turns on hardware decoding in mpv and Chromium on Snapdragon laptops (omarchy#15697). Tested on a Yoga Slim 7x.
@@ -110,7 +102,6 @@ models:
       cdsp: { state: partial, note: "Lenovo's firmware is in linux-firmware since 21 October 2026 and reaches the laptop with its next release.", checked: 2026-10, source: "https://github.com/omacom/omarchy/discussions/10426", basis: omarchy, where: "Omarchy on the team's Yoga Slim 7x, October 2026", quote: Lenovo's firmware is in Linux's firmware since 21 October and reaches the laptop with its next release }
       fans: { state: works, note: "The laptop's firmware runs the fans and they respond to load. The temperatures can be read (59 sensors on 7.3-59), and the fan speed driver is still under review.", version: "7.3-59", checked: 2026-11 }
       suspend: { state: partial, note: "Closing the lid enters the deepest sleep since linux-omarchy 7.2.8-19. Sleep started with the lid open ends by itself after about 15 seconds on the charger or 5 minutes on battery.", version: "7.2.8-19", checked: 2026-10, source: "https://github.com/omacom/omarchy/discussions/10426", basis: omarchy, where: "Omarchy on the team's Yoga Slim 7x, October 2026", quote: Sleep started with the lid open ends by itself after about 15 seconds on the charger or about 5 minutes on battery }
-      hibernate: { state: works, note: "Resumes from a power-off hibernation with Wi-Fi, sound, both DSPs and the GPU back since linux-omarchy 7.3-78, linux-omarchy-dtbs 7.3-62 and omarchy#19901. Set up with omarchy-hibernation-setup.", version: "7.3-78", checked: 2026-11, source: "https://github.com/omacom/omarchy-pkgs/pull/3304", basis: omarchy, where: "Yoga Slim 7x (X1E80100, BIOS NHCN62WW), 5 of 5 cold hibernations on 23 November 2026", quote: "The Lenovo Yoga Slim 7x now comes back from hibernation with a real power-off, and the session is there after a cold start." }
       camera: { state: works, note: "Works since linux-omarchy 7.2.8-20, and Chromium shows live video with the privacy light on. About 1 in 100 camera starts still times out.", version: "7.2.8-21", checked: 2026-10, source: "https://github.com/omacom/omarchy-pkgs/pull/1277", basis: omarchy, where: "linux-omarchy 7.2.8-20, 2026-10-18", quote: "A capture after 60 s with the panel off works, and Chromium shows upright live video with the privacy LED on." }
       video-decode: { state: works, note: "H.264, HEVC, VP9 and AV1 in mpv and Chromium. 1080p takes about a fifth of the processor in mpv.", checked: 2026-10 }
       usb4: { state: partial, note: "Only with an experimental kernel, on one port.", checked: 2026-10, source: "https://github.com/birkskyum/yoga-slim7x-usb4", basis: other-distro, where: "Omarchy with a self-built experimental USB4 kernel, 2026-09 to 2026-10", quote: "the left rear port runs, and this is still not a release." }
@@ -2210,14 +2201,6 @@ models:
         basis: other-distro
         where: Kubuntu 26.04 LTS, kernel 7.0.0-32-qcom-x1e, November 2026
         quote: suspend uses too much power and could not last overnight.
-      hibernate:
-        state: broken
-        note: On Ubuntu an owner got everything on the A14 working except hibernation.
-        checked: 2026-03
-        source: https://discourse.ubuntu.com/t/faq-ubuntu-25-04-25-10-on-snapdragon-x-elite/61016/249
-        basis: other-distro
-        where: Ubuntu, March 2026
-        quote: gotten everything to work apart from hibernation.
       lid:
         state: works
         note: The device tree's author lists the lid switch as working.
@@ -6540,14 +6523,6 @@ models:
         basis: other-distro
         where: Debian testing and sid, per the Debian wiki
         quote: (works, but drains battery in a day)
-      hibernate:
-        state: broken
-        note: On Debian, hibernation is listed as unsupported.
-        checked: 2026-11
-        source: https://wiki.debian.org/InstallingDebianOn/Thinkpad/X13s
-        basis: other-distro
-        where: Debian testing and sid, per the Debian wiki (the Hibernation row carries the icon this legend text explains)
-        quote: = OK ;  Unsupported(No Driver)
       lid:
         state: works
         note: On postmarketOS the lid sensor is listed as working.

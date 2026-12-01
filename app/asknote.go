@@ -58,7 +58,7 @@ var partWords = map[string]string{
 	"headphone": "headphones", "jack": "headphones", "screen": "display", "monitor": "external-display", "hdmi": "external-display",
 	"fan": "fans", "heat": "fans", "temperature": "fans", "temperatures": "fans", "bt": "bluetooth", "webcam": "camera",
 	"graphics": "gpu", "trackpad": "touchpad", "brightness": "backlight", "charger": "charging", "power": "charging",
-	"hibernation": "hibernate", "password": "disk-unlock", "unlock": "disk-unlock", "install": "installer", "video": "video-decode",
+	"password": "disk-unlock", "unlock": "disk-unlock", "install": "installer", "video": "video-decode",
 }
 
 // part finds the check a word means, by its id, an everyday word for it, or a word of its title.

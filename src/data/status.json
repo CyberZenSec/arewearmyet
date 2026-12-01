@@ -2735,8 +2735,8 @@
     "nvidia": 22,
     "nvidiaWorks": 6,
     "nvidiaExpected": 16,
-    "works": 25,
-    "should": 47,
+    "works": 26,
+    "should": 46,
     "workaround": 7,
     "problems": 2,
     "notYet": 7,
@@ -12067,9 +12067,16 @@
         "https://github.com/aarch64-laptops/build/tree/master/misc/lenovo-ideapad-slim3x-15q8x10-WCN7850"
       ],
       "notes": null,
-      "outcome": "should",
+      "outcome": "works",
       "bootable": "rc",
-      "reports": [],
+      "reports": [
+        {
+          "state": "works",
+          "note": "An owner has Omarchy running on it, going by the 8 checks written up from it.",
+          "checked": "2026-11",
+          "from": "findings"
+        }
+      ],
       "machine": "omarchy",
       "omarchy": {
         "deviceTree": "rc",
@@ -12157,8 +12164,15 @@
               "url": "https://github.com/ubuntu/stubble/pull/125"
             }
           ],
-          "outcome": "should",
-          "reports": []
+          "outcome": "works",
+          "reports": [
+            {
+              "state": "works",
+              "note": "An owner has Omarchy running on it, going by the 8 checks written up from it.",
+              "checked": "2026-11",
+              "from": "findings"
+            }
+          ]
         }
       ],
       "boot": "uefi",
@@ -13044,7 +13058,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "Boots and is in daily use on Omarchy's kernel 7.2.8. USB4 and hibernation don't work yet.",
+          "note": "Boots and is in daily use on Omarchy's kernel 7.2.8. USB4 doesn't work yet.",
           "checked": "2026-10"
         }
       ],
@@ -13136,7 +13150,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "Boots and is in daily use on Omarchy's kernel 7.2.8. USB4 and hibernation don't work yet.",
+              "note": "Boots and is in daily use on Omarchy's kernel 7.2.8. USB4 doesn't work yet.",
               "checked": "2026-10"
             }
           ]

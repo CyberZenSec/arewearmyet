@@ -741,32 +741,6 @@
       }
      ]
     },
-    "hibernate": {
-     "machines": 1,
-     "states": {
-      "broken": 1
-     },
-     "how": {
-      "agent": 1
-     },
-     "latest": [
-      {
-       "state": "broken",
-       "how": "agent",
-       "note": "The running kernel has no hibernation support.",
-       "evidence": null,
-       "kernel": "7.3.0-73-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-21T16:35:44.632Z",
-       "run": "RUN-VQ82ENK7WX",
-       "setup": {
-        "options": [
-         "module_blacklist"
-        ]
-       }
-      }
-     ]
-    },
     "charging": {
      "machines": 1,
      "states": {
@@ -1496,28 +1470,6 @@
       }
      ]
     },
-    "hibernate": {
-     "machines": 1,
-     "states": {
-      "broken": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "broken",
-       "how": "measured",
-       "note": null,
-       "evidence": "the kernel offers no hibernation",
-       "depth": "look",
-       "kernel": "7.3.0-72-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-22T22:28:47.118Z",
-       "run": "RUN-TJBK9FKXN4"
-      }
-     ]
-    },
     "camera": {
      "machines": 1,
      "states": {
@@ -1991,27 +1943,6 @@
        "how": "owner",
        "note": "It woke up but not automatically when opening the lid, I had to manually press the power button. When sleeping the fan kept spinning, although USB traffic stopped, as seen by the light in the external SSD.",
        "evidence": "slept and woke in s2idle [deep], Wi-Fi was back 5 s after waking, the audio processor is running",
-       "kernel": "7.3.0-72-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-20T16:33:52.464Z",
-       "run": "RUN-BGHKHECXAN"
-      }
-     ]
-    },
-    "hibernate": {
-     "machines": 1,
-     "states": {
-      "broken": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "broken",
-       "how": "measured",
-       "note": null,
-       "evidence": "the kernel offers no hibernation",
        "kernel": "7.3.0-72-omarchy",
        "os": "Omarchy",
        "created": "2026-11-20T16:33:52.464Z",
@@ -2732,28 +2663,6 @@
       }
      ],
      "changed": 1
-    },
-    "hibernate": {
-     "machines": 1,
-     "states": {
-      "broken": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "broken",
-       "how": "measured",
-       "note": null,
-       "evidence": "the kernel offers no hibernation",
-       "depth": "look",
-       "kernel": "7.3.0-60-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-23T10:20:12.748Z",
-       "run": "RUN-SVA2RSWFWA"
-      }
-     ]
     }
    }
   },
@@ -3668,27 +3577,6 @@
        "run": "RUN-JWJT46PZDW"
       }
      ]
-    },
-    "hibernate": {
-     "machines": 1,
-     "states": {
-      "broken": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "broken",
-       "how": "measured",
-       "note": null,
-       "evidence": "the kernel offers no hibernation",
-       "kernel": "7.2.0-18-qcom-x1e",
-       "os": "Ubuntu 26.04.1 LTS",
-       "created": "2026-11-19T14:14:59.619Z",
-       "run": "RUN-PY44RZ2CAE"
-      }
-     ]
     }
    }
   },
@@ -4454,33 +4342,6 @@
        "note": null,
        "evidence": "no iris or venus video decoder",
        "depth": "look",
-       "kernel": "7.3.6-12-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-29T15:10:43.158Z",
-       "run": "RUN-XX32VSHNK6",
-       "setup": {
-        "options": [
-         "msm.psr_enabled"
-        ]
-       }
-      }
-     ]
-    },
-    "hibernate": {
-     "machines": 1,
-     "states": {
-      "broken": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "broken",
-       "how": "measured",
-       "note": null,
-       "evidence": "the computer started fresh instead of coming back from hibernation, and this start found no saved session to restore",
-       "depth": "test",
        "kernel": "7.3.6-12-omarchy",
        "os": "Omarchy",
        "created": "2026-11-29T15:10:43.158Z",
@@ -5622,36 +5483,6 @@
        }
       }
      ]
-    },
-    "hibernate": {
-     "machines": 1,
-     "states": {
-      "broken": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "broken",
-       "how": "measured",
-       "note": null,
-       "evidence": "the kernel offers no hibernation",
-       "depth": "look",
-       "kernel": "7.3.0-3.1-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-22T01:26:16.548Z",
-       "run": "RUN-RNBT5D5SAT",
-       "setup": {
-        "rebuilt": [
-         "linux-firmware-qcom"
-        ],
-        "modules": [
-         "v4l2loopback"
-        ]
-       }
-      }
-     ]
     }
    }
   },
@@ -5904,27 +5735,6 @@
        "how": "measured",
        "note": null,
        "evidence": "ucsi-source-psy-pmic_glink.ucsi.01 PD, 3250 mA",
-       "kernel": "7.3.0-72-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-19T05:58:13.492Z",
-       "run": "RUN-XHST7QQWC3"
-      }
-     ]
-    },
-    "hibernate": {
-     "machines": 1,
-     "states": {
-      "broken": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "broken",
-       "how": "measured",
-       "note": null,
-       "evidence": "the kernel offers no hibernation",
        "kernel": "7.3.0-72-omarchy",
        "os": "Omarchy",
        "created": "2026-11-19T05:58:13.492Z",
@@ -6493,40 +6303,6 @@
   "lenovo-yoga-slim-7x-14q8x9": {
    "machines": 2,
    "checks": {
-    "hibernate": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "owner": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "owner",
-       "note": null,
-       "evidence": "came back from hibernation 156 s after it was asked for, Wi-Fi was back 26 s after waking, the audio processor is running",
-       "depth": "test",
-       "kernel": "7.3.6-1-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-25T13:06:16.997Z",
-       "run": "RUN-GD2HT64WGY",
-       "needs": {
-        "text": "A locally built linux-omarchy-yogahib 7.3-75 kernel as Limine's default (fixes for GIC LPI tables, the GPU GMU, TrustZone memory bridges, Bluetooth UART, SoundWire and reset-gpio after a power-off restore, plus a watchdog guard), and a systemd unit that stops the DSPs and Wi-Fi before hibernating an",
-        "how": "agent",
-        "created": "2026-11-22T22:52:33.738Z"
-       }
-      }
-     ],
-     "changed": 1,
-     "fixed": {
-      "machines": 1,
-      "from": "7.3.0-59-omarchy",
-      "to": "7.3.0-75-omarchy-yogahib",
-      "since": "2026-11-22T22:52:32.663Z"
-     }
-    },
     "display": {
      "machines": 2,
      "states": {
@@ -9433,27 +9209,6 @@
       }
      ]
     },
-    "hibernate": {
-     "machines": 1,
-     "states": {
-      "broken": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "broken",
-       "how": "measured",
-       "note": null,
-       "evidence": "the kernel offers no hibernation",
-       "kernel": "7.3.0-72-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-19T18:31:53.053Z",
-       "run": "RUN-3ZN9RAZ2HZ"
-      }
-     ]
-    },
     "fans": {
      "machines": 1,
      "states": {
@@ -9977,27 +9732,6 @@
        "how": "measured",
        "note": null,
        "evidence": "BAT1 at 100%, Full",
-       "kernel": "7.3.0-72-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-19T22:04:21.830Z",
-       "run": "RUN-T4ZMQKX598"
-      }
-     ]
-    },
-    "hibernate": {
-     "machines": 1,
-     "states": {
-      "broken": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "broken",
-       "how": "measured",
-       "note": null,
-       "evidence": "the kernel offers no hibernation",
        "kernel": "7.3.0-72-omarchy",
        "os": "Omarchy",
        "created": "2026-11-19T22:04:21.830Z",
@@ -11311,27 +11045,6 @@
        "how": "measured",
        "note": null,
        "evidence": "no battery reports its charge",
-       "kernel": "7.3.0-72-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-19T18:47:44.644Z",
-       "run": "RUN-M4V4RAWQQD"
-      }
-     ]
-    },
-    "hibernate": {
-     "machines": 1,
-     "states": {
-      "broken": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "broken",
-       "how": "measured",
-       "note": null,
-       "evidence": "the kernel offers no hibernation",
        "kernel": "7.3.0-72-omarchy",
        "os": "Omarchy",
        "created": "2026-11-19T18:47:44.644Z",

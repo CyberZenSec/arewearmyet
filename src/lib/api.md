@@ -351,7 +351,7 @@ curl -X POST https://arewearmyet.com/api/runs \
     "os": "Omarchy",
     "compatible": "lenovo,yoga-slim7x",
     "results": [
-      { "check": "hibernate", "state": "broken", "how": "agent", "evidence": "/sys/power/state: freeze mem", "note": "The kernel offers no hibernation." }
+      { "check": "suspend", "state": "partial", "how": "agent", "evidence": "/sys/power/mem_sleep: s2idle [deep]", "note": "Sleep started with the lid open wakes by itself." }
     ]
   }'
 ```

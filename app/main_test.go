@@ -143,7 +143,7 @@ func TestANoteIsAskedForAtTheTerminalSoNothingHasToBeTypedOut(t *testing.T) {
 }
 
 func TestOnePartIsPickedForTheAgentByItsNumber(t *testing.T) {
-	lines := []string{"Hibernation: broken. the kernel offers no hibernation", "Webcam: partly. Too dark"}
+	lines := []string{"Sleep and wake: broken. sleep ended in a restart", "Webcam: partly. Too dark"}
 	for answer, want := range map[string]int{"2\n": 1, " 1 \n": 0, "\n": -1, "3\n": -1, "camera\n": -1, "": -1} {
 		var asked strings.Builder
 		picked, ok := pickOne(bufio.NewReader(strings.NewReader(answer)), &asked, lines)

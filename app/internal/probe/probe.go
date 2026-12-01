@@ -512,9 +512,6 @@ func sleep(sys machine.System, measured set) {
 	case failed > 0:
 		measured("suspend", report.Broken, fmt.Sprintf("%d failed sleeps since boot, modes %s", failed, modes))
 	}
-	if !strings.Contains(" "+sys.Read("/sys/power/state")+" ", " disk ") {
-		measured("hibernate", report.Broken, "the kernel offers no hibernation")
-	}
 }
 
 func ports(sys machine.System, measured set) {

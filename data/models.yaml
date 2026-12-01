@@ -1420,7 +1420,7 @@ models:
     firmware: ["qcom/x1e80100/LENOVO/83ED"]
     acpi: ["lenovo-yoga-slim-7x"]
     reports:
-      - { state: "works", note: "Boots and is in daily use on Omarchy's kernel 7.2.8. USB4 and hibernation don't work yet.", checked: "2026-10" }
+      - { state: "works", note: "Boots and is in daily use on Omarchy's kernel 7.2.8. USB4 doesn't work yet.", checked: "2026-10" }
     sources:
       - https://psref.lenovo.com/Product/Yoga/Yoga_Slim_7_14Q8X9
       - https://www.ithome.com/0/777/290.htm

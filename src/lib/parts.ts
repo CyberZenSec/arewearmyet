@@ -9,7 +9,7 @@ import type { Tone } from './tones';
 export type Part = { id: string; title: string; question: string; checks: string[] };
 
 // The installer and the disk password prompt decide the Bootable cell that stands before the parts
-// (scripts/starts.ts). The Qualcomm processors, WebGPU, hibernation, fans, the fingerprint reader
+// (scripts/starts.ts). The Qualcomm processors, WebGPU, fans, the fingerprint reader
 // and the modem stay on each model's page.
 export const PARTS: Part[] = [
   { id: 'screen', title: 'Screen and graphics', question: 'The built-in screen and its brightness, graphics acceleration, and WebGL in the browser.', checks: ['display', 'backlight', 'gpu', 'webgl'] },
