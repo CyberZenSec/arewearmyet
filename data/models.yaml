@@ -340,7 +340,7 @@ models:
     generation: x1
     released: "2025-01"
     chips: ["X1-26-100"]
-    model_numbers: ["X1407QA", "A1407QA"]
+    model_numbers: ["X1407QA", "F1407QA", "A1407QA"]
     variants:
       - { chip: "X1-26-100", compatible: "asus,vivobook-14-x1407qa" }
     firmware: ["qcom/x126100/ASUSTeK/vivobook-16", "qcom/x1e80100/ASUSTeK/vivobook-16"]
