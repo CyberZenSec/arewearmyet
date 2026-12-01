@@ -243,6 +243,11 @@ folders:
           - { package: "asus-socpackage-48976", member: "QualcommBSP/NPU/qcnspmcdm8480/qccdsp8480.mbn" }
           - { package: "asus-socpackage-50616", member: "QualcommBSP/NPU/qcnspmcdm8480/qccdsp8480.mbn" }
           - { package: "asus-socpackage-51123", member: "QualcommBSP/NPU/qcnspmcdm8480/qccdsp8480.mbn" }
+      - name: "qcvss8480.mbn"
+        size: 2503368
+        sha256: "cb696e6dd56a7e5ec2d1b09295c26ac5b6c239f63c6114a66a5839d89d3b1fd1"
+        from:
+          - { package: "asus-socpackage-51123", member: "QualcommBSP/GFX/qcdx8480/qcvss8480.mbn" }
   - path: "qcom/glymur/ASUSTeK/UX3607OA"
     models: ["asus-zenbook-a16-ux3607oa"]
     files:
