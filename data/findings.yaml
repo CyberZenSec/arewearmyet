@@ -7092,6 +7092,11 @@ models:
       - title: "linux-surface support thread for the Surface Laptop 7th Edition"
         url: https://github.com/linux-surface/linux-surface/issues/1590
     checks:
+      disk-unlock:
+        state: works
+        note: Shows the disk password prompt with the built-in keyboard working, confirmed on two machines on 7.3.0-77 and 7.3.6-16.
+        version: "7.3.6-16"
+        checked: 2026-12
       gpu:
         state: works
         note: On a community kernel built for this laptop, an owner of a 13.8 inch X Elite reports the GPU as working.
@@ -7102,14 +7107,10 @@ models:
         where: ELLX community kernel (7.0.0-rc4+), 2026-08
         quote: Touchpad with gestures and physical click, touchscreen, camera, Wi-Fi, GPU, audio, battery, Bluetooth, suspend.
       touchpad:
-        state: partial
-        note: On a community kernel built for this laptop, an owner of a 13.8 inch X Elite reports the touchpad working with gestures and click, but only with a patched build of the iptsd service. The packaged one crashed at start.
-        version: 7.0 (community kernel)
-        checked: 2026-08
-        source: https://github.com/linux-surface/linux-surface/issues/1590#issuecomment-5388535015
-        basis: other-distro
-        where: ELLX community kernel (7.0.0-rc4+), 2026-08
-        quote: The shipped iptsd binary cannot start on this hardware. It crashes with SIGILL on every invocation
+        state: works
+        note: Pointer movement, physical clicks and two-finger scrolling work through iptsd since omarchy-pkgs#3238, confirmed on two machines on 7.3.0-75 and 7.3.6-16.
+        version: "7.3.6-16"
+        checked: 2026-12
       touchscreen:
         state: partial
         note: On a community kernel built for this laptop, an owner of a 13.8 inch X Elite reports the touchscreen working after adding a device tree entry for it by hand.
@@ -7121,31 +7122,24 @@ models:
         quote: On my unit it works through plain hid-multitouch without iptsd, unlike the touchpad.
       wifi:
         state: works
-        note: On a community kernel built for this laptop, an owner of a 13.8 inch X Elite reports Wi-Fi as working. Another 13.8 inch owner had no Wi-Fi in May 2026 until a file missing from the community firmware bundle was added.
-        version: 7.0 (community kernel)
-        checked: 2026-08
-        source: https://github.com/linux-surface/linux-surface/issues/1590#issuecomment-5388535015
-        basis: other-distro
-        where: ELLX community kernel (7.0.0-rc4+), 2026-08
-        quote: Touchpad with gestures and physical click, touchscreen, camera, Wi-Fi, GPU, audio, battery, Bluetooth, suspend.
+        note: Wi-Fi connects on 5 GHz, confirmed on two machines on 7.3.0-75 and 7.3.6-16.
+        version: "7.3.6-16"
+        checked: 2026-12
       bluetooth:
-        state: partial
-        note: On a community kernel built for this laptop, an owner of a 13.8 inch X Elite reports Bluetooth as working. Another 13.8 inch owner who followed the same steps on Ubuntu 26.04 had no Bluetooth in May 2026.
-        version: 7.0 (community kernel)
-        checked: 2026-08
-        source: https://github.com/linux-surface/linux-surface/issues/1590#issuecomment-5388535015
-        basis: other-distro
-        where: ELLX community kernel (7.0.0-rc4+), 2026-08
-        quote: Touchpad with gestures and physical click, touchscreen, camera, Wi-Fi, GPU, audio, battery, Bluetooth, suspend.
+        state: works
+        note: Bluetooth scans and sees nearby devices, confirmed on two machines on 7.3.0-75 and 7.3.6-16.
+        version: "7.3.6-16"
+        checked: 2026-12
       speakers:
         state: works
-        note: On a community kernel built for this laptop, an owner of a 13.8 inch X Elite reports audio as working.
-        version: 7.0 (community kernel)
-        checked: 2026-08
-        source: https://github.com/linux-surface/linux-surface/issues/1590#issuecomment-5388535015
-        basis: other-distro
-        where: ELLX community kernel (7.0.0-rc4+), 2026-08
-        quote: Touchpad with gestures and physical click, touchscreen, camera, Wi-Fi, GPU, audio, battery, Bluetooth, suspend.
+        note: Both speakers play audio, confirmed on two machines on 7.3.0-75 and 7.3.6-16.
+        version: "7.3.6-16"
+        checked: 2026-12
+      microphones:
+        state: works
+        note: Built-in DMICs record audio since omarchy-pkgs#3238 powered them from vdd-micb, confirmed on two machines on 7.3.0-75 and 7.3.6-16.
+        version: "7.3.6-16"
+        checked: 2026-12
       battery:
         state: works
         note: On a community kernel built for this laptop, an owner of a 13.8 inch X Elite reports the battery readings as working.
@@ -7165,14 +7159,30 @@ models:
         where: ELLX community kernel (7.0.0-rc4+), 2026-08
         quote: I wake it with the power button. That's the trigger I use and it comes back reliably every time; I haven't relied on lid-open or a keypress.
       camera:
+        state: works
+        note: Front OV02C10 camera streams 1080p through libcamera since omarchy-pkgs#3238, confirmed on two machines on 7.3.0-75 and 7.3.6-16. The picture is still dark without sensor tuning.
+        version: "7.3.6-16"
+        checked: 2026-12
+      video-decode:
+        state: works
+        note: Hardware H.264 decoding runs on the Iris video engine since omarchy-pkgs#3238, confirmed on two machines on 7.3.0-75 and 7.3.6-16.
+        version: "7.3.6-16"
+        checked: 2026-12
+      fans:
+        state: works
+        note: 59 temperature sensors and the surface_fan driver report readings under load, confirmed on two machines on 7.3.0-77 and 7.3.6-16.
+        version: "7.3.6-16"
+        checked: 2026-12
+      webgl:
+        state: works
+        note: Chrome runs hardware WebGL 2.0 on Adreno X1-85, confirmed on two machines on 7.3.0-75 and 7.3.6-16.
+        version: "7.3.6-16"
+        checked: 2026-12
+      webgpu:
         state: partial
-        note: On a community kernel built for this laptop, an owner of a 13.8 inch X Elite reports the front camera working with extra camera patches. libcamera misreads the sensor's gain until it gets a small fix.
-        version: 7.0 (community kernel)
-        checked: 2026-08
-        source: https://github.com/linux-surface/linux-surface/issues/1590#issuecomment-5315535375
-        basis: other-distro
-        where: ELLX community kernel (7.0.0-rc4+), 2026-08
-        quote: libcamera has no CameraSensorHelper for the SL7's ov02c10 front camera, so the software ISP misreads the gain units.
+        note: Chrome does not expose a WebGPU adapter by default and works on Adreno with --enable-unsafe-webgpu and --enable-features=Vulkan,WebGPU, confirmed on two machines on 7.3.0-75 and 7.3.6-16.
+        version: "7.3.6-16"
+        checked: 2026-12
   microsoft-surface-pro-12in-1st-edition:
     links:
       - title: "linux-surface issue on installing on the Surface Pro 12-inch"

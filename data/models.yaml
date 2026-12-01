@@ -1023,12 +1023,13 @@ models:
     model_numbers: ["HSN-I66C-4", "8E91"]
     variants:
       - { compatible: "hp,elitebook-x-g2q" }
-    notes: "Its tree is for the 18-core Glymur chips. The X2E-84-100 and X2E-80-100 units have Mahua chips and the X2P-42-100 ones the 6-core Kalambo chip, which need trees on mahua.dtsi and kalambo.dtsi."
+    notes: "Its upstream tree is for the 18-core Glymur chips with the OLED panel. A Kalambo (X2P-42-100) LCD split was posted on 30 November 2026, while the X2E-84-100 and X2E-80-100 Mahua units still need trees on mahua.dtsi."
     firmware_posted: "https://gitlab.com/kernel-firmware/linux-firmware/-/merge_requests/1333"
     sources:
       - https://www.notebookcheck.net/HP-unveils-EliteBook-X-G2q-and-EliteBook-X-G2x-enterprise-laptops-with-new-Qualcomm-and-AMD-CPUs.1196602.0.html
       - https://www.91mobiles.com/reviews/hp-elitebook-x-g2q-14-ai-review/
       - https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/tree/arch/arm64/boot/dts/qcom/glymur-hp-elitebook-x-g2q.dts
+      - https://lore.kernel.org/lkml/20261130-hp-elitebook-split-v1-0-6b44d2dde1a8@canonical.com/
 
   - id: hp-omnibook-5-14-he1
     vendor: "HP"
