@@ -1,23 +1,23 @@
 {
-  "collected": "2026-11-30T05:30:58.258Z",
+  "collected": "2026-12-01T05:36:09.687Z",
   "stale": [],
-  "linuxNext": "20261127",
+  "linuxNext": "20261130",
   "firmwareRelease": "20261124",
   "omarchy": {
     "channel": "edge",
-    "kernel": "7.3.6-16",
+    "kernel": "7.3.6-20",
     "systemd": "262.2-1",
     "kernelBase": "v7.3",
     "systemdRelease": "v262",
     "image": {
-      "version": "2026.11.29.519",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.11.29.519/omarchy-edge-2026.11.29.519-snapdragon.iso",
-      "kernel": "7.3.6-16-omarchy"
+      "version": "2026.12.01.521",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.01.521/omarchy-edge-2026.12.01.521-snapdragon.iso",
+      "kernel": "7.3.6-20-omarchy"
     },
     "armImage": {
-      "version": "2026.11.29.519",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.11.29.519/omarchy-edge-2026.11.29.519-aarch64.iso",
-      "kernel": "7.3.6-16-omarchy"
+      "version": "2026.12.01.521",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.01.521/omarchy-edge-2026.12.01.521-aarch64.iso",
+      "kernel": "7.3.6-20-omarchy"
     },
     "channels": [
       {
@@ -212,7 +212,7 @@
       },
       {
         "name": "rc",
-        "kernel": "7.3.6-6",
+        "kernel": "7.3.6-20",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -1471,7 +1471,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.6-16",
+        "kernel": "7.3.6-20",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -12072,9 +12072,9 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner has Omarchy running on it, going by the 8 checks written up from it.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-16. There, the installer from a USB stick works, and the disk password prompt works.",
           "checked": "2026-11",
-          "from": "findings"
+          "from": "hw-test"
         }
       ],
       "machine": "omarchy",
@@ -12168,9 +12168,9 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner has Omarchy running on it, going by the 8 checks written up from it.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-16. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-11",
-              "from": "findings"
+              "from": "hw-test"
             }
           ]
         }
@@ -17668,7 +17668,7 @@
       "outcome": "should",
       "bootable": "rc",
       "reports": [],
-      "machine": "linux",
+      "machine": "omarchy",
       "omarchy": {
         "deviceTree": "rc",
         "deviceTreePull": null,

@@ -5486,6 +5486,407 @@
     }
    }
   },
+  "gateway-gwtn133-1": {
+   "machines": 1,
+   "checks": {
+    "display": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "eDP-1 connected, 1920x1080",
+       "depth": "look",
+       "kernel": "7.3.4-arch1-1-gwtn133-1-ARCH",
+       "os": "Arch Linux ARM",
+       "created": "2026-11-30T19:53:46.219Z",
+       "run": "RUN-YDPNGWDV3Y"
+      }
+     ]
+    },
+    "gpu": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "Vulkan draws on Turnip Adreno (TM) 630 (turnip Mesa driver)",
+       "depth": "test",
+       "kernel": "7.3.4-arch1-1-gwtn133-1-ARCH",
+       "os": "Arch Linux ARM",
+       "created": "2026-11-30T19:53:46.219Z",
+       "run": "RUN-YDPNGWDV3Y"
+      }
+     ]
+    },
+    "backlight": {
+     "machines": 1,
+     "states": {
+      "broken": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": null,
+       "evidence": "no backlight device",
+       "depth": "look",
+       "kernel": "7.3.4-arch1-1-gwtn133-1-ARCH",
+       "os": "Arch Linux ARM",
+       "created": "2026-11-30T19:53:46.219Z",
+       "run": "RUN-YDPNGWDV3Y"
+      }
+     ]
+    },
+    "lid": {
+     "machines": 1,
+     "states": {
+      "broken": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": null,
+       "evidence": "no input device reports a lid switch",
+       "depth": "look",
+       "kernel": "7.3.4-arch1-1-gwtn133-1-ARCH",
+       "os": "Arch Linux ARM",
+       "created": "2026-11-30T19:53:46.219Z",
+       "run": "RUN-YDPNGWDV3Y"
+      }
+     ]
+    },
+    "wifi": {
+     "machines": 1,
+     "states": {
+      "broken": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": null,
+       "evidence": "no Wi-Fi interface",
+       "depth": "look",
+       "kernel": "7.3.4-arch1-1-gwtn133-1-ARCH",
+       "os": "Arch Linux ARM",
+       "created": "2026-11-30T19:53:46.219Z",
+       "run": "RUN-YDPNGWDV3Y"
+      }
+     ]
+    },
+    "adsp": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "adsp running (qcom/sdm850/HUAWEI/AL09/qcadsp850.mbn)",
+       "depth": "look",
+       "kernel": "7.3.4-arch1-1-gwtn133-1-ARCH",
+       "os": "Arch Linux ARM",
+       "created": "2026-11-30T19:53:46.219Z",
+       "run": "RUN-YDPNGWDV3Y"
+      }
+     ]
+    },
+    "cdsp": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "cdsp running (qcom/sdm850/HUAWEI/AL09/qccdsp850.mbn)",
+       "depth": "look",
+       "kernel": "7.3.4-arch1-1-gwtn133-1-ARCH",
+       "os": "Arch Linux ARM",
+       "created": "2026-11-30T19:53:46.219Z",
+       "run": "RUN-YDPNGWDV3Y"
+      }
+     ]
+    },
+    "battery": {
+     "machines": 1,
+     "states": {
+      "broken": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": null,
+       "evidence": "no battery reports its charge",
+       "depth": "look",
+       "kernel": "7.3.4-arch1-1-gwtn133-1-ARCH",
+       "os": "Arch Linux ARM",
+       "created": "2026-11-30T19:53:46.219Z",
+       "run": "RUN-YDPNGWDV3Y"
+      }
+     ]
+    },
+    "keyboard": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": "Not checked were volume up, volume down, mute",
+       "evidence": "69 keys registered, every letter, number and arrow among them",
+       "depth": "test",
+       "kernel": "7.3.4-arch1-1-gwtn133-1-ARCH",
+       "os": "Arch Linux ARM",
+       "created": "2026-11-30T19:53:46.219Z",
+       "run": "RUN-YDPNGWDV3Y"
+      }
+     ]
+    },
+    "touchpad": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "hid-over-i2c 0911:5288, moving the pointer, clicking and two-finger scrolling both ways registered",
+       "depth": "test",
+       "kernel": "7.3.4-arch1-1-gwtn133-1-ARCH",
+       "os": "Arch Linux ARM",
+       "created": "2026-11-30T19:53:46.219Z",
+       "run": "RUN-YDPNGWDV3Y"
+      }
+     ]
+    },
+    "speakers": {
+     "machines": 1,
+     "states": {
+      "broken": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "broken",
+       "how": "owner",
+       "note": "No sound from the speakers.",
+       "evidence": "the microphones recorded nothing, so the speakers couldn't be measured",
+       "depth": "test",
+       "kernel": "7.3.4-arch1-1-gwtn133-1-ARCH",
+       "os": "Arch Linux ARM",
+       "created": "2026-11-30T19:53:46.219Z",
+       "run": "RUN-YDPNGWDV3Y"
+      }
+     ]
+    },
+    "microphones": {
+     "machines": 1,
+     "states": {
+      "partial": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "partial",
+       "how": "owner",
+       "note": null,
+       "evidence": "speech recorded at -100 dB, where the test tone plays at -12 dB",
+       "depth": "test",
+       "kernel": "7.3.4-arch1-1-gwtn133-1-ARCH",
+       "os": "Arch Linux ARM",
+       "created": "2026-11-30T19:53:46.219Z",
+       "run": "RUN-YDPNGWDV3Y"
+      }
+     ]
+    },
+    "camera": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": "libcamera's cam tool isn't installed, so the test took no picture",
+       "depth": "test",
+       "kernel": "7.3.4-arch1-1-gwtn133-1-ARCH",
+       "os": "Arch Linux ARM",
+       "created": "2026-11-30T19:53:46.219Z",
+       "run": "RUN-YDPNGWDV3Y"
+      }
+     ]
+    },
+    "fans": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": "This computer has no fan, by its owner's word. Its temperatures can be read and answer to load.",
+       "evidence": "22 temperature sensors. The hottest went from 37 to 95 °C in 13 s with every core and the GPU busy, and back to 40 °C after. No fan speed sensor",
+       "depth": "test",
+       "kernel": "7.3.4-arch1-1-gwtn133-1-ARCH",
+       "os": "Arch Linux ARM",
+       "created": "2026-11-30T19:53:46.219Z",
+       "run": "RUN-YDPNGWDV3Y"
+      }
+     ]
+    },
+    "bluetooth": {
+     "machines": 1,
+     "states": {
+      "broken": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "broken",
+       "how": "owner",
+       "note": null,
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.4-arch1-1-gwtn133-1-ARCH",
+       "os": "Arch Linux ARM",
+       "created": "2026-11-30T19:53:46.219Z",
+       "run": "RUN-YDPNGWDV3Y"
+      }
+     ]
+    },
+    "webgl": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": "The default browser here (firefox) is not one this test can drive, so this is Chromium's answer.",
+       "evidence": "Chromium on ANGLE (angleisbroken, FD630, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "depth": "test",
+       "kernel": "7.3.4-arch1-1-gwtn133-1-ARCH",
+       "os": "Arch Linux ARM",
+       "created": "2026-11-30T19:53:46.219Z",
+       "run": "RUN-YDPNGWDV3Y"
+      }
+     ]
+    },
+    "webgpu": {
+     "machines": 1,
+     "states": {
+      "partial": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "partial",
+       "how": "measured",
+       "note": "Chromium doesn't offer WebGPU by itself here. It works when started with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU. The default browser here (firefox) is not one this test can drive, so this is Chromium's answer.",
+       "evidence": "Chromium has WebGPU on qualcomm adreno-6xx with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU, and without them no adapter",
+       "depth": "test",
+       "kernel": "7.3.4-arch1-1-gwtn133-1-ARCH",
+       "os": "Arch Linux ARM",
+       "created": "2026-11-30T19:53:46.219Z",
+       "run": "RUN-YDPNGWDV3Y"
+      }
+     ]
+    },
+    "video-decode": {
+     "machines": 1,
+     "states": {
+      "broken": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": null,
+       "evidence": "the hardware decoder gave no frames (Assertion pkt failed at fftools/ffmpeg_dec.c:753)",
+       "depth": "test",
+       "kernel": "7.3.4-arch1-1-gwtn133-1-ARCH",
+       "os": "Arch Linux ARM",
+       "created": "2026-11-30T19:53:46.219Z",
+       "run": "RUN-YDPNGWDV3Y"
+      }
+     ]
+    }
+   }
+  },
   "hp-omnibook-x-14-kr": {
    "machines": 1,
    "checks": {
@@ -5907,6 +6308,686 @@
        "os": "Omarchy",
        "created": "2026-11-19T05:58:13.492Z",
        "run": "RUN-XHST7QQWC3"
+      }
+     ]
+    }
+   }
+  },
+  "lenovo-ideapad-slim-3x-15q8x10": {
+   "machines": 1,
+   "checks": {
+    "display": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "eDP-1 connected, 1920x1200",
+       "depth": "look",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-30T15:00:27.952Z",
+       "run": "RUN-XZDSNQXF8R",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
+      }
+     ]
+    },
+    "gpu": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "adreno bound to 3d00000.gpu, render node from msm_dpu",
+       "depth": "look",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-30T15:00:27.952Z",
+       "run": "RUN-XZDSNQXF8R",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
+      }
+     ]
+    },
+    "disk-unlock": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "the screen came up at 0.9 s and the built-in keyboard at 3.6 s, and the encrypted disk opened at 11.0 s",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-30T15:00:27.952Z",
+       "run": "RUN-XZDSNQXF8R",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
+      }
+     ]
+    },
+    "wifi": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "connected at 6295 MHz, signal -51 dBm, sending at 2305.6 Mb/s",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-30T15:00:27.952Z",
+       "run": "RUN-XZDSNQXF8R",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
+      }
+     ]
+    },
+    "wifi-address": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "wlP4p1s0 (ath12k_wifi7_pci) has an address set by the system (not from the card)",
+       "depth": "look",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-30T15:00:27.952Z",
+       "run": "RUN-XZDSNQXF8R",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
+      }
+     ]
+    },
+    "bluetooth": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "hci0 powered",
+       "depth": "look",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-30T15:00:27.952Z",
+       "run": "RUN-XZDSNQXF8R",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
+      }
+     ]
+    },
+    "adsp": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "adsp running (qcom/x1p42100/LENOVO/83N3/qcadsp8380.mbn)",
+       "depth": "look",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-30T15:00:27.952Z",
+       "run": "RUN-XZDSNQXF8R",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
+      }
+     ]
+    },
+    "cdsp": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "cdsp running (qcom/x1p42100/LENOVO/83N3/qccdsp8380.mbn)",
+       "depth": "look",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-30T15:00:27.952Z",
+       "run": "RUN-XZDSNQXF8R",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
+      }
+     ]
+    },
+    "battery": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "qcom-battmgr-bat at 67%, Discharging",
+       "depth": "look",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-30T15:00:27.952Z",
+       "run": "RUN-XZDSNQXF8R",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
+      }
+     ]
+    },
+    "keyboard": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "76 keys registered, every letter, number and arrow among them",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-30T15:00:27.952Z",
+       "run": "RUN-XZDSNQXF8R",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
+      }
+     ]
+    },
+    "touchpad": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "hid-over-i2c 04F3:327E Touchpad, moving the pointer, clicking and two-finger scrolling both ways registered",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-30T15:00:27.952Z",
+       "run": "RUN-XZDSNQXF8R",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
+      }
+     ]
+    },
+    "speakers": {
+     "machines": 1,
+     "states": {
+      "broken": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "broken",
+       "how": "owner",
+       "note": "No sound from the speakers.",
+       "evidence": "the microphones recorded nothing, so the speakers couldn't be measured",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-30T15:00:27.952Z",
+       "run": "RUN-XZDSNQXF8R",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
+      }
+     ]
+    },
+    "microphones": {
+     "machines": 1,
+     "states": {
+      "partial": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "partial",
+       "how": "owner",
+       "note": "NA",
+       "evidence": "speech recorded at -100 dB, where the test tone plays at -12 dB",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-30T15:00:27.952Z",
+       "run": "RUN-XZDSNQXF8R",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
+      }
+     ]
+    },
+    "camera": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": "libcamera's cam tool isn't installed, so the test took no picture",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-30T15:00:27.952Z",
+       "run": "RUN-XZDSNQXF8R",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
+      }
+     ]
+    },
+    "usb": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "3 plug-ins detected, on 1-1 at 480 Mb/s, 4-1 at 480 Mb/s, 4-2 at 480 Mb/s",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-30T15:00:27.952Z",
+       "run": "RUN-XZDSNQXF8R",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
+      }
+     ]
+    },
+    "external-display": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": "DP-1 (DisplayPort over USB-C), 5120x1440 at 60 Hz, and it came back 6 s after plugging it in again",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-30T15:00:27.952Z",
+       "run": "RUN-XZDSNQXF8R",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
+      }
+     ]
+    },
+    "lid": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "the lid switch reported closed and then open again",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-30T15:00:27.952Z",
+       "run": "RUN-XZDSNQXF8R",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
+      }
+     ]
+    },
+    "suspend": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": "slept and woke in s2idle [deep], the audio processor is running",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-30T15:00:27.952Z",
+       "run": "RUN-XZDSNQXF8R",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
+      }
+     ]
+    },
+    "fans": {
+     "machines": 1,
+     "states": {
+      "partial": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "partial",
+       "how": "measured",
+       "note": "The temperatures can be read and answer to load. No fan was seen starting, and there is no sensor for its speed.",
+       "evidence": "43 temperature sensors. The hottest went from 38 to 96 °C in 121 s with every core and the GPU busy, drawing up to 38 W from the battery, and back to 80 °C after. No fan speed sensor",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-30T15:00:27.952Z",
+       "run": "RUN-XZDSNQXF8R",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
+      }
+     ]
+    },
+    "charging": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-30T15:00:27.952Z",
+       "run": "RUN-XZDSNQXF8R",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
+      }
+     ]
+    },
+    "fingerprint": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-30T15:00:27.952Z",
+       "run": "RUN-XZDSNQXF8R",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
+      }
+     ]
+    },
+    "installer": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-30T15:00:27.952Z",
+       "run": "RUN-XZDSNQXF8R",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
+      }
+     ]
+    },
+    "webgl": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "Chrome on ANGLE (angleisbroken, Adreno X1-45, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-30T15:00:27.952Z",
+       "run": "RUN-XZDSNQXF8R",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
+      }
+     ]
+    },
+    "webgpu": {
+     "machines": 1,
+     "states": {
+      "partial": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "partial",
+       "how": "measured",
+       "note": "Chrome doesn't offer WebGPU by itself here. It works when started with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU.",
+       "evidence": "Chrome has WebGPU on qualcomm adreno-7xx with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU, and without them no adapter",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-30T15:00:27.952Z",
+       "run": "RUN-XZDSNQXF8R",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
+      }
+     ]
+    },
+    "video-decode": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "60 frames of 720p H.264 decoded on the hardware decoder in 0.2 s",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-30T15:00:27.952Z",
+       "run": "RUN-XZDSNQXF8R",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
       }
      ]
     }
