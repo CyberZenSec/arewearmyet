@@ -170,6 +170,8 @@ PATTERNS = {
     "sha256": r"[0-9a-f]{64}",
     "fetched": r"[0-9]{4}-[0-9]{2}-[0-9]{2}",
     "path": r"qcom(/[A-Za-z0-9._-]+)+",
+    # A file that is outside the folder a device tree loads from, like Wi-Fi board data
+    "extra": r"(qcom|ath1[12]k)(/[A-Za-z0-9._-]+)+",
     "name": r"[A-Za-z0-9._-]+",
     # Members only reach the recipe single-quoted, and Lenovo's installers name folders like
     # code$GetExtractPath$, so anything printable but quotes and backslashes
@@ -197,6 +199,15 @@ for f in folders.values():
         if entry.get("from"):
             valid("sha256", entry.get("sha256"), where)
         for src in entry.get("from", []):
+            valid("id", src.get("package"), where)
+            valid("member", src.get("member"), where)
+    for entry in f.get("extra", []):
+        where = f"{f['path']} extra {entry.get('path')}"
+        valid("extra", entry.get("path"), where)
+        valid("sha256", entry.get("sha256"), where)
+        if not entry.get("from"):
+            raise SystemExit(f"{where}: is in no OEM download")
+        for src in entry["from"]:
             valid("id", src.get("package"), where)
             valid("member", src.get("member"), where)
     for link in f.get("links", []):
@@ -265,6 +276,8 @@ def contents(dests):
         parts.append("modem")
     if any(b.startswith("qcslpi") for b in base):
         parts.append("sensor DSP")
+    if "board.bin" in base:
+        parts.append("Wi-Fi board")
     return human_list(parts)
 
 
@@ -341,6 +354,7 @@ def recipe(name, who, paths):
             if not entry.get("from"):
                 raise SystemExit(f"{name}: {path}/{n} is in no OEM download")
             wanted.append({"dest": f"{path}/{n}", "sha256": entry["sha256"], "from": entry["from"]})
+        wanted += [{"dest": e["path"], "sha256": e["sha256"], "from": e["from"]} for e in folder.get("extra", [])]
 
     # Leave out what linux-firmware ships. A DSP's two images go together, and when linux-firmware has
     # one but not the other, the kernel would load images from two releases, so that needs a decision.
@@ -406,6 +420,10 @@ def recipe(name, who, paths):
         L += ["#"] + comment(
             "The board's own firmware starts the SoC control processor before Linux, so its images are not "
             "installed, and provided.d tells qcom-firmware-extract not to look for them.")
+    if any(w["dest"].endswith("/board.bin") for w in wanted):
+        L += ["#"] + comment(
+            "board.bin is what ath12k and ath11k load for any card of that chip that board-2.bin has no "
+            "entry for, so this package is only for the machine it is named after.")
     L += ["#", f"# Generated from {TABLE_URL} by", f"# {SCRIPT_URL};", "# change the table, not this file.", ""]
     L += [
         f"pkgname={name}",

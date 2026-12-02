@@ -10,6 +10,9 @@
 #             was found in, with its member path (archives inside the package joined with !/).
 #             A file with no package has a note on where it comes from instead
 #   links     names that are links to another file, as linux-firmware's WHENCE writes them
+#   extra     files the machine needs from outside the folder, as Wi-Fi board data for a card
+#             linux-firmware's board-2.bin has no entry for: the path under /usr/lib/firmware,
+#             size, SHA-256 and the packages, as in files
 # packages    the maker downloads, each with title, url, the maker's page when the url changes per version,
 #             size and SHA-256 as fetched, the date it was fetched, a note when fetching it
 #             needs care, and manual, true when the url is a page the download has to be started
