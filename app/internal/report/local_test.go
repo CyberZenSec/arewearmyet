@@ -72,4 +72,19 @@ func TestTheOwnersWordHoldsUntilItsTimeAndCanBeTakenBack(t *testing.T) {
 	if _, held := Trusted(now); held {
 		t.Error("still trusted after it was taken back")
 	}
+
+	// TrustRecord and LastTrust preserve how passwordless sudo and boot were arranged
+	rec := Trust{Until: until, SudoVia: "omarchy", ManagedBoot: true}
+	if err := SetTrustRecord(rec); err != nil {
+		t.Fatal(err)
+	}
+	if got, held := TrustRecord(now.Add(time.Hour)); !held || got.SudoVia != "omarchy" || !got.ManagedBoot {
+		t.Errorf("active record: %+v, %v", got, held)
+	}
+	if _, held := TrustRecord(until); held {
+		t.Error("expired record still active")
+	}
+	if last, ok := LastTrust(); !ok || last.SudoVia != "omarchy" || !last.ManagedBoot {
+		t.Errorf("LastTrust after expiry: %+v, %v", last, ok)
+	}
 }

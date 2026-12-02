@@ -510,6 +510,24 @@ func TestTheBriefSaysWhenTheOwnerLetsTheAgentWorkOnItsOwn(t *testing.T) {
 			t.Errorf("the brief with the owner's word says %q", never)
 		}
 	}
+
+	// With passwordless boot active, the disk password is no longer listed as needing the owner
+	b.PasswordlessBoot = true
+	autoBoot := Brief(b)
+	if strings.Contains(autoBoot, "the disk password") || !strings.Contains(autoBoot, "Passwordless boot is on") {
+		t.Errorf("the brief with passwordless boot should omit disk password and say restarts unlock themselves:\n%s", autoBoot[len(autoBoot)-700:])
+	}
+
+	// Even before hw-test trust, the brief notes already-active passwordless sudo / boot
+	b.Trusted = time.Time{}
+	b.SudoFree = true
+	b.PasswordlessBoot = true
+	ambient := Brief(b)
+	for _, want := range []string{"`sudo` already runs without a password", "passwordless boot is on", "hw-test trust"} {
+		if !strings.Contains(ambient, want) {
+			t.Errorf("the brief with ambient passwordless sudo/boot lacks %q", want)
+		}
+	}
 }
 
 func TestNewWorkOpensTheOwnersAgentAndT3CodeOnlyWhereAskedFor(t *testing.T) {

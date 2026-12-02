@@ -77,6 +77,20 @@ func TestAWordLeftBeforeARestartOpensTheAgentOnceAfterIt(t *testing.T) {
 	}
 	// Clearing twice, or with nothing there, is harmless
 	p.Clear()
+
+	// ClearWithoutReload removes the files without touching systemd
+	if err := p.Leave(word, "/home/owner/.local/bin/hw-test"); err != nil {
+		t.Fatal(err)
+	}
+	p.ClearWithoutReload()
+	if _, found := p.Left(); found {
+		t.Error("the word outlived ClearWithoutReload")
+	}
+	for _, path := range []string{p.unit(), p.link()} {
+		if _, err := os.Lstat(path); err == nil {
+			t.Errorf("%s is still there after ClearWithoutReload", path)
+		}
+	}
 }
 
 func TestAProgramPathWithOddLettersStaysOneArgument(t *testing.T) {

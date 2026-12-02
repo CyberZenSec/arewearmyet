@@ -340,7 +340,7 @@ func TestTrustTakesHoursOrDaysUpToAWeek(t *testing.T) {
 func TestTrustTakesOneHourToAWeekAndAnAgentDoesNotLengthenItsOwn(t *testing.T) {
 	t.Setenv("XDG_STATE_HOME", t.TempDir())
 	for _, hours := range []string{"0", "169", "8d", "soon"} {
-		if code := trust([]string{hours}, false, false, false); code != 2 {
+		if code := trust([]string{hours}, false, false, false, false); code != 2 {
 			t.Errorf("trust %s: %d", hours, code)
 		}
 	}
@@ -349,7 +349,7 @@ func TestTrustTakesOneHourToAWeekAndAnAgentDoesNotLengthenItsOwn(t *testing.T) {
 	if err := report.SetTrust(until); err != nil {
 		t.Fatal(err)
 	}
-	if code := trust([]string{"24"}, false, false, false); code != 0 {
+	if code := trust([]string{"24"}, false, false, false, false); code != 0 {
 		t.Errorf("trust while trusted: %d", code)
 	}
 	if kept, held := report.Trusted(time.Now()); !held || !kept.Equal(until) {
@@ -357,5 +357,93 @@ func TestTrustTakesOneHourToAWeekAndAnAgentDoesNotLengthenItsOwn(t *testing.T) {
 	}
 	if _, err := os.Stat(filepath.Join(report.StateDir(), "trust.sh")); err == nil {
 		t.Error("a rule was written without the owner")
+	}
+}
+
+func TestTrustShowAndEndLeverageOmarchyToolsAndLeaveExistingSettingsAlone(t *testing.T) {
+	t.Setenv("XDG_STATE_HOME", t.TempDir())
+	bin := t.TempDir()
+	logFile := filepath.Join(bin, "calls.log")
+	writeTool := func(name, body string) {
+		if err := os.WriteFile(filepath.Join(bin, name), []byte("#!/bin/sh\n"+body+"\n"), 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	// Fake Omarchy tools backed by simple flag files
+	sudoFlag := filepath.Join(bin, "sudo.on")
+	bootFlag := filepath.Join(bin, "boot.on")
+	os.WriteFile(sudoFlag, []byte("1"), 0o600)
+	os.WriteFile(bootFlag, []byte("1"), 0o600)
+	writeTool("sudo", `if [ "$1" = "-n" ] && [ "$2" = "true" ]; then [ -f `+sudoFlag+` ]; exit $?; fi; exit 1`)
+	writeTool("omarchy-sudo-passwordless", `
+echo "sudo:$*" >> `+logFile+`
+case "$1" in
+  --active) [ -f `+sudoFlag+` ]; exit $? ;;
+  --disable) rm -f `+sudoFlag+`; exit 0 ;;
+esac
+exit 1`)
+	writeTool("omarchy-setup-security-passwordless-login", `
+echo "boot:$*" >> `+logFile+`
+case "$1" in
+  --active) [ -f `+bootFlag+` ]; exit $? ;;
+  --disable) rm -f `+bootFlag+`; exit 0 ;;
+esac
+exit 1`)
+	t.Setenv("PATH", bin)
+
+	// trust --show --json reports Omarchy passwordless sudo and boot state
+	until := time.Now().Add(4 * time.Hour).Truncate(time.Second)
+	if err := report.SetTrustRecord(report.Trust{Until: until, SudoVia: "omarchy", ManagedBoot: true}); err != nil {
+		t.Fatal(err)
+	}
+	origOut := os.Stdout
+	r, w, _ := os.Pipe()
+	os.Stdout = w
+	code := trust(nil, true, false, false, true)
+	w.Close()
+	os.Stdout = origOut
+	if code != 0 {
+		t.Fatalf("trust --show --json exited %d", code)
+	}
+	var shown map[string]any
+	if err := json.NewDecoder(r).Decode(&shown); err != nil {
+		t.Fatalf("decode json: %v", err)
+	}
+	if shown["inForce"] != true || shown["sudo"] != true || shown["omarchySudo"] != true || shown["passwordlessBoot"] != true || shown["sudoVia"] != "omarchy" || shown["managedBoot"] != true {
+		t.Errorf("unexpected --show --json: %+v", shown)
+	}
+
+	// trust --end disables passwordless boot FIRST (while passwordless sudo still holds), then disables Omarchy sudo
+	if code := trust(nil, false, true, false, false); code != 0 {
+		t.Fatalf("trust --end exited %d", code)
+	}
+	logged, _ := os.ReadFile(logFile)
+	bootIdx := strings.Index(string(logged), "boot:--disable")
+	sudoIdx := strings.Index(string(logged), "sudo:--disable")
+	if bootIdx < 0 || sudoIdx < 0 || bootIdx > sudoIdx {
+		t.Errorf("expected boot:--disable before sudo:--disable, got:\n%s", logged)
+	}
+
+	// When sudo was already on before hw-test trust ("existing"), --end leaves it untouched
+	os.Remove(logFile)
+	os.WriteFile(sudoFlag, []byte("1"), 0o600)
+	if err := report.SetTrustRecord(report.Trust{Until: until, SudoVia: "existing"}); err != nil {
+		t.Fatal(err)
+	}
+	if code := trust(nil, false, true, false, false); code != 0 {
+		t.Fatalf("trust --end (existing) exited %d", code)
+	}
+	logged, _ = os.ReadFile(logFile)
+	if strings.Contains(string(logged), "--disable") {
+		t.Errorf("existing Omarchy sudo should not be disabled on --end:\n%s", logged)
+	}
+	if _, err := os.Stat(sudoFlag); err != nil {
+		t.Error("existing sudo flag was removed")
+	}
+
+	// --boot fails cleanly when Omarchy's passwordless login tool isn't installed
+	t.Setenv("PATH", t.TempDir())
+	if code := trust(nil, false, false, true, false); code != 2 {
+		t.Errorf("trust --boot without Omarchy tool exited %d, want 2", code)
 	}
 }

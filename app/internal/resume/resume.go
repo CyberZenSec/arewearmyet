@@ -74,7 +74,7 @@ func quote(text string) string { return "'" + strings.ReplaceAll(text, "'", `'\'
 func Unit(program string) string {
 	return `[Unit]
 Description=hw-test: bring the agent back after a restart
-After=graphical-session.target
+After=graphical-session.target wayland-wm-app-daemon.service
 PartOf=graphical-session.target
 
 [Service]
@@ -119,11 +119,19 @@ func (p Places) Left() (Word, bool) {
 	return word, true
 }
 
-// Clear takes the word and the service away.
-func (p Places) Clear() {
+// ClearWithoutReload takes the word and service files away without reloading systemd.
+// Called while the resume service itself is running: deleting the unit file and calling
+// daemon-reload resets KillMode=process back to control-group, which kills the detached
+// terminal launcher when this oneshot exits.
+func (p Places) ClearWithoutReload() {
 	os.Remove(p.word())
 	os.Remove(p.link())
 	os.Remove(p.unit())
+}
+
+// Clear takes the word and the service away.
+func (p Places) Clear() {
+	p.ClearWithoutReload()
 	reload()
 }
 

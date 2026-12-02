@@ -51,6 +51,13 @@ type Briefing struct {
 	// Trusted is until when the owner has said the agent works on its own (hw-test trust). Zero
 	// when they haven't.
 	Trusted time.Time
+	// SudoFree says persistent passwordless sudo is active (such as Omarchy's passwordless sudo).
+	SudoFree bool
+	// PasswordlessBoot says Omarchy's passwordless boot is active, so restarts unlock the disk
+	// without the owner typing a password.
+	PasswordlessBoot bool
+	// HasOmarchySecurity says Omarchy's built-in passwordless sudo / boot tools are present.
+	HasOmarchySecurity bool
 	// Now hands the parts over even while the agent is at work on others, in their place.
 	Now bool
 	// ByOwner is set when the owner themselves asked for the handing over, at a terminal. It
@@ -517,7 +524,26 @@ func Brief(b Briefing) string {
 	say("The owner's data is the line. Never touch their files, the disk's partitions or its encryption, and do no firmware flashing or BIOS changes. Commands that need root go through `sudo`. When it asks for a password, run `hw-test trust`, which asks the owner once to let you work on your own, or hand the owner the exact command to run.")
 	if !b.Trusted.IsZero() {
 		say("")
-		say("**The owner has said to work on your own until " + b.Trusted.Local().Format("15:04 on 2 January") + "** (`hw-test trust`). Until then a restart, a system file, a settings file of theirs and a stock package need no asking, and `sudo` asks for no password. Keep a copy of what you change, as always. Go from step to step without asking whether to go on, and don't end your turn to check in. Stop only when the part works, when the next thing takes the owner (the power button, the disk password, their eyes or ears), or when the guide's \"Keep going\" list is done. `hw-test trust --show` says whether it still holds. Your own program may still stop for the owner at a command it takes for dangerous, whatever the owner said.")
+		needsOwner := "the power button, the disk password, their eyes or ears"
+		bootLine := ""
+		if b.PasswordlessBoot {
+			needsOwner = "the power button, their eyes or ears"
+			bootLine = " Passwordless boot is on, so restarts unlock the disk and reach the desktop by themselves."
+		}
+		say("**The owner has said to work on your own until " + b.Trusted.Local().Format("15:04 on 2 January") + "** (`hw-test trust`). Until then a restart, a system file, a settings file of theirs and a stock package need no asking, and `sudo` asks for no password." + bootLine + " Keep a copy of what you change, as always. Go from step to step without asking whether to go on, and don't end your turn to check in. Stop only when the part works, when the next thing takes the owner (" + needsOwner + "), or when the guide's \"Keep going\" list is done. `hw-test trust --show` says whether it still holds. Your own program may still stop for the owner at a command it takes for dangerous, whatever the owner said.")
+	} else if b.SudoFree || b.PasswordlessBoot {
+		say("")
+		var notes []string
+		if b.SudoFree {
+			notes = append(notes, "`sudo` already runs without a password")
+		}
+		if b.PasswordlessBoot {
+			notes = append(notes, "passwordless boot is on, so restarts unlock the disk and reach the desktop without the owner")
+		}
+		say("On this computer, %s. Run `hw-test trust` if the owner also wants you to restart and change system settings without asking first.", strings.Join(notes, ", and "))
+	} else if b.HasOmarchySecurity {
+		say("")
+		say("On Omarchy, `hw-test trust` uses Omarchy's built-in passwordless sudo, and `hw-test trust --boot` can also enable passwordless boot so restarts need no disk password.")
 	}
 	return out.String()
 }
@@ -671,7 +697,7 @@ func handOver(run *report.Run, options Options, model report.Model, only []strin
 			launch, guide = tools.Agent, FetchGuide
 		}
 		trusted, _ := report.Trusted(time.Now())
-		briefing := Briefing{Version: options.Version, Run: run, Kept: report.Local(), Model: model, Checks: checks, Only: only, When: time.Now(), GetGuide: guide, Trusted: trusted, ByOwner: true}
+		briefing := Briefing{Version: options.Version, Run: run, Kept: report.Local(), Model: model, Checks: checks, Only: only, When: time.Now(), GetGuide: guide, Trusted: trusted, SudoFree: tools.SudoPasswordless(), PasswordlessBoot: tools.OmarchyBootActive(), HasOmarchySecurity: tools.HaveOmarchySudo(), ByOwner: true}
 		if options.launch == nil {
 			briefing.InThread = InThread
 		}

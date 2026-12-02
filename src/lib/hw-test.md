@@ -84,9 +84,9 @@ By default an agent tells you before it restarts the computer, asks before it ch
 - The agent restarts and changes system settings without asking first, and goes from step to step without checking in.
 - `sudo` asks for no password, for the agent's own commands and for hw-test's steps that need root.
 
-It still never touches your files, the disk's partitions or its encryption, and never flashes firmware or changes the BIOS. It still needs you for the power button, the disk password, and what only your eyes and ears can tell.
+It still never touches your files, the disk's partitions or its encryption, and never flashes firmware or changes the BIOS. It still needs you for the power button, what only your eyes and ears can tell, and the disk password unless passwordless boot is enabled.
 
-This gives every program you run root on the computer until the time is up, so use it while the hardware work is going on and not as a habit. It writes one file, `/etc/sudoers.d/hw-test-trust`, with the end time in the rule itself. After that time the rule does nothing, also if the computer was off when it ran out. `hw-test trust --end` takes it back early and removes the file. Nothing about it is sent to the site.
+This gives every program you run root on the computer until it is turned off or runs out, so use it while the hardware work is going on and not as a habit. On Omarchy, `hw-test trust` uses Omarchy's built-in passwordless sudo (`omarchy-sudo-passwordless`) instead of maintaining a separate sudoers file (leaving it untouched if you already turned it on yourself), and `hw-test trust --boot` can also enable Omarchy's passwordless boot (`omarchy-setup-security-passwordless-login`) so restarts unlock the disk without asking for a password. On other distributions, it writes one file, `/etc/sudoers.d/hw-test-trust`, with the end time in the rule itself. After that time the rule does nothing, also if the computer was off when it ran out. `hw-test trust --end` takes it back early and turns off only what `hw-test trust` enabled. Nothing about it is sent to the site.
 
 ## What is sent
 
@@ -227,9 +227,9 @@ Nothing here is written where the computer starts from, so a restart always brin
 | `hw-test resume "WHAT"` | Before a restart. At the owner's next login the agent is brought back once, in the same conversation where its program allows, and told WHAT |
 | `hw-test resume --show` | Says what is left for after the restart |
 | `hw-test resume --cancel` | Takes it back |
-| `hw-test trust [HOURS]` | Lets your agent work on its own for some hours, 8 unless you say, or for days, as in `hw-test trust 3d`, a week at most. It asks for your password once. An agent that runs it gets a window opened for you, where you decide |
-| `hw-test trust --show` | Says whether it holds and until when. `--json` gives it as data |
-| `hw-test trust --end` | Takes it back |
+| `hw-test trust [HOURS]` | Lets your agent work on its own for some hours, 8 unless you say, or for days, as in `hw-test trust 3d`, a week at most. Uses Omarchy's passwordless sudo when present, or a timed sudoers file elsewhere. Add `--boot` on Omarchy to also turn on passwordless boot. An agent that runs it gets a window opened for you, where you decide |
+| `hw-test trust --show` | Says whether it holds, until when, and whether passwordless sudo or boot is on. `--json` gives it as data |
+| `hw-test trust --end` | Takes it back, disabling only what `hw-test trust` enabled |
 
 ## Files
 

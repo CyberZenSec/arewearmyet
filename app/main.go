@@ -103,6 +103,7 @@ func main() {
 	cancel := flags.Bool("cancel", false, "for hw-test resume, take back what was left for after the restart")
 	show := flags.Bool("show", false, "for hw-test resume, show what is left for after the restart. For hw-test trust, say whether it holds")
 	end := flags.Bool("end", false, "for hw-test trust, take it back")
+	boot := flags.Bool("boot", false, "for hw-test trust on Omarchy, also turn on passwordless boot so restarts need no disk password")
 	// For hw-test verify
 	again := flags.Bool("new", false, "for hw-test verify before, replace the snapshot that is there, to start on another change")
 	atLogin := flags.Bool("run", false, "for hw-test resume, what the login service calls")
@@ -137,7 +138,7 @@ func main() {
 	case "resume":
 		os.Exit(comeBack(strings.Join(topics, " "), *cancel, *show, *atLogin))
 	case "trust":
-		os.Exit(trust(topics, *show, *end, *jsonOnly))
+		os.Exit(trust(topics, *show, *end, *boot, *jsonOnly))
 	case "tree", "kernel":
 		// The patch's text, which says why, comes as a note's does
 		why := *body
@@ -318,6 +319,9 @@ func main() {
 		}
 		briefing := guided.Briefing{Version: version, Run: run, Kept: kept, Model: matched, Checks: known, Only: checks, When: time.Now()}
 		briefing.Trusted, _ = report.Trusted(time.Now())
+		briefing.SudoFree = tools.SudoPasswordless()
+		briefing.PasswordlessBoot = tools.OmarchyBootActive()
+		briefing.HasOmarchySecurity = tools.HaveOmarchySudo()
 		briefing.Binary = guided.Command()
 		if command == "fix" {
 			briefing.GetGuide = guided.FetchGuide
@@ -562,7 +566,11 @@ func asOwnerRan(dir, command, step, file, script, what string, free bool) (int, 
 		return fail(err)
 	}
 	if free && !guided.Interactive() && sudoFree() {
-		fmt.Fprintf(os.Stderr, "This %s. The owner has said to work on your own (hw-test trust), so it runs without their password. What it runs is in %s.\n\n", what, path)
+		if _, inForce := report.Trusted(time.Now()); inForce {
+			fmt.Fprintf(os.Stderr, "This %s. The owner has said to work on your own (hw-test trust), so it runs without their password. What it runs is in %s.\n\n", what, path)
+		} else {
+			fmt.Fprintf(os.Stderr, "This %s. sudo asks for no password on this computer, so it runs without asking the owner. What it runs is in %s.\n\n", what, path)
+		}
 		sudo := exec.Command("sudo", "-n", "bash", path)
 		sudo.Stdout, sudo.Stderr = os.Stderr, os.Stderr
 		if err := sudo.Run(); err != nil {
@@ -860,8 +868,11 @@ func comeBack(prompt string, cancel, show, atLogin bool) int {
 		defer func() { _ = recover() }()
 		switch resume.At(word, found, report.BootID(), time.Now()) {
 		case resume.Open:
-			// Used up before the agent opens, so nothing can make it open twice
-			places.Clear()
+			// Used up before the agent opens, so nothing can make it open twice. Avoid daemon-reload
+			// while this unit is still running, or systemd drops KillMode=process.
+			places.ClearWithoutReload()
+			// On passwordless boot the desktop often starts before Wi-Fi gets a lease.
+			tools.WaitForNetwork(30 * time.Second)
 			// The launcher is waited for, since this service ends here and would take a launcher that is
 			// still at it down with it. The owner is told how it went either way
 			said := []string{"Your agent is back", "It goes on with the hardware work from before the restart. hw-test resume left this."}
@@ -904,7 +915,7 @@ func comeBack(prompt string, cancel, show, atLogin bool) int {
 				_ = exec.Command("notify-send", "-a", "hw-test", said[0], said[1]).Run()
 			}
 		case resume.Stale:
-			places.Clear()
+			places.ClearWithoutReload()
 		}
 		return 0
 	}
@@ -1404,9 +1415,10 @@ func usageText() string {
                      --show says what is left, --cancel takes it back
   hw-test trust [HOURS]    let your agent work on its own for some hours, 8 unless you say, or for
                      days, as in 3d, a week at most. It then restarts and changes system
-                     settings without asking first,
-                     and sudo asks for no password. It needs your password once. --show says
-                     whether it holds, --end takes it back
+                     settings without asking first, and sudo asks for no password. On Omarchy
+                     it uses Omarchy's passwordless sudo; --boot also turns on Omarchy's
+                     passwordless boot so restarts need no disk password. --show says whether
+                     it holds, --end takes it back
   hw-test update     get the newest release. hw-test says at its start when there is one
   hw-test report --check ID --needs TEXT [--proved]   say that the part works because of a
                      change made on this computer, in a sentence. --proved when switching the
