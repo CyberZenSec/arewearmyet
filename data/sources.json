@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-01T05:36:09.687Z",
+  "collected": "2026-12-02T05:35:56.006Z",
   "kernelReleases": [
     "v5.10",
     "v5.11",
@@ -44,7 +44,7 @@
     "v261",
     "v262"
   ],
-  "linuxNext": "20261130",
+  "linuxNext": "20261201",
   "deviceTrees": [
     {
       "file": "glymur-asus-ascent-qn10.dts",
@@ -1780,6 +1780,23 @@
   ],
   "systemd": [
     {
+      "file": "glymur-asus-ascent-qn10.json",
+      "firstRelease": null,
+      "inMain": true,
+      "name": "ASUS Ascent QN10",
+      "compatible": "asus,ascent-qn10",
+      "hwids": [
+        "22a0366d-6b67-58f3-845b-d43d65c8471d",
+        "908b2e9f-2751-5274-89d9-fe71a6d1c29c",
+        "101b1b43-2930-5284-9a8d-4dbe3ee5a13d",
+        "466788af-381a-52e3-868b-db638cbbd334",
+        "571f8442-4bdc-57a7-b87c-a2a80a361091",
+        "cc9ad3f7-c9d8-51c2-85c9-5f50a61bdfba",
+        "f6189706-7dd6-5524-a5e8-3ab0f23d82ae",
+        "0bb11154-a369-56ae-8cac-20a65f39ece7"
+      ]
+    },
+    {
       "file": "glymur-asus-zenbook-a14-ux3407na.json",
       "firstRelease": "v262",
       "inMain": true,
@@ -1930,6 +1947,30 @@
         "9891628b-598a-5ea6-bb16-1a260a065bc6",
         "05971a07-7799-5be2-b976-7904e308fdd2",
         "c59ec72f-56bb-514e-9854-3e7ace90c684"
+      ]
+    },
+    {
+      "file": "msm8998-asus-novago-tp370ql.json",
+      "firstRelease": null,
+      "inMain": true,
+      "name": "ASUS NovaGo TP370QL",
+      "compatible": "asus,novago-tp370ql",
+      "hwids": [
+        "524eb73d-710c-51c5-a550-5c6cf7e651aa",
+        "aa820a13-919a-5d09-bb80-cc4f8ed69e4f"
+      ]
+    },
+    {
+      "file": "msm8998-hp-envy-x2.json",
+      "firstRelease": null,
+      "inMain": true,
+      "name": "HP ENVY x2 Detachable 12-e0xx (board 84E1)",
+      "compatible": "hp,envy-x2",
+      "hwids": [
+        "13f15895-720f-5e1a-8634-9df8af80dc3e",
+        "d86c40e3-965b-5caa-aa9c-f9d488ff2e71",
+        "e0eacfb1-de5f-5a4b-bfcd-41f85d593acb",
+        "fbdb7107-9deb-5955-95df-702736878e53"
       ]
     },
     {
@@ -2192,6 +2233,21 @@
         "fc3f2e5b-9d50-5e13-9002-b9765dcc78e5",
         "67ae360a-59f4-5f6a-9100-15270232f899",
         "5c83a423-e471-5160-be87-bf824c48b38c"
+      ]
+    },
+    {
+      "file": "sdm850-huawei-matebook-e-2019.json",
+      "firstRelease": null,
+      "inMain": true,
+      "name": "HUAWEI MateBook E (2019), PAK-AL09",
+      "compatible": "huawei,planck",
+      "hwids": [
+        "b6566119-02f8-59ec-b14c-711ddf5f5fcc",
+        "71389a98-6ffd-57a0-9c54-f908a5dac8a1",
+        "e3b915e6-1cfa-5a6a-a97f-3e69c7792a60",
+        "f8f9e5cb-16e4-5d28-a099-b28ec87a6b00",
+        "df5020fa-24d6-55a4-852f-485906936352",
+        "47783037-4c5c-527c-9d47-af0efb5edbfa"
       ]
     },
     {
@@ -2586,6 +2642,26 @@
       ]
     },
     {
+      "file": "x1e80100-microsoft-denali-5g.json",
+      "firstRelease": null,
+      "inMain": true,
+      "name": "Microsoft Surface Pro with 5G, 11th Edition",
+      "compatible": "microsoft,denali-oled",
+      "hwids": [
+        "3347040e-e50e-5507-8dbf-37ce08075624",
+        "3c0cdf6b-5c95-5f62-8dac-49a7f920ef8b",
+        "b4a7ee53-da84-5be4-82b2-0085557645fd",
+        "cffb5663-ee35-5530-9947-c0c5acc3fa4c",
+        "b66e46e8-55bc-50f5-9edf-506880eef090",
+        "4cd9b0b4-cce3-58e5-acf4-c28c6584fe6e",
+        "10b0d934-d716-5716-a5ee-1908347fd053",
+        "3da454e8-be5a-5f1a-bab9-b64f7f3d9c57",
+        "0fa3738c-30ab-5da9-9c62-3660ec93b3d9",
+        "8fbf395f-c95a-5822-9f81-83b22a404ed3",
+        "4a0072e8-1606-5421-9cdf-e9886d052186"
+      ]
+    },
+    {
       "file": "x1e80100-microsoft-denali.json",
       "firstRelease": "v260",
       "inMain": true,
@@ -2920,6 +2996,18 @@
         "53c465c5-6425-51cd-b0aa-3382f3ad3622",
         "dfb300e4-c621-562c-a147-521e95ce6b7f",
         "838cf30a-6594-5200-8432-b94de34ce905"
+      ]
+    },
+    {
+      "file": "x1p64100-microsoft-denali.json",
+      "firstRelease": null,
+      "inMain": true,
+      "name": "Microsoft Surface Pro 11th Edition (LCD)",
+      "compatible": "microsoft,denali-lcd",
+      "hwids": [
+        "26f0f85f-48fb-5d0b-b671-9e70dc8e83d5",
+        "dac465e6-ddc3-5777-a3f7-a0ce47d41e1d",
+        "3ae5702b-a1d9-50d5-83d8-4aa34e371123"
       ]
     }
   ],
@@ -4224,6 +4312,49 @@
       ]
     },
     {
+      "file": "glymur-asus-proart-pz14-ht7407na.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/128",
+      "name": "ASUS ProArt PZ14",
+      "compatible": "asus,proart-pz14-ht7407na",
+      "hwids": [
+        "2df5f8d3-fbd1-5af3-9168-841b376cdee0",
+        "fe5f498c-9e87-54d8-96ab-66a2c20ab597",
+        "9a35a0bb-7b19-58ef-bc0c-6051ed101c7d",
+        "58c8aa55-813e-56cd-90c7-da03a83020e9"
+      ]
+    },
+    {
+      "file": "x126100-asus-vivobook-14.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/127",
+      "name": "ASUSTeK COMPUTER INC. ASUS Vivobook 14",
+      "compatible": "asus,vivobook-14-x1407qa",
+      "hwids": [
+        "af52a449-f48c-58f4-a37d-ebe4d5492302",
+        "03001eb0-1ca9-5471-979a-3216030eb89c",
+        "87fde16f-5709-5135-8986-8079469adff8",
+        "c62de106-3b06-5f8d-b33c-843d24b00818"
+      ]
+    },
+    {
+      "file": "x126100-lenovo-thinkcentre-neo-50q-qc.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/126",
+      "name": "LENOVO ThinkCentre neo 50q QC",
+      "compatible": "lenovo,thinkcentre-neo-50q-qc",
+      "hwids": [
+        "7200c6a7-a129-5ad3-b60e-7bfb80367259",
+        "55f7cadf-29a7-5f44-b0da-5d60db2d3d62",
+        "a7d3802c-0b79-52ca-b0df-fce36f9d2488",
+        "b5330b6c-dd44-548a-ae34-4fb03d69d5f7",
+        "260c6642-8b04-55ec-acaf-dc4a1725d25d",
+        "9c47f1f2-1a86-5a79-b9ce-b24b9029fb76",
+        "48022068-676f-5db9-8495-1a786f70b5a5",
+        "659761ea-dc76-506e-bdc5-38eb5d394b39"
+      ]
+    },
+    {
       "file": "glymur-asus-zenbook-a14-ux3407na.json",
       "state": "open",
       "url": "https://github.com/ubuntu/stubble/pull/125",
@@ -5257,6 +5388,7 @@
     "qcom/x1e80100/gen70500_zap.mbn",
     "qcom/x1e80100/hp/omnibook-x14/X1E80100-HP-OMNIBOOK-X14-tplg.bin",
     "qcom/x1e80100/qupv3fw.elf",
+    "qcom/x1e80100/usb4.bin",
     "qcom/x1p42100/gen71500_zap.mbn"
   ],
   "firmwareReleased": [
@@ -7767,7 +7899,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.6-20",
+        "kernel": "7.3.6-22",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -11504,14 +11636,14 @@
       }
     ],
     "image": {
-      "version": "2026.12.01.521",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.01.521/omarchy-edge-2026.12.01.521-snapdragon.iso",
-      "kernel": "7.3.6-20-omarchy"
+      "version": "2026.12.02.524",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.02.524/omarchy-edge-2026.12.02.524-snapdragon.iso",
+      "kernel": "7.3.6-22-omarchy"
     },
     "armImage": {
-      "version": "2026.12.01.521",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.01.521/omarchy-edge-2026.12.01.521-aarch64.iso",
-      "kernel": "7.3.6-20-omarchy"
+      "version": "2026.12.02.524",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.02.524/omarchy-edge-2026.12.02.524-aarch64.iso",
+      "kernel": "7.3.6-22-omarchy"
     },
     "pulls": [
       {

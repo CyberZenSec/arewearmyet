@@ -1,23 +1,23 @@
 {
-  "collected": "2026-12-01T05:36:09.687Z",
+  "collected": "2026-12-02T05:35:56.006Z",
   "stale": [],
-  "linuxNext": "20261130",
+  "linuxNext": "20261201",
   "firmwareRelease": "20261124",
   "omarchy": {
     "channel": "edge",
-    "kernel": "7.3.6-20",
+    "kernel": "7.3.6-22",
     "systemd": "262.2-1",
     "kernelBase": "v7.3",
     "systemdRelease": "v262",
     "image": {
-      "version": "2026.12.01.521",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.01.521/omarchy-edge-2026.12.01.521-snapdragon.iso",
-      "kernel": "7.3.6-20-omarchy"
+      "version": "2026.12.02.524",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.02.524/omarchy-edge-2026.12.02.524-snapdragon.iso",
+      "kernel": "7.3.6-22-omarchy"
     },
     "armImage": {
-      "version": "2026.12.01.521",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.01.521/omarchy-edge-2026.12.01.521-aarch64.iso",
-      "kernel": "7.3.6-20-omarchy"
+      "version": "2026.12.02.524",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.02.524/omarchy-edge-2026.12.02.524-aarch64.iso",
+      "kernel": "7.3.6-22-omarchy"
     },
     "channels": [
       {
@@ -1471,7 +1471,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.6-20",
+        "kernel": "7.3.6-22",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -5771,6 +5771,7 @@
       "released": "2025-01",
       "modelNumbers": [
         "X1407QA",
+        "F1407QA",
         "A1407QA"
       ],
       "chips": [
@@ -5816,9 +5817,9 @@
         "devicetreePosted": null,
         "devicetreeOutOfTree": "https://github.com/omacom/omarchy-pkgs/pull/2340",
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/asus-vivobook-14-x1407qa",
-        "ids": "collected",
+        "ids": "posted",
         "idsCollected": "https://github.com/birkskyum/arewearmyet/issues/7",
-        "idsStubble": null,
+        "idsStubble": "https://github.com/ubuntu/stubble/pull/127",
         "firmware": "download",
         "firmwareMissing": [],
         "firmwareAudioOnly": false,
@@ -5860,7 +5861,13 @@
             "qcom/x126100/ASUSTeK/vivobook-16/qcdxkmsucpurwa.mbn"
           ],
           "ids": [],
-          "stubble": [],
+          "stubble": [
+            {
+              "file": "x126100-asus-vivobook-14.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/127"
+            }
+          ],
           "outcome": "workaround",
           "reports": [
             {
@@ -7312,9 +7319,9 @@
         "devicetreePosted": "https://patchwork.kernel.org/project/linux-arm-msm/patch/20261113-qn10-v1-2-e09b2aa7ccbe@oss.qualcomm.com/",
         "devicetreeOutOfTree": "https://github.com/omacom/omarchy-pkgs/pull/2854",
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/asus-ascent-qn10",
-        "ids": "ubuntu",
+        "ids": "listed",
         "idsCollected": "https://gist.github.com/Sonicadvance1/3e8e7ba00d388d9da88a5f394b350adc",
-        "idsStubble": "https://github.com/ubuntu/stubble/blob/main/hwids/json/glymur-asus-ascent-qn10.json",
+        "idsStubble": null,
         "firmware": "windows",
         "firmwareMissing": [
           "qcadsp8480.mbn",
@@ -7356,7 +7363,15 @@
             "qcom/glymur/ASUSTeK/QN10/qccdsp8480.mbn",
             "qcom/glymur/ASUSTeK/QN10/cdsp_dtbs.elf"
           ],
-          "ids": [],
+          "ids": [
+            {
+              "file": "glymur-asus-ascent-qn10.json",
+              "firstRelease": null,
+              "inMain": true,
+              "matches": true,
+              "compatible": "asus,ascent-qn10"
+            }
+          ],
           "stubble": [
             {
               "file": "glymur-asus-ascent-qn10.json",
@@ -7431,9 +7446,9 @@
         "devicetreePosted": null,
         "devicetreeOutOfTree": "https://github.com/omacom/omarchy-pkgs/pull/2451",
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/asus-proart-pz14-ht7407",
-        "ids": "collected",
+        "ids": "posted",
         "idsCollected": "https://github.com/turbineBMW/omarchy-hardware-reports/issues/35",
-        "idsStubble": null,
+        "idsStubble": "https://github.com/ubuntu/stubble/pull/128",
         "firmware": "download",
         "firmwareMissing": [],
         "firmwareAudioOnly": false,
@@ -7472,7 +7487,13 @@
             "qcom/glymur/ASUSTeK/HT7407NA/cdsp_dtbs.elf"
           ],
           "ids": [],
-          "stubble": [],
+          "stubble": [
+            {
+              "file": "glymur-asus-proart-pz14-ht7407na.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/128"
+            }
+          ],
           "outcome": "works",
           "reports": [
             {
@@ -7742,8 +7763,8 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-12. There, the installer from a USB stick works, and the disk password prompt works.",
-          "checked": "2026-11",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-21. There, the installer from a USB stick works, and the disk password prompt works.",
+          "checked": "2026-12",
           "from": "hw-test"
         }
       ],
@@ -7837,8 +7858,8 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-12. There, the installer from a USB stick works, and the disk password prompt works.",
-              "checked": "2026-11",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-21. There, the installer from a USB stick works, and the disk password prompt works.",
+              "checked": "2026-12",
               "from": "hw-test"
             }
           ]
@@ -10425,9 +10446,10 @@
       "sources": [
         "https://www.notebookcheck.net/HP-unveils-EliteBook-X-G2q-and-EliteBook-X-G2x-enterprise-laptops-with-new-Qualcomm-and-AMD-CPUs.1196602.0.html",
         "https://www.91mobiles.com/reviews/hp-elitebook-x-g2q-14-ai-review/",
-        "https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/tree/arch/arm64/boot/dts/qcom/glymur-hp-elitebook-x-g2q.dts"
+        "https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/tree/arch/arm64/boot/dts/qcom/glymur-hp-elitebook-x-g2q.dts",
+        "https://lore.kernel.org/lkml/20261130-hp-elitebook-split-v1-0-6b44d2dde1a8@canonical.com/"
       ],
-      "notes": "Its tree is for the 18-core Glymur chips. The X2E-84-100 and X2E-80-100 units have Mahua chips and the X2P-42-100 ones the 6-core Kalambo chip, which need trees on mahua.dtsi and kalambo.dtsi.",
+      "notes": "Its upstream tree is for the 18-core Glymur chips with the OLED panel. A Kalambo (X2P-42-100) LCD split was posted on 30 November 2026, while the X2E-84-100 and X2E-80-100 Mahua units still need trees on mahua.dtsi.",
       "outcome": "should",
       "bootable": "rc",
       "reports": [],
@@ -11092,8 +11114,8 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.0-78. There, the installer from a USB stick works.",
-          "checked": "2026-11",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-20. There, the installer from a USB stick works.",
+          "checked": "2026-12",
           "from": "hw-test"
         }
       ],
@@ -11172,8 +11194,8 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.0-78. There, the installer from a USB stick works.",
-              "checked": "2026-11",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-20. There, the installer from a USB stick works.",
+              "checked": "2026-12",
               "from": "hw-test"
             }
           ]
@@ -12072,8 +12094,8 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-16. There, the installer from a USB stick works, and the disk password prompt works.",
-          "checked": "2026-11",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-20. There, the installer from a USB stick works, and the disk password prompt works.",
+          "checked": "2026-12",
           "from": "hw-test"
         }
       ],
@@ -12168,8 +12190,8 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-16. There, the installer from a USB stick works, and the disk password prompt works.",
-              "checked": "2026-11",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-20. There, the installer from a USB stick works, and the disk password prompt works.",
+              "checked": "2026-12",
               "from": "hw-test"
             }
           ]
@@ -12798,9 +12820,9 @@
         "devicetreePosted": null,
         "devicetreeOutOfTree": "https://github.com/omacom/omarchy-pkgs/pull/2404",
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/lenovo-thinkcentre-neo-50q-qc",
-        "ids": "collected",
+        "ids": "posted",
         "idsCollected": "https://github.com/turbineBMW/omarchy-hardware-reports/issues/25",
-        "idsStubble": null,
+        "idsStubble": "https://github.com/ubuntu/stubble/pull/126",
         "firmware": "download",
         "firmwareMissing": [],
         "firmwareAudioOnly": false,
@@ -12841,7 +12863,13 @@
             "qcom/x1p42100/LENOVO/13C8/cdsp_dtbs.elf"
           ],
           "ids": [],
-          "stubble": [],
+          "stubble": [
+            {
+              "file": "x126100-lenovo-thinkcentre-neo-50q-qc.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/126"
+            }
+          ],
           "outcome": "works",
           "reports": [
             {
@@ -14698,6 +14726,13 @@
           ],
           "ids": [
             {
+              "file": "x1e80100-microsoft-denali-5g.json",
+              "firstRelease": null,
+              "inMain": true,
+              "matches": true,
+              "compatible": "microsoft,denali-oled"
+            },
+            {
               "file": "x1e80100-microsoft-denali.json",
               "firstRelease": "v260",
               "inMain": true,
@@ -14762,7 +14797,15 @@
             "qcom/x1e80100/microsoft/Denali/qccdsp8380.mbn",
             "qcom/x1e80100/microsoft/Denali/cdsp_dtb.mbn"
           ],
-          "ids": [],
+          "ids": [
+            {
+              "file": "x1p64100-microsoft-denali.json",
+              "firstRelease": null,
+              "inMain": true,
+              "matches": true,
+              "compatible": "microsoft,denali-lcd"
+            }
+          ],
           "stubble": [
             {
               "file": "x1p64100-microsoft-denali.json",
@@ -17392,9 +17435,9 @@
         "devicetreePosted": null,
         "devicetreeOutOfTree": null,
         "devicetreeArchive": null,
-        "ids": "ubuntu",
+        "ids": "listed",
         "idsCollected": null,
-        "idsStubble": "https://github.com/ubuntu/stubble/blob/main/hwids/json/msm8998-asus-novago-tp370ql.json",
+        "idsStubble": null,
         "firmware": "windows",
         "firmwareMissing": [],
         "firmwareAudioOnly": false,
@@ -17425,7 +17468,15 @@
             "patch": null
           },
           "firmwareNeeded": [],
-          "ids": [],
+          "ids": [
+            {
+              "file": "msm8998-asus-novago-tp370ql.json",
+              "firstRelease": null,
+              "inMain": true,
+              "matches": true,
+              "compatible": "asus,novago-tp370ql"
+            }
+          ],
           "stubble": [
             {
               "file": "msm8998-asus-novago-tp370ql.json",
@@ -17865,9 +17916,9 @@
         "devicetreePosted": null,
         "devicetreeOutOfTree": null,
         "devicetreeArchive": null,
-        "ids": "ubuntu",
+        "ids": "listed",
         "idsCollected": null,
-        "idsStubble": "https://github.com/ubuntu/stubble/blob/main/hwids/json/msm8998-hp-envy-x2.json",
+        "idsStubble": null,
         "firmware": "download",
         "firmwareMissing": [],
         "firmwareAudioOnly": false,
@@ -17904,7 +17955,15 @@
             "qcom/msm8998/hp/envy-x2/qcslpi8998_CLS.mbn",
             "qcom/msm8998/hp/envy-x2/qcvss8998.mbn"
           ],
-          "ids": [],
+          "ids": [
+            {
+              "file": "msm8998-hp-envy-x2.json",
+              "firstRelease": null,
+              "inMain": true,
+              "matches": true,
+              "compatible": "hp,envy-x2"
+            }
+          ],
           "stubble": [
             {
               "file": "msm8998-hp-envy-x2.json",
@@ -17967,9 +18026,9 @@
         "devicetreePosted": null,
         "devicetreeOutOfTree": null,
         "devicetreeArchive": null,
-        "ids": "ubuntu",
+        "ids": "listed",
         "idsCollected": null,
-        "idsStubble": "https://github.com/ubuntu/stubble/blob/main/hwids/json/sdm850-huawei-matebook-e-2019.json",
+        "idsStubble": null,
         "firmware": "download",
         "firmwareMissing": [],
         "firmwareAudioOnly": false,
@@ -18009,7 +18068,15 @@
             "qcom/sdm850/HUAWEI/AL09/qcslpi850.mbn",
             "qcom/sdm850/HUAWEI/AL09/qcvss850.mbn"
           ],
-          "ids": [],
+          "ids": [
+            {
+              "file": "sdm850-huawei-matebook-e-2019.json",
+              "firstRelease": null,
+              "inMain": true,
+              "matches": true,
+              "compatible": "huawei,planck"
+            }
+          ],
           "stubble": [
             {
               "file": "sdm850-huawei-matebook-e-2019.json",
