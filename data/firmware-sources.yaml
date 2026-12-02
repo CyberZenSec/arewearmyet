@@ -4338,6 +4338,12 @@ folders:
         sha256: "f6c80b8f28bc794b75610024d51e90fcb1a6c505a51e32dd01589eb2de6ea8e0"
         from:
           - { package: "hp-sp174797", member: "src/Driver/qcdx8270/qcvss8270.mbn" }
+    extra:
+      - path: "ath12k/QCC2072/hw1.0/board.bin"
+        size: 125420
+        sha256: "3a16fc804de1e6de65d028d3ad97c5e25157fb478ce1708dd1aceb9dc319f9b0"
+        from:
+          - { package: "hp-sp174797", member: "src/Driver/qcwlancol8270/bdwlan_qcc6705_1p0_ncm620_WoS.elf" }
 packages:
   - id: "acer-a14-11m-adsp-2.0.9100.0001"
     maker: "Acer"
