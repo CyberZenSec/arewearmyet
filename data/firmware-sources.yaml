@@ -672,6 +672,11 @@ folders:
           - { package: "microsoft-surfacelaptop8withsnapdragon", member: "SurfaceUpdate/qcnspmcdm8480/qccdsp8480.mbn" }
           - { package: "microsoft-surfacepro12in2ndeditionwithsnapdragon", member: "SurfaceUpdate/qcnspmcdm8480/qccdsp8480.mbn" }
           - { package: "microsoft-surfacepro12withsnapdragon", member: "SurfaceUpdate/qcnspmcdm8480/qccdsp8480.mbn" }
+      - name: "qcvss8480.mbn"
+        size: 2503368
+        sha256: "322617c9a755d0d9a37edc303e9aff66c9e03c3ba80ee58af552ea5010016f20"
+        from:
+          - { package: "microsoft-surfacepro12withsnapdragon", member: "SurfaceUpdate/qcdx8480/qcvss8480.mbn" }
   - path: "qcom/kalambo/Microsoft/Surface12"
     models: ["microsoft-surface-pro-12in-2nd-edition"]
     files:

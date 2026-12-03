@@ -1761,10 +1761,13 @@ models:
     name: "Surface Pro 12th Edition"
     generation: x2
     form: tablet
+    team_has_one: true
     released: "2026-06"
     chips: ["X2P-64-100", "X2E-78-100"]
     variants:
-      - { compatible: "microsoft,surface-pro-12th-edition" }
+      - { model: "OLED", compatible: "microsoft,surface-pro-12th-edition" }
+      - { model: "LCD", chip: "X2P-64-100", compatible: "microsoft,surface-pro-12th-edition-lcd" }
+    ids_collected: "https://github.com/turbineBMW/omarchy-hardware-reports/issues/68"
     devicetree_out_of_tree: "https://github.com/omacom/omarchy-pkgs/pull/2774"
     devicetree_files:
       - "https://raw.githubusercontent.com/omacom/omarchy-pkgs/100e338e/pkgbuilds/linux-omarchy-dtbs/0020-arm64-dts-qcom-Add-the-Microsoft-Surface-Pro-.patch#mahua-microsoft-surface-pro-12th-edition.dts"
