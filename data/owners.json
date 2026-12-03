@@ -6981,6 +6981,106 @@
   "hp-omnibook-ultra-14-kg0": {
    "machines": 1,
    "checks": {
+    "usb": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "6 plug-ins detected, on 3-1 at 5 Gb/s, 3-1 at 5 Gb/s, 3-1 at 5 Gb/s, 3-1 at 5 Gb/s, 3-1 at 5 Gb/s, 3-1 at 5 Gb/s",
+       "depth": "test",
+       "kernel": "7.3.6-28-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-03T02:18:54.594Z",
+       "run": "RUN-TJZ8WJZC46"
+      }
+     ],
+     "fixed": {
+      "machines": 1,
+      "from": "7.3.6-20-omarchy",
+      "to": "7.3.6-28-omarchy",
+      "since": "2026-12-03T02:18:54.594Z"
+     }
+    },
+    "lid": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "the lid switch reported closed and then open again, and the computer slept 4 s while it was down",
+       "depth": "test",
+       "kernel": "7.3.6-28-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-03T02:18:54.594Z",
+       "run": "RUN-TJZ8WJZC46"
+      }
+     ]
+    },
+    "suspend": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": "slept and woke in [s2idle] deep, the audio processor is running",
+       "depth": "test",
+       "kernel": "7.3.6-28-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-03T02:18:54.594Z",
+       "run": "RUN-TJZ8WJZC46"
+      }
+     ]
+    },
+    "video-decode": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "60 frames of 720p H.264 decoded on the hardware decoder in 0.2 s",
+       "depth": "test",
+       "kernel": "7.3.6-28-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-03T02:14:14.401Z",
+       "run": "RUN-NTNDYRC94T"
+      }
+     ],
+     "fixed": {
+      "machines": 1,
+      "from": "7.3.6-22-omarchy",
+      "to": "7.3.6-28-omarchy",
+      "since": "2026-12-03T02:14:14.401Z"
+     }
+    },
     "speakers": {
      "machines": 1,
      "states": {
@@ -7169,33 +7269,6 @@
        "how": "measured",
        "note": null,
        "evidence": "heard 29 Bluetooth devices nearby in 8 s",
-       "depth": "test",
-       "kernel": "7.3.6-22-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-02T17:03:42.148Z",
-       "run": "RUN-5MPY2S9WJC",
-       "setup": {
-        "options": [
-         "rd.luks.key"
-        ]
-       }
-      }
-     ]
-    },
-    "video-decode": {
-     "machines": 1,
-     "states": {
-      "broken": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "broken",
-       "how": "measured",
-       "note": null,
-       "evidence": "the hardware decoder gave no frames ([h264_v4l2m2m @ 0xc61985ca8090] Could not find a valid device; Error opening output files: Invalid argument)",
        "depth": "test",
        "kernel": "7.3.6-22-omarchy",
        "os": "Omarchy",
@@ -7567,28 +7640,6 @@
        "how": "measured",
        "note": null,
        "evidence": "ucsi-source-psy-pmic_glink.ucsi.02 PD, 3250 mA",
-       "depth": "look",
-       "kernel": "7.3.6-20-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-02T10:32:52.893Z",
-       "run": "RUN-MN4EH3ATC2"
-      }
-     ]
-    },
-    "usb": {
-     "machines": 1,
-     "states": {
-      "partial": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "partial",
-       "how": "measured",
-       "note": null,
-       "evidence": "no USB controller offers SuperSpeed (5 Gb/s or more)",
        "depth": "look",
        "kernel": "7.3.6-20-omarchy",
        "os": "Omarchy",

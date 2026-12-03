@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-03T00:54:58.948Z",
+  "collected": "2026-12-03T05:37:55.132Z",
   "stale": [],
   "linuxNext": "20261202",
   "firmwareRelease": "20261124",
@@ -2745,9 +2745,9 @@
     "nvidia": 22,
     "nvidiaWorks": 6,
     "nvidiaExpected": 16,
-    "works": 26,
+    "works": 27,
     "should": 46,
-    "workaround": 7,
+    "workaround": 6,
     "problems": 2,
     "notYet": 7,
     "deviceTree": 84,
@@ -2981,7 +2981,7 @@
         "upstream": 2,
         "channels": {
           "stable": 1,
-          "rc": 72,
+          "rc": 71,
           "edge": 72
         },
         "models": {
@@ -10785,13 +10785,13 @@
         "https://www.tomshardware.com/laptops/hp-omnibook-ultra-14-snapdragon-x2-elite-2026-review"
       ],
       "notes": "Its tree is for the 18-core X2E-90-100. The X2E-84-100 and X2P-64-100 units have Mahua chips, which need a tree on mahua.dtsi.",
-      "outcome": "workaround",
-      "bootable": "workaround",
+      "outcome": "works",
+      "bootable": "rc",
       "reports": [
         {
-          "state": "workaround",
-          "note": "Installs from the edge channel's nightly image and reaches the desktop, but the screen stayed dark at the disk password prompt. The fix for that, loading the USB-C display drivers before the disk is unlocked, is on edge and not yet checked on this laptop.",
-          "checked": "2026-11"
+          "state": "works",
+          "note": "Boots cleanly to the desktop on stock Omarchy with the disk password prompt visible and the built-in keyboard working (omacom/omarchy#17662, RUN-MN4EH3ATC2), and speakers, microphones, fans, s2idle sleep, lid switch, USB 3, and Iris video decoding working on 7.3.6-28-omarchy.",
+          "checked": "2026-12"
         }
       ],
       "machine": "omarchy",
@@ -10801,7 +10801,7 @@
         "ids": "rc",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "edge",
         "firmwarePackages": [
           "hp-omnibook-ultra-14-firmware"
         ],
@@ -10810,7 +10810,7 @@
       "pieces": {
         "deviceTree": "rc",
         "ids": "rc",
-        "firmware": "rc"
+        "firmware": "edge"
       },
       "upstream": {
         "deviceTree": "posted",
@@ -10851,6 +10851,7 @@
             "patch": "linux-omarchy-aarch64/2631-arm64-dts-qcom-add-HP-OmniBook-Ultra-14-kg0xxx.patch"
           },
           "firmwareNeeded": [
+            "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/qcvss8480.mbn",
             "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/qcadsp8480.mbn",
             "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/adsp_dtbs.elf",
             "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/qccdsp8480.mbn",
@@ -10864,12 +10865,12 @@
               "url": "https://github.com/ubuntu/stubble/pull/122"
             }
           ],
-          "outcome": "workaround",
+          "outcome": "works",
           "reports": [
             {
-              "state": "workaround",
-              "note": "Installs from the edge channel's nightly image and reaches the desktop, but the screen stayed dark at the disk password prompt. The fix for that, loading the USB-C display drivers before the disk is unlocked, is on edge and not yet checked on this laptop.",
-              "checked": "2026-11"
+              "state": "works",
+              "note": "Boots cleanly to the desktop on stock Omarchy with the disk password prompt visible and the built-in keyboard working (omacom/omarchy#17662, RUN-MN4EH3ATC2), and speakers, microphones, fans, s2idle sleep, lid switch, USB 3, and Iris video decoding working on 7.3.6-28-omarchy.",
+              "checked": "2026-12"
             }
           ]
         }

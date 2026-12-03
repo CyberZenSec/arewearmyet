@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-03T00:54:58.948Z",
+  "collected": "2026-12-03T05:37:55.132Z",
   "kernelReleases": [
     "v5.10",
     "v5.11",
@@ -9479,6 +9479,7 @@
         ],
         "patch": "linux-omarchy-aarch64/2631-arm64-dts-qcom-add-HP-OmniBook-Ultra-14-kg0xxx.patch",
         "firmware": [
+          "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/qcvss8480.mbn",
           "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/qcadsp8480.mbn",
           "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/adsp_dtbs.elf",
           "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/qccdsp8480.mbn",
