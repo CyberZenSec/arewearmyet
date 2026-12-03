@@ -4298,6 +4298,10 @@ models:
         url: https://github.com/omacom/omarchy-pkgs/pull/4464
       - title: "HP-signed Glymur Iris video firmware (omarchy-pkgs#4479)"
         url: https://github.com/omacom/omarchy-pkgs/pull/4479
+      - title: "Sleep (s2idle) and USB runtime power management package (omarchy-pkgs#4522, omarchy#21408)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/4522
+      - title: "Iris hardware video decoding DT node (omarchy-pkgs#4530)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/4530
     checks:
       installer:
         state: works
@@ -4308,13 +4312,10 @@ models:
         where: Owner's Omarchy install, relayed in an Omarchy pull request, 2026-11
         quote: the screen goes black at the disk unlock prompt after install, and typing the password blind reaches the desktop. It happened on the HP OmniBook Ultra 14-kg0xxx
       disk-unlock:
-        state: partial
-        note: After install the screen stayed black at the disk password prompt, and typing the password blind reached the desktop. With the USB-C display drivers loaded early, as Omarchy now does, the owner saw the prompt. A fresh install with the fix has not been reported yet.
-        checked: 2026-11
-        source: https://github.com/omacom/omarchy/pull/17662
-        basis: omarchy
-        where: Owner's Omarchy install, relayed in an Omarchy pull request, 2026-11
-        quote: The OmniBook Ultra 14's owner put the same modules and microcode in a drop-in on the laptop and rebuilt the boot image. Plymouth's unlock screen now shows, and the desktop comes up.
+        state: works
+        note: The disk password prompt shows on the built-in screen and takes keyboard input out of the box with Omarchy's early display drop-in (omarchy#17662), confirmed on stock 7.3.6-20-omarchy (RUN-MN4EH3ATC2) and 7.3.6-28-omarchy.
+        version: "7.3.6-28"
+        checked: 2026-12
       display:
         state: works
         note: The author of its device tree reports the 2880 x 1800 screen working.
@@ -4396,6 +4397,15 @@ models:
         basis: tree-author
         where: linux-next 20261105 with the series applied, by the tree's author, 2026-11
         quote: 3x USB Type-C with DisplayPort alt-mode, USB, Power Delivery
+      suspend:
+        state: works
+        note: s2idle sleep enters full SoC CXSD/AOSD/DDR collapse and wakes cleanly with Wi-Fi, Bluetooth, ADSP audio, and webcam intact via hp-omnibook-ultra-14-support 1-1 (omarchy-pkgs#4522, omarchy#21408), confirmed on stock 7.3.6-28-omarchy (RUN-TJZ8WJZC46).
+        version: hp-omnibook-ultra-14-support 1-1
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/4522
+        basis: omarchy
+        where: HP OmniBook Ultra Laptop 14-kg0xxx (board 8F03) on Omarchy with hp-omnibook-ultra-14-support 1-1, December 2026
+        quote: "slept and woke in [s2idle] deep, Wi-Fi was back 17 s after waking, the audio processor is running"
       lid:
         state: works
         note: The author of its device tree reports the lid switch working.
@@ -4432,6 +4442,15 @@ models:
         basis: tree-author
         where: linux-next 20261105 with the series applied, by the tree's author, 2026-11
         quote: 5MP USB RGB Camera + IR Camera
+      video-decode:
+        state: works
+        note: Qualcomm Iris hardware video decoding works out of the box with linux-omarchy-dtbs 7.3-104 (omarchy-pkgs#4530) and hp-omnibook-ultra-14-firmware 20261102-3 (#4479), confirmed on stock 7.3.6-28-omarchy (RUN-NTNDYRC94T).
+        version: linux-omarchy-dtbs 7.3-104
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/4530
+        basis: omarchy
+        where: HP OmniBook Ultra Laptop 14-kg0xxx on linux-omarchy 7.3.6-28 and linux-omarchy-dtbs 7.3-104, December 2026
+        quote: "works, 60 frames of 720p H.264 decoded on the hardware decoder in 0.2 s (measured by the test)"
   hp-omnibook-x-14-fe:
     links:
       - title: "Omarchy issue on the first install on the OmniBook X 14, with the fixes that followed"

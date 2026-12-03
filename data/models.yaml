@@ -1084,7 +1084,7 @@ models:
     devicetree_posted: "https://patchwork.kernel.org/project/linux-arm-msm/patch/20261108-hp-omnibook-v2-v3-2-f489fd0bdf33@oss.qualcomm.com/"
     firmware_posted: "https://gitlab.com/kernel-firmware/linux-firmware/-/merge_requests/1333"
     reports:
-      - { state: "workaround", note: "Installs from the edge channel's nightly image and reaches the desktop, but the screen stayed dark at the disk password prompt. The fix for that, loading the USB-C display drivers before the disk is unlocked, is on edge and not yet checked on this laptop.", checked: "2026-11" }
+      - { state: "works", note: "Boots cleanly to the desktop on stock Omarchy with the disk password prompt visible and the built-in keyboard working (omacom/omarchy#17662, RUN-MN4EH3ATC2), and speakers, microphones, fans, s2idle sleep, lid switch, USB 3, and Iris video decoding working on 7.3.6-28-omarchy.", checked: "2026-12" }
     sources:
       - https://www.hp.com/au-en/shop/hp-omnibook-ultra-laptop-next-gen-ai-14-kg0017qu-d78gmpa.html
       - https://www.energystar.gov/productfinder/product/certified-computers/details/4520421
