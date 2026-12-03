@@ -349,7 +349,29 @@ models:
     links:
       - title: USB4 and 6K display patches by its owner
         url: https://github.com/jdvmi00/glymur-usb4
+      - title: Backlight enable GPIO fix (omarchy-pkgs#4306, merged in #4464)
+        url: https://github.com/omacom/omarchy-pkgs/pull/4306
+      - title: Front OV02C10 camera bring-up (omarchy-pkgs#4307, merged in #4464)
+        url: https://github.com/omacom/omarchy-pkgs/pull/4307
     checks:
+      backlight:
+        state: works
+        note: Backlight control works without a panel-enable flash on blank, wake or resume since linux-omarchy-dtbs 7.3-97 (omarchy-pkgs#4306, merged in #4464).
+        version: linux-omarchy-dtbs 7.3-97
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/4306
+        basis: omarchy
+        where: Surface Laptop 8 13.8" on linux-omarchy 7.3.6-20 with the backlight enable fix (merged in linux-omarchy-dtbs 7.3-97), December 2026
+        quote: No flash over three 5 s blank and wake cycles, watched, and none at the wake from a 4-minute lid-close suspend on battery, watched.
+      camera:
+        state: works
+        note: The front OV02C10 camera streams 1920x1092 through libcamera and PipeWire and survives s2idle suspend/resume since linux-omarchy-dtbs 7.3-97 (omarchy-pkgs#4307, merged in #4464). The picture is dark and flat with the uncalibrated software ISP.
+        version: linux-omarchy-dtbs 7.3-97
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/4307
+        basis: omarchy
+        where: Surface Laptop 8 13.8" on linux-omarchy 7.3.6-20 with the camera tree (merged in linux-omarchy-dtbs 7.3-97), December 2026
+        quote: "PipeWire offers it as `Built-in Front Camera`. On an earlier test tree with the same camera description it worked in Google Meet in Chromium."
       usb4: { state: works, note: "On both USB-C ports a USB4 drive enclosure shows up as an NVMe disk reading at 1.2 GB/s and a Thunderbolt 4 dock's PCIe devices appear, also across sleep. An enclosure attached at boot falls back to USB 3.", version: "7.3-67", checked: 2026-11, source: "https://github.com/omacom/omarchy-pkgs/pull/2880", basis: omarchy, where: "Local builds of the same patches on linux-omarchy 7.3-60 and one boot of the pull request's package (7.3-66), 13.8-inch model, 2026-11", quote: "The PCIe devices of a USB4 or Thunderbolt dock, and the drive in a USB4 NVMe enclosure, now appear on the Surface Laptop 8, on both USB-C ports." }
       touchscreen:
         state: untested
@@ -1634,13 +1656,10 @@ models:
         where: postmarketOS wiki, close to mainline kernel, page edited 2026-09
         quote: Video and audio output with HDMI or DisplayPort. Works
       camera:
-        state: partial
-        note: An owner got the webcam working in browsers and video calls only after adding a rule that makes apps pick the colour camera.
-        checked: 2026-11
-        source: https://github.com/omacom/omarchy/issues/17473
-        basis: omarchy
-        where: Omarchy, version not given, 2026-11
-        quote: ensuring the 1080p RGB webcam is the clean system default for browsers and video calls
+        state: works
+        note: The OV02C10 RGB front webcam streams through libcamera on Omarchy, confirmed by an owner on 7.3.0-60-omarchy.
+        version: "7.3.0-60"
+        checked: 2026-12
       video-decode:
         state: broken
         note: When the video decoder was turned on in the device tree, it stopped with a timeout that the author could not yet explain.
@@ -2250,6 +2269,12 @@ models:
         quote: It seems they can go up in speed, but they never go down afterwards.
   asus-zenbook-a14-ux3407na:
     links:
+      - title: "Glymur Iris hardware video decoding (omarchy-pkgs#4243, #4244, #4245)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/4244
+      - title: "WCD9378 3.5 mm headphone jack support (omarchy-pkgs#4365, #4366, #4367, #4368)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/4366
+      - title: "OV02C10 and HM1092 front cameras (omarchy-pkgs#4235, merged in #4464)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/4235
       - title: "Ubuntu concept bug on HDMI freezing the laptop"
         url: https://bugs.launchpad.net/ubuntu-concept/+bug/2167021
       - title: "Ubuntu concept bug on no sound out of the box"
@@ -2258,32 +2283,91 @@ models:
         url: https://bugs.launchpad.net/ubuntu-concept/+bug/2167023
     checks:
       wifi:
-        state: broken
-        note: Wi-Fi does not come up, because the firmware files have no board data for this laptop's card. Owners are told to add the calibration data to the board file themselves.
-        version: Ubuntu 26.04, kernel 7.2.0-18-qcom-x1e
-        checked: 2026-09
-        source: https://bugs.launchpad.net/ubuntu-concept/+bug/2167023
-        basis: other-distro
-        where: Ubuntu 26.04.1 LTS, kernel 7.2.0-18-qcom-x1e
-        quote: Wi-Fi does not work. The ath12k driver correctly detects the QCC2072 chip and
+        state: works
+        note: Wi-Fi connects on 5 GHz out of the box on Omarchy (RUN-VCNTRVBWHT, 5745 MHz at 650 Mb/s).
+        version: "7.3.6-16"
+        checked: 2026-12
+      wifi-address:
+        state: works
+        note: Keeps a fixed Wi-Fi address on Omarchy.
+        version: linux-omarchy 7.3.6-20
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/4245
+        basis: omarchy
+        where: ASUS Zenbook A14 UX3407NA on linux-omarchy 7.3.6-20, 30 November 2026
+        quote: Testing again found audio and battery processor, battery readings, compute dsp (npu), built-in screen, graphics acceleration, webgl in the browser, fixed wi-fi address still working.
       speakers:
-        state: partial
-        note: There was no sound out of the box. An owner got the two speakers working after copying the DSP firmware from Windows and adding sound configuration files by hand.
-        version: Ubuntu 26.04, kernel 7.2.0-18-qcom-x1e
-        checked: 2026-09
-        source: https://bugs.launchpad.net/ubuntu-concept/+bug/2167022
-        basis: other-distro
-        where: Ubuntu 26.04.1 LTS, kernel 7.2.0-18-qcom-x1e
-        quote: I got audio finally working. Here is the sequence.
+        state: works
+        note: Both built-in speakers work on Omarchy with asus-zenbook-a14-ux3407na-firmware and asus-zenbook-a14-ux3407na-audio (omarchy-pkgs#4368).
+        version: linux-omarchy 7.3.6-25
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/4368
+        basis: omarchy
+        where: ASUS Zenbook A14 UX3407NA on Omarchy, December 2026
+        quote: "with `MultiMedia3 -> RX_CODEC_DMA_RX_0` (WCD9378 headphones) and `MultiMedia4 <- TX_CODEC_DMA_TX_3` (WCD9378 headset mic) alongside the existing speakers and internal DMICs."
+      microphones:
+        state: works
+        note: Internal DMICs record on Omarchy with asus-zenbook-a14-ux3407na-firmware and asus-zenbook-a14-ux3407na-audio (omarchy-pkgs#4368).
+        version: linux-omarchy 7.3.6-25
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/4368
+        basis: omarchy
+        where: ASUS Zenbook A14 UX3407NA on Omarchy, December 2026
+        quote: "with `MultiMedia3 -> RX_CODEC_DMA_RX_0` (WCD9378 headphones) and `MultiMedia4 <- TX_CODEC_DMA_TX_3` (WCD9378 headset mic) alongside the existing speakers and internal DMICs."
+      headphones:
+        state: works
+        note: The 3.5 mm WCD9378 headphone jack works with automatic jack detection and PipeWire switching since linux-omarchy 7.3.6-25, linux-omarchy-dtbs 7.3-99, alsa-ucm-conf 1.2.16.1.r45.gd260eed-11, and asus-zenbook-a14-ux3407na-audio 1-1 (omarchy-pkgs#4365..#4368).
+        version: linux-omarchy 7.3.6-25
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/4366
+        basis: omarchy
+        where: ASUS Zenbook A14 UX3407NA on linux-omarchy 7.3.6-20 with the WCD9378 stack (merged in 7.3.6-25 / 7.3-99), December 2026
+        quote: "| ✅ Headphone jack | broken, the sound server offers no headphone output on the built-in sound card (seen by the owner) | works (seen by the owner) |"
       adsp:
         state: works
-        note: The audio DSP starts once its firmware has been copied from the laptop's own Windows.
-        version: Ubuntu 26.04, kernel 7.2.0-18-qcom-x1e
-        checked: 2026-09
-        source: https://bugs.launchpad.net/ubuntu-concept/+bug/2167022
-        basis: other-distro
-        where: Ubuntu 26.04.1 LTS, kernel 7.2.0-18-qcom-x1e
-        quote: "### 1. Install qcom-firmware-extract v21 (fixes missing adsp_dtbs.elf/cdsp_dtbs.elf)"
+        note: Audio DSP runs with Omarchy's asus-zenbook-a14-ux3407na-firmware package.
+        version: linux-omarchy 7.3.6-20
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/4245
+        basis: omarchy
+        where: ASUS Zenbook A14 UX3407NA on linux-omarchy 7.3.6-20, 30 November 2026
+        quote: Testing again found audio and battery processor, battery readings, compute dsp (npu), built-in screen, graphics acceleration, webgl in the browser, fixed wi-fi address still working.
+      cdsp:
+        state: works
+        note: Compute DSP runs with Omarchy's asus-zenbook-a14-ux3407na-firmware package.
+        version: linux-omarchy 7.3.6-20
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/4245
+        basis: omarchy
+        where: ASUS Zenbook A14 UX3407NA on linux-omarchy 7.3.6-20, 30 November 2026
+        quote: Testing again found audio and battery processor, battery readings, compute dsp (npu), built-in screen, graphics acceleration, webgl in the browser, fixed wi-fi address still working.
+      battery:
+        state: works
+        note: Battery readings report through qcom-battmgr with asus-zenbook-a14-ux3407na-firmware.
+        version: linux-omarchy 7.3.6-20
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/4245
+        basis: omarchy
+        where: ASUS Zenbook A14 UX3407NA on linux-omarchy 7.3.6-20, 30 November 2026
+        quote: Testing again found audio and battery processor, battery readings, compute dsp (npu), built-in screen, graphics acceleration, webgl in the browser, fixed wi-fi address still working.
+      camera:
+        state: works
+        note: The OV02C10 RGB front camera streams 1920x1080 at 30 fps through libcamera and the GPU software ISP with privacy LED support since linux-omarchy-dtbs 7.3-97 (omarchy-pkgs#4235, merged in #4464).
+        version: linux-omarchy-dtbs 7.3-97
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/4235
+        basis: omarchy
+        where: ASUS Zenbook A14 UX3407NA on linux-omarchy 7.3.6-20 with the camera tree (merged in linux-omarchy-dtbs 7.3-97), November 2026
+        quote: "the OV02C10 streams 1920x1080@30fps through `libcamera`, the Adreno X2-90 GPU software ISP, and the userland `v4l2loopback` relay (verified in `hw-test camera` and Monologue)."
+      video-decode:
+        state: works
+        note: Glymur Iris hardware video decoding (H.264, HEVC, VP9) and H.264 encoding work since linux-omarchy 7.3.6-24, linux-omarchy-dtbs 7.3-98, and asus-zenbook-a14-ux3407na-firmware 20261102-2 (omarchy-pkgs#4243..#4245).
+        version: linux-omarchy 7.3.6-24
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/4244
+        basis: omarchy
+        where: ASUS Zenbook A14 UX3407NA on linux-omarchy 7.3.6-20 with the Glymur Iris stack (merged in 7.3.6-24 / 7.3-98 / firmware 20261102-2), November 2026
+        quote: "`hw-test video` decoded 60 frames of 720p H.264 in 0.2 s, plus HEVC/VP9 decode and H.264 encode with zero kernel warnings or SMMU faults."
       external-display:
         state: partial
         note: A screen on USB-C worked at its full 5120 x 2880. Plugging one into the HDMI port froze the laptop until about two minutes after the cable was pulled.
@@ -2301,6 +2385,10 @@ models:
         url: https://github.com/omacom/omarchy/pull/20416
       - title: "Deep sleep support and power tuning on the Zenbook A16 (omarchy-pkgs#3738)"
         url: https://github.com/omacom/omarchy-pkgs/pull/3738
+      - title: "Glymur Iris hardware video decoding on the Zenbook A16 (omarchy-pkgs#4480, #4481)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/4480
+      - title: "WCD9378 3.5 mm headphone jack on the Zenbook A16 (omarchy-pkgs#4490)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/4490
       - title: "Kernel list posting of Zenbook A16 support, with the list of working hardware"
         url: https://patchwork.kernel.org/project/linux-arm-msm/cover/20260721-topic-a16_submission-v1-0-8ea213130d05@oss.qualcomm.com/
     checks:
@@ -2403,6 +2491,15 @@ models:
         basis: omarchy
         where: linux-omarchy 7.3-5 on a UX3607OA, 2026-10
         quote: This package makes all four speakers and both microphones work.
+      headphones:
+        state: works
+        note: The WCD9378 3.5 mm headphone jack enumerates and plays audio since linux-omarchy 7.3.6-25 and linux-omarchy-dtbs 7.3-102 (omarchy-pkgs#4490).
+        version: linux-omarchy 7.3.6-25
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/4490
+        basis: omarchy
+        where: ASUS Zenbook A16 UX3607OA on linux-omarchy 7.3.6-25 with linux-omarchy-dtbs 7.3-102, December 2026
+        quote: "headphone playback works with the board's UCM (from #3579); the topology already ships in `linux-firmware-qcom`."
       adsp:
         state: works
         note: The audio DSP needs ASUS's own firmware, which Omarchy installs from a firmware package. On an install that runs from a USB disk Omarchy holds the DSP driver back, so battery readings and sound are missing there. An owner's experiment that started it early on such an install brought both back on one boot.
@@ -2486,14 +2583,14 @@ models:
         where: ASUS Zenbook A16 UX3607OA with linux-omarchy 7.3.6-3 and asus-zenbook-a16-support, 26 November 2026
         quote: "Smooth live preview in Monologue; privacy LED turns on during capture and off on close."
       video-decode:
-        state: partial
-        note: The author of the device tree reports that the video engine works with patches that were not merged yet, and the device tree leaves it off until they are.
-        version: "7.3"
-        checked: 2026-07
-        source: https://patchwork.kernel.org/project/linux-arm-msm/cover/20260721-topic-a16_submission-v1-0-8ea213130d05@oss.qualcomm.com/
-        basis: tree-author
-        where: Kernel list posting by the tree's author, 2026-07
-        quote: The video accelerator (Iris) also works with the in-flight patches
+        state: works
+        note: Glymur Iris hardware video decoding (H.264, HEVC, VP9, AV1) works since linux-omarchy 7.3.6-24, asus-zenbook-a16-firmware 1.312.4500.0-4, and linux-omarchy-dtbs 7.3-101 (omarchy-pkgs#4480, #4481).
+        version: linux-omarchy 7.3.6-24
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/4480
+        basis: omarchy
+        where: ASUS Zenbook A16 UX3607OA on linux-omarchy 7.3.6-24 with asus-zenbook-a16-firmware 1.312.4500.0-4 and linux-omarchy-dtbs 7.3-101, December 2026
+        quote: "Installed together with the companion device-tree change, rebooted on 7.3.6-24; `hw-test video` decoded 60 frames of 720p H.264 in 0.1 s."
       cdsp:
         state: works
         note: An owner saw both DSPs running with the laptop's own firmware.
@@ -4195,6 +4292,12 @@ models:
         url: https://patchwork.kernel.org/project/linux-arm-msm/cover/20261108-hp-omnibook-v2-v3-0-f489fd0bdf33@oss.qualcomm.com/
       - title: "Omarchy pull request that shows the disk unlock prompt on Snapdragon X2 machines"
         url: https://github.com/omacom/omarchy/pull/17662
+      - title: "Speakers and microphones topology and UCM profile (omarchy-pkgs#4457, omarchy#21328)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/4457
+      - title: "HP EC, uart21 sync_state and open-lid s2idle fixes (omarchy-pkgs#4464)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/4464
+      - title: "HP-signed Glymur Iris video firmware (omarchy-pkgs#4479)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/4479
     checks:
       installer:
         state: works
@@ -4259,22 +4362,31 @@ models:
         quote: HID-over-I2C keyboard, touchpad, touchscreen, lid switch
       speakers:
         state: works
-        note: The author of its device tree reports sound playback working.
-        version: linux-next 20261105
-        checked: 2026-11
-        source: https://patchwork.kernel.org/project/linux-arm-msm/cover/20261108-hp-omnibook-v2-v3-0-f489fd0bdf33@oss.qualcomm.com/
-        basis: tree-author
-        where: linux-next 20261105 with the series applied, by the tree's author, 2026-11
-        quote: Audio playback and capture
+        note: All four WSA8845 speakers play cleanly across reboots and SoundWire runtime suspend with hp-omnibook-ultra-14-audio 1-1 (omarchy-pkgs#4457, omarchy#21328).
+        version: hp-omnibook-ultra-14-audio 1-1
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/4457
+        basis: omarchy
+        where: HP OmniBook Ultra Laptop 14-kg0xxx (board 8F03) on Omarchy with hp-omnibook-ultra-14-audio 1-1, December 2026
+        quote: "Verified with `hw-test` (`RUN-8G7W4VJ84X`) across cold reboots and SoundWire runtime suspend/resume: speakers left `-51 dB`, right `-53 dB`; microphones 300/1000/3000 Hz at `-57/-45/-42 dB` (noise floor `-66 dB`)."
       microphones:
         state: works
-        note: The author of its device tree reports sound recording working.
-        version: linux-next 20261105
-        checked: 2026-11
-        source: https://patchwork.kernel.org/project/linux-arm-msm/cover/20261108-hp-omnibook-v2-v3-0-f489fd0bdf33@oss.qualcomm.com/
-        basis: tree-author
-        where: linux-next 20261105 with the series applied, by the tree's author, 2026-11
-        quote: Audio playback and capture
+        note: Both built-in DMICs record cleanly with hp-omnibook-ultra-14-audio 1-1 (omarchy-pkgs#4457, omarchy#21328).
+        version: hp-omnibook-ultra-14-audio 1-1
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/4457
+        basis: omarchy
+        where: HP OmniBook Ultra Laptop 14-kg0xxx (board 8F03) on Omarchy with hp-omnibook-ultra-14-audio 1-1, December 2026
+        quote: "Verified with `hw-test` (`RUN-8G7W4VJ84X`) across cold reboots and SoundWire runtime suspend/resume: speakers left `-51 dB`, right `-53 dB`; microphones 300/1000/3000 Hz at `-57/-45/-42 dB` (noise floor `-66 dB`)."
+      fans:
+        state: works
+        note: The HP embedded controller on i2c9 (0x76, IRQ GPIO 66) exposes fan speed, thermistors, LEDs and hotkeys since linux-omarchy-dtbs 7.3-97 (omarchy-pkgs#4464).
+        version: linux-omarchy-dtbs 7.3-97
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/4464
+        basis: omarchy
+        where: HP OmniBook Ultra Laptop 14-kg0xxx on linux-omarchy-dtbs 7.3-97, December 2026
+        quote: "HP embedded controller on `i2c9 @ 0x76` + IRQ TLMM GPIO 66 (`hp-omnibook-5-ec`)"
       charging:
         state: works
         note: The author of its device tree reports USB-C power delivery working on all three ports.
@@ -5474,6 +5586,61 @@ models:
       - title: "Kernel-native qcom-hamoa-ec fan cooling and F4 mic-mute draft (omarchy-pkgs#4322)"
         url: https://github.com/omacom/omarchy-pkgs/pull/4322
     checks:
+      display:
+        state: works
+        note: Built-in panel works on stock Omarchy, confirmed on two machines on 7.3.6-16 and 7.3.6-20.
+        version: "7.3.6-20"
+        checked: 2026-12
+      gpu:
+        state: works
+        note: Adreno GPU binds and renders on stock Omarchy, confirmed on two machines on 7.3.6-16 and 7.3.6-20.
+        version: "7.3.6-20"
+        checked: 2026-12
+      disk-unlock:
+        state: works
+        note: Disk password prompt works on stock Omarchy, confirmed on two machines on 7.3.6-16 and 7.3.6-20.
+        version: "7.3.6-20"
+        checked: 2026-12
+      wifi:
+        state: works
+        note: Wi-Fi connects cleanly on stock Omarchy, confirmed on two machines on 7.3.6-16 and 7.3.6-20.
+        version: "7.3.6-20"
+        checked: 2026-12
+      wifi-address:
+        state: works
+        note: Keeps a fixed Wi-Fi address on stock Omarchy, confirmed on two machines on 7.3.6-16 and 7.3.6-20.
+        version: "7.3.6-20"
+        checked: 2026-12
+      bluetooth:
+        state: works
+        note: Bluetooth scans and sees nearby devices on stock Omarchy, confirmed on two machines on 7.3.6-16 and 7.3.6-20.
+        version: "7.3.6-20"
+        checked: 2026-12
+      charging:
+        state: works
+        note: USB-C charging works on stock Omarchy, confirmed on two machines on 7.3.6-16 and 7.3.6-20.
+        version: "7.3.6-20"
+        checked: 2026-12
+      camera:
+        state: works
+        note: Built-in webcam works on stock Omarchy, confirmed on two machines on 7.3.6-16 and 7.3.6-20.
+        version: "7.3.6-20"
+        checked: 2026-12
+      video-decode:
+        state: works
+        note: Hardware video decoding works on stock Omarchy, confirmed on two machines on 7.3.6-16 and 7.3.6-20.
+        version: "7.3.6-20"
+        checked: 2026-12
+      webgl:
+        state: works
+        note: Chrome runs hardware WebGL on stock Omarchy, confirmed on two machines on 7.3.6-16 and 7.3.6-20.
+        version: "7.3.6-20"
+        checked: 2026-12
+      webgpu:
+        state: partial
+        note: Chrome does not expose a WebGPU adapter by default and works on Adreno with --enable-unsafe-webgpu and --enable-features=Vulkan,WebGPU, confirmed on two machines on 7.3.6-16 and 7.3.6-20.
+        version: "7.3.6-20"
+        checked: 2026-12
       touchpad:
         state: works
         note: The ELAN06FA touchpad (04f3:327e) at I2C 0x15 works out of the box on stock Omarchy after omarchy-pkgs#4110 merged the TLMM GPIO 19 fix and DSDT touchpad addresses into linux-omarchy-dtbs, confirmed on stock 7.3.6-20 / 7.3-90 without the third-party package.
@@ -7118,14 +7285,14 @@ models:
         version: "7.3.6-16"
         checked: 2026-12
       touchscreen:
-        state: partial
-        note: On a community kernel built for this laptop, an owner of a 13.8 inch X Elite reports the touchscreen working after adding a device tree entry for it by hand.
-        version: 7.0 (community kernel)
-        checked: 2026-08
-        source: https://github.com/linux-surface/linux-surface/issues/1590#issuecomment-5315535375
-        basis: other-distro
-        where: ELLX community kernel (7.0.0-rc4+), 2026-08
-        quote: On my unit it works through plain hid-multitouch without iptsd, unlike the touchpad.
+        state: works
+        note: Both QSPI and I2C HID (1FD2:3001) touchscreen variants are described in the device tree since linux-omarchy-dtbs 7.3-97 (omarchy-pkgs#4204, merged in #4464).
+        version: linux-omarchy-dtbs 7.3-97
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/4204
+        basis: omarchy
+        where: Microsoft Surface Laptop 7 13.8" on linux-omarchy 7.3.6-19 with the I2C touchscreen tree (merged in linux-omarchy-dtbs 7.3-97), November 2026
+        quote: "detected <code>hid-over-i2c 1FD2:3001</code> on I2C bus 8 and recorded touchscreen interrupts. The owner confirmed touch works."
       wifi:
         state: works
         note: Wi-Fi connects on 5 GHz, confirmed on two machines on 7.3.0-75 and 7.3.6-16.
@@ -9456,7 +9623,19 @@ models:
         where: ASUS ProArt P14 (H7407) tech specs page (Display row)
         quote: PANTONE Validated, Anti-reflection(AR) display, 70% less harmful blue light, Touch screen, (Screen-to-body ratio)88%, With stylus support
   asus-proart-p16-h7607ba:
+    links:
+      - title: "NVMe simple_suspend quirk for cool s2idle sleep (omarchy-pkgs#4271, merged in #4462)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/4271
     checks:
+      suspend-drain:
+        state: works
+        note: Shutting the NVMe drive down in s2idle cuts standby draw to about 1.67 W since linux-omarchy 7.3.6-23 (omarchy-pkgs#4271, merged in #4462). Immediate EC wake on stock kernels is tracked separately in omarchy#18755.
+        version: linux-omarchy 7.3.6-23
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/4271
+        basis: omarchy
+        where: ASUS ProArt P16 H7607BA on linux-omarchy 7.3.6 with NVME_QUIRK_SIMPLE_SUSPEND (merged in 7.3.6-23), December 2026
+        quote: "ProArt P16 H7607BA: by its owner with `nvme.quirks=` on two drives (1.67 W over 34 min, see below)."
       touchscreen:
         state: untested
         note: It has a touchscreen. A pen is supported.
@@ -9506,7 +9685,19 @@ models:
         where: Lenovo PSREF specification for Yoga 9 2-in-1 16N1X11, 2026-10-29 (Touchscreen)
         quote: OGS (One Glass Solution) multi-touch, supports 10-point touch
   microsoft-surface-laptop-ultra:
+    links:
+      - title: "NVMe simple_suspend quirk for cool s2idle sleep (omarchy-pkgs#4271, merged in #4462)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/4271
     checks:
+      suspend-drain:
+        state: works
+        note: Shutting the NVMe drive down in s2idle cuts standby draw from 11-14 W down to 0.75 W since linux-omarchy 7.3.6-23 (omarchy-pkgs#4271, merged in #4462).
+        version: linux-omarchy 7.3.6-23
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/4271
+        basis: omarchy
+        where: Microsoft Surface Laptop Ultra on linux-omarchy 7.3.6-20 with NVME_QUIRK_SIMPLE_SUSPEND (merged in 7.3.6-23), December 2026
+        quote: a 105 min lid-closed sleep then drew 0.75 W.
       touchscreen:
         state: untested
         note: It has a touchscreen.
