@@ -1212,7 +1212,10 @@ func TestTouchscreenFallsBackToClicksWithoutAnInterrupt(t *testing.T) {
 }
 
 // The tests don't ask this machine's sound server what it offers.
-func init() { headphoneOutput = func() (bool, bool) { return false, false } }
+func init() {
+	headphoneOutput = func() (bool, bool) { return false, false }
+	headsetMicInput = func() (bool, bool, bool) { return false, false, false }
+}
 
 // Where the sound server offers no headphone output, the step asks first whether there is a
 // socket at all. On the Yoga Slim 7x, which has only USB-C ports, the owner's answer about USB-C
@@ -1239,7 +1242,7 @@ func TestHeadphonesAskForTheSocketWhereNoOutputIsOffered(t *testing.T) {
 		t.Fatalf("with a socket the tone test should follow, at %q", jack.phase)
 	}
 	jack.update(playedMsg{})
-	jack.update(press('3'))
+	jack.update(press('4'))
 	if result, _ := run.Get("headphones"); result.State != report.Broken || result.Evidence != noOutput {
 		t.Errorf("a socket without an output: %+v", result)
 	}
@@ -1259,7 +1262,7 @@ func TestHeadphonesAskOnlyAfterPlaying(t *testing.T) {
 		t.Fatal("an answer was taken before anything played")
 	}
 	jack.update(playedMsg{})
-	jack.update(press('3'))
+	jack.update(press('4'))
 	if result, _ := run.Get("headphones"); !jack.done() || result.State != report.Broken || result.Note != "With headphones plugged in, the sound stays on the speakers." {
 		t.Errorf("result %+v", result)
 	}
@@ -1267,6 +1270,76 @@ func TestHeadphonesAskOnlyAfterPlaying(t *testing.T) {
 	skipped.update(press('s'))
 	if !skipped.done() || len(skipped.run.Results) != 0 {
 		t.Error("skipping left a result")
+	}
+}
+
+func TestHeadphonesSwappedChannelsAndHeadsetMic(t *testing.T) {
+	// Swapped L/R channels with TRS headphones only records partial
+	run := &report.Run{}
+	jack := newHeadphones(run, t.TempDir())
+	jack.update(playedMsg{})
+	jack.update(press('2'))
+	if jack.done() || jack.phase != "headset" {
+		t.Fatalf("expected headset follow-up after swapped channels, got phase=%q done=%v", jack.phase, jack.done())
+	}
+	jack.update(press('1'))
+	if result, _ := run.Get("headphones"); !jack.done() || result.State != report.Partial || !strings.Contains(result.Note, "swapped") {
+		t.Errorf("swapped TRS result: %+v", result)
+	}
+
+	// Normal playback + TRRS headset mic working cleanly
+	headsetMicInput = func() (bool, bool, bool) { return true, true, true }
+	defer func() { headsetMicInput = func() (bool, bool, bool) { return false, false, false } }()
+	run = &report.Run{}
+	jack = newHeadphones(run, t.TempDir())
+	jack.update(playedMsg{})
+	jack.update(press('1'))
+	jack.update(press('2'))
+	if jack.phase != "mic-intro" {
+		t.Fatalf("expected mic-intro, got %q", jack.phase)
+	}
+	jack.phase = "mic-recording"
+	jack.update(recordedMsg{samples: []int16{8000, -8000, 8000, -8000}})
+	jack.update(playedMsg{})
+	if jack.phase != "mic-ask" {
+		t.Fatalf("expected mic-ask, got %q", jack.phase)
+	}
+	jack.update(press('1'))
+	if result, _ := run.Get("headphones"); !jack.done() || result.State != report.Works || !strings.Contains(result.Evidence, "headset mic recorded") {
+		t.Errorf("working TRRS headset result: %+v", result)
+	}
+
+	// Normal playback + missing headset mic port on built-in card records partial with evidence
+	headsetMicInput = func() (bool, bool, bool) { return false, false, true }
+	run = &report.Run{}
+	jack = newHeadphones(run, t.TempDir())
+	jack.update(playedMsg{})
+	jack.update(press('1'))
+	jack.update(press('2'))
+	if !strings.Contains(jack.view(80, 24), "offers no headset microphone input") {
+		t.Errorf("mic-intro should note missing headset mic port: %q", jack.view(80, 24))
+	}
+	jack.phase = "mic-recording"
+	jack.update(recordedMsg{samples: []int16{8000, -8000, 8000, -8000}})
+	jack.update(playedMsg{})
+	jack.update(press('1'))
+	if result, _ := run.Get("headphones"); !jack.done() || result.State != report.Partial || !strings.Contains(result.Evidence, noHeadsetMic) {
+		t.Errorf("missing headset mic port result: %+v", result)
+	}
+
+	// Normal playback + headset mic silent records partial
+	headsetMicInput = func() (bool, bool, bool) { return true, true, true }
+	run = &report.Run{}
+	jack = newHeadphones(run, t.TempDir())
+	jack.update(playedMsg{})
+	jack.update(press('1'))
+	jack.update(press('2'))
+	jack.phase = "mic-recording"
+	jack.update(recordedMsg{samples: []int16{0, 0, 0, 0}})
+	jack.update(playedMsg{})
+	jack.update(press('3'))
+	if result, _ := run.Get("headphones"); !jack.done() || result.State != report.Partial || !strings.Contains(result.Note, "headset microphone did not record") {
+		t.Errorf("silent headset mic result: %+v", result)
 	}
 }
 

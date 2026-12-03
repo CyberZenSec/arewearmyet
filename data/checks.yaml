@@ -152,10 +152,10 @@ checks:
   - id: headphones
     group: sound
     title: Headphone jack
-    works: Headphones play when plugged in, and the speakers go quiet.
-    person: Plug in wired headphones and play something.
+    works: Headphones play on the right channels when plugged in, the speakers go quiet, and a TRRS headset microphone records if present.
+    person: Plug in wired 3.5 mm headphones (TRS) or a headset with a microphone (TRRS), play something, and test the headset microphone if you have one.
     optional: true
-    debug: "The jack runs through a WCD938x or WCD939x codec on SoundWire, which also detects the plug. The UCM profile switches the output when a plug is seen, and `wpctl status` then shows the headphones port as available. No switch means jack detection (the codec's interrupt or its settings in the tree). Sound that doesn't come after a switch means the codec's supplies or the profile's routing."
+    debug: "The jack runs through a WCD9378, WCD938x or WCD939x codec on SoundWire, which also detects TRS headphone and TRRS headset plugs. The UCM profile switches the output (and input for a TRRS headset mic) when a plug is seen, and `wpctl status` then shows the headphones/headset ports as available. No switch means jack detection (the codec's interrupt or its settings in the tree). Sound that doesn't come after a switch, or swapped left/right channels, means the codec's supplies, port mapping, or the profile's routing."
 
   - id: adsp
     group: sound

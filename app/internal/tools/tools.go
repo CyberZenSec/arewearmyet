@@ -49,15 +49,12 @@ func HeadphoneOutput() (offered, known bool) {
 }
 
 var outputPort = regexp.MustCompile(`(?m)^\s*\[Out\] ([^:]+):.*\(type: (\w+)`)
+var inputPort = regexp.MustCompile(`(?m)^\s*\[In\] ([^:]+):([^\n]*)`)
 
 // headphonePort reads pactl's list of cards for a headphone output on a built-in card.
 func headphonePort(cards string) bool {
 	for _, card := range strings.Split(cards, "Card #")[1:] {
-		name := ""
-		if at := strings.Index(card, "Name: "); at >= 0 {
-			name = strings.Fields(card[at+len("Name: "):])[0]
-		}
-		if strings.Contains(name, ".usb-") || strings.HasPrefix(name, "bluez") {
+		if !builtInCard(card) {
 			continue
 		}
 		for _, port := range outputPort.FindAllStringSubmatch(card, -1) {
@@ -67,6 +64,54 @@ func headphonePort(cards string) bool {
 		}
 	}
 	return false
+}
+
+// HeadsetMicInput says whether the sound server offers a headset microphone input on a built-in
+// sound card, and whether that port is currently available (a TRRS headset is detected).
+func HeadsetMicInput() (offered, available, known bool) {
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	command := exec.CommandContext(ctx, "pactl", "list", "cards")
+	command.Env = append(os.Environ(), "LC_ALL=C")
+	out, err := command.Output()
+	if err != nil || !strings.Contains(string(out), "Card #") {
+		return false, false, false
+	}
+	offered, available = headsetMicPort(string(out))
+	return offered, available, true
+}
+
+func builtInCard(card string) bool {
+	name := ""
+	if at := strings.Index(card, "Name: "); at >= 0 {
+		name = strings.Fields(card[at+len("Name: "):])[0]
+	}
+	return !strings.Contains(name, ".usb-") && !strings.HasPrefix(name, "bluez")
+}
+
+// headsetMicPort reads pactl's list of cards for a headset microphone input on a built-in card.
+func headsetMicPort(cards string) (offered, available bool) {
+	for _, card := range strings.Split(cards, "Card #")[1:] {
+		if !builtInCard(card) {
+			continue
+		}
+		for _, port := range inputPort.FindAllStringSubmatch(card, -1) {
+			name, rest := strings.ToLower(port[1]), strings.ToLower(port[2])
+			isHeadset := strings.Contains(rest, "type: headset") ||
+				strings.Contains(rest, "type: headphones") ||
+				strings.Contains(name, "headset") ||
+				strings.Contains(rest, "headset") ||
+				strings.Contains(rest, "mic jack")
+			if !isHeadset {
+				continue
+			}
+			offered = true
+			if strings.Contains(rest, ", available)") {
+				available = true
+			}
+		}
+	}
+	return offered, available
 }
 
 // Play plays a sound file and returns when it ends, or after limit.

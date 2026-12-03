@@ -595,6 +595,34 @@ Card #95
 	}
 }
 
+func TestAHeadsetMicInputIsReadFromTheBuiltInCards(t *testing.T) {
+	yoga := `Card #77
+	Name: alsa_card.platform-sound
+	Ports:
+		[Out] Headphones: Headphones playback (type: Headphones, priority: 200, latency offset: 0 usec, available)
+		[In] Mic: Internal microphones (type: Mic, priority: 100, latency offset: 0 usec, availability unknown)
+`
+	if offered, available := headsetMicPort(yoga); offered || available {
+		t.Errorf("internal mic counted as headset mic: offered=%v available=%v", offered, available)
+	}
+	unplugged := yoga + "		[In] Headset: Headset Microphone (type: Headset, priority: 200, latency offset: 0 usec, not available)\n"
+	if offered, available := headsetMicPort(unplugged); !offered || available {
+		t.Errorf("unplugged headset mic: offered=%v available=%v", offered, available)
+	}
+	plugged := strings.Replace(unplugged, "not available", "available", 1)
+	if offered, available := headsetMicPort(plugged); !offered || !available {
+		t.Errorf("plugged headset mic: offered=%v available=%v", offered, available)
+	}
+	usb := yoga + `Card #91
+	Name: alsa_card.usb-Generic_USB-C_Audio_Adapter-00
+	Ports:
+		[In] headset-mic: Headset Microphone (type: Headset, priority: 200, latency offset: 0 usec, available)
+`
+	if offered, available := headsetMicPort(usb); offered || available {
+		t.Errorf("USB headset mic counted as built-in: offered=%v available=%v", offered, available)
+	}
+}
+
 func TestAWindowThatNeverComesUpIsNoWindow(t *testing.T) {
 	bin := t.TempDir()
 	t.Setenv("PATH", bin+":"+os.Getenv("PATH"))
