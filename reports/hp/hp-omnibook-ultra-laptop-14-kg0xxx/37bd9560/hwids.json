@@ -1,0 +1,21 @@
+{
+  "type": "devicetree",
+  "name": "HP HP OmniBook Ultra Laptop 14-kg0xxx",
+  "compatible": "",
+  "hwids": [
+    "add6b39b-e7a1-5212-89f4-77f1128f0e81",
+    "ddbb1e2c-62d2-5f94-b680-7d44fc06656b",
+    "657dc59a-d5b8-5426-93f8-c5bc5a858e4d",
+    "fcf103f2-7886-57a7-8a65-06ba7544c3a7",
+    "dce329df-d53a-5f08-a20c-855f29a7aa58",
+    "04474818-7f0d-58f9-8515-742938b2dd92",
+    "7255e8fb-7243-5eb5-a588-0e52e6d85394",
+    "81cb3f10-84a6-50b6-9cd9-dfc64a2f64a5",
+    "fa0d3d50-7864-5cf1-a59b-4a45669589eb",
+    "6b74fd8c-72a1-540d-9b66-eda57558ce01",
+    "40c8966a-ec70-5366-99a3-d3a37e7c0a82",
+    "eb12a79c-569b-5b7c-9abe-61990b0bacea",
+    "78e58aa3-9f2d-575e-b6b6-fdf4ab7a30f0",
+    "c66cffb0-d1dd-50d7-878f-a7b68cbf00f4"
+  ]
+}
