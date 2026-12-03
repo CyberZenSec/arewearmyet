@@ -250,6 +250,7 @@ folders:
         size: 2503368
         sha256: "cb696e6dd56a7e5ec2d1b09295c26ac5b6c239f63c6114a66a5839d89d3b1fd1"
         from:
+          - { package: "asus-socpackage-50616", member: "QualcommBSP/GFX/qcdx8480/qcvss8480.mbn" }
           - { package: "asus-socpackage-51123", member: "QualcommBSP/GFX/qcdx8480/qcvss8480.mbn" }
   - path: "qcom/glymur/ASUSTeK/UX3607OA"
     models: ["asus-zenbook-a16-ux3607oa"]
@@ -278,6 +279,7 @@ folders:
       - { name: "cdsp_dtbs.elf", target: "../UX3407NA/cdsp_dtbs.elf" }
       - { name: "qcadsp8480.mbn", target: "../UX3407NA/qcadsp8480.mbn" }
       - { name: "qccdsp8480.mbn", target: "../UX3407NA/qccdsp8480.mbn" }
+      - { name: "qcvss8480.mbn", target: "../UX3407NA/qcvss8480.mbn" }
   - path: "qcom/glymur/HP/omnibook-5-16-bf1xxx"
     models: ["hp-omnibook-5-16-bf1", "hp-omnibook-5-14-he1"]
     files:
@@ -478,6 +480,12 @@ folders:
           - { package: "hp-sp174694", member: "src/driver/regrouped_driver/qcsubsys_ext_soccp8480/soccpr.jsn" }
   - path: "qcom/glymur/hp/omnibook-ultra-14-kg0xxx"
     models: ["hp-omnibook-ultra-14-kg0"]
+    files:
+      - name: "qcvss8480.mbn"
+        size: 2503368
+        sha256: "d12530bb3757eb42a92abe34e9bb06bf1aa13e99713f4e1138c764d840203b7e"
+        from:
+          - { package: "hp-sp174082", member: "src/Driver/qcdx8480_5000/qcvss8480.mbn" }
     links:
       - { name: "adsp_dtbs.elf", target: "../omnibook-x16/adsp_dtbs.elf" }
       - { name: "adspr.jsn", target: "../omnibook-x16/adspr.jsn" }
