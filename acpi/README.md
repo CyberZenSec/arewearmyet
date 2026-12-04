@@ -153,5 +153,6 @@ is zeroed, and MSDM and SLIC, which hold the Windows product key, are left out. 
 - [lenovo-thinkcentre-neo-50q-qc](aarch64-laptops/lenovo-thinkcentre-neo-50q-qc)
 - [samsung-galaxy-book4-edge-16-np960xmb](aarch64-laptops/samsung-galaxy-book4-edge-16-np960xmb)
 - [samsung-galaxy-book6-edge-16](aarch64-laptops/samsung-galaxy-book6-edge-16)
+- [hardware-reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon](../reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon)
 - [hardware-reports/hp/hp-omnibook-ultra-laptop-14-kg0xxx](../reports/hp/hp-omnibook-ultra-laptop-14-kg0xxx)
 - [hardware-reports/asus/zenbook-a14-ux3407na](../reports/asus/zenbook-a14-ux3407na)

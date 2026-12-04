@@ -1,6 +1,6 @@
 # asus-zenbook-14-ux3480qa
 
-ACPI tables from pull request #178 by emirb to aarch64-laptops/build, not merged yet (https://github.com/aarch64-laptops/build/pull/178), at commit c93f6b670047df2859f3d1b1a9d3ff92f75b5972, folder misc/asus-zenbook-14-ux3480qa.
+ACPI tables from aarch64-laptops/build at commit 28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7, folder misc/asus-zenbook-14-ux3480qa (https://github.com/aarch64-laptops/build/tree/HEAD/misc/asus-zenbook-14-ux3480qa).
 
 - apic.dat (acpi/apic.dat)
 - bgrt.dat (acpi/bgrt.dat)

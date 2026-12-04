@@ -1,6 +1,6 @@
 # samsung-galaxybook2
 
-ACPI tables from aarch64-laptops/build at commit 2e58842f5fa2f87771c2df017ae4d8c65225ef10, folder misc/samsung-galaxybook2 (https://github.com/aarch64-laptops/build/tree/HEAD/misc/samsung-galaxybook2).
+ACPI tables from aarch64-laptops/build at commit 28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7, folder misc/samsung-galaxybook2 (https://github.com/aarch64-laptops/build/tree/HEAD/misc/samsung-galaxybook2).
 
 - dsdt.dat (acpi/dsdt.dat)
 - facp.dat (acpi/facp.dat)

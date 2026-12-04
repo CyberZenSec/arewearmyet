@@ -1,6 +1,6 @@
 # asus-vivobook-s16-s3607qa
 
-ACPI tables from pull request #180 by birkskyum to aarch64-laptops/build, not merged yet (https://github.com/aarch64-laptops/build/pull/180), at commit 8aa4220522cce9960f94834e5b1d821d133608bd, folder misc/asus-vivobook-s16-s3607qa.
+ACPI tables from aarch64-laptops/build at commit 28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7, folder misc/asus-vivobook-s16-s3607qa (https://github.com/aarch64-laptops/build/tree/HEAD/misc/asus-vivobook-s16-s3607qa).
 
 - apic.dat (acpi/apic.dat)
 - bgrt.dat (acpi/bgrt.dat)

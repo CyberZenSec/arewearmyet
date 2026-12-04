@@ -1,6 +1,6 @@
 # acer-aspire-16-ai-a16-11m
 
-ACPI tables from pull request #179 by birkskyum to aarch64-laptops/build, not merged yet (https://github.com/aarch64-laptops/build/pull/179), at commit d96a725d1ac102871764b41ef994663103704106, folder misc/acer-aspire-16-ai-a16-11m.
+ACPI tables from aarch64-laptops/build at commit 28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7, folder misc/acer-aspire-16-ai-a16-11m (https://github.com/aarch64-laptops/build/tree/HEAD/misc/acer-aspire-16-ai-a16-11m).
 
 - apic.dat (acpi/apic.dat)
 - bgrt.dat (acpi/bgrt.dat)

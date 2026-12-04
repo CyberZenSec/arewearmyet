@@ -1,6 +1,6 @@
 # hp-omnibook-3-14-hz0xxx
 
-ACPI tables from pull request #181 by birkskyum to aarch64-laptops/build, not merged yet (https://github.com/aarch64-laptops/build/pull/181), at commit 2be3a5a770517b6030459d6600468933df3256d4, folder misc/hp-omnibook-3-14-hz0xxx.
+ACPI tables from aarch64-laptops/build at commit 28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7, folder misc/hp-omnibook-3-14-hz0xxx (https://github.com/aarch64-laptops/build/tree/HEAD/misc/hp-omnibook-3-14-hz0xxx).
 
 - apic.dat (acpi/apic.dat)
 - bgrt.dat (acpi/bgrt.dat)

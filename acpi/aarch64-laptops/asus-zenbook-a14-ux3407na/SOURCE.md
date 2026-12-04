@@ -1,6 +1,6 @@
 # asus-zenbook-a14-ux3407na
 
-ACPI tables from pull request #174 by JamiKettunen to aarch64-laptops/build, not merged yet (https://github.com/aarch64-laptops/build/pull/174), at commit 310889bbaeb97d68b9226faa37848b3ddba46787, folder misc/asus-zenbook-a14-ux3407na.
+ACPI tables from aarch64-laptops/build at commit 28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7, folder misc/asus-zenbook-a14-ux3407na (https://github.com/aarch64-laptops/build/tree/HEAD/misc/asus-zenbook-a14-ux3407na).
 
 - apic.dat (acpi/apic.dat)
 - bert.dat (acpi/bert.dat)

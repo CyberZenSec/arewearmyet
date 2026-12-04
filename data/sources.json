@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-03T05:37:55.132Z",
+  "collected": "2026-12-04T05:29:12.531Z",
   "kernelReleases": [
     "v5.10",
     "v5.11",
@@ -44,7 +44,7 @@
     "v261",
     "v262"
   ],
-  "linuxNext": "20261202",
+  "linuxNext": "20261203",
   "deviceTrees": [
     {
       "file": "glymur-asus-ascent-qn10.dts",
@@ -123,6 +123,22 @@
         "qcom/glymur/hp/elitebook-x-g2q/cdsp_dtbs.elf",
         "qcom/glymur/hp/elitebook-x-g2q/soccp.mbn",
         "qcom/glymur/hp/elitebook-x-g2q/soccp_dtb.mbn"
+      ]
+    },
+    {
+      "file": "glymur-hp-omnibook-ultra-kg0xxx.dts",
+      "firstRelease": null,
+      "inNext": true,
+      "model": "HP OmniBook Ultra Laptop 14-kg0xxx",
+      "compatible": [
+        "hp,omnibook-ultra-kg0xxx",
+        "qcom,glymur"
+      ],
+      "firmware": [
+        "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/qcadsp8480.mbn",
+        "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/adsp_dtbs.elf",
+        "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/qccdsp8480.mbn",
+        "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/cdsp_dtbs.elf"
       ]
     },
     {
@@ -1591,9 +1607,9 @@
         "qcom/x1e80100/microsoft/qcdxkmsuc8380.mbn",
         "qcom/x1e80100/microsoft/Denali/qcvss8380.mbn",
         "qcom/x1e80100/microsoft/Denali/qcadsp8380.mbn",
-        "qcom/x1e80100/microsoft/Denali/adsp_dtb.mbn",
+        "qcom/x1e80100/microsoft/Denali/adsp_dtbs.elf",
         "qcom/x1e80100/microsoft/Denali/qccdsp8380.mbn",
-        "qcom/x1e80100/microsoft/Denali/cdsp_dtb.mbn"
+        "qcom/x1e80100/microsoft/Denali/cdsp_dtbs.elf"
       ]
     },
     {
@@ -1772,9 +1788,9 @@
         "qcom/x1e80100/microsoft/qcdxkmsuc8380.mbn",
         "qcom/x1e80100/microsoft/Denali/qcvss8380.mbn",
         "qcom/x1e80100/microsoft/Denali/qcadsp8380.mbn",
-        "qcom/x1e80100/microsoft/Denali/adsp_dtb.mbn",
+        "qcom/x1e80100/microsoft/Denali/adsp_dtbs.elf",
         "qcom/x1e80100/microsoft/Denali/qccdsp8380.mbn",
-        "qcom/x1e80100/microsoft/Denali/cdsp_dtb.mbn"
+        "qcom/x1e80100/microsoft/Denali/cdsp_dtbs.elf"
       ]
     }
   ],
@@ -5504,464 +5520,568 @@
       "folder": "acer-aspire-1",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/acer-aspire-1",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/acer-aspire-1"
+    },
+    {
+      "folder": "acer-aspire-14-ai-a14-11m",
+      "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/acer-aspire-14-ai-a14-11m",
+      "repo": "aarch64-laptops/build",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
+      "dir": "misc/acer-aspire-14-ai-a14-11m"
+    },
+    {
+      "folder": "acer-aspire-16-ai-a16-11m",
+      "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/acer-aspire-16-ai-a16-11m",
+      "repo": "aarch64-laptops/build",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
+      "dir": "misc/acer-aspire-16-ai-a16-11m"
     },
     {
       "folder": "acer-gateway-gwtn133-1",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/acer-gateway-gwtn133-1",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/acer-gateway-gwtn133-1"
     },
     {
       "folder": "acer-sfa14-11",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/acer-sfa14-11",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/acer-sfa14-11"
     },
     {
       "folder": "acer-spin-7-sp714-61na",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/acer-spin-7-sp714-61na",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/acer-spin-7-sp714-61na"
+    },
+    {
+      "folder": "acer-swift-14-ai-sf14-11",
+      "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/acer-swift-14-ai-sf14-11",
+      "repo": "aarch64-laptops/build",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
+      "dir": "misc/acer-swift-14-ai-sf14-11"
+    },
+    {
+      "folder": "anduril-bluechip",
+      "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/anduril-bluechip",
+      "repo": "aarch64-laptops/build",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
+      "dir": "misc/anduril-bluechip"
     },
     {
       "folder": "apcsilmic-dot-1",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/apcsilmic-dot-1",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/apcsilmic-dot-1"
+    },
+    {
+      "folder": "asus-proart-pz14-ht7407na",
+      "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/asus-proart-pz14-ht7407na",
+      "repo": "aarch64-laptops/build",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
+      "dir": "misc/asus-proart-pz14-ht7407na"
+    },
+    {
+      "folder": "asus-qn10-16e",
+      "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/asus-qn10-16e",
+      "repo": "aarch64-laptops/build",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
+      "dir": "misc/asus-qn10-16e"
     },
     {
       "folder": "asus-tp370ql",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/asus-tp370ql",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/asus-tp370ql"
+    },
+    {
+      "folder": "asus-vivobook-14-x1407qa",
+      "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/asus-vivobook-14-x1407qa",
+      "repo": "aarch64-laptops/build",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
+      "dir": "misc/asus-vivobook-14-x1407qa"
     },
     {
       "folder": "asus-vivobook-s-15",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/asus-vivobook-s-15",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/asus-vivobook-s-15"
+    },
+    {
+      "folder": "asus-vivobook-s14-s3407qa",
+      "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/asus-vivobook-s14-s3407qa",
+      "repo": "aarch64-laptops/build",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
+      "dir": "misc/asus-vivobook-s14-s3407qa"
     },
     {
       "folder": "asus-vivobook-s15-q5507",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/asus-vivobook-s15-q5507",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/asus-vivobook-s15-q5507"
     },
     {
       "folder": "asus-vivobook-s15-s5507",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/asus-vivobook-s15-s5507",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/asus-vivobook-s15-s5507"
+    },
+    {
+      "folder": "asus-vivobook-s16-s3607qa",
+      "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/asus-vivobook-s16-s3607qa",
+      "repo": "aarch64-laptops/build",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
+      "dir": "misc/asus-vivobook-s16-s3607qa"
+    },
+    {
+      "folder": "asus-zenbook-14-ux3480qa",
+      "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/asus-zenbook-14-ux3480qa",
+      "repo": "aarch64-laptops/build",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
+      "dir": "misc/asus-zenbook-14-ux3480qa"
+    },
+    {
+      "folder": "asus-zenbook-a14-ux3407na",
+      "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/asus-zenbook-a14-ux3407na",
+      "repo": "aarch64-laptops/build",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
+      "dir": "misc/asus-zenbook-a14-ux3407na"
     },
     {
       "folder": "asus-zenbook-a14-ux3407q",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/asus-zenbook-a14-ux3407q",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/asus-zenbook-a14-ux3407q"
     },
     {
       "folder": "asus-zenbook-a16-ux3607oa",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/asus-zenbook-a16-ux3607oa",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/asus-zenbook-a16-ux3607oa"
     },
     {
       "folder": "dell-inspiron-14-3420",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/dell-inspiron-14-3420",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/dell-inspiron-14-3420"
     },
     {
       "folder": "dell-inspiron-14-5441-x1p-42-100",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/dell-inspiron-14-5441-x1p-42-100",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/dell-inspiron-14-5441-x1p-42-100"
     },
     {
       "folder": "dell-inspiron-14-7441-x1e-80-100",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/dell-inspiron-14-7441-x1e-80-100",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/dell-inspiron-14-7441-x1e-80-100"
     },
     {
       "folder": "dell-inspron-14-5441-x1p-64-100",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/dell-inspron-14-5441-x1p-64-100",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/dell-inspron-14-5441-x1p-64-100"
     },
     {
       "folder": "dell-latitude-5455",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/dell-latitude-5455",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/dell-latitude-5455"
     },
     {
       "folder": "dell-latitude-7455",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/dell-latitude-7455",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/dell-latitude-7455"
     },
     {
       "folder": "dell-xps-9345",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/dell-xps-9345",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/dell-xps-9345"
     },
     {
       "folder": "ecs-liva-qc710",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/ecs-liva-qc710",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/ecs-liva-qc710"
     },
     {
       "folder": "honor-magicbook-art-14",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/honor-magicbook-art-14",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/honor-magicbook-art-14"
     },
     {
       "folder": "honor-mro-521",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/honor-mro-521",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/honor-mro-521"
     },
     {
       "folder": "hp-elitebook-6-g1q",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/hp-elitebook-6-g1q",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/hp-elitebook-6-g1q"
     },
     {
       "folder": "hp-elitebook-ultra-g1q",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/hp-elitebook-ultra-g1q",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/hp-elitebook-ultra-g1q"
     },
     {
       "folder": "hp-envy-x2",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/hp-envy-x2",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/hp-envy-x2"
+    },
+    {
+      "folder": "hp-omnibook-3-14-hz0xxx",
+      "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/hp-omnibook-3-14-hz0xxx",
+      "repo": "aarch64-laptops/build",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
+      "dir": "misc/hp-omnibook-3-14-hz0xxx"
+    },
+    {
+      "folder": "hp-omnibook-3-16-bz0xxx",
+      "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/hp-omnibook-3-16-bz0xxx",
+      "repo": "aarch64-laptops/build",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
+      "dir": "misc/hp-omnibook-3-16-bz0xxx"
+    },
+    {
+      "folder": "hp-omnibook-3-16-ct0xxx",
+      "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/hp-omnibook-3-16-ct0xxx",
+      "repo": "aarch64-laptops/build",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
+      "dir": "misc/hp-omnibook-3-16-ct0xxx"
     },
     {
       "folder": "hp-omnibook-5-14-he0xxx",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/hp-omnibook-5-14-he0xxx",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/hp-omnibook-5-14-he0xxx"
+    },
+    {
+      "folder": "hp-omnibook-ultra-14-kg0xxx",
+      "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/hp-omnibook-ultra-14-kg0xxx",
+      "repo": "aarch64-laptops/build",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
+      "dir": "misc/hp-omnibook-ultra-14-kg0xxx"
+    },
+    {
+      "folder": "hp-omnibook-x-14-kr1xxx",
+      "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/hp-omnibook-x-14-kr1xxx",
+      "repo": "aarch64-laptops/build",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
+      "dir": "misc/hp-omnibook-x-14-kr1xxx"
     },
     {
       "folder": "hp-omnibook-x14-fe0xxx",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/hp-omnibook-x14-fe0xxx",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/hp-omnibook-x14-fe0xxx"
     },
     {
       "folder": "huawei-matebooke-2019",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/huawei-matebooke-2019",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/huawei-matebooke-2019"
     },
     {
       "folder": "huawei-matebooke-go",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/huawei-matebooke-go",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/huawei-matebooke-go"
     },
     {
       "folder": "lenovo-flex-5g",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/lenovo-flex-5g",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/lenovo-flex-5g"
     },
     {
       "folder": "lenovo-ideacentre-01q8x10",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/lenovo-ideacentre-01q8x10",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/lenovo-ideacentre-01q8x10"
     },
     {
       "folder": "lenovo-ideapad-5-2in1-83GH-14Q8X9",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/lenovo-ideapad-5-2in1-83GH-14Q8X9",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/lenovo-ideapad-5-2in1-83GH-14Q8X9"
     },
     {
       "folder": "lenovo-ideapad-5-slim-14Q8X9",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/lenovo-ideapad-5-slim-14Q8X9",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/lenovo-ideapad-5-slim-14Q8X9"
     },
     {
       "folder": "lenovo-ideapad-5g-14q8x05",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/lenovo-ideapad-5g-14q8x05",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/lenovo-ideapad-5g-14q8x05"
     },
     {
       "folder": "lenovo-ideapad-slim3x-15q8x10-WCN7850",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/lenovo-ideapad-slim3x-15q8x10-WCN7850",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/lenovo-ideapad-slim3x-15q8x10-WCN7850"
     },
     {
       "folder": "lenovo-l10w",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/lenovo-l10w",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/lenovo-l10w"
     },
     {
       "folder": "lenovo-miix-630",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/lenovo-miix-630",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/lenovo-miix-630"
     },
     {
       "folder": "lenovo-thinkbook-16-g7-qoy",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/lenovo-thinkbook-16-g7-qoy",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/lenovo-thinkbook-16-g7-qoy"
+    },
+    {
+      "folder": "lenovo-thinkcentre-neo-50q-qc",
+      "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/lenovo-thinkcentre-neo-50q-qc",
+      "repo": "aarch64-laptops/build",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
+      "dir": "misc/lenovo-thinkcentre-neo-50q-qc"
     },
     {
       "folder": "lenovo-thinkpad-t14s",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/lenovo-thinkpad-t14s",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/lenovo-thinkpad-t14s"
     },
     {
       "folder": "lenovo-thinkpad-t14s-120hz-64gb",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/lenovo-thinkpad-t14s-120hz-64gb",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/lenovo-thinkpad-t14s-120hz-64gb"
     },
     {
       "folder": "lenovo-thinkpad-x13s",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/lenovo-thinkpad-x13s",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/lenovo-thinkpad-x13s"
     },
     {
       "folder": "lenovo-xiaoxin-14-q8x9",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/lenovo-xiaoxin-14-q8x9",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/lenovo-xiaoxin-14-q8x9"
     },
     {
       "folder": "lenovo-yoga-c630",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/lenovo-yoga-c630",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/lenovo-yoga-c630"
     },
     {
       "folder": "lenovo-yoga-slim-7x",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/lenovo-yoga-slim-7x",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/lenovo-yoga-slim-7x"
     },
     {
       "folder": "lenovo-yoga-slim-7x-14Q8Y11",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/lenovo-yoga-slim-7x-14Q8Y11",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/lenovo-yoga-slim-7x-14Q8Y11"
     },
     {
       "folder": "medion-14-s1-elite-sprchrgd",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/medion-14-s1-elite-sprchrgd",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/medion-14-s1-elite-sprchrgd"
     },
     {
       "folder": "medion-14-s1-sprchrgd",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/medion-14-s1-sprchrgd",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/medion-14-s1-sprchrgd"
     },
     {
       "folder": "microsoft-devkit-2023",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/microsoft-devkit-2023",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/microsoft-devkit-2023"
+    },
+    {
+      "folder": "microsoft-surface-8-x2e-80-100",
+      "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/microsoft-surface-8-x2e-80-100",
+      "repo": "aarch64-laptops/build",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
+      "dir": "misc/microsoft-surface-8-x2e-80-100"
     },
     {
       "folder": "microsoft-surface-pro-11",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/microsoft-surface-pro-11",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/microsoft-surface-pro-11"
     },
     {
       "folder": "microsoft-surface-pro-12-in",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/microsoft-surface-pro-12-in",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/microsoft-surface-pro-12-in"
     },
     {
       "folder": "microsoft-surface-pro-9-5G",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/microsoft-surface-pro-9-5G",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/microsoft-surface-pro-9-5G"
     },
     {
       "folder": "microsoft-surface-prox",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/microsoft-surface-prox",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/microsoft-surface-prox"
     },
     {
       "folder": "microsoft-surface-romulus13_and_15",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/microsoft-surface-romulus13_and_15",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/microsoft-surface-romulus13_and_15"
     },
     {
       "folder": "qualcomm-snapdragon-dev-kit",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/qualcomm-snapdragon-dev-kit",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/qualcomm-snapdragon-dev-kit"
     },
     {
       "folder": "samsung-galaxy-book-go",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/samsung-galaxy-book-go",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/samsung-galaxy-book-go"
     },
     {
       "folder": "samsung-galaxy-book-go-5g",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/samsung-galaxy-book-go-5g",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/samsung-galaxy-book-go-5g"
     },
     {
       "folder": "samsung-galaxy-book-s",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/samsung-galaxy-book-s",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/samsung-galaxy-book-s"
+    },
+    {
+      "folder": "samsung-galaxy-book4-edge-16-np960xmb",
+      "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/samsung-galaxy-book4-edge-16-np960xmb",
+      "repo": "aarch64-laptops/build",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
+      "dir": "misc/samsung-galaxy-book4-edge-16-np960xmb"
+    },
+    {
+      "folder": "samsung-galaxy-book6-edge-16",
+      "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/samsung-galaxy-book6-edge-16",
+      "repo": "aarch64-laptops/build",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
+      "dir": "misc/samsung-galaxy-book6-edge-16"
     },
     {
       "folder": "samsung-galaxybook2",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/samsung-galaxybook2",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/samsung-galaxybook2"
     },
     {
       "folder": "samsung-galaxybook2-go",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/samsung-galaxybook2-go",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/samsung-galaxybook2-go"
     },
     {
       "folder": "samsung-galaxybook4-edge",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/samsung-galaxybook4-edge",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/samsung-galaxybook4-edge"
     },
     {
       "folder": "tcl-book-14-go",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/tcl-book-14-go",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/tcl-book-14-go"
     },
     {
       "folder": "xiaomi-book-s",
       "url": "https://github.com/aarch64-laptops/build/tree/HEAD/misc/xiaomi-book-s",
       "repo": "aarch64-laptops/build",
-      "ref": "2e58842f5fa2f87771c2df017ae4d8c65225ef10",
+      "ref": "28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7",
       "dir": "misc/xiaomi-book-s"
-    },
-    {
-      "folder": "acer-aspire-14-ai-a14-11m",
-      "url": "https://github.com/aarch64-laptops/build/pull/179",
-      "repo": "aarch64-laptops/build",
-      "ref": "d96a725d1ac102871764b41ef994663103704106",
-      "dir": "misc/acer-aspire-14-ai-a14-11m",
-      "pull": {
-        "number": 179,
-        "state": "open",
-        "by": "birkskyum"
-      }
-    },
-    {
-      "folder": "acer-aspire-16-ai-a16-11m",
-      "url": "https://github.com/aarch64-laptops/build/pull/179",
-      "repo": "aarch64-laptops/build",
-      "ref": "d96a725d1ac102871764b41ef994663103704106",
-      "dir": "misc/acer-aspire-16-ai-a16-11m",
-      "pull": {
-        "number": 179,
-        "state": "open",
-        "by": "birkskyum"
-      }
-    },
-    {
-      "folder": "acer-swift-14-ai-sf14-11",
-      "url": "https://github.com/aarch64-laptops/build/pull/179",
-      "repo": "aarch64-laptops/build",
-      "ref": "d96a725d1ac102871764b41ef994663103704106",
-      "dir": "misc/acer-swift-14-ai-sf14-11",
-      "pull": {
-        "number": 179,
-        "state": "open",
-        "by": "birkskyum"
-      }
     },
     {
       "folder": "acer-swift-sfa14-11",
@@ -5976,162 +6096,6 @@
       }
     },
     {
-      "folder": "anduril-bluechip",
-      "url": "https://github.com/aarch64-laptops/build/pull/182",
-      "repo": "aarch64-laptops/build",
-      "ref": "bb7192571a8c37153e74ac3b4f283c17e8de3de3",
-      "dir": "misc/anduril-bluechip",
-      "pull": {
-        "number": 182,
-        "state": "open",
-        "by": "birkskyum"
-      }
-    },
-    {
-      "folder": "asus-proart-pz14-ht7407na",
-      "url": "https://github.com/aarch64-laptops/build/pull/180",
-      "repo": "aarch64-laptops/build",
-      "ref": "8aa4220522cce9960f94834e5b1d821d133608bd",
-      "dir": "misc/asus-proart-pz14-ht7407na",
-      "pull": {
-        "number": 180,
-        "state": "open",
-        "by": "birkskyum"
-      }
-    },
-    {
-      "folder": "asus-qn10-16e",
-      "url": "https://github.com/aarch64-laptops/build/pull/175",
-      "repo": "aarch64-laptops/build",
-      "ref": "e17341e4c9fce07b6acda13b1b4bd8da80ac8cba",
-      "dir": "misc/asus-qn10-16e",
-      "pull": {
-        "number": 175,
-        "state": "open",
-        "by": "Sonicadvance1"
-      }
-    },
-    {
-      "folder": "asus-vivobook-14-x1407qa",
-      "url": "https://github.com/aarch64-laptops/build/pull/180",
-      "repo": "aarch64-laptops/build",
-      "ref": "8aa4220522cce9960f94834e5b1d821d133608bd",
-      "dir": "misc/asus-vivobook-14-x1407qa",
-      "pull": {
-        "number": 180,
-        "state": "open",
-        "by": "birkskyum"
-      }
-    },
-    {
-      "folder": "asus-vivobook-s14-s3407qa",
-      "url": "https://github.com/aarch64-laptops/build/pull/180",
-      "repo": "aarch64-laptops/build",
-      "ref": "8aa4220522cce9960f94834e5b1d821d133608bd",
-      "dir": "misc/asus-vivobook-s14-s3407qa",
-      "pull": {
-        "number": 180,
-        "state": "open",
-        "by": "birkskyum"
-      }
-    },
-    {
-      "folder": "asus-vivobook-s16-s3607qa",
-      "url": "https://github.com/aarch64-laptops/build/pull/180",
-      "repo": "aarch64-laptops/build",
-      "ref": "8aa4220522cce9960f94834e5b1d821d133608bd",
-      "dir": "misc/asus-vivobook-s16-s3607qa",
-      "pull": {
-        "number": 180,
-        "state": "open",
-        "by": "birkskyum"
-      }
-    },
-    {
-      "folder": "asus-zenbook-14-ux3480qa",
-      "url": "https://github.com/aarch64-laptops/build/pull/178",
-      "repo": "aarch64-laptops/build",
-      "ref": "c93f6b670047df2859f3d1b1a9d3ff92f75b5972",
-      "dir": "misc/asus-zenbook-14-ux3480qa",
-      "pull": {
-        "number": 178,
-        "state": "open",
-        "by": "emirb"
-      }
-    },
-    {
-      "folder": "asus-zenbook-a14-ux3407na",
-      "url": "https://github.com/aarch64-laptops/build/pull/174",
-      "repo": "aarch64-laptops/build",
-      "ref": "310889bbaeb97d68b9226faa37848b3ddba46787",
-      "dir": "misc/asus-zenbook-a14-ux3407na",
-      "pull": {
-        "number": 174,
-        "state": "open",
-        "by": "JamiKettunen"
-      }
-    },
-    {
-      "folder": "hp-omnibook-3-14-hz0xxx",
-      "url": "https://github.com/aarch64-laptops/build/pull/181",
-      "repo": "aarch64-laptops/build",
-      "ref": "2be3a5a770517b6030459d6600468933df3256d4",
-      "dir": "misc/hp-omnibook-3-14-hz0xxx",
-      "pull": {
-        "number": 181,
-        "state": "open",
-        "by": "birkskyum"
-      }
-    },
-    {
-      "folder": "hp-omnibook-3-16-bz0xxx",
-      "url": "https://github.com/aarch64-laptops/build/pull/181",
-      "repo": "aarch64-laptops/build",
-      "ref": "2be3a5a770517b6030459d6600468933df3256d4",
-      "dir": "misc/hp-omnibook-3-16-bz0xxx",
-      "pull": {
-        "number": 181,
-        "state": "open",
-        "by": "birkskyum"
-      }
-    },
-    {
-      "folder": "hp-omnibook-3-16-ct0xxx",
-      "url": "https://github.com/aarch64-laptops/build/pull/181",
-      "repo": "aarch64-laptops/build",
-      "ref": "2be3a5a770517b6030459d6600468933df3256d4",
-      "dir": "misc/hp-omnibook-3-16-ct0xxx",
-      "pull": {
-        "number": 181,
-        "state": "open",
-        "by": "birkskyum"
-      }
-    },
-    {
-      "folder": "hp-omnibook-ultra-14-kg0xxx",
-      "url": "https://github.com/aarch64-laptops/build/pull/181",
-      "repo": "aarch64-laptops/build",
-      "ref": "2be3a5a770517b6030459d6600468933df3256d4",
-      "dir": "misc/hp-omnibook-ultra-14-kg0xxx",
-      "pull": {
-        "number": 181,
-        "state": "open",
-        "by": "birkskyum"
-      }
-    },
-    {
-      "folder": "hp-omnibook-x-14-kr1xxx",
-      "url": "https://github.com/aarch64-laptops/build/pull/181",
-      "repo": "aarch64-laptops/build",
-      "ref": "2be3a5a770517b6030459d6600468933df3256d4",
-      "dir": "misc/hp-omnibook-x-14-kr1xxx",
-      "pull": {
-        "number": 181,
-        "state": "open",
-        "by": "birkskyum"
-      }
-    },
-    {
       "folder": "lenovo-ideapad-5g",
       "url": "https://github.com/aarch64-laptops/build/pull/87",
       "repo": "aarch64-laptops/build",
@@ -6141,54 +6105,6 @@
         "number": 87,
         "state": "closed",
         "by": "sjentsch"
-      }
-    },
-    {
-      "folder": "lenovo-thinkcentre-neo-50q-qc",
-      "url": "https://github.com/aarch64-laptops/build/pull/183",
-      "repo": "aarch64-laptops/build",
-      "ref": "af50fca49108c496e771bb8c5b64a112e06d5e02",
-      "dir": "misc/lenovo-thinkcentre-neo-50q-qc",
-      "pull": {
-        "number": 183,
-        "state": "open",
-        "by": "birkskyum"
-      }
-    },
-    {
-      "folder": "microsoft-surface-8-x2e-80-100",
-      "url": "https://github.com/aarch64-laptops/build/pull/176",
-      "repo": "aarch64-laptops/build",
-      "ref": "d7ae771f520e6179f9aae01969b291eae450871b",
-      "dir": "misc/microsoft-surface-8-x2e-80-100",
-      "pull": {
-        "number": 176,
-        "state": "open",
-        "by": "ggarmidi"
-      }
-    },
-    {
-      "folder": "samsung-galaxy-book4-edge-16-np960xmb",
-      "url": "https://github.com/aarch64-laptops/build/pull/182",
-      "repo": "aarch64-laptops/build",
-      "ref": "bb7192571a8c37153e74ac3b4f283c17e8de3de3",
-      "dir": "misc/samsung-galaxy-book4-edge-16-np960xmb",
-      "pull": {
-        "number": 182,
-        "state": "open",
-        "by": "birkskyum"
-      }
-    },
-    {
-      "folder": "samsung-galaxy-book6-edge-16",
-      "url": "https://github.com/aarch64-laptops/build/pull/182",
-      "repo": "aarch64-laptops/build",
-      "ref": "bb7192571a8c37153e74ac3b4f283c17e8de3de3",
-      "dir": "misc/samsung-galaxy-book6-edge-16",
-      "pull": {
-        "number": 182,
-        "state": "open",
-        "by": "birkskyum"
       }
     },
     {
@@ -6328,6 +6244,18 @@
     {
       "folder": "hardware-reports/unknown/unknown/94bdf4be",
       "url": "https://github.com/turbineBMW/omarchy-hardware-reports/tree/main/reports/unknown/unknown/94bdf4be"
+    },
+    {
+      "folder": "hardware-reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon",
+      "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/69",
+      "repo": "turbineBMW/omarchy-hardware-reports",
+      "ref": "5dd18695aac0f16444156d461b0961c5c88efc69",
+      "dir": "reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon/18e69f34",
+      "pull": {
+        "number": 69,
+        "state": "open",
+        "by": "github-actions[bot]"
+      }
     },
     {
       "folder": "hardware-reports/hp/hp-omnibook-ultra-laptop-14-kg0xxx",
@@ -6652,7 +6580,7 @@
       },
       {
         "name": "rc",
-        "kernel": "7.3.6-22",
+        "kernel": "7.3.6-29",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -7915,7 +7843,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.6-28",
+        "kernel": "7.3.6-29",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -7948,6 +7876,7 @@
           "mahua-hp-omnibook-x16.dts",
           "mahua-lenovo-thinkpad-t14s-gen7-lcd.dts",
           "mahua-microsoft-surface-pro-12th-edition.dts",
+          "mahua-microsoft-surface-pro-12th-edition-lcd.dts",
           "msm8998-asus-novago-tp370ql.dts",
           "msm8998-hp-envy-x2.dts",
           "msm8998-lenovo-miix-630.dts",
@@ -8121,6 +8050,7 @@
           "mahua-hp-omnibook-5-bf1xxx.json",
           "mahua-hp-omnibook-x16.json",
           "mahua-lenovo-thinkpad-t14s-gen7-lcd.json",
+          "mahua-microsoft-surface-pro-12th-edition-lcd.json",
           "mahua-microsoft-surface-pro-12th-edition.json",
           "msm8998-asus-novago-tp370ql.json",
           "msm8998-hp-envy-x2.json",
@@ -9066,7 +8996,11 @@
             "qcom/glymur/microsoft/surface-pro-12th-edition/adspua.jsn",
             "qcom/glymur/microsoft/surface-pro-12th-edition/cdsp_dtbs.elf",
             "qcom/glymur/microsoft/surface-pro-12th-edition/qcadsp8480.mbn",
-            "qcom/glymur/microsoft/surface-pro-12th-edition/qccdsp8480.mbn"
+            "qcom/glymur/microsoft/surface-pro-12th-edition/qccdsp8480.mbn",
+            "qcom/glymur/microsoft/surface-pro-12th-edition/qcvss8480.mbn"
+          ],
+          "microsoft-surface-pro-12th-edition-support": [
+            "qcom/glymur/GLYMUR-Microsoft-Surface-Laptop-8-tplg.bin"
           ],
           "microsoft-surface-pro-9-5g-firmware": [
             "qcom/sc8280xp/MICROSOFT/SurfacePro9/qcadsp8280.mbn",
@@ -10180,6 +10114,7 @@
         ],
         "patch": "linux-omarchy-dtbs/0020-arm64-dts-qcom-Add-the-Microsoft-Surface-Pro-.patch",
         "firmware": [
+          "qcom/glymur/microsoft/surface-pro-12th-edition/qcvss8480.mbn",
           "qcom/glymur/microsoft/surface-pro-12th-edition/qcadsp8480.mbn",
           "qcom/glymur/microsoft/surface-pro-12th-edition/adsp_dtbs.elf",
           "qcom/glymur/microsoft/surface-pro-12th-edition/qccdsp8480.mbn",
@@ -10581,6 +10516,27 @@
           "qcom/glymur/SAMSUNG/galaxy-book6-edge/qccdsp8480.mbn",
           "qcom/glymur/SAMSUNG/galaxy-book6-edge/cdsp_dtbs.elf"
         ]
+      },
+      {
+        "file": "mahua-microsoft-surface-pro-12th-edition-lcd.dts",
+        "model": "Microsoft Surface Pro 12th Edition (13in, Snapdragon X2, LCD)",
+        "compatible": [
+          "microsoft,surface-pro-12th-edition-lcd",
+          "microsoft,surface-pro-12th-edition",
+          "qcom,mahua"
+        ],
+        "patch": "linux-omarchy-dtbs/0103-arm64-dts-qcom-mahua-microsoft-surface-pro-12th-edition-Add-LCD-panel-variant.patch",
+        "firmware": [
+          "qcom/glymur/microsoft/surface-pro-12th-edition/qcvss8480.mbn",
+          "qcom/glymur/microsoft/surface-pro-12th-edition/qcadsp8480.mbn",
+          "qcom/glymur/microsoft/surface-pro-12th-edition/adsp_dtbs.elf",
+          "qcom/glymur/microsoft/surface-pro-12th-edition/qccdsp8480.mbn",
+          "qcom/glymur/microsoft/surface-pro-12th-edition/cdsp_dtbs.elf",
+          "qcom/glymur/microsoft/surface-pro-12th-edition/soccp.mbn",
+          "qcom/glymur/microsoft/surface-pro-12th-edition/soccp_dtb.mbn",
+          "qcom/glymur/surface-pro-12th-edition/usb4-router-legacy.bin",
+          "qcom/glymur/surface-pro-12th-edition/usb4-router-v2.bin"
+        ]
       }
     ],
     "kernelChangedFirmware": {
@@ -10590,6 +10546,13 @@
         "qcom/glymur/ASUSTeK/UX3407NA/adsp_dtbs.elf",
         "qcom/glymur/ASUSTeK/UX3407NA/qccdsp8480.mbn",
         "qcom/glymur/ASUSTeK/UX3407NA/cdsp_dtbs.elf"
+      ],
+      "glymur-hp-omnibook-ultra-kg0xxx.dts": [
+        "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/qcvss8480.mbn",
+        "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/qcadsp8480.mbn",
+        "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/adsp_dtbs.elf",
+        "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/qccdsp8480.mbn",
+        "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/cdsp_dtbs.elf"
       ],
       "msm8998-hp-envy-x2.dts": [
         "qcom/msm8998/hp/envy-x2/qcadsp8998.mbn",
@@ -10903,11 +10866,34 @@
         ]
       },
       {
+        "file": "mahua-microsoft-surface-pro-12th-edition-lcd.json",
+        "recipe": "pkgbuilds/linux-omarchy-dtbs",
+        "name": "Microsoft Surface Pro 12th Edition (Snapdragon, LCD)",
+        "compatible": "microsoft,surface-pro-12th-edition-lcd",
+        "hwids": [
+          "86fa2062-e805-5257-959b-db5d8ef9144e",
+          "99adb400-2fd9-5fe7-b82e-d8013c5414f5",
+          "58e8d5ab-b9ce-5696-80f0-d0983855f579",
+          "d2da6beb-0570-5cf9-993d-5a7376456d75",
+          "648fbdd0-69a6-5448-98e7-263629f61258"
+        ]
+      },
+      {
         "file": "mahua-microsoft-surface-pro-12th-edition.json",
         "recipe": "pkgbuilds/linux-omarchy-dtbs",
         "name": "Microsoft Surface Pro 12th Edition (Snapdragon)",
         "compatible": "microsoft,surface-pro-12th-edition",
         "hwids": [
+          "48846599-2a5b-5407-9f54-d25d828513f7",
+          "40bd2919-9746-562c-9820-f2889c5a8f54",
+          "20089ff5-a2ae-545c-96ff-bef655bbc7f4",
+          "604085e2-b6d8-56d0-a189-ee10cd5c63bd",
+          "77646a68-d988-56ae-a247-1f6181ee5a14",
+          "7dc9bd4f-05c7-5c14-a19a-fcf39e147fe0",
+          "d2c74220-dd0f-5bee-9eb6-17b7e4db6e13",
+          "9855103c-9033-551c-886c-fbc691b8eb1b",
+          "acabf3bf-2cbf-538e-bf59-d7082bcc27f8",
+          "043210a4-af8a-5636-89eb-841d4831dc44",
           "2cb60605-dd88-5cd1-be39-ffe0403fed02",
           "977ddc72-2f26-5cd5-9b99-bb0cade87846",
           "025fa00e-7b4e-52b4-b944-c3594e7bd5dd",
@@ -11667,19 +11653,40 @@
       }
     ],
     "image": {
-      "version": "2026.12.02.525",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.02.525/omarchy-edge-2026.12.02.525-snapdragon.iso",
-      "kernel": "7.3.6-26-omarchy"
+      "version": "2026.12.04.528",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.04.528/omarchy-edge-2026.12.04.528-snapdragon.iso",
+      "kernel": "7.3.6-29-omarchy"
     },
     "armImage": {
-      "version": "2026.12.02.525",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.02.525/omarchy-edge-2026.12.02.525-aarch64.iso",
-      "kernel": "7.3.6-26-omarchy"
+      "version": "2026.12.04.528",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.04.528/omarchy-edge-2026.12.04.528-aarch64.iso",
+      "kernel": "7.3.6-29-omarchy"
     },
     "pulls": [
       {
+        "number": 4543,
+        "title": "hp-omnibook-5-firmware (20261102-3): add HP-signed qcvss8380_pa.mbn video firmware",
+        "url": "https://github.com/omacom/omarchy-pkgs/pull/4543",
+        "draft": false,
+        "deviceTrees": [],
+        "ids": [],
+        "firmware": [
+          "qcom/x1p42100/hp/omnibook-5/adsp_dtbs.elf",
+          "qcom/x1p42100/hp/omnibook-5/adspr.jsn",
+          "qcom/x1p42100/hp/omnibook-5/adsps.jsn",
+          "qcom/x1p42100/hp/omnibook-5/adspua.jsn",
+          "qcom/x1p42100/hp/omnibook-5/battmgr.jsn",
+          "qcom/x1p42100/hp/omnibook-5/cdsp_dtbs.elf",
+          "qcom/x1p42100/hp/omnibook-5/cdspr.jsn",
+          "qcom/x1p42100/hp/omnibook-5/qcadsp8380.mbn",
+          "qcom/x1p42100/hp/omnibook-5/qccdsp8380.mbn",
+          "qcom/x1p42100/hp/omnibook-5/qcdxkmsucpurwa.mbn",
+          "qcom/x1p42100/hp/omnibook-5/qcvss8380_pa.mbn"
+        ]
+      },
+      {
         "number": 4503,
-        "title": "linux-omarchy-dtbs (7.3-102): bring up the HP OmniBook 3 16-ct0",
+        "title": "linux-omarchy-dtbs (7.3-106): bring up the HP OmniBook 3 16-ct0",
         "url": "https://github.com/omacom/omarchy-pkgs/pull/4503",
         "draft": false,
         "deviceTrees": [],

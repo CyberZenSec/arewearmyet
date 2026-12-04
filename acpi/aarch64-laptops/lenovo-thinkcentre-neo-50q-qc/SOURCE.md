@@ -1,6 +1,6 @@
 # lenovo-thinkcentre-neo-50q-qc
 
-ACPI tables from pull request #183 by birkskyum to aarch64-laptops/build, not merged yet (https://github.com/aarch64-laptops/build/pull/183), at commit af50fca49108c496e771bb8c5b64a112e06d5e02, folder misc/lenovo-thinkcentre-neo-50q-qc.
+ACPI tables from aarch64-laptops/build at commit 28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7, folder misc/lenovo-thinkcentre-neo-50q-qc (https://github.com/aarch64-laptops/build/tree/HEAD/misc/lenovo-thinkcentre-neo-50q-qc).
 
 - apic.dat (acpi/apic.dat)
 - bgrt.dat (acpi/bgrt.dat)

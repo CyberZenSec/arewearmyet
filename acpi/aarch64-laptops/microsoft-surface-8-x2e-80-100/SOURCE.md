@@ -1,6 +1,6 @@
 # microsoft-surface-8-x2e-80-100
 
-ACPI tables from pull request #176 by ggarmidi to aarch64-laptops/build, not merged yet (https://github.com/aarch64-laptops/build/pull/176), at commit d7ae771f520e6179f9aae01969b291eae450871b, folder misc/microsoft-surface-8-x2e-80-100.
+ACPI tables from aarch64-laptops/build at commit 28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7, folder misc/microsoft-surface-8-x2e-80-100 (https://github.com/aarch64-laptops/build/tree/HEAD/misc/microsoft-surface-8-x2e-80-100).
 
 - apic.dat (apic.dat)
 - bert.dat (bert.dat)

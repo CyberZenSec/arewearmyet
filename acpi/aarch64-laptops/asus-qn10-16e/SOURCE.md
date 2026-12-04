@@ -1,6 +1,6 @@
 # asus-qn10-16e
 
-ACPI tables from pull request #175 by Sonicadvance1 to aarch64-laptops/build, not merged yet (https://github.com/aarch64-laptops/build/pull/175), at commit e17341e4c9fce07b6acda13b1b4bd8da80ac8cba, folder misc/asus-qn10-16e.
+ACPI tables from aarch64-laptops/build at commit 28db8d48b5e3f98cd5d5aeb4cfc5e89dd001d2c7, folder misc/asus-qn10-16e (https://github.com/aarch64-laptops/build/tree/HEAD/misc/asus-qn10-16e).
 
 - apic.dat (acpi/apic.dat)
 - bert.dat (acpi/bert.dat)

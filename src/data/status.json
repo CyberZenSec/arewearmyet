@@ -1,23 +1,23 @@
 {
-  "collected": "2026-12-03T05:37:55.132Z",
+  "collected": "2026-12-04T05:29:12.531Z",
   "stale": [],
-  "linuxNext": "20261202",
+  "linuxNext": "20261203",
   "firmwareRelease": "20261124",
   "omarchy": {
     "channel": "edge",
-    "kernel": "7.3.6-28",
+    "kernel": "7.3.6-29",
     "systemd": "262.2-1",
     "kernelBase": "v7.3",
     "systemdRelease": "v262",
     "image": {
-      "version": "2026.12.02.525",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.02.525/omarchy-edge-2026.12.02.525-snapdragon.iso",
-      "kernel": "7.3.6-26-omarchy"
+      "version": "2026.12.04.528",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.04.528/omarchy-edge-2026.12.04.528-snapdragon.iso",
+      "kernel": "7.3.6-29-omarchy"
     },
     "armImage": {
-      "version": "2026.12.02.525",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.02.525/omarchy-edge-2026.12.02.525-aarch64.iso",
-      "kernel": "7.3.6-26-omarchy"
+      "version": "2026.12.04.528",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.04.528/omarchy-edge-2026.12.04.528-aarch64.iso",
+      "kernel": "7.3.6-29-omarchy"
     },
     "channels": [
       {
@@ -212,7 +212,7 @@
       },
       {
         "name": "rc",
-        "kernel": "7.3.6-22",
+        "kernel": "7.3.6-29",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -1475,7 +1475,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.6-28",
+        "kernel": "7.3.6-29",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -1508,6 +1508,7 @@
           "mahua-hp-omnibook-x16.dts",
           "mahua-lenovo-thinkpad-t14s-gen7-lcd.dts",
           "mahua-microsoft-surface-pro-12th-edition.dts",
+          "mahua-microsoft-surface-pro-12th-edition-lcd.dts",
           "msm8998-asus-novago-tp370ql.dts",
           "msm8998-hp-envy-x2.dts",
           "msm8998-lenovo-miix-630.dts",
@@ -1681,6 +1682,7 @@
           "mahua-hp-omnibook-5-bf1xxx.json",
           "mahua-hp-omnibook-x16.json",
           "mahua-lenovo-thinkpad-t14s-gen7-lcd.json",
+          "mahua-microsoft-surface-pro-12th-edition-lcd.json",
           "mahua-microsoft-surface-pro-12th-edition.json",
           "msm8998-asus-novago-tp370ql.json",
           "msm8998-hp-envy-x2.json",
@@ -2626,7 +2628,11 @@
             "qcom/glymur/microsoft/surface-pro-12th-edition/adspua.jsn",
             "qcom/glymur/microsoft/surface-pro-12th-edition/cdsp_dtbs.elf",
             "qcom/glymur/microsoft/surface-pro-12th-edition/qcadsp8480.mbn",
-            "qcom/glymur/microsoft/surface-pro-12th-edition/qccdsp8480.mbn"
+            "qcom/glymur/microsoft/surface-pro-12th-edition/qccdsp8480.mbn",
+            "qcom/glymur/microsoft/surface-pro-12th-edition/qcvss8480.mbn"
+          ],
+          "microsoft-surface-pro-12th-edition-support": [
+            "qcom/glymur/GLYMUR-Microsoft-Surface-Laptop-8-tplg.bin"
           ],
           "microsoft-surface-pro-9-5g-firmware": [
             "qcom/sc8280xp/MICROSOFT/SurfacePro9/qcadsp8280.mbn",
@@ -2745,22 +2751,22 @@
     "nvidia": 22,
     "nvidiaWorks": 6,
     "nvidiaExpected": 16,
-    "works": 27,
-    "should": 46,
+    "works": 28,
+    "should": 45,
     "workaround": 6,
     "problems": 2,
     "notYet": 7,
     "deviceTree": 84,
-    "ids": 60,
-    "firmware": 73,
+    "ids": 61,
+    "firmware": 72,
     "googlebooks": 2,
     "chromebooks": 10,
     "acpi": 49,
     "acpiWanted": 4,
     "machine": {
-      "team": 7,
+      "team": 8,
       "omarchy": 33,
-      "linux": 42,
+      "linux": 41,
       "nobody": 6
     },
     "byPiece": {
@@ -2973,16 +2979,16 @@
         }
       },
       "firmware": {
-        "omarchy": 72,
+        "omarchy": 71,
         "fromUpstream": 2,
-        "added": 70,
+        "added": 69,
         "pull": 0,
         "available": 1,
         "upstream": 2,
         "channels": {
           "stable": 1,
-          "rc": 71,
-          "edge": 72
+          "rc": 69,
+          "edge": 71
         },
         "models": {
           "fromUpstream": [
@@ -3048,7 +3054,6 @@
             "microsoft-surface-laptop-7-13",
             "microsoft-surface-laptop-7-15",
             "microsoft-surface-laptop-13in-1st-edition",
-            "microsoft-surface-pro-11",
             "microsoft-surface-pro-12in-1st-edition",
             "microsoft-surface-laptop-13in-2nd-edition",
             "microsoft-surface-laptop-8-13",
@@ -3068,9 +3073,9 @@
         }
       },
       "all": {
-        "omarchy": 70,
+        "omarchy": 69,
         "fromUpstream": 2,
-        "added": 68,
+        "added": 67,
         "pull": 0,
         "available": 0,
         "upstream": 2,
@@ -3136,7 +3141,6 @@
             "microsoft-surface-laptop-7-13",
             "microsoft-surface-laptop-7-15",
             "microsoft-surface-laptop-13in-1st-edition",
-            "microsoft-surface-pro-11",
             "microsoft-surface-pro-12in-1st-edition",
             "microsoft-surface-laptop-13in-2nd-edition",
             "microsoft-surface-laptop-8-13",
@@ -6984,7 +6988,7 @@
         "firmwareFolders": [],
         "acpi": "collected",
         "acpiUrls": [
-          "https://github.com/aarch64-laptops/build/pull/178"
+          "https://github.com/aarch64-laptops/build/tree/HEAD/misc/asus-zenbook-14-ux3480qa"
         ]
       },
       "variants": [
@@ -7347,7 +7351,7 @@
         "firmwareFolders": [],
         "acpi": "collected",
         "acpiUrls": [
-          "https://github.com/aarch64-laptops/build/pull/175"
+          "https://github.com/aarch64-laptops/build/tree/HEAD/misc/asus-qn10-16e"
         ]
       },
       "variants": [
@@ -7640,8 +7644,8 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-16. There, the installer from a USB stick works.",
-          "checked": "2026-11",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-28. There, the installer from a USB stick works.",
+          "checked": "2026-12",
           "from": "hw-test"
         }
       ],
@@ -7684,7 +7688,7 @@
         ],
         "acpi": "collected",
         "acpiUrls": [
-          "https://github.com/aarch64-laptops/build/pull/174"
+          "https://github.com/aarch64-laptops/build/tree/HEAD/misc/asus-zenbook-a14-ux3407na"
         ]
       },
       "variants": [
@@ -7736,8 +7740,8 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-16. There, the installer from a USB stick works.",
-              "checked": "2026-11",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-28. There, the installer from a USB stick works.",
+              "checked": "2026-12",
               "from": "hw-test"
             }
           ]
@@ -7774,7 +7778,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-26. There, the installer from a USB stick works, and the disk password prompt works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-28. There, the installer from a USB stick works, and the disk password prompt works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -7869,7 +7873,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-26. There, the installer from a USB stick works, and the disk password prompt works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-28. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -9868,9 +9872,16 @@
         "https://github.com/aarch64-laptops/build/tree/master/misc/hp-omnibook-5-14-he0xxx"
       ],
       "notes": null,
-      "outcome": "should",
+      "outcome": "works",
       "bootable": "rc",
-      "reports": [],
+      "reports": [
+        {
+          "state": "works",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-29. There, the installer from a USB stick works, and the disk password prompt works.",
+          "checked": "2026-12",
+          "from": "hw-test"
+        }
+      ],
       "machine": "omarchy",
       "omarchy": {
         "deviceTree": "rc",
@@ -9944,8 +9955,15 @@
               "url": "https://github.com/ubuntu/stubble/pull/105"
             }
           ],
-          "outcome": "should",
-          "reports": []
+          "outcome": "works",
+          "reports": [
+            {
+              "state": "works",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-29. There, the installer from a USB stick works, and the disk password prompt works.",
+              "checked": "2026-12",
+              "from": "hw-test"
+            }
+          ]
         }
       ],
       "boot": "uefi",
@@ -10813,10 +10831,10 @@
         "firmware": "edge"
       },
       "upstream": {
-        "deviceTree": "posted",
+        "deviceTree": "next",
         "firstRelease": null,
         "devicetreePosted": "https://patchwork.kernel.org/project/linux-arm-msm/patch/20261108-hp-omnibook-v2-v3-2-f489fd0bdf33@oss.qualcomm.com/",
-        "devicetreeOutOfTree": "https://github.com/omacom/omarchy-pkgs/blob/master/pkgbuilds/linux-omarchy-aarch64/2631-arm64-dts-qcom-add-HP-OmniBook-Ultra-14-kg0xxx.patch",
+        "devicetreeOutOfTree": null,
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/hp-omnibook-ultra-14-kg0",
         "ids": "posted",
         "idsCollected": "https://github.com/birkskyum/arewearmyet/tree/main/acpi/hp-omnibook-ultra-14-kg0",
@@ -10846,9 +10864,9 @@
           "deviceTree": {
             "file": "glymur-hp-omnibook-ultra-kg0xxx.dts",
             "firstRelease": null,
-            "inNext": false,
-            "upstream": false,
-            "patch": "linux-omarchy-aarch64/2631-arm64-dts-qcom-add-HP-OmniBook-Ultra-14-kg0xxx.patch"
+            "inNext": true,
+            "upstream": true,
+            "patch": null
           },
           "firmwareNeeded": [
             "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/qcvss8480.mbn",
@@ -11114,7 +11132,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-27. There, the installer from a USB stick works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-28. There, the installer from a USB stick works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -11194,7 +11212,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-27. There, the installer from a USB stick works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-28. There, the installer from a USB stick works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -12229,9 +12247,9 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner has Omarchy running on it, going by the 3 checks written up from it. There, the disk password prompt works.",
-          "checked": "2026-11",
-          "from": "findings"
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-28. There, the installer from a USB stick works, and the disk password prompt works.",
+          "checked": "2026-12",
+          "from": "hw-test"
         }
       ],
       "machine": "omarchy",
@@ -12321,9 +12339,9 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner has Omarchy running on it, going by the 3 checks written up from it. There, the disk password prompt works.",
-              "checked": "2026-11",
-              "from": "findings"
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-28. There, the installer from a USB stick works, and the disk password prompt works.",
+              "checked": "2026-12",
+              "from": "hw-test"
             }
           ]
         },
@@ -12358,9 +12376,9 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner has Omarchy running on it, going by the 3 checks written up from it. There, the disk password prompt works.",
-              "checked": "2026-11",
-              "from": "findings"
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-28. There, the installer from a USB stick works, and the disk password prompt works.",
+              "checked": "2026-12",
+              "from": "hw-test"
             }
           ]
         }
@@ -14662,17 +14680,15 @@
         "deviceTreePull": null,
         "ids": "stable",
         "idsPull": null,
-        "firmware": "shipped",
-        "firmwareChannel": "rc",
-        "firmwarePackages": [
-          "microsoft-surface-pro-11-firmware"
-        ],
+        "firmware": "partial",
+        "firmwareChannel": null,
+        "firmwarePackages": [],
         "firmwarePull": null
       },
       "pieces": {
         "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "none"
       },
       "upstream": {
         "deviceTree": "released",
@@ -14683,10 +14699,17 @@
         "ids": "listed",
         "idsCollected": null,
         "idsStubble": null,
-        "firmware": "download",
-        "firmwareMissing": [],
+        "firmware": "windows",
+        "firmwareMissing": [
+          "qcdxkmsuc8380.mbn",
+          "qcvss8380.mbn",
+          "qcadsp8380.mbn",
+          "adsp_dtbs.elf",
+          "qccdsp8380.mbn",
+          "cdsp_dtbs.elf"
+        ],
         "firmwareAudioOnly": false,
-        "firmwareDownload": "/firmware/#qcom-x1e80100-microsoft",
+        "firmwareDownload": null,
         "firmwarePosted": null,
         "firmwareUpstream": "missing",
         "firmwareUpstreamMissing": [],
@@ -14720,9 +14743,9 @@
             "qcom/x1e80100/microsoft/qcdxkmsuc8380.mbn",
             "qcom/x1e80100/microsoft/Denali/qcvss8380.mbn",
             "qcom/x1e80100/microsoft/Denali/qcadsp8380.mbn",
-            "qcom/x1e80100/microsoft/Denali/adsp_dtb.mbn",
+            "qcom/x1e80100/microsoft/Denali/adsp_dtbs.elf",
             "qcom/x1e80100/microsoft/Denali/qccdsp8380.mbn",
-            "qcom/x1e80100/microsoft/Denali/cdsp_dtb.mbn"
+            "qcom/x1e80100/microsoft/Denali/cdsp_dtbs.elf"
           ],
           "ids": [
             {
@@ -14793,9 +14816,9 @@
             "qcom/x1e80100/microsoft/qcdxkmsuc8380.mbn",
             "qcom/x1e80100/microsoft/Denali/qcvss8380.mbn",
             "qcom/x1e80100/microsoft/Denali/qcadsp8380.mbn",
-            "qcom/x1e80100/microsoft/Denali/adsp_dtb.mbn",
+            "qcom/x1e80100/microsoft/Denali/adsp_dtbs.elf",
             "qcom/x1e80100/microsoft/Denali/qccdsp8380.mbn",
-            "qcom/x1e80100/microsoft/Denali/cdsp_dtb.mbn"
+            "qcom/x1e80100/microsoft/Denali/cdsp_dtbs.elf"
           ],
           "ids": [
             {
@@ -15102,7 +15125,7 @@
         "firmwareFolders": [],
         "acpi": "collected",
         "acpiUrls": [
-          "https://github.com/aarch64-laptops/build/pull/176"
+          "https://github.com/aarch64-laptops/build/tree/HEAD/misc/microsoft-surface-8-x2e-80-100"
         ]
       },
       "variants": [
@@ -15373,14 +15396,14 @@
       "outcome": "should",
       "bootable": "rc",
       "reports": [],
-      "machine": "linux",
+      "machine": "team",
       "omarchy": {
         "deviceTree": "rc",
         "deviceTreePull": null,
         "ids": "rc",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "edge",
         "firmwarePackages": [
           "microsoft-surface-pro-12th-edition-firmware"
         ],
@@ -15389,7 +15412,7 @@
       "pieces": {
         "deviceTree": "rc",
         "ids": "rc",
-        "firmware": "rc"
+        "firmware": "edge"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -15397,8 +15420,8 @@
         "devicetreePosted": null,
         "devicetreeOutOfTree": "https://github.com/omacom/omarchy-pkgs/pull/2774",
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/microsoft-surface-pro-12th-edition",
-        "ids": "missing",
-        "idsCollected": null,
+        "ids": "collected",
+        "idsCollected": "https://github.com/turbineBMW/omarchy-hardware-reports/issues/68",
         "idsStubble": null,
         "firmware": "download",
         "firmwareMissing": [],
@@ -15415,6 +15438,7 @@
       },
       "variants": [
         {
+          "model": "OLED",
           "compatible": "microsoft,surface-pro-12th-edition",
           "computed": "should",
           "treeChannel": "rc",
@@ -15430,6 +15454,36 @@
             "patch": "linux-omarchy-dtbs/0020-arm64-dts-qcom-Add-the-Microsoft-Surface-Pro-.patch"
           },
           "firmwareNeeded": [
+            "qcom/glymur/microsoft/surface-pro-12th-edition/qcvss8480.mbn",
+            "qcom/glymur/microsoft/surface-pro-12th-edition/qcadsp8480.mbn",
+            "qcom/glymur/microsoft/surface-pro-12th-edition/adsp_dtbs.elf",
+            "qcom/glymur/microsoft/surface-pro-12th-edition/qccdsp8480.mbn",
+            "qcom/glymur/microsoft/surface-pro-12th-edition/cdsp_dtbs.elf"
+          ],
+          "ids": [],
+          "stubble": [],
+          "outcome": "should",
+          "reports": []
+        },
+        {
+          "model": "LCD",
+          "chip": "X2P-64-100",
+          "compatible": "microsoft,surface-pro-12th-edition-lcd",
+          "computed": "should",
+          "treeChannel": "edge",
+          "idsChannel": "edge",
+          "bootChannel": "edge",
+          "treePull": null,
+          "idsPull": null,
+          "deviceTree": {
+            "file": "mahua-microsoft-surface-pro-12th-edition-lcd.dts",
+            "firstRelease": null,
+            "inNext": false,
+            "upstream": false,
+            "patch": "linux-omarchy-dtbs/0103-arm64-dts-qcom-mahua-microsoft-surface-pro-12th-edition-Add-LCD-panel-variant.patch"
+          },
+          "firmwareNeeded": [
+            "qcom/glymur/microsoft/surface-pro-12th-edition/qcvss8480.mbn",
             "qcom/glymur/microsoft/surface-pro-12th-edition/qcadsp8480.mbn",
             "qcom/glymur/microsoft/surface-pro-12th-edition/adsp_dtbs.elf",
             "qcom/glymur/microsoft/surface-pro-12th-edition/qccdsp8480.mbn",
@@ -20021,6 +20075,7 @@
       "lenovo-thinkcentre-neo-50q-qc",
       "samsung-galaxy-book4-edge-16-np960xmb",
       "samsung-galaxy-book6-edge-16",
+      "hardware-reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon",
       "hardware-reports/hp/hp-omnibook-ultra-laptop-14-kg0xxx",
       "hardware-reports/asus/zenbook-a14-ux3407na"
     ]
