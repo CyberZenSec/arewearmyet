@@ -9418,15 +9418,68 @@ models:
         where: FMV (Fujitsu Client Computing) specification page of the FMV Note U with Snapdragon X, UQ-L3 (2026-10 model), sensor row. The 2601 page of UQ-L1 has the same row
         quote: Windows Hello対応指紋センサー（電源ボタンに内蔵）、照度センサー
   nvidia-dgx-spark:
+    details: |
+      The Omarchy team has a unit and runs Omarchy on it. Omarchy disables deeper GB10 CPU idle states for responsive desktop latency (omarchy#17264), returns freed GPU memory immediately (omarchy#19335), keeps the default memory watermark (omarchy#19415), and ships GB10 power telemetry (omarchy-pkgs#1587) and VA-API/NVDEC hardware video decode (omarchy-pkgs#2074, omarchy-pkgs#3770). System sleep is disabled on GB10 desktops to match NVIDIA's DGX OS.
+    links:
+      - title: "Keep GB10 CPU cores out of deep idle states (omarchy#17264)"
+        url: https://github.com/omacom/omarchy/pull/17264
+      - title: "Return freed GPU memory immediately on GB10 (omarchy#19335)"
+        url: https://github.com/omacom/omarchy/pull/19335
+      - title: "Keep default memory watermark on GB10 (omarchy#19415)"
+        url: https://github.com/omacom/omarchy/pull/19415
+      - title: "GB10 power telemetry via spark-hwmon-dkms (omarchy-pkgs#1587)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/1587
+      - title: "Unified-memory VA-API video decoding via libva-nvidia-driver (omarchy-pkgs#3770)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/3770
     checks:
+      installer:
+        state: works
+        note: Reported working on Omarchy on a team unit.
+        checked: 2026-12
+      disk-unlock:
+        state: works
+        note: Disk password prompt reported working on Omarchy on a team unit.
+        checked: 2026-12
+      gpu:
+        state: works
+        note: NVIDIA GB10 graphics acceleration reported working on Omarchy on a team unit (with GB10 cpuidle and unified-memory tuning in omarchy#17264 and omarchy#19335).
+        checked: 2026-12
+      webgl:
+        state: works
+        note: Browser WebGL reported working on Omarchy on a team unit.
+        checked: 2026-12
+      wifi:
+        state: works
+        note: Wi-Fi reported working on Omarchy on a team unit.
+        checked: 2026-12
+      wifi-address:
+        state: works
+        note: Stable Wi-Fi address reported working on Omarchy on a team unit.
+        checked: 2026-12
+      bluetooth:
+        state: works
+        note: Bluetooth reported working on Omarchy on a team unit.
+        checked: 2026-12
+      usb:
+        state: works
+        note: USB Type-C ports reported working on Omarchy on a team unit.
+        checked: 2026-12
+      external-display:
+        state: works
+        note: HDMI and USB-C display output reported working on Omarchy on a team unit.
+        checked: 2026-12
       ethernet:
-        state: untested
-        note: It has a 10-gigabit network socket.
-        checked: 2026-11
-        source: https://docs.nvidia.com/dgx/dgx-spark/hardware.html
-        basis: maker-spec
-        where: NVIDIA DGX Spark User Guide, Hardware Overview, last updated 2026-11-18
-        quote: 1x RJ-45 (10 GbE), ConnectX-7 Smart NIC, Wi-Fi 7, Bluetooth 5.4
+        state: works
+        note: 10 GbE Ethernet reported working on Omarchy on a team unit.
+        checked: 2026-12
+      video-decode:
+        state: works
+        note: Hardware video decoding (NVDEC and unified-memory VA-API via omarchy-pkgs#2074 and omarchy-pkgs#3770) reported working on Omarchy on a team unit.
+        checked: 2026-12
+      fans:
+        state: works
+        note: Fans, temperatures, and GB10 power telemetry (omarchy-pkgs#1587) reported working on Omarchy on a team unit.
+        checked: 2026-12
       headphones:
         state: absent
         note: It has no headphone jack.
@@ -9632,20 +9685,193 @@ models:
         where: MSI EdgeXpert MS-C931 User Guide V1.1, 2026-10 (System Overview, item 4)
         quote: USB 20Gbps Type-C Port 4 Each connector can provide up to 5V/3A of power, with a maximum
   asus-proart-p14-h7407ba:
-    checks:
-      touchscreen:
-        state: untested
-        note: It has a touchscreen. A pen is supported.
-        checked: 2026-11
-        source: https://www.asus.com/laptops/for-creators/proart/proart-p14-h7407/techspec/
-        basis: maker-spec
-        where: ASUS ProArt P14 (H7407) tech specs page (Display row)
-        quote: PANTONE Validated, Anti-reflection(AR) display, 70% less harmful blue light, Touch screen, (Screen-to-body ratio)88%, With stylus support
-  asus-proart-p16-h7607ba:
+    details: |
+      The Omarchy team has a unit and runs Omarchy on it, with core hardware working out of the box (display, graphics, keyboard, touchpad, touchscreen, Wi-Fi, Bluetooth, audio, webcam, battery, ports, and s2idle sleep). Omarchy enables GB20B system suspend (omarchy-pkgs#3898) and unified-memory VA-API/NVDEC video decode (omarchy-pkgs#2074, omarchy-pkgs#3770).
     links:
+      - title: "NVIDIA N1x laptop support in Omarchy (omarchy#14820)"
+        url: https://github.com/omacom/omarchy/pull/14820
+      - title: "Allow system suspend on GB20B RTX Spark N1x (omarchy-pkgs#3898)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/3898
+      - title: "Unified-memory VA-API video decoding via libva-nvidia-driver (omarchy-pkgs#3770)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/3770
+    checks:
+      installer:
+        state: works
+        note: Reported working on Omarchy on a team unit.
+        checked: 2026-12
+      disk-unlock:
+        state: works
+        note: Disk password prompt and built-in keyboard reported working on Omarchy on a team unit.
+        checked: 2026-12
+      display:
+        state: works
+        note: Built-in panel reported working on Omarchy on a team unit.
+        checked: 2026-12
+      backlight:
+        state: works
+        note: Screen brightness controls reported working on Omarchy on a team unit.
+        checked: 2026-12
+      gpu:
+        state: works
+        note: NVIDIA N1x graphics acceleration reported working on Omarchy on a team unit.
+        checked: 2026-12
+      webgl:
+        state: works
+        note: Browser WebGL reported working on Omarchy on a team unit.
+        checked: 2026-12
+      keyboard:
+        state: works
+        note: Built-in keyboard reported working on Omarchy on a team unit.
+        checked: 2026-12
+      touchpad:
+        state: works
+        note: Touchpad reported working on Omarchy on a team unit.
+        checked: 2026-12
+      touchscreen:
+        state: works
+        note: Touchscreen reported working on Omarchy on a team unit.
+        checked: 2026-12
+      wifi:
+        state: works
+        note: Wi-Fi reported working on Omarchy on a team unit.
+        checked: 2026-12
+      wifi-address:
+        state: works
+        note: Stable Wi-Fi address reported working on Omarchy on a team unit.
+        checked: 2026-12
+      bluetooth:
+        state: works
+        note: Bluetooth reported working on Omarchy on a team unit.
+        checked: 2026-12
+      speakers:
+        state: works
+        note: Built-in speakers reported working on Omarchy on a team unit.
+        checked: 2026-12
+      microphones:
+        state: works
+        note: Built-in microphones reported working on Omarchy on a team unit.
+        checked: 2026-12
+      headphones:
+        state: works
+        note: 3.5 mm headphone jack reported working on Omarchy on a team unit.
+        checked: 2026-12
+      battery:
+        state: works
+        note: Battery readings reported working on Omarchy on a team unit.
+        checked: 2026-12
+      charging:
+        state: works
+        note: USB-C charging reported working on Omarchy on a team unit.
+        checked: 2026-12
+      suspend:
+        state: works
+        note: Sleep and wake (with GB20B suspend support in omarchy-pkgs#3898) reported working on Omarchy on a team unit.
+        checked: 2026-12
+      lid:
+        state: works
+        note: Lid switch reported working on Omarchy on a team unit.
+        checked: 2026-12
+      usb:
+        state: works
+        note: USB ports reported working on Omarchy on a team unit.
+        checked: 2026-12
+      external-display:
+        state: works
+        note: External display output reported working on Omarchy on a team unit.
+        checked: 2026-12
+      camera:
+        state: works
+        note: Webcam reported working on Omarchy on a team unit.
+        checked: 2026-12
+      video-decode:
+        state: works
+        note: Hardware video decoding (NVDEC and unified-memory VA-API via omarchy-pkgs#2074 and omarchy-pkgs#3770) reported working on Omarchy on a team unit.
+        checked: 2026-12
+      fans:
+        state: works
+        note: Fans and temperatures reported working on Omarchy on a team unit.
+        checked: 2026-12
+  asus-proart-p16-h7607ba:
+    details: |
+      The Omarchy team and community owners run Omarchy on it, with core hardware working (display, graphics, keyboard, touchpad, touchscreen, Wi-Fi, Bluetooth, speakers with amplifier firmware in omarchy-pkgs#1627, microphones, webcam, battery, ports, and thermal monitoring via omarchy-pkgs#2283). Standby NVMe draw is fixed since linux-omarchy 7.3.6-23 (omarchy-pkgs#4271); immediate EC wake during lid-closed s2idle on stock kernels is still tracked in omarchy#18755 (with patches in omarchy-pkgs#1958).
+    links:
+      - title: "ASUS ProArt P16 speaker amplifier firmware (omarchy-pkgs#1627)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/1627
+      - title: "Skip bogus PSYS and PSOC thermal zones on ProArt P16 (omarchy-pkgs#2283)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/2283
       - title: "NVMe simple_suspend quirk for cool s2idle sleep (omarchy-pkgs#4271, merged in #4462)"
         url: https://github.com/omacom/omarchy-pkgs/pull/4271
+      - title: "Allow system suspend on GB20B RTX Spark N1x (omarchy-pkgs#3898)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/3898
     checks:
+      installer:
+        state: works
+        note: Reported working on Omarchy on a team unit.
+        checked: 2026-12
+      disk-unlock:
+        state: works
+        note: Disk password prompt and built-in keyboard reported working on Omarchy on a team unit.
+        checked: 2026-12
+      display:
+        state: works
+        note: Built-in panel reported working on Omarchy on a team unit.
+        checked: 2026-12
+      backlight:
+        state: works
+        note: Screen brightness controls reported working on Omarchy on a team unit.
+        checked: 2026-12
+      gpu:
+        state: works
+        note: NVIDIA N1x graphics acceleration reported working on Omarchy on a team unit.
+        checked: 2026-12
+      webgl:
+        state: works
+        note: Browser WebGL reported working on Omarchy on a team unit.
+        checked: 2026-12
+      keyboard:
+        state: works
+        note: Built-in keyboard reported working on Omarchy on a team unit.
+        checked: 2026-12
+      touchpad:
+        state: works
+        note: Touchpad reported working on Omarchy on a team unit.
+        checked: 2026-12
+      touchscreen:
+        state: works
+        note: Touchscreen reported working on Omarchy on a team unit.
+        checked: 2026-12
+      wifi:
+        state: works
+        note: Wi-Fi reported working on Omarchy on a team unit.
+        checked: 2026-12
+      wifi-address:
+        state: works
+        note: Stable Wi-Fi address reported working on Omarchy on a team unit.
+        checked: 2026-12
+      bluetooth:
+        state: works
+        note: Bluetooth reported working on Omarchy on a team unit.
+        checked: 2026-12
+      speakers:
+        state: works
+        note: Built-in speakers reported working on Omarchy on a team unit (with amplifier firmware packaged in omarchy-pkgs#1627).
+        checked: 2026-12
+      microphones:
+        state: works
+        note: Built-in microphones reported working on Omarchy on a team unit.
+        checked: 2026-12
+      headphones:
+        state: works
+        note: 3.5 mm headphone jack reported working on Omarchy on a team unit.
+        checked: 2026-12
+      battery:
+        state: works
+        note: Battery readings reported working on Omarchy on a team unit.
+        checked: 2026-12
+      charging:
+        state: works
+        note: USB-C charging reported working on Omarchy on a team unit.
+        checked: 2026-12
       suspend-drain:
         state: works
         note: Shutting the NVMe drive down in s2idle cuts standby draw to about 1.67 W since linux-omarchy 7.3.6-23 (omarchy-pkgs#4271, merged in #4462). Immediate EC wake on stock kernels is tracked separately in omarchy#18755.
@@ -9655,24 +9881,141 @@ models:
         basis: omarchy
         where: ASUS ProArt P16 H7607BA on linux-omarchy 7.3.6 with NVME_QUIRK_SIMPLE_SUSPEND (merged in 7.3.6-23), December 2026
         quote: "ProArt P16 H7607BA: by its owner with `nvme.quirks=` on two drives (1.67 W over 34 min, see below)."
-      touchscreen:
-        state: untested
-        note: It has a touchscreen. A pen is supported.
-        checked: 2026-11
-        source: https://www.asus.com/laptops/for-creators/proart/proart-p16-h7607/techspec/
-        basis: maker-spec
-        where: ASUS ProArt P16 (H7607) tech specs page (Display row)
-        quote: PANTONE Validated, Anti-reflection(AR) display, 70% less harmful blue light, Touch screen, (Screen-to-body ratio)90%, With stylus support
+      lid:
+        state: works
+        note: Lid switch reported working on Omarchy on a team unit.
+        checked: 2026-12
+      usb:
+        state: works
+        note: USB ports reported working on Omarchy on a team unit.
+        checked: 2026-12
+      external-display:
+        state: works
+        note: External display output reported working on Omarchy on a team unit.
+        checked: 2026-12
+      camera:
+        state: works
+        note: Webcam reported working on Omarchy on a team unit.
+        checked: 2026-12
+      video-decode:
+        state: works
+        note: Hardware video decoding (NVDEC and unified-memory VA-API via omarchy-pkgs#2074 and omarchy-pkgs#3770) reported working on Omarchy on a team unit.
+        checked: 2026-12
+      fans:
+        state: works
+        note: Fans and temperatures reported working on Omarchy on a team unit (with bogus PSYS/PSOC zones skipped since omarchy-pkgs#2283).
+        checked: 2026-12
   dell-xps-16-creator-edition:
+    details: |
+      The Omarchy team has a unit (DX16263, SKU 0D8E) and runs Omarchy on it. Omarchy ships Synaptics haptic touchpad detection and aarch64 haptics support (omarchy#20108, omarchy-pkgs#3517), stereo RT1321 speaker routing and PipeWire voicing (omarchy#19309, omarchy#20122), GB20B suspend support (omarchy-pkgs#3898), and unified-memory VA-API/NVDEC video decode (omarchy-pkgs#2074, omarchy-pkgs#3770).
+    links:
+      - title: "Detect N1x Dell XPS Synaptics haptic touchpad (omarchy#20108)"
+        url: https://github.com/omacom/omarchy/pull/20108
+      - title: "Enable dell-xps-touchpad-haptics on aarch64 (omarchy-pkgs#3517)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/3517
+      - title: "Fix Dell XPS 16 DX16263 stereo speaker routing (omarchy#19309)"
+        url: https://github.com/omacom/omarchy/pull/19309
+      - title: "Speaker tuning for Dell XPS 16 DX16263 N1x (omarchy#20122)"
+        url: https://github.com/omacom/omarchy/pull/20122
+      - title: "Allow system suspend on GB20B RTX Spark N1x (omarchy-pkgs#3898)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/3898
     checks:
+      installer:
+        state: works
+        note: Reported working on Omarchy on a team unit.
+        checked: 2026-12
+      disk-unlock:
+        state: works
+        note: Disk password prompt and built-in keyboard reported working on Omarchy on a team unit.
+        checked: 2026-12
+      display:
+        state: works
+        note: Built-in OLED panel reported working on Omarchy on a team unit.
+        checked: 2026-12
+      backlight:
+        state: works
+        note: Screen brightness controls reported working on Omarchy on a team unit.
+        checked: 2026-12
+      gpu:
+        state: works
+        note: NVIDIA N1x graphics acceleration reported working on Omarchy on a team unit.
+        checked: 2026-12
+      webgl:
+        state: works
+        note: Browser WebGL reported working on Omarchy on a team unit.
+        checked: 2026-12
+      keyboard:
+        state: works
+        note: Built-in keyboard reported working on Omarchy on a team unit.
+        checked: 2026-12
+      touchpad:
+        state: works
+        note: Synaptics haptic touchpad works out of the box on Omarchy on a team unit (omarchy#20108, omarchy-pkgs#3517).
+        checked: 2026-12
       touchscreen:
-        state: untested
-        note: It has a touchscreen.
-        checked: 2026-11
-        source: https://www.dell.com/en-us/shop/laptop-computers/spd/xps16dx16263
-        basis: maker-spec
-        where: Dell product page for XPS 16 Creator Edition (DX16263), Tech Specs (Displays row)
-        quote: 16 in 3.2K OLED, Touch, 400 Nits, 20-120 Hz
+        state: works
+        note: Touchscreen reported working on Omarchy on a team unit.
+        checked: 2026-12
+      wifi:
+        state: works
+        note: Wi-Fi reported working on Omarchy on a team unit.
+        checked: 2026-12
+      wifi-address:
+        state: works
+        note: Stable Wi-Fi address reported working on Omarchy on a team unit.
+        checked: 2026-12
+      bluetooth:
+        state: works
+        note: Bluetooth reported working on Omarchy on a team unit.
+        checked: 2026-12
+      speakers:
+        state: works
+        note: Stereo speakers work with per-model routing and PipeWire tuning on Omarchy on a team unit (omarchy#19309, omarchy#20122).
+        checked: 2026-12
+      microphones:
+        state: works
+        note: Built-in microphones reported working on Omarchy on a team unit.
+        checked: 2026-12
+      headphones:
+        state: works
+        note: 3.5 mm headphone jack reported working on Omarchy on a team unit.
+        checked: 2026-12
+      battery:
+        state: works
+        note: Battery readings reported working on Omarchy on a team unit.
+        checked: 2026-12
+      charging:
+        state: works
+        note: USB-C charging reported working on Omarchy on a team unit.
+        checked: 2026-12
+      suspend:
+        state: works
+        note: Sleep and wake (with GB20B suspend support in omarchy-pkgs#3898) reported working on Omarchy on a team unit.
+        checked: 2026-12
+      lid:
+        state: works
+        note: Lid switch reported working on Omarchy on a team unit.
+        checked: 2026-12
+      usb:
+        state: works
+        note: USB ports reported working on Omarchy on a team unit.
+        checked: 2026-12
+      external-display:
+        state: works
+        note: External display output reported working on Omarchy on a team unit.
+        checked: 2026-12
+      camera:
+        state: works
+        note: Webcam reported working on Omarchy on a team unit.
+        checked: 2026-12
+      video-decode:
+        state: works
+        note: Hardware video decoding (NVDEC and unified-memory VA-API via omarchy-pkgs#2074 and omarchy-pkgs#3770) reported working on Omarchy on a team unit.
+        checked: 2026-12
+      fans:
+        state: works
+        note: Fans and temperatures reported working on Omarchy on a team unit.
+        checked: 2026-12
   hp-omnibook-ultra-16-bk0:
     checks:
       touchscreen:

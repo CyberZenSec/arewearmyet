@@ -2455,7 +2455,7 @@ nvidia:
     released: "2025-10"
     omarchy: works
     linux: omarchy
-    notes: "Sleep is off on every GB10 for now."
+    notes: "The Omarchy team runs Omarchy on a unit. Sleep is off on every GB10 for now."
     sources:
       - https://www.nvidia.com/en-us/products/workstations/dgx-spark/
       - https://nvidianews.nvidia.com/news/nvidia-dgx-spark-arrives-for-worlds-ai-developers
@@ -2468,6 +2468,7 @@ nvidia:
     released: "2026-10"
     omarchy: works
     linux: omarchy
+    notes: "The Omarchy team runs Omarchy on a unit."
     sources:
       - https://www.computerbase.de/artikel/notebooks/nvidia-rtx-spark-n1x-test.99679/
       - https://blogs.windows.com/windowsexperience/2026/05/31/introducing-a-powerful-new-chapter-for-windows-pcs-accelerated-by-nvidia-rtx-spark/
@@ -2480,7 +2481,7 @@ nvidia:
     released: "2026-10"
     omarchy: works
     linux: omarchy
-    notes: "Owners run Omarchy on it. With 128 GB, its BIOS keeps 96 GiB for the GPU whatever the reservation is set to, and suspend wakes up again within seconds."
+    notes: "The Omarchy team and community owners run Omarchy on it. With 128 GB, its BIOS keeps 96 GiB for the GPU whatever the reservation is set to, and suspend wakes up again within seconds."
     sources:
       - https://www.notebookcheck.net/Asus-ProArt-P16-RTX-Spark-Laptop-Review-The-future-of-multimedia-laptops.1422366.0.html
       - https://www.computerbase.de/artikel/notebooks/nvidia-rtx-spark-n1x-test.99679/
@@ -2491,8 +2492,9 @@ nvidia:
     model_numbers: ["XPS 16 Creator Edition"]
     generation: n1x
     released: "2026-10"
-    omarchy: expected
+    omarchy: works
     linux: omarchy
+    notes: "The Omarchy team runs Omarchy on a unit, with haptic touchpad support and stereo speaker tuning."
     sources:
       - https://notebookcheck.net/Dell-launches-Nvidia-RTX-Spark-laptop-with-18-core-CPU-3-2K-120Hz-OLED-display-and-99-Wh-battery.1418563.0.html
       - https://nvidianews.nvidia.com/news/nvidia-microsoft-windows-pcs-agents-rtx-spark
