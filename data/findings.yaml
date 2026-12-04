@@ -356,7 +356,7 @@ models:
     checks:
       backlight:
         state: works
-        note: Backlight control works without a panel-enable flash on blank, wake or resume since linux-omarchy-dtbs 7.3-97 (omarchy-pkgs#4306, merged in #4464).
+        note: "Backlight control works without a panel-enable flash on blank, wake or resume since linux-omarchy-dtbs 7.3-97 (omarchy-pkgs#4306, merged in #4464)."
         version: linux-omarchy-dtbs 7.3-97
         checked: 2026-12
         source: https://github.com/omacom/omarchy-pkgs/pull/4306
@@ -365,7 +365,7 @@ models:
         quote: No flash over three 5 s blank and wake cycles, watched, and none at the wake from a 4-minute lid-close suspend on battery, watched.
       camera:
         state: works
-        note: The front OV02C10 camera streams 1920x1092 through libcamera and PipeWire and survives s2idle suspend/resume since linux-omarchy-dtbs 7.3-97 (omarchy-pkgs#4307, merged in #4464). The picture is dark and flat with the uncalibrated software ISP.
+        note: "The front OV02C10 camera streams 1920x1092 through libcamera and PipeWire and survives s2idle suspend/resume since linux-omarchy-dtbs 7.3-97 (omarchy-pkgs#4307, merged in #4464). The picture is dark and flat with the uncalibrated software ISP."
         version: linux-omarchy-dtbs 7.3-97
         checked: 2026-12
         source: https://github.com/omacom/omarchy-pkgs/pull/4307
@@ -2352,7 +2352,7 @@ models:
         quote: Testing again found audio and battery processor, battery readings, compute dsp (npu), built-in screen, graphics acceleration, webgl in the browser, fixed wi-fi address still working.
       camera:
         state: works
-        note: The OV02C10 RGB front camera streams 1920x1080 at 30 fps through libcamera and the GPU software ISP with privacy LED support since linux-omarchy-dtbs 7.3-97 (omarchy-pkgs#4235, merged in #4464).
+        note: "The OV02C10 RGB front camera streams 1920x1080 at 30 fps through libcamera and the GPU software ISP with privacy LED support since linux-omarchy-dtbs 7.3-97 (omarchy-pkgs#4235, merged in #4464)."
         version: linux-omarchy-dtbs 7.3-97
         checked: 2026-12
         source: https://github.com/omacom/omarchy-pkgs/pull/4235
@@ -2575,7 +2575,7 @@ models:
         quote: "boot HDMI-A-1 EDID/modes verified in #3579"
       camera:
         state: works
-        note: The 1080p front RGB camera works in apps with privacy LED control through asus-zenbook-a16-support since omarchy-pkgs#3615, #3617 and omarchy#20251.
+        note: "The 1080p front RGB camera works in apps with privacy LED control through asus-zenbook-a16-support since omarchy-pkgs#3615, #3617 and omarchy#20251."
         version: linux-omarchy 7.3.6-3
         checked: 2026-11
         source: https://github.com/omacom/omarchy-pkgs/pull/3617
@@ -2584,7 +2584,7 @@ models:
         quote: "Smooth live preview in Monologue; privacy LED turns on during capture and off on close."
       video-decode:
         state: works
-        note: Glymur Iris hardware video decoding (H.264, HEVC, VP9, AV1) works since linux-omarchy 7.3.6-24, asus-zenbook-a16-firmware 1.312.4500.0-4, and linux-omarchy-dtbs 7.3-101 (omarchy-pkgs#4480, #4481).
+        note: "Glymur Iris hardware video decoding (H.264, HEVC, VP9, AV1) works since linux-omarchy 7.3.6-24, asus-zenbook-a16-firmware 1.312.4500.0-4, and linux-omarchy-dtbs 7.3-101 (omarchy-pkgs#4480, #4481)."
         version: linux-omarchy 7.3.6-24
         checked: 2026-12
         source: https://github.com/omacom/omarchy-pkgs/pull/4480
@@ -7305,7 +7305,7 @@ models:
         checked: 2026-12
       touchscreen:
         state: works
-        note: Both QSPI and I2C HID (1FD2:3001) touchscreen variants are described in the device tree since linux-omarchy-dtbs 7.3-97 (omarchy-pkgs#4204, merged in #4464).
+        note: "Both QSPI and I2C HID (1FD2:3001) touchscreen variants are described in the device tree since linux-omarchy-dtbs 7.3-97 (omarchy-pkgs#4204, merged in #4464)."
         version: linux-omarchy-dtbs 7.3-97
         checked: 2026-12
         source: https://github.com/omacom/omarchy-pkgs/pull/4204
@@ -9872,9 +9872,13 @@ models:
         state: works
         note: USB-C charging reported working on Omarchy on a team unit.
         checked: 2026-12
+      suspend:
+        state: works
+        note: "Sleep and wake reported working on Omarchy on a team unit (with GB20B suspend support in omarchy-pkgs#3898). An intermittent lid-closed EC wake on some units is tracked in omarchy#18755."
+        checked: 2026-12
       suspend-drain:
         state: works
-        note: Shutting the NVMe drive down in s2idle cuts standby draw to about 1.67 W since linux-omarchy 7.3.6-23 (omarchy-pkgs#4271, merged in #4462). Immediate EC wake on stock kernels is tracked separately in omarchy#18755.
+        note: "Shutting the NVMe drive down in s2idle cuts standby draw to about 1.67 W since linux-omarchy 7.3.6-23 (omarchy-pkgs#4271, merged in #4462). Immediate EC wake on stock kernels is tracked separately in omarchy#18755."
         version: linux-omarchy 7.3.6-23
         checked: 2026-12
         source: https://github.com/omacom/omarchy-pkgs/pull/4271
@@ -10053,7 +10057,7 @@ models:
     checks:
       suspend-drain:
         state: works
-        note: Shutting the NVMe drive down in s2idle cuts standby draw from 11-14 W down to 0.75 W since linux-omarchy 7.3.6-23 (omarchy-pkgs#4271, merged in #4462).
+        note: "Shutting the NVMe drive down in s2idle cuts standby draw from 11-14 W down to 0.75 W since linux-omarchy 7.3.6-23 (omarchy-pkgs#4271, merged in #4462)."
         version: linux-omarchy 7.3.6-23
         checked: 2026-12
         source: https://github.com/omacom/omarchy-pkgs/pull/4271
