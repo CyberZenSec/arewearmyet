@@ -264,7 +264,7 @@ models:
       touchpad: { state: works, version: "7.3-72", checked: 2026-11, source: "https://github.com/turbineBMW/omarchy-hardware-reports/issues/45", note: "", basis: omarchy, where: "Omarchy edge image 2026.11.16.492, kernel 7.3.0-72-omarchy, 2026-11-17", quote: "* Keyboard and touchpad work", under: 'Syntax: simple "KEY=VAL" pairs on separate lines' }
       wifi: { state: partial, note: "Works, but is gone after a sleep of a few minutes in either sleep mode, and restarting Wi-Fi doesn't bring it back. A longer sleep ends in a restart, after which Wi-Fi works again.", version: "7.3-72", checked: 2026-11, source: "https://github.com/turbineBMW/omarchy-hardware-reports/issues/45", basis: omarchy, where: "Omarchy edge image 2026.11.16.492, kernel 7.3.0-72-omarchy, 2026-11-18", quote: "After authenticating, WiFi was not working as I think you mentioned. Attempting to restart by running `omarchy-restart-wifi` had no effect." }
       battery: { state: works, version: "7.3-72", checked: 2026-11, source: "https://github.com/turbineBMW/omarchy-hardware-reports/issues/45", note: "The battery applet appears to work, with three power profiles shown. The owner gives no readings.", basis: omarchy, where: "Omarchy edge image 2026.11.16.492, kernel 7.3.0-72-omarchy, 2026-11-17", quote: "* Battery applet appears to work with three profiles displayed" }
-      bluetooth: { state: broken, note: "Its QCC2072 card has no Bluetooth support in Linux yet.", checked: 2026-11, source: "https://github.com/turbineBMW/omarchy-hardware-reports/issues/45", basis: omarchy, where: "Omarchy edge image 2026.11.16.492, kernel 7.3.0-72-omarchy, 2026-11-17", quote: Bluetooth has to wait for the kernel. Linux drives the QCC2072's Wi-Fi but has no support for its Bluetooth yet. }
+      bluetooth: { state: works, note: "QCC2072 Bluetooth works on Omarchy since linux-omarchy 7.3.6-27 (RUN-BKYE9CZG8Q).", version: "7.3.6-27", checked: 2026-12 }
       suspend: { state: broken, note: "A sleep of a few minutes wakes. A sleep of about half an hour ends in a restart, in both sleep modes (deep and s2idle), as its owner found on 18 November 2026.", version: "7.3-72", checked: 2026-11, source: "https://github.com/turbineBMW/omarchy-hardware-reports/issues/45", basis: omarchy, where: "Omarchy edge image 2026.11.16.492, kernel 7.3.0-72-omarchy, 2026-11-18", quote: "After about 30 minutes with the lid closed, the screen was blank. Tapping any keys seemed to have no effect to wake up the machine. But after two minutes, the boot-time password greeter was displayed." }
       touchscreen:
         state: untested
@@ -1287,7 +1287,23 @@ models:
       - title: Wi-Fi board data for ASUS's Snapdragon X laptops in Omarchy
         url: https://github.com/omacom/omarchy-pkgs/pull/2825
     checks:
+      installer: { state: partial, checked: 2026-12 }
+      disk-unlock: { state: works, checked: 2026-12 }
+      display: { state: works, checked: 2026-12 }
+      backlight: { state: works, checked: 2026-12 }
+      gpu: { state: works, checked: 2026-12 }
+      webgl: { state: works, checked: 2026-12 }
+      webgpu: { state: partial, checked: 2026-12 }
+      keyboard: { state: works, checked: 2026-12 }
+      touchpad: { state: works, checked: 2026-12 }
       wifi: { state: works, note: "Works on Omarchy edge (7.3.0-72-omarchy, 5500 MHz at 866.7 Mb/s) using the packaged ASUS Wi-Fi board data from omarchy-pkgs#2825.", version: "7.3.0-72", checked: 2026-11 }
+      wifi-address: { state: works, checked: 2026-12 }
+      bluetooth: { state: works, checked: 2026-12 }
+      speakers: { state: works, checked: 2026-12 }
+      adsp: { state: works, checked: 2026-12 }
+      cdsp: { state: works, checked: 2026-12 }
+      battery: { state: works, checked: 2026-12 }
+      lid: { state: works, checked: 2026-12 }
       camera: { state: broken, note: "No camera device appears yet. The camera ISP and OV02C10 sensor block is still commented out in the shared Vivobook 16/14 device tree.", version: "7.3.0-72", checked: 2026-11, source: "https://github.com/birkskyum/arewearmyet/issues/7", basis: omarchy, where: "Omarchy edge, kernel 7.3.0-72-omarchy (RUN-TJBK9FKXN4), 2026-11-22", quote: "Actually cam and mic are not working" }
       microphones: { state: broken, note: "Owner reports built-in microphones do not work, and RUN-TJBK9FKXN4 recorded -100 dB silence.", version: "7.3.0-72", checked: 2026-11, source: "https://github.com/birkskyum/arewearmyet/issues/7", basis: omarchy, where: "Omarchy edge, kernel 7.3.0-72-omarchy (RUN-TJBK9FKXN4), 2026-11-22", quote: "Actually cam and mic are not working" }
       fans: { state: partial, note: "43 temperature sensors respond to load, with no fan speed sensor. The owner reports the fans run at a constant speed even under load and never go silent.", version: "7.3.0-72", checked: 2026-11, source: "https://github.com/birkskyum/arewearmyet/issues/7", basis: omarchy, where: "Omarchy edge, kernel 7.3.0-72-omarchy (RUN-TJBK9FKXN4), 2026-11-22", quote: "The only annoying this is that fans are constantly running at the same(?) speed even under load, they never go full silent." }
@@ -2282,6 +2298,17 @@ models:
       - title: "Ubuntu concept bug on no Wi-Fi out of the box"
         url: https://bugs.launchpad.net/ubuntu-concept/+bug/2167023
     checks:
+      installer: { state: works, checked: 2026-12 }
+      display: { state: works, checked: 2026-12 }
+      backlight: { state: works, checked: 2026-12 }
+      gpu: { state: works, checked: 2026-12 }
+      webgl: { state: works, checked: 2026-12 }
+      keyboard: { state: works, checked: 2026-12 }
+      touchpad: { state: works, checked: 2026-12 }
+      charging: { state: works, checked: 2026-12 }
+      lid: { state: works, checked: 2026-12 }
+      usb: { state: works, checked: 2026-12 }
+      fans: { state: works, checked: 2026-12 }
       wifi:
         state: works
         note: Wi-Fi connects on 5 GHz out of the box on Omarchy (RUN-VCNTRVBWHT, 5745 MHz at 650 Mb/s).
@@ -2409,25 +2436,11 @@ models:
         basis: omarchy
         where: Omarchy, linux-omarchy 7.3-7, 2026-10
         quote: since Plymouth leaves the panel black, and puts the keyboard, the embedded controller, the USB-C chain, the USB-A port's PTN3222 repeater and the Adreno X2's microcode in the initramfs so they work before unlock.
-      display:
-        state: partial
-        note: After the screen has been turned off, the panel sometimes stays dark on wake. In 100 off and on cycles a 7.3 kernel without the fix had 6 dark wakes, and Omarchy's 7.3-64 kernel with the fix had none. The fix was still an open pull request in mid November 2026.
-        version: "7.3"
-        checked: 2026-11
-        source: https://github.com/omacom/omarchy-pkgs/pull/2930
-        basis: other-distro
-        where: Fedora's A16 7.3 kernel without the fix and Omarchy 7.3-64 with it, 100 screen off and on cycles each, 2026-11
-        quote: "Fedora's A16 7.3 kernel without the patch: 6 black wakes, 5 with the link at 2 lanes and 1 at 1 lane."
-      gpu:
-        state: works
-        note: The author of its device tree lists the GPU as working on mainline Linux.
-        version: "7.3"
-        checked: 2026-08
-        source: https://github.com/torvalds/linux/commit/e8fbbca94db752ab94d9dadf2f65872905eafecd
-        basis: tree-author
-        where: Mainline device tree commit by the tree's author, 2026-07
-        quote: "- GPU, Display"
-        under: "Currently working:"
+      display: { state: works, checked: 2026-12 }
+      gpu: { state: works, checked: 2026-12 }
+      wifi: { state: works, checked: 2026-12 }
+      wifi-address: { state: works, checked: 2026-12 }
+      fans: { state: works, checked: 2026-12 }
       backlight:
         state: works
         note: The brightness keys change the brightness. With Shift or Alt held they send F5 and F6 instead, so Omarchy's fine and full-range steps do not fire yet.
@@ -2518,16 +2531,7 @@ models:
         basis: omarchy
         where: Omarchy USB install on a UX3607OA, one boot in an owner's experiment, 2026-10
         quote: an early-DSP experiment restored battery reporting and speakers on one physical USB-A-root boot
-      charging:
-        state: works
-        note: The author of the device tree lists charging as working.
-        version: "7.3"
-        checked: 2026-08
-        source: https://github.com/torvalds/linux/commit/e8fbbca94db752ab94d9dadf2f65872905eafecd
-        basis: tree-author
-        where: Mainline device tree commit by the tree's author, 2026-07
-        quote: "- Charging, Type-C, Type-A port"
-        under: "Currently working:"
+      charging: { state: works, checked: 2026-12 }
       suspend:
         state: works
         note: Deep s2idle sleep works and is re-enabled on edge since omarchy-pkgs#3738 and omarchy#20416, with clean Wi-Fi, Bluetooth, speaker and lid resume.
