@@ -3294,6 +3294,11 @@ folders:
         from:
           - { package: "hp-sp172628", member: "src/OSPart/qcdx8380/qcdxkmsucpurwa.mbn" }
           - { package: "hp-sp173598", member: "src/OSPart/qcdx8380/qcdxkmsucpurwa.mbn" }
+      - name: "qcvss8380_pa.mbn"
+        size: 2323048
+        sha256: "40f6f6d628849183942c50d51c92b04d909a0ebd390226c0f9a4f844f68dd4a5"
+        from:
+          - { package: "hp-sp173598", member: "src/OSPart/qcdx8380/qcvss8380_pa.mbn" }
   - path: "qcom/x1p42100/hp/omnibook-x14"
     models: ["hp-omnibook-x-14-fe"]
     files:
