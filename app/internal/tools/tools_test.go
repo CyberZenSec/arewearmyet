@@ -180,6 +180,140 @@ done
 	}
 }
 
+func TestFramePrefersRGBUVCWebcamOverHiddenIRCamera(t *testing.T) {
+	// Reproduce HP OmniBook 5 14 (30c9:00d9): cam -l prints identical display names for both
+	// USB interfaces (1.0 RGB MJPEG/YUYV, 1.2 IR R8). cam PPMWriter fails on camera 1; Frame must
+	// NOT fall through to camera 2 (IR), and instead capture from the RGB /dev/video2 via ffmpeg.
+	dir := t.TempDir()
+	os.WriteFile(filepath.Join(dir, "rgb.ppm"), ppm(140), 0o600)
+	os.WriteFile(filepath.Join(dir, "ir.ppm"), ppm(35), 0o600)
+
+	sysRoot := filepath.Join(dir, "sys/class/video4linux")
+	usbDev := filepath.Join(dir, "sys/devices/usb/1-1")
+	devRoot := filepath.Join(dir, "dev")
+	for _, p := range []string{
+		filepath.Join(usbDev, "1-1:1.0"),
+		filepath.Join(usbDev, "1-1:1.2"),
+		filepath.Join(sysRoot, "video2"),
+		filepath.Join(sysRoot, "video3"),
+		filepath.Join(sysRoot, "video4"),
+		devRoot,
+	} {
+		if err := os.MkdirAll(p, 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	os.WriteFile(filepath.Join(usbDev, "idVendor"), []byte("30c9\n"), 0o644)
+	os.WriteFile(filepath.Join(usbDev, "idProduct"), []byte("00d9\n"), 0o644)
+	os.WriteFile(filepath.Join(usbDev, "1-1:1.0/interface"), []byte("HP True Vision FHD Camera\n"), 0o644)
+	os.WriteFile(filepath.Join(usbDev, "1-1:1.2/interface"), []byte("HP IR Camera\n"), 0o644)
+
+	os.WriteFile(filepath.Join(sysRoot, "video2/name"), []byte("HP True Vision FHD Camera: HP T\n"), 0o644)
+	os.WriteFile(filepath.Join(sysRoot, "video2/index"), []byte("0\n"), 0o644)
+	os.Symlink(filepath.Join(usbDev, "1-1:1.0"), filepath.Join(sysRoot, "video2/device"))
+	os.WriteFile(filepath.Join(sysRoot, "video3/name"), []byte("HP True Vision FHD Camera: HP T\n"), 0o644)
+	os.WriteFile(filepath.Join(sysRoot, "video3/index"), []byte("1\n"), 0o644)
+	os.Symlink(filepath.Join(usbDev, "1-1:1.0"), filepath.Join(sysRoot, "video3/device"))
+	os.WriteFile(filepath.Join(sysRoot, "video4/name"), []byte("HP True Vision FHD Camera: HP I\n"), 0o644)
+	os.WriteFile(filepath.Join(sysRoot, "video4/index"), []byte("0\n"), 0o644)
+	os.Symlink(filepath.Join(usbDev, "1-1:1.2"), filepath.Join(sysRoot, "video4/device"))
+
+	for _, name := range []string{"video2", "video3", "video4"} {
+		os.WriteFile(filepath.Join(devRoot, name), nil, 0o600)
+	}
+	oldSys, oldDev := videoSysRoot, videoDevRoot
+	videoSysRoot, videoDevRoot = sysRoot, devRoot
+	t.Cleanup(func() { videoSysRoot, videoDevRoot = oldSys, oldDev })
+
+	bin := t.TempDir()
+	// Fake cam: camera 1 is RGB MJPEG/YUYV (fails PPMWriter), camera 2 is R8 IR (would write ir.ppm if called!).
+	camScript := `#!/bin/sh
+if [ "$1" = "-l" ]; then
+  echo "Available cameras:"
+  echo "1: Internal front camera (/base/soc@0/usb@a200000-1:1.0-30c9:00d9)"
+  echo "2: Internal front camera (/base/soc@0/usb@a200000-1:1.2-30c9:00d9)"
+  exit 0
+fi
+cam=""
+info=0
+pattern=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -c) cam=$2; shift 2 ;;
+    -I) info=1; shift ;;
+    --file=*) pattern=${1#--file=}; shift ;;
+    *) shift ;;
+  esac
+done
+if [ "$info" = "1" ]; then
+  if [ "$cam" = "1" ]; then
+    echo " * Pixelformat: MJPEG (640x480)-(1920x1080)/(+0,+0)"
+    echo " * Pixelformat: YUYV (640x480)-(640x480)/(+0,+0)"
+  else
+    echo " * Pixelformat: R8 (400x400)-(400x400)/(+0,+0)"
+  fi
+  exit 0
+fi
+if [ "$cam" = "2" ]; then
+  echo "ir-called" > "` + dir + `/ir-called"
+  cp "` + dir + `/ir.ppm" "$(printf '%s' "$pattern" | sed 's/#/cam0-stream0-000001/')"
+  exit 0
+fi
+echo "WARN Camera camera.cpp:123 Stream configuration adjusted to 640x480-YUYV" >&2
+exit 1
+`
+	os.WriteFile(filepath.Join(bin, "cam"), []byte(camScript), 0o755)
+	ffmpegScript := `#!/bin/sh
+dev=""
+out=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -i) dev=$2; shift 2 ;;
+    *) out=$1; shift ;;
+  esac
+done
+echo "$dev" > "` + dir + `/ffmpeg-dev"
+base=$(dirname "$out")
+for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+  cp "` + dir + `/rgb.ppm" "$base/frame-$(printf %06d $i).ppm"
+  sleep 0.05
+done
+exit 0
+`
+	os.WriteFile(filepath.Join(bin, "ffmpeg"), []byte(ffmpegScript), 0o755)
+	t.Setenv("PATH", bin+":"+os.Getenv("PATH"))
+
+	rgb, ir := classifyCameras()
+	if strings.Join(rgb, ",") != "1" || strings.Join(ir, ",") != "2" {
+		t.Fatalf("classifyCameras() = rgb %v, ir %v; want [1], [2]", rgb, ir)
+	}
+	shot, err := Frame(t.TempDir())
+	if err != nil {
+		t.Fatalf("Frame() failed: %v", err)
+	}
+	if _, statErr := os.Stat(filepath.Join(dir, "ir-called")); statErr == nil {
+		t.Fatal("Frame() fell through to IR camera 2")
+	}
+	gotDev, _ := os.ReadFile(filepath.Join(dir, "ffmpeg-dev"))
+	if strings.TrimSpace(string(gotDev)) != filepath.Join(devRoot, "video2") {
+		t.Errorf("ffmpeg device = %q, want %q", strings.TrimSpace(string(gotDev)), filepath.Join(devRoot, "video2"))
+	}
+	if mean, whole := brightness(shot.PPM); !whole || mean != 140 {
+		t.Errorf("unexpected RGB frame: mean=%v whole=%v", mean, whole)
+	}
+
+	// Without ffmpeg, Frame() still refuses to fall back to the IR camera when an RGB camera exists.
+	oldFF := ffmpegBin
+	ffmpegBin = "nonexistent-hw-test-ffmpeg"
+	t.Cleanup(func() { ffmpegBin = oldFF })
+	if _, err := Frame(t.TempDir()); err == nil {
+		t.Fatal("Frame() succeeded without ffmpeg by falling back to IR camera")
+	}
+	if _, statErr := os.Stat(filepath.Join(dir, "ir-called")); statErr == nil {
+		t.Fatal("Frame() fell through to IR camera 2 when ffmpeg was absent")
+	}
+}
+
 func TestTheAgentsLauncherIsWaitedForWhereTheCallerEndsAtOnce(t *testing.T) {
 	dir := t.TempDir()
 	launcher := filepath.Join(dir, "launcher")

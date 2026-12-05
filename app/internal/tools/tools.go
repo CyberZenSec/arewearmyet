@@ -244,62 +244,325 @@ func brightness(ppm []byte) (float64, bool) {
 // seconds. cam takes its optional values attached (--capture=450), and a PPM file holds only 24-bit
 // pixels, hence the pixel format. Frames are deleted as they come, so a long wait doesn't fill the
 // folder.
+//
+// On laptops with dual-interface USB UVC webcams (an RGB webcam plus an IR sensor), libcamera's
+// uvcvideo handler only offers MJPG/YUYV (not BGR888/RGB888), so cam's PPMWriter rejects the RGB
+// camera. Rather than falling through to the greyscale IR sensor, Frame falls back to ffmpeg on
+// the non-IR V4L2 capture node and only tries IR cameras when no RGB camera exists.
 func Frame(dir string) (Shot, error) {
-	cameras := listCameras()
+	rgb, ir := classifyCameras()
 	var last error
 	busy := false
-	for _, camera := range cameras {
-		for _, format := range []string{"BGR888", "RGB888"} {
-			shot, out, err, raw := capture(dir, camera, format)
+	tryCam := func(cameras []string) (Shot, bool) {
+		for _, camera := range cameras {
+			for _, format := range []string{"BGR888", "RGB888"} {
+				shot, out, err, raw := capture(dir, camera, format)
+				if len(shot.PPM) > 0 {
+					return shot, true
+				}
+				if strings.Contains(out, "resource busy") {
+					busy = true
+					break
+				}
+				last = camFailure(out, err, raw)
+				if strings.Contains(out, "not found") {
+					break
+				}
+			}
+		}
+		return Shot{}, false
+	}
+
+	if shot, ok := tryCam(rgb); ok {
+		return shot, nil
+	}
+	// Try non-IR V4L2/UVC capture devices via ffmpeg before giving up (handles MJPG/YUYV-only
+	// webcams that libcamera's cam PPMWriter cannot write directly).
+	devices := rgbV4L2Devices()
+	if len(devices) > 0 && Have(ffmpegBin) {
+		for _, dev := range devices {
+			shot, out, err := captureV4L2(dir, dev)
 			if len(shot.PPM) > 0 {
 				return shot, nil
 			}
-			if strings.Contains(out, "resource busy") {
+			if strings.Contains(strings.ToLower(out), "device or resource busy") {
 				busy = true
-				break
+				continue
 			}
-			last = camFailure(out, err, raw)
-			if strings.Contains(out, "not found") {
-				break
+			if last == nil && err != nil {
+				last = fmt.Errorf("ffmpeg gave no frame from %s (%v): %s", dev, err, lastLine(out))
 			}
+		}
+	}
+	// Only fall back to IR sensors when no RGB camera was detected at all.
+	if len(rgb) == 0 && len(devices) == 0 {
+		if shot, ok := tryCam(ir); ok {
+			return shot, nil
 		}
 	}
 	if busy {
 		return Shot{}, ErrCameraBusy
 	}
+	if last == nil {
+		last = errors.New("no camera gave a frame")
+	}
 	return Shot{}, last
 }
 
 var (
-	camEntry = regexp.MustCompile(`^\s*(\d+):\s*(.+)$`)
-	irCamera = regexp.MustCompile(`(?i)(^|[^a-z])(ir|infrared|mono|grey|gray|depth)([^a-z]|$)`)
+	videoSysRoot = "/sys/class/video4linux"
+	videoDevRoot = "/dev"
+	ffmpegBin    = "ffmpeg"
+	camEntry     = regexp.MustCompile(`^\s*(\d+):\s*(.+)$`)
+	camUSBHint   = regexp.MustCompile(`:(\d+\.\d+)-([0-9a-fA-F]{4}):([0-9a-fA-F]{4})`)
+	camPixFmt    = regexp.MustCompile(`(?m)^\s*\*\s*Pixelformat:\s*([A-Za-z0-9_]+)`)
+	v4l2FourCC   = regexp.MustCompile(`\[\d+\]:\s*'([^']+)'`)
+	irCamera     = regexp.MustCompile(`(?i)(^|[^a-z])(ir|infrared|mono|grey|gray|depth)([^a-z]|$)`)
+	monoFormat   = regexp.MustCompile(`(?i)^(R8|R10|R12|R16|GREY|Y8|Y10|Y12|Y16|Z16|INVZ)(_|$)`)
 )
 
 // listCameras returns camera indices from cam -l, putting non-IR cameras ahead of IR sensors.
 func listCameras() []string {
+	rgb, ir := classifyCameras()
+	return append(rgb, ir...)
+}
+
+// classifyCameras splits cameras from cam -l into RGB and IR/monochrome indices using cam -l
+// descriptions, parent USB interface sysfs labels, and libcamera pixel formats from cam -I.
+func classifyCameras() (rgb, ir []string) {
 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
 	defer cancel()
-	out, err := exec.CommandContext(ctx, "cam", "-l").CombinedOutput()
+	cmd := exec.CommandContext(ctx, "cam", "-l")
+	cmd.WaitDelay = time.Second
+	out, err := cmd.CombinedOutput()
 	if err != nil {
-		return []string{"1"}
+		return []string{"1"}, nil
 	}
-	var rgb, ir []string
+	type camDesc struct {
+		idx, desc string
+	}
+	var found []camDesc
 	for _, line := range strings.Split(string(out), "\n") {
-		m := camEntry.FindStringSubmatch(line)
-		if m == nil {
+		if m := camEntry.FindStringSubmatch(line); m != nil {
+			found = append(found, camDesc{m[1], m[2]})
+		}
+	}
+	if len(found) == 0 {
+		return []string{"1"}, nil
+	}
+	for _, c := range found {
+		if isIRCamera(c.idx, c.desc, len(found) > 1) {
+			ir = append(ir, c.idx)
+		} else {
+			rgb = append(rgb, c.idx)
+		}
+	}
+	return rgb, ir
+}
+
+func isIRCamera(idx, desc string, probeFormats bool) bool {
+	if irCamera.MatchString(desc) {
+		return true
+	}
+	if usbInterfaceIsIR(desc) {
+		return true
+	}
+	if !probeFormats {
+		return false
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, "cam", "-c", idx, "-I")
+	cmd.WaitDelay = time.Second
+	info, err := cmd.CombinedOutput()
+	if err == nil {
+		return formatsOnlyMono(camPixFmt.FindAllStringSubmatch(string(info), -1))
+	}
+	return false
+}
+
+// formatsOnlyMono returns true when at least one pixel format is listed and every listed format
+// is greyscale/monochrome or depth.
+func formatsOnlyMono(matches [][]string) bool {
+	if len(matches) == 0 {
+		return false
+	}
+	for _, m := range matches {
+		if !monoFormat.MatchString(strings.TrimSpace(m[1])) {
+			return false
+		}
+	}
+	return true
+}
+
+// usbInterfaceIsIR resolves a cam -l USB identifier (like ":1.2-30c9:00d9") against sysfs video
+// devices and checks whether its parent USB interface descriptor names an IR camera.
+func usbInterfaceIsIR(desc string) bool {
+	m := camUSBHint.FindStringSubmatch(desc)
+	if m == nil {
+		return false
+	}
+	wantIface, wantVid, wantPid := ":"+m[1], strings.ToLower(m[2]), strings.ToLower(m[3])
+	entries, err := os.ReadDir(videoSysRoot)
+	if err != nil {
+		return false
+	}
+	for _, e := range entries {
+		if !strings.HasPrefix(e.Name(), "video") {
 			continue
 		}
-		if irCamera.MatchString(m[2]) {
-			ir = append(ir, m[1])
-		} else {
-			rgb = append(rgb, m[1])
+		base := filepath.Join(videoSysRoot, e.Name())
+		devDir := filepath.Join(base, "device")
+		resolved, err := filepath.EvalSymlinks(devDir)
+		if err != nil {
+			resolved = devDir
+		}
+		if !strings.HasSuffix(resolved, wantIface) {
+			continue
+		}
+		vid := strings.ToLower(strings.TrimSpace(readText(filepath.Join(resolved, "..", "idVendor"))))
+		pid := strings.ToLower(strings.TrimSpace(readText(filepath.Join(resolved, "..", "idProduct"))))
+		if (vid != "" || pid != "") && (vid != wantVid || pid != wantPid) {
+			continue
+		}
+		if iface := readText(filepath.Join(resolved, "interface")); irCamera.MatchString(iface) {
+			return true
 		}
 	}
-	ordered := append(rgb, ir...)
-	if len(ordered) == 0 {
-		return []string{"1"}
+	return false
+}
+
+// rgbV4L2Devices lists /dev/video* nodes belonging to non-IR UVC capture cameras, sorted by
+// device number. Metadata nodes (index != 0), video codecs, camss subdevices, and IR/greyscale
+// nodes are skipped.
+func rgbV4L2Devices() []string {
+	entries, err := os.ReadDir(videoSysRoot)
+	if err != nil {
+		return nil
 	}
-	return ordered
+	type devNode struct {
+		num  int
+		path string
+	}
+	var nodes []devNode
+	for _, e := range entries {
+		if !strings.HasPrefix(e.Name(), "video") {
+			continue
+		}
+		num, err := strconv.Atoi(strings.TrimPrefix(e.Name(), "video"))
+		if err != nil {
+			continue
+		}
+		base := filepath.Join(videoSysRoot, e.Name())
+		name := readText(filepath.Join(base, "name"))
+		lower := strings.ToLower(name)
+		if name == "" || strings.Contains(lower, "iris") || strings.Contains(lower, "venus") || strings.Contains(lower, "decoder") ||
+			strings.HasPrefix(name, "msm_vfe") || strings.HasPrefix(name, "msm_csi") || strings.Contains(lower, "camss") {
+			continue
+		}
+		if !strings.Contains(lower, "camera") && !strings.Contains(lower, "webcam") && !strings.Contains(name, "UVC") {
+			continue
+		}
+		if idx := readText(filepath.Join(base, "index")); idx != "" && idx != "0" {
+			continue
+		}
+		iface := readText(filepath.Join(base, "device", "interface"))
+		if irCamera.MatchString(name) || irCamera.MatchString(iface) {
+			continue
+		}
+		devPath := filepath.Join(videoDevRoot, e.Name())
+		if _, err := os.Stat(devPath); err != nil {
+			continue
+		}
+		if Have("v4l2-ctl") {
+			ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+			out, err := exec.CommandContext(ctx, "v4l2-ctl", "-d", devPath, "--list-formats").CombinedOutput()
+			cancel()
+			if err == nil && formatsOnlyMono(v4l2FourCC.FindAllStringSubmatch(string(out), -1)) {
+				continue
+			}
+		}
+		nodes = append(nodes, devNode{num: num, path: devPath})
+	}
+	sort.Slice(nodes, func(i, j int) bool { return nodes[i].num < nodes[j].num })
+	out := make([]string, len(nodes))
+	for i, n := range nodes {
+		out[i] = n.path
+	}
+	return out
+}
+
+func readText(path string) string {
+	b, err := os.ReadFile(path)
+	if err != nil {
+		return ""
+	}
+	return strings.TrimSpace(string(b))
+}
+
+// captureV4L2 captures PPM frames from a V4L2 webcam via ffmpeg using the same settle loop as cam.
+func captureV4L2(dir, device string) (Shot, string, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), 25*time.Second)
+	defer cancel()
+	command := exec.CommandContext(ctx, ffmpegBin, "-nostdin", "-hide_banner", "-loglevel", "error",
+		"-f", "v4l2", "-i", device, "-frames:v", strconv.Itoa(settleFrames),
+		"-f", "image2", "-c:v", "ppm", filepath.Join(dir, "frame-%06d.ppm"))
+	command.Cancel = func() error { return command.Process.Signal(os.Interrupt) }
+	command.WaitDelay = 3 * time.Second
+	var out strings.Builder
+	command.Stdout, command.Stderr = &out, &out
+	if err := command.Start(); err != nil {
+		return Shot{}, "", err
+	}
+	done := make(chan error, 1)
+	go func() { done <- command.Wait() }()
+	frames := func() []string {
+		found, _ := filepath.Glob(filepath.Join(dir, "frame-*.ppm"))
+		sort.Strings(found)
+		return found
+	}
+	var shot Shot
+	var samples []sample
+	var seen string
+	var started time.Time
+	var err error
+	for running := true; running; {
+		select {
+		case err = <-done:
+			running = false
+		case <-time.After(150 * time.Millisecond):
+		}
+		found := frames()
+		if running && len(found) > 0 {
+			found = found[:len(found)-1]
+		}
+		for len(found) > 1 {
+			os.Remove(found[0])
+			found = found[1:]
+		}
+		if len(found) == 0 || found[0] == seen {
+			continue
+		}
+		data, readErr := os.ReadFile(found[0])
+		mean, whole := brightness(data)
+		if readErr != nil || !whole {
+			continue
+		}
+		if started.IsZero() {
+			started = time.Now()
+		}
+		seen = found[0]
+		shot.PPM, shot.Took = data, time.Since(started)
+		samples = append(samples, sample{shot.Took, mean})
+		if running && !shot.Settled && settled(samples) {
+			shot.Settled = true
+			cancel()
+		}
+	}
+	for _, frame := range frames() {
+		os.Remove(frame)
+	}
+	return shot, out.String(), err
 }
 
 func camFailure(out string, err error, raw bool) error {

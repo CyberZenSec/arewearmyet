@@ -49,6 +49,7 @@ var (
 	chidLine        = regexp.MustCompile(`^\s*(\S+)\s+\S+\s+([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\s*$`)
 	stubbleChidLine = regexp.MustCompile(`^\{([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})\}\s*<-\s*#(\d+)\b`)
 	sensor          = regexp.MustCompile(`^[a-z0-9]+ [0-9]+-[0-9a-f]{4}$`)
+	irCameraName    = regexp.MustCompile(`(?i)(^|[^a-z])(ir|infrared|mono|grey|gray|depth)([^a-z]|$)`)
 	selected        = regexp.MustCompile(`\[([^\]]*)\]`)
 )
 
@@ -537,9 +538,12 @@ func ports(sys machine.System, measured set) {
 }
 
 // A built-in camera is a sensor on I2C behind Qualcomm's camera subsystem, named like "ov02c10
-// 10-0036". A USB one shows as a video device of its own.
+// 10-0036". A USB one shows as a video device of its own. Dual-interface USB cameras expose both
+// an RGB webcam and an IR sensor (often with truncated V4L2 names); keep the RGB capture node
+// rather than letting higher-numbered IR or metadata nodes overwrite it.
 func media(sys machine.System, platform string, facts *Facts, measured set) {
 	decoder, subsystem := "", false
+	var rgbCamera, irFallback string
 	for _, video := range sys.Glob("/sys/class/video4linux/video*") {
 		name := sys.Read(video + "/name")
 		lower := strings.ToLower(name)
@@ -549,8 +553,26 @@ func media(sys machine.System, platform string, facts *Facts, measured set) {
 		case strings.HasPrefix(name, "msm_vfe") || strings.HasPrefix(name, "msm_csi") || strings.Contains(lower, "camss"):
 			subsystem = true
 		case strings.Contains(lower, "camera") || strings.Contains(lower, "webcam") || strings.Contains(name, "UVC"):
-			facts.Camera = name
+			// UVC exposes index 0 for video capture and index 1 for metadata; skip metadata nodes.
+			if idx := sys.Read(video + "/index"); idx != "" && idx != "0" {
+				continue
+			}
+			iface := sys.Read(video + "/device/interface")
+			if irCameraName.MatchString(name) || irCameraName.MatchString(iface) {
+				if irFallback == "" {
+					irFallback = name
+				}
+				continue
+			}
+			if rgbCamera == "" {
+				rgbCamera = name
+			}
 		}
+	}
+	if rgbCamera != "" {
+		facts.Camera = rgbCamera
+	} else if irFallback != "" {
+		facts.Camera = irFallback
 	}
 	for _, subdev := range sys.Glob("/sys/class/video4linux/v4l-subdev*") {
 		if name := sys.Read(subdev + "/name"); sensor.MatchString(name) {

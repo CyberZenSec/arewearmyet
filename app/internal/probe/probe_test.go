@@ -209,6 +209,26 @@ func TestFindsTheCameraByItsSensor(t *testing.T) {
 	}
 }
 
+func TestPrefersRGBWebcamOverIRAndMetadataNodes(t *testing.T) {
+	// Dual-interface USB UVC layout (e.g. HP OmniBook 5 14, 30c9:00d9): video2 is the RGB webcam,
+	// video3 is its metadata node (index 1), and video4 is the IR camera whose V4L2 card name is
+	// truncated to 32 bytes ("...HP I") while device/interface holds "HP IR Camera".
+	_, facts := fixture(t, func(root string) {
+		os.RemoveAll(filepath.Join(root, "sys/class/video4linux"))
+		write(t, root, "sys/class/video4linux/video2/name", "HP True Vision FHD Camera: HP T\n")
+		write(t, root, "sys/class/video4linux/video2/index", "0\n")
+		write(t, root, "sys/class/video4linux/video2/device/interface", "HP True Vision FHD Camera\n")
+		write(t, root, "sys/class/video4linux/video3/name", "HP True Vision FHD Camera: HP T\n")
+		write(t, root, "sys/class/video4linux/video3/index", "1\n")
+		write(t, root, "sys/class/video4linux/video4/name", "HP True Vision FHD Camera: HP I\n")
+		write(t, root, "sys/class/video4linux/video4/index", "0\n")
+		write(t, root, "sys/class/video4linux/video4/device/interface", "HP IR Camera\n")
+	})
+	if facts.Camera != "HP True Vision FHD Camera: HP T" {
+		t.Errorf("facts.Camera = %q, want RGB camera %q", facts.Camera, "HP True Vision FHD Camera: HP T")
+	}
+}
+
 func TestRefusesAMachineThatIsNotARM(t *testing.T) {
 	root := t.TempDir()
 	write(t, root, "cmd/uname-m", "x86_64\n")
