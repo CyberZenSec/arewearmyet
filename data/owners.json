@@ -1,17 +1,28 @@
 {
  "models": {
   "acer-aspire-14-ai-a14-11m": {
-   "machines": 1,
+   "machines": 2,
    "checks": {
     "display": {
-     "machines": 1,
+     "machines": 2,
      "states": {
-      "works": 1
+      "works": 2
      },
      "how": {
-      "measured": 1
+      "measured": 2
      },
      "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "eDP-1 connected, 1920x1200",
+       "depth": "look",
+       "kernel": "7.0.0-30-generic",
+       "os": "Ubuntu 26.04.1 LTS",
+       "created": "2026-12-04T19:46:59.336Z",
+       "run": "RUN-3NFF387RDF"
+      },
       {
        "state": "works",
        "how": "measured",
@@ -29,14 +40,25 @@
      ]
     },
     "gpu": {
-     "machines": 1,
+     "machines": 2,
      "states": {
-      "works": 1
+      "works": 2
      },
      "how": {
-      "measured": 1
+      "measured": 2
      },
      "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "adreno bound to 3d00000.gpu, render node from msm_dpu",
+       "depth": "look",
+       "kernel": "7.0.0-30-generic",
+       "os": "Ubuntu 26.04.1 LTS",
+       "created": "2026-12-04T19:46:59.336Z",
+       "run": "RUN-3NFF387RDF"
+      },
       {
        "state": "works",
        "how": "measured",
@@ -54,14 +76,26 @@
      ]
     },
     "wifi": {
-     "machines": 1,
+     "machines": 2,
      "states": {
+      "works": 1,
       "broken": 1
      },
      "how": {
-      "measured": 1
+      "measured": 2
      },
      "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "connected at 2472 MHz, signal -37 dBm, sending at 150.0 Mb/s",
+       "depth": "test",
+       "kernel": "7.0.0-30-generic",
+       "os": "Ubuntu 26.04.1 LTS",
+       "created": "2026-12-04T19:46:59.336Z",
+       "run": "RUN-3NFF387RDF"
+      },
       {
        "state": "broken",
        "how": "measured",
@@ -78,15 +112,114 @@
       }
      ]
     },
-    "speakers": {
+    "wifi-address": {
      "machines": 1,
      "states": {
-      "broken": 1
+      "works": 1
      },
      "how": {
       "measured": 1
      },
      "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "wlxf81a671a144c (rtl8xxxu) has its permanent address",
+       "depth": "look",
+       "kernel": "7.0.0-30-generic",
+       "os": "Ubuntu 26.04.1 LTS",
+       "created": "2026-12-04T19:46:59.336Z",
+       "run": "RUN-3NFF387RDF"
+      }
+     ]
+    },
+    "bluetooth": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "heard 12 Bluetooth devices nearby in 8 s",
+       "depth": "test",
+       "kernel": "7.0.0-30-generic",
+       "os": "Ubuntu 26.04.1 LTS",
+       "created": "2026-12-04T19:46:59.336Z",
+       "run": "RUN-3NFF387RDF"
+      }
+     ]
+    },
+    "adsp": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "adsp running (qcom/x1p42100/ACER/A14-11M/qcadsp8380.mbn)",
+       "depth": "look",
+       "kernel": "7.0.0-30-generic",
+       "os": "Ubuntu 26.04.1 LTS",
+       "created": "2026-12-04T19:46:59.336Z",
+       "run": "RUN-3NFF387RDF"
+      }
+     ]
+    },
+    "cdsp": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "cdsp running (qcom/x1p42100/ACER/A14-11M/qccdsp8380.mbn)",
+       "depth": "look",
+       "kernel": "7.0.0-30-generic",
+       "os": "Ubuntu 26.04.1 LTS",
+       "created": "2026-12-04T19:46:59.336Z",
+       "run": "RUN-3NFF387RDF"
+      }
+     ]
+    },
+    "speakers": {
+     "machines": 2,
+     "states": {
+      "broken": 2
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": null,
+       "evidence": "no built-in sound card",
+       "depth": "look",
+       "kernel": "7.0.0-30-generic",
+       "os": "Ubuntu 26.04.1 LTS",
+       "created": "2026-12-04T19:46:59.336Z",
+       "run": "RUN-3NFF387RDF"
+      },
       {
        "state": "broken",
        "how": "measured",
@@ -104,14 +237,25 @@
      ]
     },
     "microphones": {
-     "machines": 1,
+     "machines": 2,
      "states": {
-      "broken": 1
+      "broken": 2
      },
      "how": {
-      "measured": 1
+      "measured": 2
      },
      "latest": [
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": null,
+       "evidence": "no built-in sound card",
+       "depth": "look",
+       "kernel": "7.0.0-30-generic",
+       "os": "Ubuntu 26.04.1 LTS",
+       "created": "2026-12-04T19:46:59.336Z",
+       "run": "RUN-3NFF387RDF"
+      },
       {
        "state": "broken",
        "how": "measured",
@@ -129,14 +273,26 @@
      ]
     },
     "battery": {
-     "machines": 1,
+     "machines": 2,
      "states": {
+      "works": 1,
       "broken": 1
      },
      "how": {
-      "measured": 1
+      "measured": 2
      },
      "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "qcom-battmgr-bat at 100%, Not charging",
+       "depth": "look",
+       "kernel": "7.0.0-30-generic",
+       "os": "Ubuntu 26.04.1 LTS",
+       "created": "2026-12-04T19:46:59.336Z",
+       "run": "RUN-3NFF387RDF"
+      },
       {
        "state": "broken",
        "how": "measured",
@@ -153,15 +309,48 @@
       }
      ]
     },
-    "camera": {
+    "charging": {
      "machines": 1,
      "states": {
-      "broken": 1
+      "works": 1
      },
      "how": {
       "measured": 1
      },
      "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "ucsi-source-psy-pmic_glink.ucsi.02 PD, 3250 mA",
+       "depth": "look",
+       "kernel": "7.0.0-30-generic",
+       "os": "Ubuntu 26.04.1 LTS",
+       "created": "2026-12-04T19:46:59.336Z",
+       "run": "RUN-3NFF387RDF"
+      }
+     ]
+    },
+    "camera": {
+     "machines": 2,
+     "states": {
+      "broken": 2
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": null,
+       "evidence": "no camera device",
+       "depth": "look",
+       "kernel": "7.0.0-30-generic",
+       "os": "Ubuntu 26.04.1 LTS",
+       "created": "2026-12-04T19:46:59.336Z",
+       "run": "RUN-3NFF387RDF"
+      },
       {
        "state": "broken",
        "how": "measured",
@@ -179,14 +368,25 @@
      ]
     },
     "video-decode": {
-     "machines": 1,
+     "machines": 2,
      "states": {
-      "broken": 1
+      "broken": 2
      },
      "how": {
-      "measured": 1
+      "measured": 2
      },
      "latest": [
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": null,
+       "evidence": "no iris or venus video decoder",
+       "depth": "look",
+       "kernel": "7.0.0-30-generic",
+       "os": "Ubuntu 26.04.1 LTS",
+       "created": "2026-12-04T19:46:59.336Z",
+       "run": "RUN-3NFF387RDF"
+      },
       {
        "state": "broken",
        "how": "measured",
@@ -200,6 +400,72 @@
        "setup": {
         "live": true
        }
+      }
+     ]
+    },
+    "installer": {
+     "machines": 1,
+     "states": {
+      "partial": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "partial",
+       "how": "owner",
+       "note": null,
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.0.0-30-generic",
+       "os": "Ubuntu 26.04.1 LTS",
+       "created": "2026-12-04T19:46:59.336Z",
+       "run": "RUN-3NFF387RDF"
+      }
+     ]
+    },
+    "webgl": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": "The default browser here (firefox_firefox) is not one this test can drive, so this is Chromium's answer.",
+       "evidence": "Chromium on ANGLE (angleisbroken, Adreno X1-45, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "depth": "test",
+       "kernel": "7.0.0-30-generic",
+       "os": "Ubuntu 26.04.1 LTS",
+       "created": "2026-12-04T19:46:59.336Z",
+       "run": "RUN-3NFF387RDF"
+      }
+     ]
+    },
+    "webgpu": {
+     "machines": 1,
+     "states": {
+      "partial": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "partial",
+       "how": "measured",
+       "note": "Chromium doesn't offer WebGPU by itself here. It works when started with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU. The default browser here (firefox_firefox) is not one this test can drive, so this is Chromium's answer.",
+       "evidence": "Chromium has WebGPU on qualcomm adreno-7xx with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU, and without them no adapter",
+       "depth": "test",
+       "kernel": "7.0.0-30-generic",
+       "os": "Ubuntu 26.04.1 LTS",
+       "created": "2026-12-04T19:46:59.336Z",
+       "run": "RUN-3NFF387RDF"
       }
      ]
     },
@@ -4479,8 +4745,856 @@
    }
   },
   "asus-zenbook-a14-ux3407na": {
-   "machines": 1,
+   "machines": 2,
    "checks": {
+    "webgl": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "Chrome on ANGLE (angleisbroken, Adreno (TM) X2-90, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "depth": "test",
+       "kernel": "7.3.6-29-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-04T15:16:56.019Z",
+       "run": "RUN-5S45ERHFNF"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": "The default browser here (brave-origin) is not one this test can drive, so this is Chrome's answer.",
+       "evidence": "Chrome on ANGLE (angleisbroken, Adreno (TM) X2-90, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T08:30:45.086Z",
+       "run": "RUN-VCNTRVBWHT"
+      }
+     ]
+    },
+    "webgpu": {
+     "machines": 2,
+     "states": {
+      "works": 1,
+      "partial": 1
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "Chrome offers WebGPU on qualcomm adreno-8xx",
+       "depth": "test",
+       "kernel": "7.3.6-29-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-04T15:16:56.019Z",
+       "run": "RUN-5S45ERHFNF"
+      },
+      {
+       "state": "partial",
+       "how": "measured",
+       "note": "Chrome doesn't offer WebGPU by itself here. It works when started with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU. The default browser here (brave-origin) is not one this test can drive, so this is Chrome's answer.",
+       "evidence": "Chrome has WebGPU on qualcomm adreno-8xx with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU, and without them no adapter",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T08:30:45.086Z",
+       "run": "RUN-VCNTRVBWHT"
+      }
+     ],
+     "fixed": {
+      "machines": 1,
+      "from": "7.3.6-29-omarchy",
+      "to": "7.3.6-29-omarchy",
+      "since": "2026-12-04T15:16:56.019Z"
+     }
+    },
+    "camera": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "owner": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": "a 1920x1092 frame, brightness 106 of 255, contrast 41, after 9 s of adjusting to the light",
+       "depth": "test",
+       "kernel": "7.3.6-29-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-04T15:08:01.663Z",
+       "run": "RUN-4Z8ZDMYP9Z"
+      },
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": "a 1920x1092 frame, brightness 154 of 255, contrast 77, after 4 s of adjusting to the light",
+       "depth": "test",
+       "kernel": "7.3.6-28-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-03T10:17:49.535Z",
+       "run": "RUN-RSJPHA7P9R",
+       "needs": {
+        "text": "A patched device tree enabling the OV02C10 camera and PM8010 regulator, sensor digital gain and IPA tuning, and a v4l2loopback relay with gst-plugins-good.",
+        "how": "agent",
+        "created": "2026-12-01T02:27:13.010Z"
+       }
+      }
+     ],
+     "fixed": {
+      "machines": 2,
+      "from": "7.3.6-29-omarchy",
+      "to": "7.3.6-29-omarchy",
+      "since": "2026-12-04T15:08:01.663Z"
+     },
+     "changed": 1
+    },
+    "display": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "eDP-1 connected, 1920x1200",
+       "depth": "look",
+       "kernel": "7.3.6-29-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-04T14:39:18.003Z",
+       "run": "RUN-CMX3YAM7AN"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "eDP-1 connected, 1920x1200",
+       "depth": "look",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T08:30:45.086Z",
+       "run": "RUN-VCNTRVBWHT"
+      }
+     ]
+    },
+    "gpu": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "adreno bound to 3d00000.gpu, render node from msm_dpu",
+       "depth": "look",
+       "kernel": "7.3.6-29-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-04T14:39:18.003Z",
+       "run": "RUN-CMX3YAM7AN"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "adreno bound to 3d00000.gpu, render node from msm_dpu",
+       "depth": "look",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T08:30:45.086Z",
+       "run": "RUN-VCNTRVBWHT"
+      }
+     ]
+    },
+    "disk-unlock": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "the screen came up at 0.3 s, and the encrypted disk opened at 6.9 s",
+       "depth": "test",
+       "kernel": "7.3.6-29-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-04T14:39:18.003Z",
+       "run": "RUN-CMX3YAM7AN"
+      }
+     ]
+    },
+    "wifi": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "connected at 6375 MHz, signal -65 dBm, sending at 1297.1 Mb/s",
+       "depth": "test",
+       "kernel": "7.3.6-29-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-04T14:39:18.003Z",
+       "run": "RUN-CMX3YAM7AN"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "connected at 5745 MHz, signal -41 dBm, sending at 650.0 Mb/s",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T08:30:45.086Z",
+       "run": "RUN-VCNTRVBWHT"
+      }
+     ]
+    },
+    "wifi-address": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "wlP4p1s0 (ath12k_wifi7_pci) has an address set by the system (not from the card)",
+       "depth": "look",
+       "kernel": "7.3.6-29-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-04T14:39:18.003Z",
+       "run": "RUN-CMX3YAM7AN"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "wlP4p1s0 (ath12k_wifi7_pci) has an address set by the system (not from the card)",
+       "depth": "look",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T08:30:45.086Z",
+       "run": "RUN-VCNTRVBWHT"
+      }
+     ]
+    },
+    "bluetooth": {
+     "machines": 2,
+     "states": {
+      "works": 1,
+      "broken": 1
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "heard 18 Bluetooth devices nearby in 8 s",
+       "depth": "test",
+       "kernel": "7.3.6-29-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-04T14:39:18.003Z",
+       "run": "RUN-CMX3YAM7AN"
+      },
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": null,
+       "evidence": "no Bluetooth controller",
+       "depth": "look",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T08:30:45.086Z",
+       "run": "RUN-VCNTRVBWHT"
+      }
+     ]
+    },
+    "adsp": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "adsp running (qcom/glymur/ASUSTeK/UX3407NA/qcadsp8480.mbn)",
+       "depth": "look",
+       "kernel": "7.3.6-29-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-04T14:39:18.003Z",
+       "run": "RUN-CMX3YAM7AN"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "adsp running (qcom/glymur/ASUSTeK/UX3407NA/qcadsp8480.mbn)",
+       "depth": "look",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T08:30:45.086Z",
+       "run": "RUN-VCNTRVBWHT"
+      }
+     ]
+    },
+    "cdsp": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "cdsp running (qcom/glymur/ASUSTeK/UX3407NA/qccdsp8480.mbn)",
+       "depth": "look",
+       "kernel": "7.3.6-29-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-04T14:39:18.003Z",
+       "run": "RUN-CMX3YAM7AN"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "cdsp running (qcom/glymur/ASUSTeK/UX3407NA/qccdsp8480.mbn)",
+       "depth": "look",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T08:30:45.086Z",
+       "run": "RUN-VCNTRVBWHT"
+      }
+     ]
+    },
+    "battery": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "qcom-battmgr-bat at 84%, Discharging",
+       "depth": "look",
+       "kernel": "7.3.6-29-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-04T14:39:18.003Z",
+       "run": "RUN-CMX3YAM7AN"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "qcom-battmgr-bat at 96%, Discharging",
+       "depth": "look",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T08:30:45.086Z",
+       "run": "RUN-VCNTRVBWHT"
+      }
+     ]
+    },
+    "keyboard": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "75 keys registered, every letter, number and arrow among them",
+       "depth": "test",
+       "kernel": "7.3.6-29-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-04T14:39:18.003Z",
+       "run": "RUN-CMX3YAM7AN"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "76 keys registered, every letter, number and arrow among them",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T08:30:45.086Z",
+       "run": "RUN-VCNTRVBWHT"
+      }
+     ]
+    },
+    "backlight": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "both brightness keys work, the backlight moved between 307 and 409",
+       "depth": "test",
+       "kernel": "7.3.6-29-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-04T14:39:18.003Z",
+       "run": "RUN-CMX3YAM7AN"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "both brightness keys work, the backlight moved between 614 and 716",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T08:30:45.086Z",
+       "run": "RUN-VCNTRVBWHT"
+      }
+     ]
+    },
+    "touchpad": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "hid-over-i2c 04F3:3315 Touchpad, moving the pointer, clicking and two-finger scrolling both ways registered",
+       "depth": "test",
+       "kernel": "7.3.6-29-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-04T14:39:18.003Z",
+       "run": "RUN-CMX3YAM7AN"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "hid-over-i2c 04F3:3315 Touchpad, moving the pointer, clicking and two-finger scrolling both ways registered",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T08:30:45.086Z",
+       "run": "RUN-VCNTRVBWHT"
+      }
+     ]
+    },
+    "speakers": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "by the microphones at half volume, left speaker heard at -37 dB, right speaker heard at -38 dB, both sides about equally loud at the microphones",
+       "depth": "test",
+       "kernel": "7.3.6-29-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-04T14:39:18.003Z",
+       "run": "RUN-CMX3YAM7AN"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "by the microphones at half volume, left speaker heard at -37 dB, right speaker heard at -39 dB, both sides about equally loud at the microphones",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T08:30:45.086Z",
+       "run": "RUN-VCNTRVBWHT"
+      }
+     ]
+    },
+    "microphones": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "the speakers at half volume recorded as 300 Hz at -50 dB, 1000 Hz at -35 dB, 3000 Hz at -44 dB, and noise with nothing playing -58 dB, input volume 100%",
+       "depth": "test",
+       "kernel": "7.3.6-29-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-04T14:39:18.003Z",
+       "run": "RUN-CMX3YAM7AN"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "the speakers at half volume recorded as 300 Hz at -49 dB, 1000 Hz at -34 dB, 3000 Hz at -47 dB, and noise with nothing playing -57 dB, input volume 100%",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T08:30:45.086Z",
+       "run": "RUN-VCNTRVBWHT"
+      }
+     ]
+    },
+    "headphones": {
+     "machines": 2,
+     "states": {
+      "broken": 2
+     },
+     "how": {
+      "owner": 2
+     },
+     "latest": [
+      {
+       "state": "broken",
+       "how": "owner",
+       "note": "With headphones plugged in, the sound stays on the speakers.",
+       "evidence": "the sound server offers no headphone output on the built-in sound card",
+       "depth": "test",
+       "kernel": "7.3.6-29-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-04T14:39:18.003Z",
+       "run": "RUN-CMX3YAM7AN"
+      },
+      {
+       "state": "broken",
+       "how": "owner",
+       "note": "With headphones plugged in, the sound stays on the speakers.",
+       "evidence": "the sound server offers no headphone output on the built-in sound card",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T08:30:45.086Z",
+       "run": "RUN-VCNTRVBWHT"
+      }
+     ]
+    },
+    "usb": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "3 plug-ins detected, on 2-1 at 5 Gb/s, 4-1 at 5 Gb/s, 4-1 at 5 Gb/s",
+       "depth": "test",
+       "kernel": "7.3.6-29-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-04T14:39:18.003Z",
+       "run": "RUN-CMX3YAM7AN"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "5 plug-ins detected, on 2-1 at 5 Gb/s, 4-1 at 5 Gb/s, 4-1 at 5 Gb/s, 4-1 at 5 Gb/s, 4-1 at 5 Gb/s",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T08:39:47.927Z",
+       "run": "RUN-RJVH342RN8"
+      }
+     ]
+    },
+    "lid": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "the lid switch reported closed and then open again, and the computer slept 6 s while it was down",
+       "depth": "test",
+       "kernel": "7.3.6-29-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-04T14:39:18.003Z",
+       "run": "RUN-CMX3YAM7AN"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "the lid switch reported closed and then open again",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T08:30:45.086Z",
+       "run": "RUN-VCNTRVBWHT"
+      }
+     ]
+    },
+    "suspend": {
+     "machines": 2,
+     "states": {
+      "broken": 1,
+      "works": 1
+     },
+     "how": {
+      "measured": 1,
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": null,
+       "evidence": "closing the lid ended in a restart instead of a wake, as the test was waiting for the computer to wake when it booted fresh (sleep modes s2idle [deep])",
+       "depth": "test",
+       "kernel": "7.3.6-29-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-04T14:39:18.003Z",
+       "run": "RUN-CMX3YAM7AN"
+      },
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": "slept and woke in [s2idle] deep, Wi-Fi was back 9 s after waking, the audio processor is running",
+       "depth": "test",
+       "kernel": "7.3.6-28-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-03T10:05:55.075Z",
+       "run": "RUN-93FJVKWB7S"
+      }
+     ],
+     "fixed": {
+      "machines": 1,
+      "from": "7.3.6-16-omarchy",
+      "to": "7.3.6-28-omarchy",
+      "since": "2026-12-03T10:05:55.075Z"
+     }
+    },
+    "fans": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "owner": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": "The fan's speed can't be read, for want of a sensor.",
+       "evidence": "104 temperature sensors. The hottest went from 37 to 78 °C in 33 s with every core and the GPU busy, drawing up to 26 W from the battery, and back to 46 °C after. The processor was slowed to 47% of its speed as it got hot. No fan speed sensor. The owner heard the fan speed up at 57 °C, 32 s in",
+       "depth": "test",
+       "kernel": "7.3.6-29-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-04T14:39:18.003Z",
+       "run": "RUN-CMX3YAM7AN"
+      },
+      {
+       "state": "works",
+       "how": "owner",
+       "note": "The fan's speed can't be read, for want of a sensor.",
+       "evidence": "104 temperature sensors. The hottest went from 37 to 92 °C in 37 s with every core and the GPU busy, drawing up to 26 W from the battery, and back to 47 °C after. The processor was slowed to 48% of its speed as it got hot. No fan speed sensor. The owner heard the fan speed up at 59 °C, 36 s in",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T08:41:12.709Z",
+       "run": "RUN-3GCED24X5F"
+      }
+     ]
+    },
+    "charging": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "owner": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.6-29-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-04T14:39:18.003Z",
+       "run": "RUN-CMX3YAM7AN"
+      },
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T08:30:45.086Z",
+       "run": "RUN-VCNTRVBWHT"
+      }
+     ]
+    },
+    "installer": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "owner": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.6-29-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-04T14:39:18.003Z",
+       "run": "RUN-CMX3YAM7AN"
+      },
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T08:30:45.086Z",
+       "run": "RUN-VCNTRVBWHT"
+      }
+     ]
+    },
+    "video-decode": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "60 frames of 720p H.264 decoded on the hardware decoder in 0.2 s",
+       "depth": "test",
+       "kernel": "7.3.6-29-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-04T14:39:18.003Z",
+       "run": "RUN-CMX3YAM7AN"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "60 frames of 720p H.264 decoded on the hardware decoder in 0.2 s",
+       "depth": "test",
+       "kernel": "7.3.6-28-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-03T10:07:21.440Z",
+       "run": "RUN-QFW8BGDNV4"
+      }
+     ],
+     "fixed": {
+      "machines": 1,
+      "from": "7.3.6-16-omarchy",
+      "to": "7.3.6-28-omarchy",
+      "since": "2026-12-03T10:07:21.440Z"
+     }
+    },
     "external-display": {
      "machines": 1,
      "states": {
@@ -4508,558 +5622,6 @@
       "to": "7.3.6-28-omarchy",
       "since": "2026-12-03T10:39:00.017Z"
      }
-    },
-    "camera": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "owner": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "owner",
-       "note": null,
-       "evidence": "a 1920x1092 frame, brightness 154 of 255, contrast 77, after 4 s of adjusting to the light",
-       "depth": "test",
-       "kernel": "7.3.6-28-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-03T10:17:49.535Z",
-       "run": "RUN-RSJPHA7P9R",
-       "needs": {
-        "text": "A patched device tree enabling the OV02C10 camera and PM8010 regulator, sensor digital gain and IPA tuning, and a v4l2loopback relay with gst-plugins-good.",
-        "how": "agent",
-        "created": "2026-12-01T02:27:13.010Z"
-       }
-      }
-     ],
-     "changed": 1,
-     "fixed": {
-      "machines": 1,
-      "from": "7.3.6-16-omarchy",
-      "to": "7.3.6-28-omarchy",
-      "since": "2026-12-03T10:17:49.535Z"
-     }
-    },
-    "video-decode": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "60 frames of 720p H.264 decoded on the hardware decoder in 0.2 s",
-       "depth": "test",
-       "kernel": "7.3.6-28-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-03T10:07:21.440Z",
-       "run": "RUN-QFW8BGDNV4"
-      }
-     ],
-     "fixed": {
-      "machines": 1,
-      "from": "7.3.6-16-omarchy",
-      "to": "7.3.6-28-omarchy",
-      "since": "2026-12-03T10:07:21.440Z"
-     }
-    },
-    "suspend": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "owner": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "owner",
-       "note": null,
-       "evidence": "slept and woke in [s2idle] deep, Wi-Fi was back 9 s after waking, the audio processor is running",
-       "depth": "test",
-       "kernel": "7.3.6-28-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-03T10:05:55.075Z",
-       "run": "RUN-93FJVKWB7S"
-      }
-     ],
-     "fixed": {
-      "machines": 1,
-      "from": "7.3.6-16-omarchy",
-      "to": "7.3.6-28-omarchy",
-      "since": "2026-12-03T10:05:55.075Z"
-     }
-    },
-    "fans": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "owner": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "owner",
-       "note": "The fan's speed can't be read, for want of a sensor.",
-       "evidence": "104 temperature sensors. The hottest went from 37 to 92 °C in 37 s with every core and the GPU busy, drawing up to 26 W from the battery, and back to 47 °C after. The processor was slowed to 48% of its speed as it got hot. No fan speed sensor. The owner heard the fan speed up at 59 °C, 36 s in",
-       "depth": "test",
-       "kernel": "7.3.6-16-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-29T08:41:12.709Z",
-       "run": "RUN-3GCED24X5F"
-      }
-     ]
-    },
-    "usb": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "5 plug-ins detected, on 2-1 at 5 Gb/s, 4-1 at 5 Gb/s, 4-1 at 5 Gb/s, 4-1 at 5 Gb/s, 4-1 at 5 Gb/s",
-       "depth": "test",
-       "kernel": "7.3.6-16-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-29T08:39:47.927Z",
-       "run": "RUN-RJVH342RN8"
-      }
-     ]
-    },
-    "display": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "eDP-1 connected, 1920x1200",
-       "depth": "look",
-       "kernel": "7.3.6-16-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-29T08:30:45.086Z",
-       "run": "RUN-VCNTRVBWHT"
-      }
-     ]
-    },
-    "gpu": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "adreno bound to 3d00000.gpu, render node from msm_dpu",
-       "depth": "look",
-       "kernel": "7.3.6-16-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-29T08:30:45.086Z",
-       "run": "RUN-VCNTRVBWHT"
-      }
-     ]
-    },
-    "wifi": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "connected at 5745 MHz, signal -41 dBm, sending at 650.0 Mb/s",
-       "depth": "test",
-       "kernel": "7.3.6-16-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-29T08:30:45.086Z",
-       "run": "RUN-VCNTRVBWHT"
-      }
-     ]
-    },
-    "wifi-address": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "wlP4p1s0 (ath12k_wifi7_pci) has an address set by the system (not from the card)",
-       "depth": "look",
-       "kernel": "7.3.6-16-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-29T08:30:45.086Z",
-       "run": "RUN-VCNTRVBWHT"
-      }
-     ]
-    },
-    "bluetooth": {
-     "machines": 1,
-     "states": {
-      "broken": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "broken",
-       "how": "measured",
-       "note": null,
-       "evidence": "no Bluetooth controller",
-       "depth": "look",
-       "kernel": "7.3.6-16-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-29T08:30:45.086Z",
-       "run": "RUN-VCNTRVBWHT"
-      }
-     ]
-    },
-    "adsp": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "adsp running (qcom/glymur/ASUSTeK/UX3407NA/qcadsp8480.mbn)",
-       "depth": "look",
-       "kernel": "7.3.6-16-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-29T08:30:45.086Z",
-       "run": "RUN-VCNTRVBWHT"
-      }
-     ]
-    },
-    "cdsp": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "cdsp running (qcom/glymur/ASUSTeK/UX3407NA/qccdsp8480.mbn)",
-       "depth": "look",
-       "kernel": "7.3.6-16-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-29T08:30:45.086Z",
-       "run": "RUN-VCNTRVBWHT"
-      }
-     ]
-    },
-    "battery": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "qcom-battmgr-bat at 96%, Discharging",
-       "depth": "look",
-       "kernel": "7.3.6-16-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-29T08:30:45.086Z",
-       "run": "RUN-VCNTRVBWHT"
-      }
-     ]
-    },
-    "keyboard": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "76 keys registered, every letter, number and arrow among them",
-       "depth": "test",
-       "kernel": "7.3.6-16-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-29T08:30:45.086Z",
-       "run": "RUN-VCNTRVBWHT"
-      }
-     ]
-    },
-    "backlight": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "both brightness keys work, the backlight moved between 614 and 716",
-       "depth": "test",
-       "kernel": "7.3.6-16-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-29T08:30:45.086Z",
-       "run": "RUN-VCNTRVBWHT"
-      }
-     ]
-    },
-    "touchpad": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "hid-over-i2c 04F3:3315 Touchpad, moving the pointer, clicking and two-finger scrolling both ways registered",
-       "depth": "test",
-       "kernel": "7.3.6-16-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-29T08:30:45.086Z",
-       "run": "RUN-VCNTRVBWHT"
-      }
-     ]
-    },
-    "speakers": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "by the microphones at half volume, left speaker heard at -37 dB, right speaker heard at -39 dB, both sides about equally loud at the microphones",
-       "depth": "test",
-       "kernel": "7.3.6-16-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-29T08:30:45.086Z",
-       "run": "RUN-VCNTRVBWHT"
-      }
-     ]
-    },
-    "microphones": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "the speakers at half volume recorded as 300 Hz at -49 dB, 1000 Hz at -34 dB, 3000 Hz at -47 dB, and noise with nothing playing -57 dB, input volume 100%",
-       "depth": "test",
-       "kernel": "7.3.6-16-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-29T08:30:45.086Z",
-       "run": "RUN-VCNTRVBWHT"
-      }
-     ]
-    },
-    "headphones": {
-     "machines": 1,
-     "states": {
-      "broken": 1
-     },
-     "how": {
-      "owner": 1
-     },
-     "latest": [
-      {
-       "state": "broken",
-       "how": "owner",
-       "note": "With headphones plugged in, the sound stays on the speakers.",
-       "evidence": "the sound server offers no headphone output on the built-in sound card",
-       "depth": "test",
-       "kernel": "7.3.6-16-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-29T08:30:45.086Z",
-       "run": "RUN-VCNTRVBWHT"
-      }
-     ]
-    },
-    "lid": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "the lid switch reported closed and then open again",
-       "depth": "test",
-       "kernel": "7.3.6-16-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-29T08:30:45.086Z",
-       "run": "RUN-VCNTRVBWHT"
-      }
-     ]
-    },
-    "charging": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "owner": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "owner",
-       "note": null,
-       "evidence": null,
-       "depth": "test",
-       "kernel": "7.3.6-16-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-29T08:30:45.086Z",
-       "run": "RUN-VCNTRVBWHT"
-      }
-     ]
-    },
-    "installer": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "owner": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "owner",
-       "note": null,
-       "evidence": null,
-       "depth": "test",
-       "kernel": "7.3.6-16-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-29T08:30:45.086Z",
-       "run": "RUN-VCNTRVBWHT"
-      }
-     ]
-    },
-    "webgl": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": "The default browser here (brave-origin) is not one this test can drive, so this is Chrome's answer.",
-       "evidence": "Chrome on ANGLE (angleisbroken, Adreno (TM) X2-90, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-       "depth": "test",
-       "kernel": "7.3.6-16-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-29T08:30:45.086Z",
-       "run": "RUN-VCNTRVBWHT"
-      }
-     ]
-    },
-    "webgpu": {
-     "machines": 1,
-     "states": {
-      "partial": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "partial",
-       "how": "measured",
-       "note": "Chrome doesn't offer WebGPU by itself here. It works when started with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU. The default browser here (brave-origin) is not one this test can drive, so this is Chrome's answer.",
-       "evidence": "Chrome has WebGPU on qualcomm adreno-8xx with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU, and without them no adapter",
-       "depth": "test",
-       "kernel": "7.3.6-16-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-29T08:30:45.086Z",
-       "run": "RUN-VCNTRVBWHT"
-      }
-     ]
     }
    }
   },
@@ -5083,8 +5645,8 @@
        "depth": "test",
        "kernel": "7.3.6-28-omarchy",
        "os": "Omarchy",
-       "created": "2026-12-03T16:05:34.904Z",
-       "run": "RUN-5M47JHXKH5"
+       "created": "2026-12-04T09:00:45.341Z",
+       "run": "RUN-RM5Z2PH2SS"
       }
      ]
     },
@@ -7017,13 +7579,13 @@
       {
        "state": "works",
        "how": "owner",
-       "note": "Deep sleep (MemorySleepMode=deep) reaches 99.5-99.9% APSS/CXSD/AOSD/DDR residency (~0.35 W / ~0.6%/hr pure sleep drain across 9m28s closed-lid test) after dropping switch-lid wakeup-event-action and disabling spurious wakeups on a200000.usb, a400000.usb, and 0004:00:00.0.",
+       "note": "Overnight closed-lid deep sleep (8h 43m, 23:01-07:44): 44% -> 39% (-5%, 0.57%/hr, ~0.35 W avg; 0.48%/hr between 1% battmgr notifications). Zero spurious USB-A/Wi-Fi/lid wakes; clean Wi-Fi, Bluetooth, audio, webcam, keyboard and touchpad resume.",
        "evidence": null,
        "depth": "test",
        "kernel": "7.3.6-29-omarchy",
        "os": "Omarchy",
-       "created": "2026-12-04T02:43:33.982Z",
-       "run": "RUN-FJAHVD2MC7",
+       "created": "2026-12-04T14:33:10.419Z",
+       "run": "RUN-JB2RCASFBM",
        "setup": {
         "testTree": true
        }

@@ -1,40 +1,105 @@
 {
-  "collected": "2026-12-04T05:29:12.531Z",
+  "collected": "2026-12-05T05:27:37.453Z",
   "stale": [],
-  "linuxNext": "20261203",
+  "linuxNext": "20261204",
   "firmwareRelease": "20261124",
   "omarchy": {
     "channel": "edge",
-    "kernel": "7.3.6-29",
+    "kernel": "7.3.6-32",
     "systemd": "262.2-1",
     "kernelBase": "v7.3",
     "systemdRelease": "v262",
     "image": {
-      "version": "2026.12.04.528",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.04.528/omarchy-edge-2026.12.04.528-snapdragon.iso",
-      "kernel": "7.3.6-29-omarchy"
+      "version": "2026.12.04.530",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.04.530/omarchy-edge-2026.12.04.530-snapdragon.iso",
+      "kernel": "7.3.6-30-omarchy"
     },
     "armImage": {
-      "version": "2026.12.04.528",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.04.528/omarchy-edge-2026.12.04.528-aarch64.iso",
-      "kernel": "7.3.6-29-omarchy"
+      "version": "2026.12.04.530",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.04.530/omarchy-edge-2026.12.04.530-aarch64.iso",
+      "kernel": "7.3.6-30-omarchy"
     },
     "channels": [
       {
         "name": "stable",
-        "kernel": "7.3-3.1",
-        "systemd": "262.1-1",
+        "kernel": "7.3.6-29",
+        "systemd": "262.2-1",
         "deviceTrees": [
+          "glymur-anduril-bluechip.dts",
+          "glymur-asus-ascent-qn10.dts",
+          "glymur-asus-proart-pz14-ht7407na.dts",
+          "glymur-asus-vivobook-s16-s3607na.dts",
+          "glymur-asus-zenbook-a14-ux3407na.dts",
           "glymur-asus-zenbook-a16-ux3607oa.dts",
           "glymur-crd.dts",
+          "glymur-hp-elitebook-x-g2q.dts",
+          "glymur-hp-omnibook-ultra-kg0xxx.dts",
+          "glymur-lenovo-yoga-slim7x.dts",
+          "glymur-microsoft-surface-laptop8.dts",
+          "glymur-microsoft-surface-laptop8-15.dts",
+          "glymur-samsung-galaxy-book6-edge.dts",
           "hamoa-iot-evk.dts",
           "hamoa-lenovo-ideacentre-mini-01q8x10.dts",
+          "kalambo-hp-omnibook-5-14-he1xxx.dts",
+          "kalambo-hp-omnibook-x14-kr1xxx.dts",
+          "kalambo-lenovo-ideapad-5x-2in1-14q8y11.dts",
+          "kalambo-lenovo-ideapad-slim5x-13q8y11.dts",
+          "kalambo-lenovo-ideapad-slim5x-15q8y11.dts",
+          "kalambo-lenovo-thinkbook-14-gen9.dts",
+          "kalambo-microsoft-surface-laptop-13in-2nd-edition.dts",
+          "kalambo-microsoft-surface-pro-12in-2nd-edition.dts",
+          "mahua-acer-swift-sfsp14-q51t.dts",
+          "mahua-crd.dts",
+          "mahua-hp-elitebook-6-g2q.dts",
+          "mahua-hp-omnibook-5-bf1xxx.dts",
+          "mahua-hp-omnibook-x16.dts",
+          "mahua-lenovo-thinkpad-t14s-gen7-lcd.dts",
+          "mahua-microsoft-surface-pro-12th-edition.dts",
+          "msm8998-asus-novago-tp370ql.dts",
+          "msm8998-hp-envy-x2.dts",
+          "msm8998-lenovo-miix-630.dts",
+          "purwa-lenovo-ideacentre-mini-01q8x10.dts",
+          "sc7180-acer-aspire1.dts",
+          "sc7180-apcsilmic-dot-1.dts",
+          "sc7180-ecs-liva-qc710.dts",
+          "sc7180-lenovo-10w.dts",
+          "sc7180-samsung-galaxy-book-go.dts",
+          "sc7180-tcl-book-14-go.dts",
+          "sc7280-hp-omnibook-3-16-ct0.dts",
+          "sc7280-samsung-galaxy-book2-go.dts",
+          "sc8180x-lenovo-flex-5g.dts",
+          "sc8180x-microsoft-cambria.dts",
+          "sc8180x-microsoft-carina.dts",
+          "sc8180x-microsoft-caspar.dts",
+          "sc8180x-samsung-w767.dts",
+          "sc8180xp-acer-spin-7-sp714-61na.dts",
+          "sc8180xp-dell-inspiron-3420.dts",
+          "sc8180xp-lenovo-ideapad-5g-14q8x05.dts",
+          "sc8180xp-samsung-galaxy-book-go-5g.dts",
+          "sc8180xp-xiaomi-book-s.dts",
           "sc8280xp-crd.dts",
           "sc8280xp-huawei-gaokun3.dts",
           "sc8280xp-lenovo-thinkpad-x13s.dts",
           "sc8280xp-microsoft-arcata.dts",
           "sc8280xp-microsoft-blackrock.dts",
+          "sdm850-gateway-gwtn133-1.dts",
+          "sdm850-huawei-matebook-e-2019.dts",
+          "sdm850-lenovo-yoga-c630.dts",
+          "sdm850-samsung-w737.dts",
+          "x126100-asus-v400-aio-vm441qa.dts",
+          "x126100-asus-v400-aio-vm471qa.dts",
+          "x126100-asus-vivobook-14.dts",
+          "x126100-asus-vivobook-16.dts",
+          "x126100-asus-vivobook-s14-flip-tp5408qa.dts",
+          "x126100-asus-vivobook-s14-s5408qa.dts",
+          "x126100-asus-vivobook-s16-flip-tp5608qa.dts",
+          "x126100-asus-vivobook-s16-s5608qa.dts",
+          "x126100-lenovo-ideapad-slim3.dts",
+          "x126100-lenovo-ideapad-vibe-14q8x12.dts",
+          "x126100-lenovo-ideapad-vibe-15q8x12.dts",
+          "x126100-lenovo-thinkcentre-neo-50q-qc.dts",
           "x1e001de-devkit.dts",
+          "x1e78100-acer-sfa14-11.dts",
           "x1e78100-lenovo-thinkpad-t14s.dts",
           "x1e78100-lenovo-thinkpad-t14s-oled.dts",
           "x1e80100-asus-vivobook-s15.dts",
@@ -52,13 +117,40 @@
           "x1e80100-microsoft-romulus13.dts",
           "x1e80100-microsoft-romulus15.dts",
           "x1e80100-qcp.dts",
+          "x1e80100-samsung-galaxy-book4-edge-14.dts",
+          "x1e84100-samsung-galaxy-book4-edge-16.dts",
+          "x1p42100-acer-aspire-14-ai.dts",
+          "x1p42100-acer-aspire-16-ai.dts",
+          "x1p42100-acer-swift-go14-01.dts",
+          "x1p42100-asus-proart-pz13.dts",
+          "x1p42100-asus-vivobook-s14.dts",
           "x1p42100-asus-vivobook-s15.dts",
+          "x1p42100-asus-vivobook-s16.dts",
+          "x1p42100-asus-vivobook-s16-lcd.dts",
+          "x1p42100-asus-zenbook-14-ux3480qa.dts",
           "x1p42100-asus-zenbook-a14.dts",
           "x1p42100-asus-zenbook-a14-lcd.dts",
           "x1p42100-crd.dts",
+          "x1p42100-dell-inspiron-14-plus-5441.dts",
+          "x1p42100-dynabook-xd5.dts",
+          "x1p42100-hp-elitebook-6-g1q.dts",
+          "x1p42100-hp-omnibook-3-16.dts",
+          "x1p42100-hp-omnibook-3-lcd.dts",
+          "x1p42100-hp-omnibook-3-oled.dts",
+          "x1p42100-hp-omnibook-5.dts",
           "x1p42100-hp-omnibook-x14.dts",
+          "x1p42100-hp-omnibook-x14-kr0.dts",
+          "x1p42100-hp-omnibook-x16-cp0.dts",
+          "x1p42100-lenovo-ideapad-5-2in1.dts",
+          "x1p42100-lenovo-ideapad-slim5x-lcd.dts",
+          "x1p42100-lenovo-ideapad-slim5x-oled.dts",
           "x1p42100-lenovo-thinkbook-16.dts",
           "x1p42100-microsoft-sp12in.dts",
+          "x1p42100-microsoft-surface-laptop-13.dts",
+          "x1p42100-samsung-galaxy-book4-edge-15.dts",
+          "x1p64100-acer-swift-sf14-11.dts",
+          "x1p64100-dell-inspiron-14-plus-5441.dts",
+          "x1p64100-dell-latitude-5455.dts",
           "x1p64100-microsoft-denali.dts"
         ],
         "hwids": [
@@ -114,10 +206,984 @@
           "x1p64100-acer-swift-sf14-11.json",
           "x1p64100-dell-latitude-5455.json"
         ],
-        "carriedIds": [],
+        "carriedIds": [
+          "glymur-anduril-bluechip.json",
+          "glymur-asus-ascent-qn10.json",
+          "glymur-asus-proart-pz14-ht7407na.json",
+          "glymur-asus-vivobook-s16-s3607na.json",
+          "glymur-hp-omnibook-ultra-kg0xxx.json",
+          "glymur-microsoft-surface-laptop8-15.json",
+          "glymur-microsoft-surface-laptop8.json",
+          "glymur-samsung-galaxy-book6-edge.json",
+          "kalambo-hp-omnibook-5-14-he1xxx.json",
+          "kalambo-hp-omnibook-x14-kr1xxx.json",
+          "kalambo-lenovo-ideapad-5x-2in1-14q8y11.json",
+          "kalambo-lenovo-ideapad-slim5x-13q8y11.json",
+          "kalambo-lenovo-ideapad-slim5x-15q8y11.json",
+          "kalambo-lenovo-thinkbook-14-gen9.json",
+          "kalambo-microsoft-surface-laptop-13in-2nd-edition.json",
+          "kalambo-microsoft-surface-pro-12in-2nd-edition.json",
+          "mahua-acer-swift-sfsp14-q51t.json",
+          "mahua-hp-elitebook-6-g2q.json",
+          "mahua-hp-omnibook-5-bf1xxx.json",
+          "mahua-hp-omnibook-x16.json",
+          "mahua-lenovo-thinkpad-t14s-gen7-lcd.json",
+          "mahua-microsoft-surface-pro-12th-edition.json",
+          "msm8998-asus-novago-tp370ql.json",
+          "msm8998-hp-envy-x2.json",
+          "sc7180-lenovo-10w.json",
+          "sc7180-samsung-galaxy-book-go.json",
+          "sc7180-tcl-book-14-go.json",
+          "sc7280-hp-omnibook-3-16-ct0.json",
+          "sc7280-samsung-galaxy-book2-go.json",
+          "sc8180x-microsoft-cambria.json",
+          "sc8180x-microsoft-caspar.json",
+          "sc8180x-samsung-w767.json",
+          "sc8180xp-acer-spin-7-sp714-61na.json",
+          "sc8180xp-dell-inspiron-3420.json",
+          "sc8180xp-lenovo-ideapad-5g-14q8x05.json",
+          "sc8180xp-samsung-galaxy-book-go-5g.json",
+          "sc8180xp-xiaomi-book-s.json",
+          "sdm850-gateway-gwtn133-1.json",
+          "sdm850-huawei-matebook-e-2019.json",
+          "sdm850-samsung-w737.json",
+          "x126100-asus-v400-aio-vm441qa.json",
+          "x126100-asus-vivobook-14.json",
+          "x126100-asus-vivobook-16.json",
+          "x126100-asus-vivobook-s14-flip-tp5408qa.json",
+          "x126100-asus-vivobook-s14-s5408qa.json",
+          "x126100-asus-vivobook-s16-s5608qa.json",
+          "x126100-lenovo-ideapad-vibe-14q8x12.json",
+          "x126100-lenovo-ideapad-vibe-15q8x12.json",
+          "x126100-lenovo-thinkcentre-neo-50q-qc.json",
+          "x1e78100-acer-sfa14-11.json",
+          "x1e80100-microsoft-denali-5g.json",
+          "x1e80100-samsung-galaxy-book4-edge-14.json",
+          "x1e84100-samsung-galaxy-book4-edge-16.json",
+          "x1p42100-acer-aspire-14-ai.json",
+          "x1p42100-acer-aspire-16-ai.json",
+          "x1p42100-asus-proart-pz13.json",
+          "x1p42100-asus-vivobook-s14.json",
+          "x1p42100-asus-vivobook-s16-lcd.json",
+          "x1p42100-asus-vivobook-s16.json",
+          "x1p42100-asus-zenbook-14-ux3480qa.json",
+          "x1p42100-dell-inspiron-14-plus-5441.json",
+          "x1p42100-dynabook-xd5.json",
+          "x1p42100-hp-omnibook-3-16.json",
+          "x1p42100-hp-omnibook-3-lcd.json",
+          "x1p42100-hp-omnibook-3-oled.json",
+          "x1p42100-hp-omnibook-5.json",
+          "x1p42100-hp-omnibook-x14-kr0.json",
+          "x1p42100-hp-omnibook-x16-cp0.json",
+          "x1p42100-hp-probook-4-g1q.json",
+          "x1p42100-microsoft-surface-laptop-13.json",
+          "x1p42100-microsoft-surface-pro-12in.json",
+          "x1p42100-samsung-galaxy-book4-edge-15.json",
+          "x1p42100-samsung-galaxy-book5-edge-5g.json",
+          "x1p64100-dell-inspiron-14-plus-5441.json",
+          "x1p64100-microsoft-denali.json"
+        ],
         "firmware": {
+          "acer-aspire-14-ai-firmware": [
+            "qcom/x1p42100/ACER/A14-11M/adsp_dtbs.elf",
+            "qcom/x1p42100/ACER/A14-11M/adspr.jsn",
+            "qcom/x1p42100/ACER/A14-11M/adsps.jsn",
+            "qcom/x1p42100/ACER/A14-11M/adspua.jsn",
+            "qcom/x1p42100/ACER/A14-11M/battmgr.jsn",
+            "qcom/x1p42100/ACER/A14-11M/cdsp_dtbs.elf",
+            "qcom/x1p42100/ACER/A14-11M/cdspr.jsn",
+            "qcom/x1p42100/ACER/A14-11M/qcadsp8380.mbn",
+            "qcom/x1p42100/ACER/A14-11M/qccdsp8380.mbn",
+            "qcom/x1p42100/ACER/A14-11M/qcdxkmsucpurwa.mbn"
+          ],
+          "acer-aspire-16-ai-audio": [
+            "qcom/x1e80100/X1P42100-ACER-Aspire-16-AI-tplg.bin"
+          ],
+          "acer-aspire-16-ai-firmware": [
+            "qcom/x1p42100/ACER/A16-11M/adsp_dtbs.elf",
+            "qcom/x1p42100/ACER/A16-11M/adspr.jsn",
+            "qcom/x1p42100/ACER/A16-11M/adsps.jsn",
+            "qcom/x1p42100/ACER/A16-11M/adspua.jsn",
+            "qcom/x1p42100/ACER/A16-11M/battmgr.jsn",
+            "qcom/x1p42100/ACER/A16-11M/cdsp_dtbs.elf",
+            "qcom/x1p42100/ACER/A16-11M/cdspr.jsn",
+            "qcom/x1p42100/ACER/A16-11M/qcadsp8380.mbn",
+            "qcom/x1p42100/ACER/A16-11M/qccdsp8380.mbn",
+            "qcom/x1p42100/ACER/A16-11M/qcdxkmsucpurwa.mbn",
+            "qcom/x1p42100/ACER/A16-11M/qcvss8380_pa.mbn"
+          ],
+          "acer-spin-7-firmware": [
+            "qcom/sc8180xp/Acer/SP714-61NA/qcadsp8180.mbn",
+            "qcom/sc8180xp/Acer/SP714-61NA/qccdsp8180.mbn",
+            "qcom/sc8180xp/Acer/SP714-61NA/qcdxkmsuc8180.mbn",
+            "qcom/sc8180xp/Acer/SP714-61NA/qcmpss8180_nm.mbn",
+            "qcom/sc8180xp/Acer/SP714-61NA/wlanmdsp.mbn"
+          ],
+          "acer-swift-14-ai-firmware": [
+            "qcom/x1e80100/ACER/SF14-11/adsp_dtbs.elf",
+            "qcom/x1e80100/ACER/SF14-11/adspr.jsn",
+            "qcom/x1e80100/ACER/SF14-11/adsps.jsn",
+            "qcom/x1e80100/ACER/SF14-11/adspua.jsn",
+            "qcom/x1e80100/ACER/SF14-11/battmgr.jsn",
+            "qcom/x1e80100/ACER/SF14-11/cdsp_dtbs.elf",
+            "qcom/x1e80100/ACER/SF14-11/cdspr.jsn",
+            "qcom/x1e80100/ACER/SF14-11/qcadsp8380.mbn",
+            "qcom/x1e80100/ACER/SF14-11/qccdsp8380.mbn",
+            "qcom/x1e80100/ACER/SF14-11/qcdxkmsuc8380.mbn"
+          ],
+          "acer-swift-14-go-pro-ai-firmware": [
+            "qcom/x1e80100/ACER/SFA14-11/adsp_dtbs.elf",
+            "qcom/x1e80100/ACER/SFA14-11/adspr.jsn",
+            "qcom/x1e80100/ACER/SFA14-11/adsps.jsn",
+            "qcom/x1e80100/ACER/SFA14-11/adspua.jsn",
+            "qcom/x1e80100/ACER/SFA14-11/battmgr.jsn",
+            "qcom/x1e80100/ACER/SFA14-11/cdsp_dtbs.elf",
+            "qcom/x1e80100/ACER/SFA14-11/cdspr.jsn",
+            "qcom/x1e80100/ACER/SFA14-11/qcadsp8380.mbn",
+            "qcom/x1e80100/ACER/SFA14-11/qccdsp8380.mbn",
+            "qcom/x1e80100/ACER/SFA14-11/qcdxkmsuc8380.mbn",
+            "qcom/x1e80100/ACER/SFA14-11/qcvss8380.mbn"
+          ],
+          "acer-swift-go-14-firmware": [
+            "qcom/x1e80100/ACER/SFG14-01/adsp_dtbs.elf",
+            "qcom/x1e80100/ACER/SFG14-01/adspr.jsn",
+            "qcom/x1e80100/ACER/SFG14-01/adsps.jsn",
+            "qcom/x1e80100/ACER/SFG14-01/adspua.jsn",
+            "qcom/x1e80100/ACER/SFG14-01/battmgr.jsn",
+            "qcom/x1e80100/ACER/SFG14-01/cdsp_dtbs.elf",
+            "qcom/x1e80100/ACER/SFG14-01/cdspr.jsn",
+            "qcom/x1e80100/ACER/SFG14-01/qcadsp8380.mbn",
+            "qcom/x1e80100/ACER/SFG14-01/qccdsp8380.mbn",
+            "qcom/x1e80100/ACER/SFG14-01/qcdxkmsuc8380.mbn"
+          ],
+          "acer-swift-spin-14-ai-firmware": [
+            "qcom/glymur/ACER/SFSP14-Q51T/adsp_dtbs.elf",
+            "qcom/glymur/ACER/SFSP14-Q51T/adspr.jsn",
+            "qcom/glymur/ACER/SFSP14-Q51T/adsps.jsn",
+            "qcom/glymur/ACER/SFSP14-Q51T/adspua.jsn",
+            "qcom/glymur/ACER/SFSP14-Q51T/cdsp_dtbs.elf",
+            "qcom/glymur/ACER/SFSP14-Q51T/qcadsp8480.mbn",
+            "qcom/glymur/ACER/SFSP14-Q51T/qccdsp8480.mbn"
+          ],
+          "asus-proart-pz13-audio": [
+            "qcom/x1e80100/X1P42100-ASUS-ProArt-PZ13-tplg.bin"
+          ],
+          "asus-proart-pz13-firmware": [
+            "qcom/x1p42100/ASUSTeK/proart-pz13/adsp_dtbs.elf",
+            "qcom/x1p42100/ASUSTeK/proart-pz13/adspr.jsn",
+            "qcom/x1p42100/ASUSTeK/proart-pz13/adsps.jsn",
+            "qcom/x1p42100/ASUSTeK/proart-pz13/adspua.jsn",
+            "qcom/x1p42100/ASUSTeK/proart-pz13/battmgr.jsn",
+            "qcom/x1p42100/ASUSTeK/proart-pz13/cdsp_dtbs.elf",
+            "qcom/x1p42100/ASUSTeK/proart-pz13/cdspr.jsn",
+            "qcom/x1p42100/ASUSTeK/proart-pz13/qcadsp8380.mbn",
+            "qcom/x1p42100/ASUSTeK/proart-pz13/qccdsp8380.mbn",
+            "qcom/x1p42100/ASUSTeK/proart-pz13/qcdxkmsucpurwa.mbn"
+          ],
+          "asus-proart-pz14-firmware": [
+            "qcom/glymur/ASUSTeK/HT7407NA/adsp_dtbs.elf",
+            "qcom/glymur/ASUSTeK/HT7407NA/adspr.jsn",
+            "qcom/glymur/ASUSTeK/HT7407NA/adsps.jsn",
+            "qcom/glymur/ASUSTeK/HT7407NA/adspua.jsn",
+            "qcom/glymur/ASUSTeK/HT7407NA/cdsp_dtbs.elf",
+            "qcom/glymur/ASUSTeK/HT7407NA/qcadsp8480.mbn",
+            "qcom/glymur/ASUSTeK/HT7407NA/qccdsp8480.mbn"
+          ],
+          "asus-v400-aio-vm441qa-firmware": [
+            "qcom/x126100/ASUSTeK/VM441QA/adsp_dtbs.elf",
+            "qcom/x126100/ASUSTeK/VM441QA/adspr.jsn",
+            "qcom/x126100/ASUSTeK/VM441QA/adsps.jsn",
+            "qcom/x126100/ASUSTeK/VM441QA/adspua.jsn",
+            "qcom/x126100/ASUSTeK/VM441QA/cdsp_dtbs.elf",
+            "qcom/x126100/ASUSTeK/VM441QA/cdspr.jsn",
+            "qcom/x126100/ASUSTeK/VM441QA/qcadsp8380.mbn",
+            "qcom/x126100/ASUSTeK/VM441QA/qccdsp8380.mbn",
+            "qcom/x126100/ASUSTeK/VM441QA/qcdxkmsucpurwa.mbn",
+            "qcom/x126100/ASUSTeK/VM441QA/qcvss8380_pa.mbn"
+          ],
+          "asus-v400-aio-vm471qa-firmware": [
+            "qcom/x126100/ASUSTeK/VM471QA/adsp_dtbs.elf",
+            "qcom/x126100/ASUSTeK/VM471QA/adspr.jsn",
+            "qcom/x126100/ASUSTeK/VM471QA/adsps.jsn",
+            "qcom/x126100/ASUSTeK/VM471QA/adspua.jsn",
+            "qcom/x126100/ASUSTeK/VM471QA/cdsp_dtbs.elf",
+            "qcom/x126100/ASUSTeK/VM471QA/cdspr.jsn",
+            "qcom/x126100/ASUSTeK/VM471QA/qcadsp8380.mbn",
+            "qcom/x126100/ASUSTeK/VM471QA/qccdsp8380.mbn",
+            "qcom/x126100/ASUSTeK/VM471QA/qcdxkmsucpurwa.mbn",
+            "qcom/x126100/ASUSTeK/VM471QA/qcvss8380_pa.mbn"
+          ],
+          "asus-vivobook-16-firmware": [
+            "qcom/x126100/ASUSTeK/vivobook-16/adsp_dtbs.elf",
+            "qcom/x126100/ASUSTeK/vivobook-16/cdsp_dtbs.elf",
+            "qcom/x126100/ASUSTeK/vivobook-16/qcadsp8380.mbn",
+            "qcom/x126100/ASUSTeK/vivobook-16/qccdsp8380.mbn",
+            "qcom/x126100/ASUSTeK/vivobook-16/qcdxkmsucpurwa.mbn"
+          ],
+          "asus-vivobook-s14-firmware": [
+            "qcom/x1p42100/ASUSTeK/vivobook-s14/adsp_dtbs.elf",
+            "qcom/x1p42100/ASUSTeK/vivobook-s14/adspr.jsn",
+            "qcom/x1p42100/ASUSTeK/vivobook-s14/adsps.jsn",
+            "qcom/x1p42100/ASUSTeK/vivobook-s14/adspua.jsn",
+            "qcom/x1p42100/ASUSTeK/vivobook-s14/battmgr.jsn",
+            "qcom/x1p42100/ASUSTeK/vivobook-s14/cdsp_dtbs.elf",
+            "qcom/x1p42100/ASUSTeK/vivobook-s14/cdspr.jsn",
+            "qcom/x1p42100/ASUSTeK/vivobook-s14/qcadsp8380.mbn",
+            "qcom/x1p42100/ASUSTeK/vivobook-s14/qccdsp8380.mbn",
+            "qcom/x1p42100/ASUSTeK/vivobook-s14/qcdxkmsucpurwa.mbn"
+          ],
+          "asus-vivobook-s14-flip-firmware": [
+            "qcom/x126100/ASUSTeK/vivobook-s14-flip-tp5408qa/adsp_dtbs.elf",
+            "qcom/x126100/ASUSTeK/vivobook-s14-flip-tp5408qa/adspr.jsn",
+            "qcom/x126100/ASUSTeK/vivobook-s14-flip-tp5408qa/adsps.jsn",
+            "qcom/x126100/ASUSTeK/vivobook-s14-flip-tp5408qa/adspua.jsn",
+            "qcom/x126100/ASUSTeK/vivobook-s14-flip-tp5408qa/cdsp_dtbs.elf",
+            "qcom/x126100/ASUSTeK/vivobook-s14-flip-tp5408qa/cdspr.jsn",
+            "qcom/x126100/ASUSTeK/vivobook-s14-flip-tp5408qa/qcadsp8380.mbn",
+            "qcom/x126100/ASUSTeK/vivobook-s14-flip-tp5408qa/qccdsp8380.mbn",
+            "qcom/x126100/ASUSTeK/vivobook-s14-flip-tp5408qa/qcdxkmsucpurwa.mbn",
+            "qcom/x126100/ASUSTeK/vivobook-s14-flip-tp5408qa/qcvss8380.mbn"
+          ],
+          "asus-vivobook-s14-s5408qa-firmware": [
+            "qcom/x126100/ASUSTeK/vivobook-s14-s5408qa/adsp_dtbs.elf",
+            "qcom/x126100/ASUSTeK/vivobook-s14-s5408qa/adspr.jsn",
+            "qcom/x126100/ASUSTeK/vivobook-s14-s5408qa/adsps.jsn",
+            "qcom/x126100/ASUSTeK/vivobook-s14-s5408qa/adspua.jsn",
+            "qcom/x126100/ASUSTeK/vivobook-s14-s5408qa/cdsp_dtbs.elf",
+            "qcom/x126100/ASUSTeK/vivobook-s14-s5408qa/cdspr.jsn",
+            "qcom/x126100/ASUSTeK/vivobook-s14-s5408qa/qcadsp8380.mbn",
+            "qcom/x126100/ASUSTeK/vivobook-s14-s5408qa/qccdsp8380.mbn",
+            "qcom/x126100/ASUSTeK/vivobook-s14-s5408qa/qcdxkmsucpurwa.mbn",
+            "qcom/x126100/ASUSTeK/vivobook-s14-s5408qa/qcvss8380.mbn"
+          ],
+          "asus-vivobook-s15-firmware": [
+            "qcom/x1e80100/ASUSTeK/vivobook-s15/adsp_dtbs.elf",
+            "qcom/x1e80100/ASUSTeK/vivobook-s15/adspr.jsn",
+            "qcom/x1e80100/ASUSTeK/vivobook-s15/adsps.jsn",
+            "qcom/x1e80100/ASUSTeK/vivobook-s15/adspua.jsn",
+            "qcom/x1e80100/ASUSTeK/vivobook-s15/battmgr.jsn",
+            "qcom/x1e80100/ASUSTeK/vivobook-s15/cdsp_dtbs.elf",
+            "qcom/x1e80100/ASUSTeK/vivobook-s15/cdspr.jsn",
+            "qcom/x1e80100/ASUSTeK/vivobook-s15/qcadsp8380.mbn",
+            "qcom/x1e80100/ASUSTeK/vivobook-s15/qccdsp8380.mbn",
+            "qcom/x1e80100/ASUSTeK/vivobook-s15/qcdxkmsuc8380.mbn",
+            "qcom/x1e80100/ASUSTeK/vivobook-s15/qcvss8380.mbn",
+            "qcom/x1p42100/ASUSTeK/vivobook-s15/adsp_dtbs.elf",
+            "qcom/x1p42100/ASUSTeK/vivobook-s15/adspr.jsn",
+            "qcom/x1p42100/ASUSTeK/vivobook-s15/adsps.jsn",
+            "qcom/x1p42100/ASUSTeK/vivobook-s15/adspua.jsn",
+            "qcom/x1p42100/ASUSTeK/vivobook-s15/battmgr.jsn",
+            "qcom/x1p42100/ASUSTeK/vivobook-s15/cdsp_dtbs.elf",
+            "qcom/x1p42100/ASUSTeK/vivobook-s15/cdspr.jsn",
+            "qcom/x1p42100/ASUSTeK/vivobook-s15/qcadsp8380.mbn",
+            "qcom/x1p42100/ASUSTeK/vivobook-s15/qccdsp8380.mbn",
+            "qcom/x1p42100/ASUSTeK/vivobook-s15/qcdxkmsucpurwa.mbn",
+            "qcom/x1p42100/ASUSTeK/vivobook-s15/qcvss8380.mbn"
+          ],
+          "asus-vivobook-s16-firmware": [
+            "qcom/x1p42100/ASUSTeK/vivobook-s16/adsp_dtbs.elf",
+            "qcom/x1p42100/ASUSTeK/vivobook-s16/adspr.jsn",
+            "qcom/x1p42100/ASUSTeK/vivobook-s16/adsps.jsn",
+            "qcom/x1p42100/ASUSTeK/vivobook-s16/adspua.jsn",
+            "qcom/x1p42100/ASUSTeK/vivobook-s16/battmgr.jsn",
+            "qcom/x1p42100/ASUSTeK/vivobook-s16/cdsp_dtbs.elf",
+            "qcom/x1p42100/ASUSTeK/vivobook-s16/cdspr.jsn",
+            "qcom/x1p42100/ASUSTeK/vivobook-s16/qcadsp8380.mbn",
+            "qcom/x1p42100/ASUSTeK/vivobook-s16/qccdsp8380.mbn",
+            "qcom/x1p42100/ASUSTeK/vivobook-s16/qcdxkmsucpurwa.mbn",
+            "qcom/x1p42100/ASUSTeK/vivobook-s16/qcvss8380.mbn"
+          ],
+          "asus-vivobook-s16-flip-firmware": [
+            "qcom/x126100/ASUSTeK/vivobook-s16-flip-tp5608qa/adsp_dtbs.elf",
+            "qcom/x126100/ASUSTeK/vivobook-s16-flip-tp5608qa/adspr.jsn",
+            "qcom/x126100/ASUSTeK/vivobook-s16-flip-tp5608qa/adsps.jsn",
+            "qcom/x126100/ASUSTeK/vivobook-s16-flip-tp5608qa/adspua.jsn",
+            "qcom/x126100/ASUSTeK/vivobook-s16-flip-tp5608qa/cdsp_dtbs.elf",
+            "qcom/x126100/ASUSTeK/vivobook-s16-flip-tp5608qa/cdspr.jsn",
+            "qcom/x126100/ASUSTeK/vivobook-s16-flip-tp5608qa/qcadsp8380.mbn",
+            "qcom/x126100/ASUSTeK/vivobook-s16-flip-tp5608qa/qccdsp8380.mbn",
+            "qcom/x126100/ASUSTeK/vivobook-s16-flip-tp5608qa/qcdxkmsucpurwa.mbn",
+            "qcom/x126100/ASUSTeK/vivobook-s16-flip-tp5608qa/qcvss8380.mbn"
+          ],
+          "asus-vivobook-s16-s3607na-firmware": [
+            "qcom/glymur/ASUSTeK/S3607NA/adsp_dtbs.elf",
+            "qcom/glymur/ASUSTeK/S3607NA/adspr.jsn",
+            "qcom/glymur/ASUSTeK/S3607NA/adsps.jsn",
+            "qcom/glymur/ASUSTeK/S3607NA/adspua.jsn",
+            "qcom/glymur/ASUSTeK/S3607NA/cdsp_dtbs.elf",
+            "qcom/glymur/ASUSTeK/S3607NA/qcadsp8480.mbn",
+            "qcom/glymur/ASUSTeK/S3607NA/qccdsp8480.mbn"
+          ],
+          "asus-vivobook-s16-s5608qa-firmware": [
+            "qcom/x126100/ASUSTeK/vivobook-s16-s5608qa/adsp_dtbs.elf",
+            "qcom/x126100/ASUSTeK/vivobook-s16-s5608qa/adspr.jsn",
+            "qcom/x126100/ASUSTeK/vivobook-s16-s5608qa/adsps.jsn",
+            "qcom/x126100/ASUSTeK/vivobook-s16-s5608qa/adspua.jsn",
+            "qcom/x126100/ASUSTeK/vivobook-s16-s5608qa/cdsp_dtbs.elf",
+            "qcom/x126100/ASUSTeK/vivobook-s16-s5608qa/cdspr.jsn",
+            "qcom/x126100/ASUSTeK/vivobook-s16-s5608qa/qcadsp8380.mbn",
+            "qcom/x126100/ASUSTeK/vivobook-s16-s5608qa/qccdsp8380.mbn",
+            "qcom/x126100/ASUSTeK/vivobook-s16-s5608qa/qcdxkmsucpurwa.mbn",
+            "qcom/x126100/ASUSTeK/vivobook-s16-s5608qa/qcvss8380.mbn"
+          ],
+          "asus-zenbook-14-ux3480qa-firmware": [
+            "qcom/x1p42100/ASUSTeK/zenbook-14-ux3480qa/adsp_dtbs.elf",
+            "qcom/x1p42100/ASUSTeK/zenbook-14-ux3480qa/adspr.jsn",
+            "qcom/x1p42100/ASUSTeK/zenbook-14-ux3480qa/adsps.jsn",
+            "qcom/x1p42100/ASUSTeK/zenbook-14-ux3480qa/adspua.jsn",
+            "qcom/x1p42100/ASUSTeK/zenbook-14-ux3480qa/battmgr.jsn",
+            "qcom/x1p42100/ASUSTeK/zenbook-14-ux3480qa/cdsp_dtbs.elf",
+            "qcom/x1p42100/ASUSTeK/zenbook-14-ux3480qa/cdspr.jsn",
+            "qcom/x1p42100/ASUSTeK/zenbook-14-ux3480qa/qcadsp8380.mbn",
+            "qcom/x1p42100/ASUSTeK/zenbook-14-ux3480qa/qccdsp8380.mbn",
+            "qcom/x1p42100/ASUSTeK/zenbook-14-ux3480qa/qcdxkmsucpurwa.mbn",
+            "qcom/x1p42100/ASUSTeK/zenbook-14-ux3480qa/qcvss8380.mbn"
+          ],
+          "asus-zenbook-a14-firmware": [
+            "qcom/x1e80100/ASUSTeK/zenbook-a14/adsp_dtbs.elf",
+            "qcom/x1e80100/ASUSTeK/zenbook-a14/adspr.jsn",
+            "qcom/x1e80100/ASUSTeK/zenbook-a14/adsps.jsn",
+            "qcom/x1e80100/ASUSTeK/zenbook-a14/adspua.jsn",
+            "qcom/x1e80100/ASUSTeK/zenbook-a14/battmgr.jsn",
+            "qcom/x1e80100/ASUSTeK/zenbook-a14/cdsp_dtbs.elf",
+            "qcom/x1e80100/ASUSTeK/zenbook-a14/cdspr.jsn",
+            "qcom/x1e80100/ASUSTeK/zenbook-a14/qcadsp8380.mbn",
+            "qcom/x1e80100/ASUSTeK/zenbook-a14/qccdsp8380.mbn",
+            "qcom/x1e80100/ASUSTeK/zenbook-a14/qcdxkmsuc8380.mbn",
+            "qcom/x1p42100/ASUSTeK/zenbook-a14/adsp_dtbs.elf",
+            "qcom/x1p42100/ASUSTeK/zenbook-a14/adspr.jsn",
+            "qcom/x1p42100/ASUSTeK/zenbook-a14/adsps.jsn",
+            "qcom/x1p42100/ASUSTeK/zenbook-a14/adspua.jsn",
+            "qcom/x1p42100/ASUSTeK/zenbook-a14/battmgr.jsn",
+            "qcom/x1p42100/ASUSTeK/zenbook-a14/cdsp_dtbs.elf",
+            "qcom/x1p42100/ASUSTeK/zenbook-a14/cdspr.jsn",
+            "qcom/x1p42100/ASUSTeK/zenbook-a14/qcadsp8380.mbn",
+            "qcom/x1p42100/ASUSTeK/zenbook-a14/qccdsp8380.mbn",
+            "qcom/x1p42100/ASUSTeK/zenbook-a14/qcdxkmsucpurwa.mbn"
+          ],
+          "asus-zenbook-a14-ux3407na-firmware": [
+            "qcom/glymur/ASUSTeK/UX3407NA/adsp_dtbs.elf",
+            "qcom/glymur/ASUSTeK/UX3407NA/adspr.jsn",
+            "qcom/glymur/ASUSTeK/UX3407NA/adsps.jsn",
+            "qcom/glymur/ASUSTeK/UX3407NA/adspua.jsn",
+            "qcom/glymur/ASUSTeK/UX3407NA/cdsp_dtbs.elf",
+            "qcom/glymur/ASUSTeK/UX3407NA/qcadsp8480.mbn",
+            "qcom/glymur/ASUSTeK/UX3407NA/qccdsp8480.mbn",
+            "qcom/glymur/ASUSTeK/UX3407NA/qcvss8480.mbn"
+          ],
+          "asus-zenbook-a16-firmware": [
+            "qcom/glymur/ASUSTeK/UX3607OA/adsp_dtbs.elf",
+            "qcom/glymur/ASUSTeK/UX3607OA/cdsp_dtbs.elf",
+            "qcom/glymur/ASUSTeK/UX3607OA/qcadsp8480.mbn",
+            "qcom/glymur/ASUSTeK/UX3607OA/qccdsp8480.mbn"
+          ],
+          "dell-inspiron-14-3420-firmware": [
+            "qcom/sc8180xp/dell/qcadsp8180.mbn",
+            "qcom/sc8180xp/dell/qcdxkmsuc8180.mbn"
+          ],
+          "dell-inspiron-14-5441-firmware": [
+            "qcom/x1e80100/dell/inspiron-14-plus-5441/adsp_dtbs.elf",
+            "qcom/x1e80100/dell/inspiron-14-plus-5441/adspr.jsn",
+            "qcom/x1e80100/dell/inspiron-14-plus-5441/adsps.jsn",
+            "qcom/x1e80100/dell/inspiron-14-plus-5441/adspua.jsn",
+            "qcom/x1e80100/dell/inspiron-14-plus-5441/battmgr.jsn",
+            "qcom/x1e80100/dell/inspiron-14-plus-5441/cdsp_dtbs.elf",
+            "qcom/x1e80100/dell/inspiron-14-plus-5441/cdspr.jsn",
+            "qcom/x1e80100/dell/inspiron-14-plus-5441/qcadsp8380.mbn",
+            "qcom/x1e80100/dell/inspiron-14-plus-5441/qccdsp8380.mbn",
+            "qcom/x1e80100/dell/inspiron-14-plus-5441/qcdxkmsuc8380.mbn",
+            "qcom/x1e80100/dell/inspiron-14-plus-5441/qcvss8380.mbn",
+            "qcom/x1p42100/dell/inspiron-14-plus-5441/adsp_dtbs.elf",
+            "qcom/x1p42100/dell/inspiron-14-plus-5441/adspr.jsn",
+            "qcom/x1p42100/dell/inspiron-14-plus-5441/adsps.jsn",
+            "qcom/x1p42100/dell/inspiron-14-plus-5441/adspua.jsn",
+            "qcom/x1p42100/dell/inspiron-14-plus-5441/battmgr.jsn",
+            "qcom/x1p42100/dell/inspiron-14-plus-5441/cdsp_dtbs.elf",
+            "qcom/x1p42100/dell/inspiron-14-plus-5441/cdspr.jsn",
+            "qcom/x1p42100/dell/inspiron-14-plus-5441/qcadsp8380.mbn",
+            "qcom/x1p42100/dell/inspiron-14-plus-5441/qccdsp8380.mbn",
+            "qcom/x1p42100/dell/inspiron-14-plus-5441/qcdxkmsucpurwa.mbn",
+            "qcom/x1p42100/dell/inspiron-14-plus-5441/qcvss8380_pa.mbn"
+          ],
+          "dell-inspiron-14-plus-7441-firmware": [
+            "qcom/x1e80100/dell/inspiron-14-plus-7441/adsp_dtbs.elf",
+            "qcom/x1e80100/dell/inspiron-14-plus-7441/adspr.jsn",
+            "qcom/x1e80100/dell/inspiron-14-plus-7441/adsps.jsn",
+            "qcom/x1e80100/dell/inspiron-14-plus-7441/adspua.jsn",
+            "qcom/x1e80100/dell/inspiron-14-plus-7441/battmgr.jsn",
+            "qcom/x1e80100/dell/inspiron-14-plus-7441/cdsp_dtbs.elf",
+            "qcom/x1e80100/dell/inspiron-14-plus-7441/cdspr.jsn",
+            "qcom/x1e80100/dell/inspiron-14-plus-7441/qcadsp8380.mbn",
+            "qcom/x1e80100/dell/inspiron-14-plus-7441/qccdsp8380.mbn",
+            "qcom/x1e80100/dell/inspiron-14-plus-7441/qcdxkmsuc8380.mbn",
+            "qcom/x1e80100/dell/inspiron-14-plus-7441/qcvss8380.mbn"
+          ],
+          "dell-latitude-5455-firmware": [
+            "qcom/x1e80100/dell/latitude-5455/adsp_dtbs.elf",
+            "qcom/x1e80100/dell/latitude-5455/adspr.jsn",
+            "qcom/x1e80100/dell/latitude-5455/adsps.jsn",
+            "qcom/x1e80100/dell/latitude-5455/adspua.jsn",
+            "qcom/x1e80100/dell/latitude-5455/battmgr.jsn",
+            "qcom/x1e80100/dell/latitude-5455/cdsp_dtbs.elf",
+            "qcom/x1e80100/dell/latitude-5455/cdspr.jsn",
+            "qcom/x1e80100/dell/latitude-5455/qcadsp8380.mbn",
+            "qcom/x1e80100/dell/latitude-5455/qccdsp8380.mbn",
+            "qcom/x1e80100/dell/latitude-5455/qcdxkmsuc8380.mbn",
+            "qcom/x1e80100/dell/latitude-5455/qcvss8380.mbn"
+          ],
+          "dell-latitude-7455-firmware": [
+            "qcom/x1e80100/dell/latitude-7455/adsp_dtbs.elf",
+            "qcom/x1e80100/dell/latitude-7455/adspr.jsn",
+            "qcom/x1e80100/dell/latitude-7455/adsps.jsn",
+            "qcom/x1e80100/dell/latitude-7455/adspua.jsn",
+            "qcom/x1e80100/dell/latitude-7455/battmgr.jsn",
+            "qcom/x1e80100/dell/latitude-7455/cdsp_dtbs.elf",
+            "qcom/x1e80100/dell/latitude-7455/cdspr.jsn",
+            "qcom/x1e80100/dell/latitude-7455/qcadsp8380.mbn",
+            "qcom/x1e80100/dell/latitude-7455/qccdsp8380.mbn",
+            "qcom/x1e80100/dell/latitude-7455/qcdxkmsuc8380.mbn",
+            "qcom/x1e80100/dell/latitude-7455/qcvss8380.mbn"
+          ],
+          "dell-xps-13-9345-firmware": [
+            "qcom/x1e80100/dell/xps13-9345/qcvss8380.mbn"
+          ],
+          "honor-magicbook-art-14-firmware": [
+            "qcom/x1e80100/HONOR/MRO-XXX/adsp_dtbs.elf",
+            "qcom/x1e80100/HONOR/MRO-XXX/cdsp_dtbs.elf",
+            "qcom/x1e80100/HONOR/MRO-XXX/qcadsp8380.mbn",
+            "qcom/x1e80100/HONOR/MRO-XXX/qccdsp8380.mbn",
+            "qcom/x1e80100/HONOR/MRO-XXX/qcdxkmsuc8380.mbn",
+            "qcom/x1e80100/HONOR/MRO-XXX/qcvss8380.mbn"
+          ],
+          "hp-elitebook-6-g1q-firmware": [
+            "qcom/x1p42100/hp/elitebook-6-g1q/adsp_dtbs.elf",
+            "qcom/x1p42100/hp/elitebook-6-g1q/adspr.jsn",
+            "qcom/x1p42100/hp/elitebook-6-g1q/adsps.jsn",
+            "qcom/x1p42100/hp/elitebook-6-g1q/adspua.jsn",
+            "qcom/x1p42100/hp/elitebook-6-g1q/battmgr.jsn",
+            "qcom/x1p42100/hp/elitebook-6-g1q/cdsp_dtbs.elf",
+            "qcom/x1p42100/hp/elitebook-6-g1q/cdspr.jsn",
+            "qcom/x1p42100/hp/elitebook-6-g1q/qcadsp8380.mbn",
+            "qcom/x1p42100/hp/elitebook-6-g1q/qccdsp8380.mbn",
+            "qcom/x1p42100/hp/elitebook-6-g1q/qcdxkmsucpurwa.mbn"
+          ],
+          "hp-elitebook-6-g2q-firmware": [
+            "qcom/glymur/hp/elitebook-6-g2q/adsp_dtbs.elf",
+            "qcom/glymur/hp/elitebook-6-g2q/adspr.jsn",
+            "qcom/glymur/hp/elitebook-6-g2q/adsps.jsn",
+            "qcom/glymur/hp/elitebook-6-g2q/adspua.jsn",
+            "qcom/glymur/hp/elitebook-6-g2q/cdsp_dtbs.elf",
+            "qcom/glymur/hp/elitebook-6-g2q/qcadsp8480.mbn",
+            "qcom/glymur/hp/elitebook-6-g2q/qccdsp8480.mbn"
+          ],
+          "hp-elitebook-ultra-g1q-firmware": [
+            "qcom/x1e80100/hp/elitebook-ultra-g1q/adsp_dtbs.elf",
+            "qcom/x1e80100/hp/elitebook-ultra-g1q/adspr.jsn",
+            "qcom/x1e80100/hp/elitebook-ultra-g1q/adsps.jsn",
+            "qcom/x1e80100/hp/elitebook-ultra-g1q/adspua.jsn",
+            "qcom/x1e80100/hp/elitebook-ultra-g1q/battmgr.jsn",
+            "qcom/x1e80100/hp/elitebook-ultra-g1q/cdsp_dtbs.elf",
+            "qcom/x1e80100/hp/elitebook-ultra-g1q/cdspr.jsn",
+            "qcom/x1e80100/hp/elitebook-ultra-g1q/qcadsp8380.mbn",
+            "qcom/x1e80100/hp/elitebook-ultra-g1q/qccdsp8380.mbn",
+            "qcom/x1e80100/hp/elitebook-ultra-g1q/qcdxkmsuc8380.mbn"
+          ],
+          "hp-elitebook-x-g2q-firmware": [
+            "qcom/glymur/hp/elitebook-x-g2q/adsp_dtbs.elf",
+            "qcom/glymur/hp/elitebook-x-g2q/adspr.jsn",
+            "qcom/glymur/hp/elitebook-x-g2q/adsps.jsn",
+            "qcom/glymur/hp/elitebook-x-g2q/adspua.jsn",
+            "qcom/glymur/hp/elitebook-x-g2q/cdsp_dtbs.elf",
+            "qcom/glymur/hp/elitebook-x-g2q/qcadsp8480.mbn",
+            "qcom/glymur/hp/elitebook-x-g2q/qccdsp8480.mbn",
+            "qcom/glymur/hp/elitebook-x-g2q/soccpr.jsn"
+          ],
+          "hp-envy-x2-firmware": [
+            "qcom/msm8998/hp/envy-x2/qcadsp8998.mbn",
+            "qcom/msm8998/hp/envy-x2/qcdsp1v28998.mbn",
+            "qcom/msm8998/hp/envy-x2/qcdsp28998.mbn",
+            "qcom/msm8998/hp/envy-x2/qcslpi8998_CLS.mbn",
+            "qcom/msm8998/hp/envy-x2/qcvss8998.mbn"
+          ],
+          "hp-omnibook-3-14-firmware": [
+            "qcom/x1p42100/hp/omnibook-3/adsp_dtbs.elf",
+            "qcom/x1p42100/hp/omnibook-3/adspr.jsn",
+            "qcom/x1p42100/hp/omnibook-3/adsps.jsn",
+            "qcom/x1p42100/hp/omnibook-3/adspua.jsn",
+            "qcom/x1p42100/hp/omnibook-3/battmgr.jsn",
+            "qcom/x1p42100/hp/omnibook-3/cdsp_dtbs.elf",
+            "qcom/x1p42100/hp/omnibook-3/cdspr.jsn",
+            "qcom/x1p42100/hp/omnibook-3/qcadsp8380.mbn",
+            "qcom/x1p42100/hp/omnibook-3/qccdsp8380.mbn",
+            "qcom/x1p42100/hp/omnibook-3/qcdxkmsucpurwa.mbn"
+          ],
+          "hp-omnibook-3-16-ct0-firmware": [
+            "qcom/sc7280/HP/omnibook-3-16-ct0/adspr.jsn",
+            "qcom/sc7280/HP/omnibook-3-16-ct0/adsps.jsn",
+            "qcom/sc7280/HP/omnibook-3-16-ct0/adspua.jsn",
+            "qcom/sc7280/HP/omnibook-3-16-ct0/cdspr.jsn",
+            "qcom/sc7280/HP/omnibook-3-16-ct0/qcadsp8270.mbn",
+            "qcom/sc7280/HP/omnibook-3-16-ct0/qccdsp8270.mbn",
+            "qcom/sc7280/HP/omnibook-3-16-ct0/qcdxkmsuc8270.mbn",
+            "qcom/sc7280/HP/omnibook-3-16-ct0/qcvss8270.mbn"
+          ],
+          "hp-omnibook-3-16-firmware": [
+            "qcom/x1p42100/hp/omnibook-3-16-bz0/adsp_dtbs.elf",
+            "qcom/x1p42100/hp/omnibook-3-16-bz0/adspr.jsn",
+            "qcom/x1p42100/hp/omnibook-3-16-bz0/adsps.jsn",
+            "qcom/x1p42100/hp/omnibook-3-16-bz0/adspua.jsn",
+            "qcom/x1p42100/hp/omnibook-3-16-bz0/battmgr.jsn",
+            "qcom/x1p42100/hp/omnibook-3-16-bz0/cdsp_dtbs.elf",
+            "qcom/x1p42100/hp/omnibook-3-16-bz0/cdspr.jsn",
+            "qcom/x1p42100/hp/omnibook-3-16-bz0/qcadsp8380.mbn",
+            "qcom/x1p42100/hp/omnibook-3-16-bz0/qccdsp8380.mbn",
+            "qcom/x1p42100/hp/omnibook-3-16-bz0/qcdxkmsucpurwa.mbn"
+          ],
+          "hp-omnibook-3-audio": [
+            "qcom/x1e80100/X1E80100-HP-OMNIBOOK-3-tplg.bin"
+          ],
+          "hp-omnibook-5-16-bf1-firmware": [
+            "qcom/glymur/HP/omnibook-5-16-bf1xxx/adsp_dtbs.elf",
+            "qcom/glymur/HP/omnibook-5-16-bf1xxx/adspr.jsn",
+            "qcom/glymur/HP/omnibook-5-16-bf1xxx/adsps.jsn",
+            "qcom/glymur/HP/omnibook-5-16-bf1xxx/adspua.jsn",
+            "qcom/glymur/HP/omnibook-5-16-bf1xxx/cdsp_dtbs.elf",
+            "qcom/glymur/HP/omnibook-5-16-bf1xxx/qcadsp8480.mbn",
+            "qcom/glymur/HP/omnibook-5-16-bf1xxx/qccdsp8480.mbn"
+          ],
+          "hp-omnibook-5-firmware": [
+            "qcom/x1p42100/hp/omnibook-5/adsp_dtbs.elf",
+            "qcom/x1p42100/hp/omnibook-5/adspr.jsn",
+            "qcom/x1p42100/hp/omnibook-5/adsps.jsn",
+            "qcom/x1p42100/hp/omnibook-5/adspua.jsn",
+            "qcom/x1p42100/hp/omnibook-5/battmgr.jsn",
+            "qcom/x1p42100/hp/omnibook-5/cdsp_dtbs.elf",
+            "qcom/x1p42100/hp/omnibook-5/cdspr.jsn",
+            "qcom/x1p42100/hp/omnibook-5/qcadsp8380.mbn",
+            "qcom/x1p42100/hp/omnibook-5/qccdsp8380.mbn",
+            "qcom/x1p42100/hp/omnibook-5/qcdxkmsucpurwa.mbn"
+          ],
+          "hp-omnibook-ultra-14-audio": [
+            "qcom/glymur/GLYMUR-HP-OmniBook-Ultra-14-kg0xxx-tplg.bin"
+          ],
+          "hp-omnibook-ultra-14-firmware": [
+            "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/adsp_dtbs.elf",
+            "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/adspr.jsn",
+            "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/adsps.jsn",
+            "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/adspua.jsn",
+            "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/cdsp_dtbs.elf",
+            "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/qcadsp8480.mbn",
+            "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/qccdsp8480.mbn"
+          ],
+          "hp-omnibook-x14-firmware": [
+            "qcom/x1e80100/hp/omnibook-x14/adsp_dtbs.elf",
+            "qcom/x1e80100/hp/omnibook-x14/adspr.jsn",
+            "qcom/x1e80100/hp/omnibook-x14/adsps.jsn",
+            "qcom/x1e80100/hp/omnibook-x14/adspua.jsn",
+            "qcom/x1e80100/hp/omnibook-x14/battmgr.jsn",
+            "qcom/x1e80100/hp/omnibook-x14/cdsp_dtbs.elf",
+            "qcom/x1e80100/hp/omnibook-x14/cdspr.jsn",
+            "qcom/x1e80100/hp/omnibook-x14/qcadsp8380.mbn",
+            "qcom/x1e80100/hp/omnibook-x14/qccdsp8380.mbn",
+            "qcom/x1e80100/hp/omnibook-x14/qcdxkmsuc8380.mbn",
+            "qcom/x1p42100/hp/omnibook-x14/adsp_dtbs.elf",
+            "qcom/x1p42100/hp/omnibook-x14/adspr.jsn",
+            "qcom/x1p42100/hp/omnibook-x14/adsps.jsn",
+            "qcom/x1p42100/hp/omnibook-x14/adspua.jsn",
+            "qcom/x1p42100/hp/omnibook-x14/battmgr.jsn",
+            "qcom/x1p42100/hp/omnibook-x14/cdsp_dtbs.elf",
+            "qcom/x1p42100/hp/omnibook-x14/cdspr.jsn",
+            "qcom/x1p42100/hp/omnibook-x14/qcadsp8380.mbn",
+            "qcom/x1p42100/hp/omnibook-x14/qccdsp8380.mbn",
+            "qcom/x1p42100/hp/omnibook-x14/qcdxkmsucpurwa.mbn"
+          ],
+          "hp-omnibook-x16-cp0-firmware": [
+            "qcom/x1p42100/hp/omnibook-x16-cp0/adsp_dtbs.elf",
+            "qcom/x1p42100/hp/omnibook-x16-cp0/adspr.jsn",
+            "qcom/x1p42100/hp/omnibook-x16-cp0/adsps.jsn",
+            "qcom/x1p42100/hp/omnibook-x16-cp0/adspua.jsn",
+            "qcom/x1p42100/hp/omnibook-x16-cp0/battmgr.jsn",
+            "qcom/x1p42100/hp/omnibook-x16-cp0/cdsp_dtbs.elf",
+            "qcom/x1p42100/hp/omnibook-x16-cp0/cdspr.jsn",
+            "qcom/x1p42100/hp/omnibook-x16-cp0/qcadsp8380.mbn",
+            "qcom/x1p42100/hp/omnibook-x16-cp0/qccdsp8380.mbn",
+            "qcom/x1p42100/hp/omnibook-x16-cp0/qcdxkmsucpurwa.mbn"
+          ],
+          "hp-omnibook-x16-firmware": [
+            "qcom/glymur/hp/omnibook-x16/adsp_dtbs.elf",
+            "qcom/glymur/hp/omnibook-x16/adspr.jsn",
+            "qcom/glymur/hp/omnibook-x16/adsps.jsn",
+            "qcom/glymur/hp/omnibook-x16/adspua.jsn",
+            "qcom/glymur/hp/omnibook-x16/cdsp_dtbs.elf",
+            "qcom/glymur/hp/omnibook-x16/qcadsp8480.mbn",
+            "qcom/glymur/hp/omnibook-x16/qccdsp8480.mbn"
+          ],
+          "huawei-matebook-e-2019-firmware": [
+            "qcom/sdm850/HUAWEI/AL09/ipa_fws.elf",
+            "qcom/sdm850/HUAWEI/AL09/qcadsp850.mbn",
+            "qcom/sdm850/HUAWEI/AL09/qccdsp850.mbn",
+            "qcom/sdm850/HUAWEI/AL09/qcdsp1v2850.mbn",
+            "qcom/sdm850/HUAWEI/AL09/qcdsp2850.mbn",
+            "qcom/sdm850/HUAWEI/AL09/qcdxkmsuc850.mbn",
+            "qcom/sdm850/HUAWEI/AL09/qcslpi850.mbn",
+            "qcom/sdm850/HUAWEI/AL09/qcvss850.mbn"
+          ],
+          "huawei-matebook-e-go-firmware": [
+            "qcom/sc8280xp/HUAWEI/gaokun3/qcadsp8280.mbn",
+            "qcom/sc8280xp/HUAWEI/gaokun3/qccdsp8280.mbn",
+            "qcom/sc8280xp/HUAWEI/gaokun3/qcdxkmsuc8280.mbn"
+          ],
+          "lenovo-10w-firmware": [
+            "qcom/sc7180/LENOVO/82ST/adspr.jsn",
+            "qcom/sc7180/LENOVO/82ST/adspua.jsn",
+            "qcom/sc7180/LENOVO/82ST/modemr.jsn",
+            "qcom/sc7180/LENOVO/82ST/modemuw.jsn",
+            "qcom/sc7180/LENOVO/82ST/qcadsp7180.mbn",
+            "qcom/sc7180/LENOVO/82ST/qcdxkmsuc7180.mbn",
+            "qcom/sc7180/LENOVO/82ST/qcmpss7180_nm.mbn",
+            "qcom/sc7180/LENOVO/82ST/qcvss7180.mbn",
+            "qcom/sc7180/LENOVO/82ST/wlanmdsp.mbn"
+          ],
+          "lenovo-flex-5g-firmware": [
+            "qcom/sc8180x/LENOVO/82AK/qcadsp8180.mbn",
+            "qcom/sc8180x/LENOVO/82AK/qccdsp8180.mbn",
+            "qcom/sc8180x/LENOVO/82AK/qcdxkmsuc8180.mbn",
+            "qcom/sc8180x/LENOVO/82AK/qcmpss8180_nm.mbn"
+          ],
+          "lenovo-ideacentre-mini-x-firmware": [
+            "qcom/x1e80100/LENOVO/91B6/adsp_dtbs.elf",
+            "qcom/x1e80100/LENOVO/91B6/adspr.jsn",
+            "qcom/x1e80100/LENOVO/91B6/adsps.jsn",
+            "qcom/x1e80100/LENOVO/91B6/adspua.jsn",
+            "qcom/x1e80100/LENOVO/91B6/battmgr.jsn",
+            "qcom/x1e80100/LENOVO/91B6/cdsp_dtbs.elf",
+            "qcom/x1e80100/LENOVO/91B6/cdspr.jsn",
+            "qcom/x1e80100/LENOVO/91B6/qcadsp8380.mbn",
+            "qcom/x1e80100/LENOVO/91B6/qccdsp8380.mbn",
+            "qcom/x1e80100/LENOVO/91B6/qcdxkmsuc8380.mbn",
+            "qcom/x1e80100/LENOVO/91B6/qcvss8380.mbn",
+            "qcom/x1p42100/LENOVO/91B6/adsp_dtbs.elf",
+            "qcom/x1p42100/LENOVO/91B6/adspr.jsn",
+            "qcom/x1p42100/LENOVO/91B6/adsps.jsn",
+            "qcom/x1p42100/LENOVO/91B6/adspua.jsn",
+            "qcom/x1p42100/LENOVO/91B6/battmgr.jsn",
+            "qcom/x1p42100/LENOVO/91B6/cdsp_dtbs.elf",
+            "qcom/x1p42100/LENOVO/91B6/cdspr.jsn",
+            "qcom/x1p42100/LENOVO/91B6/qcadsp8380.mbn",
+            "qcom/x1p42100/LENOVO/91B6/qccdsp8380.mbn",
+            "qcom/x1p42100/LENOVO/91B6/qcdxkmsucpurwa.mbn",
+            "qcom/x1p42100/LENOVO/91B6/qcvss8380_pa.mbn"
+          ],
+          "lenovo-ideapad-5g-firmware": [
+            "qcom/sc8180xp/LENOVO/82KF/qcadsp8180.mbn",
+            "qcom/sc8180xp/LENOVO/82KF/qccdsp8180.mbn",
+            "qcom/sc8180xp/LENOVO/82KF/qcdxkmsuc8180.mbn",
+            "qcom/sc8180xp/LENOVO/82KF/qcmpss8180_nm.mbn",
+            "qcom/sc8180xp/LENOVO/82KF/wlanmdsp.mbn"
+          ],
+          "lenovo-ideapad-5x-2-in-1-firmware": [
+            "qcom/x1p42100/LENOVO/83GH/adsp_dtbs.elf",
+            "qcom/x1p42100/LENOVO/83GH/adspr.jsn",
+            "qcom/x1p42100/LENOVO/83GH/adsps.jsn",
+            "qcom/x1p42100/LENOVO/83GH/adspua.jsn",
+            "qcom/x1p42100/LENOVO/83GH/battmgr.jsn",
+            "qcom/x1p42100/LENOVO/83GH/cdsp_dtbs.elf",
+            "qcom/x1p42100/LENOVO/83GH/cdspr.jsn",
+            "qcom/x1p42100/LENOVO/83GH/qcadsp8380.mbn",
+            "qcom/x1p42100/LENOVO/83GH/qccdsp8380.mbn",
+            "qcom/x1p42100/LENOVO/83GH/qcdxkmsucpurwa.mbn",
+            "qcom/x1p42100/LENOVO/83GH/qcvss8380_pa.mbn"
+          ],
+          "lenovo-ideapad-slim-3x-firmware": [
+            "qcom/x1p42100/LENOVO/83N3/adsp_dtbs.elf",
+            "qcom/x1p42100/LENOVO/83N3/adspr.jsn",
+            "qcom/x1p42100/LENOVO/83N3/adsps.jsn",
+            "qcom/x1p42100/LENOVO/83N3/adspua.jsn",
+            "qcom/x1p42100/LENOVO/83N3/battmgr.jsn",
+            "qcom/x1p42100/LENOVO/83N3/cdsp_dtbs.elf",
+            "qcom/x1p42100/LENOVO/83N3/cdspr.jsn",
+            "qcom/x1p42100/LENOVO/83N3/qcadsp8380.mbn",
+            "qcom/x1p42100/LENOVO/83N3/qccdsp8380.mbn",
+            "qcom/x1p42100/LENOVO/83N3/qcdxkmsucpurwa.mbn",
+            "qcom/x1p42100/LENOVO/83N3/qcvss8380_pa.mbn"
+          ],
+          "lenovo-ideapad-slim-5x-firmware": [
+            "qcom/x1p42100/LENOVO/83HL/adsp_dtbs.elf",
+            "qcom/x1p42100/LENOVO/83HL/adspr.jsn",
+            "qcom/x1p42100/LENOVO/83HL/adsps.jsn",
+            "qcom/x1p42100/LENOVO/83HL/adspua.jsn",
+            "qcom/x1p42100/LENOVO/83HL/battmgr.jsn",
+            "qcom/x1p42100/LENOVO/83HL/cdsp_dtbs.elf",
+            "qcom/x1p42100/LENOVO/83HL/cdspr.jsn",
+            "qcom/x1p42100/LENOVO/83HL/qcadsp8380.mbn",
+            "qcom/x1p42100/LENOVO/83HL/qccdsp8380.mbn",
+            "qcom/x1p42100/LENOVO/83HL/qcdxkmsucpurwa.mbn",
+            "qcom/x1p42100/LENOVO/83HL/qcvss8380.mbn",
+            "qcom/x1p42100/LENOVO/83HL/qcvss8380_pa.mbn"
+          ],
+          "lenovo-miix-630-firmware": [
+            "qcom/msm8998/LENOVO/81F1/qcadsp8998.mbn",
+            "qcom/msm8998/LENOVO/81F1/qcdsp1v28998.mbn",
+            "qcom/msm8998/LENOVO/81F1/qcdsp28998.mbn",
+            "qcom/msm8998/LENOVO/81F1/qcslpi8998.mbn",
+            "qcom/msm8998/LENOVO/81F1/qcvss8998.mbn"
+          ],
+          "lenovo-thinkbook-16-g7-qoy-firmware": [
+            "qcom/x1p42100/LENOVO/21NH/adsp_dtbs.elf",
+            "qcom/x1p42100/LENOVO/21NH/adspr.jsn",
+            "qcom/x1p42100/LENOVO/21NH/adsps.jsn",
+            "qcom/x1p42100/LENOVO/21NH/adspua.jsn",
+            "qcom/x1p42100/LENOVO/21NH/battmgr.jsn",
+            "qcom/x1p42100/LENOVO/21NH/cdsp_dtbs.elf",
+            "qcom/x1p42100/LENOVO/21NH/cdspr.jsn",
+            "qcom/x1p42100/LENOVO/21NH/qcadsp8380.mbn",
+            "qcom/x1p42100/LENOVO/21NH/qccdsp8380.mbn",
+            "qcom/x1p42100/LENOVO/21NH/qcdxkmsucpurwa.mbn"
+          ],
+          "lenovo-thinkcentre-neo-50q-qc-firmware": [
+            "qcom/x1p42100/LENOVO/13C8/adsp_dtbs.elf",
+            "qcom/x1p42100/LENOVO/13C8/adspr.jsn",
+            "qcom/x1p42100/LENOVO/13C8/adsps.jsn",
+            "qcom/x1p42100/LENOVO/13C8/adspua.jsn",
+            "qcom/x1p42100/LENOVO/13C8/cdsp_dtbs.elf",
+            "qcom/x1p42100/LENOVO/13C8/cdspr.jsn",
+            "qcom/x1p42100/LENOVO/13C8/qcadsp8380.mbn",
+            "qcom/x1p42100/LENOVO/13C8/qccdsp8380.mbn",
+            "qcom/x1p42100/LENOVO/13C8/qcdxkmsucpurwa.mbn",
+            "qcom/x1p42100/LENOVO/13C8/qcvss8380_pa.mbn"
+          ],
+          "lenovo-thinkpad-t14s-gen7-firmware": [
+            "qcom/glymur/LENOVO/22A8/adsp_dtbs.elf",
+            "qcom/glymur/LENOVO/22A8/adspr.jsn",
+            "qcom/glymur/LENOVO/22A8/adsps.jsn",
+            "qcom/glymur/LENOVO/22A8/adspua.jsn",
+            "qcom/glymur/LENOVO/22A8/cdsp_dtbs.elf",
+            "qcom/glymur/LENOVO/22A8/qcadsp8480.mbn",
+            "qcom/glymur/LENOVO/22A8/qccdsp8480.mbn"
+          ],
+          "lenovo-yoga-c630-firmware": [
+            "qcom/sdm850/LENOVO/81JL/ipa_fws.elf",
+            "qcom/sdm850/LENOVO/81JL/qcadsp850.mbn",
+            "qcom/sdm850/LENOVO/81JL/qccdsp850.mbn",
+            "qcom/sdm850/LENOVO/81JL/qcdsp1v2850.mbn",
+            "qcom/sdm850/LENOVO/81JL/qcdsp2850.mbn",
+            "qcom/sdm850/LENOVO/81JL/qcdxkmsuc850.mbn",
+            "qcom/sdm850/LENOVO/81JL/qcslpi850.mbn",
+            "qcom/sdm850/LENOVO/81JL/qcvss850.mbn"
+          ],
+          "medion-sprchrgd-14-s1-firmware": [
+            "qcom/x1e80100/Medion/sprchrgd-14-s1/adsp_dtbs.elf",
+            "qcom/x1e80100/Medion/sprchrgd-14-s1/cdsp_dtbs.elf",
+            "qcom/x1e80100/Medion/sprchrgd-14-s1/qcadsp8380.mbn",
+            "qcom/x1e80100/Medion/sprchrgd-14-s1/qccdsp8380.mbn",
+            "qcom/x1e80100/Medion/sprchrgd-14-s1/qcdxkmsuc8380.mbn",
+            "qcom/x1e80100/Medion/sprchrgd-14-s1/qcvss8380.mbn"
+          ],
+          "microsoft-surface-laptop-13-2nd-edition-firmware": [
+            "qcom/kalambo/Microsoft/SurfaceLaptop13/adsp_dtbs.elf",
+            "qcom/kalambo/Microsoft/SurfaceLaptop13/adspr.jsn",
+            "qcom/kalambo/Microsoft/SurfaceLaptop13/adsps.jsn",
+            "qcom/kalambo/Microsoft/SurfaceLaptop13/adspua.jsn",
+            "qcom/kalambo/Microsoft/SurfaceLaptop13/cdsp_dtbs.elf",
+            "qcom/kalambo/Microsoft/SurfaceLaptop13/qcadsp8480.mbn",
+            "qcom/kalambo/Microsoft/SurfaceLaptop13/qccdsp8480.mbn"
+          ],
+          "microsoft-surface-laptop-13-firmware": [
+            "qcom/x1p42100/Microsoft/SurfaceLaptop13/adsp_dtbs.elf",
+            "qcom/x1p42100/Microsoft/SurfaceLaptop13/adspr.jsn",
+            "qcom/x1p42100/Microsoft/SurfaceLaptop13/adsps.jsn",
+            "qcom/x1p42100/Microsoft/SurfaceLaptop13/adspua.jsn",
+            "qcom/x1p42100/Microsoft/SurfaceLaptop13/battmgr.jsn",
+            "qcom/x1p42100/Microsoft/SurfaceLaptop13/cdsp_dtbs.elf",
+            "qcom/x1p42100/Microsoft/SurfaceLaptop13/cdspr.jsn",
+            "qcom/x1p42100/Microsoft/SurfaceLaptop13/qcadsp8380.mbn",
+            "qcom/x1p42100/Microsoft/SurfaceLaptop13/qccdsp8380.mbn",
+            "qcom/x1p42100/Microsoft/SurfaceLaptop13/qcdxkmsucpurwa.mbn"
+          ],
+          "microsoft-surface-laptop-7-firmware": [
+            "qcom/x1e80100/microsoft/Romulus/adsp_dtbs.elf",
+            "qcom/x1e80100/microsoft/Romulus/adspr.jsn",
+            "qcom/x1e80100/microsoft/Romulus/adsps.jsn",
+            "qcom/x1e80100/microsoft/Romulus/adspua.jsn",
+            "qcom/x1e80100/microsoft/Romulus/battmgr.jsn",
+            "qcom/x1e80100/microsoft/Romulus/cdsp_dtbs.elf",
+            "qcom/x1e80100/microsoft/Romulus/cdspr.jsn",
+            "qcom/x1e80100/microsoft/Romulus/qcadsp8380.mbn",
+            "qcom/x1e80100/microsoft/Romulus/qccdsp8380.mbn",
+            "qcom/x1e80100/microsoft/Romulus/qcvss8380.mbn",
+            "qcom/x1e80100/microsoft/qcdxkmsuc8380.mbn"
+          ],
+          "microsoft-surface-laptop-8-firmware": [
+            "qcom/glymur/microsoft/mahua/adsp_dtbs.elf",
+            "qcom/glymur/microsoft/mahua/adspr.jsn",
+            "qcom/glymur/microsoft/mahua/adsps.jsn",
+            "qcom/glymur/microsoft/mahua/adspua.jsn",
+            "qcom/glymur/microsoft/mahua/cdsp_dtbs.elf",
+            "qcom/glymur/microsoft/mahua/qcadsp8480.mbn",
+            "qcom/glymur/microsoft/mahua/qccdsp8480.mbn"
+          ],
+          "microsoft-surface-laptop-8-support": [
+            "qcom/glymur/GLYMUR-Microsoft-Surface-Laptop-8-tplg.bin"
+          ],
+          "microsoft-surface-pro-11-firmware": [
+            "qcom/x1e80100/microsoft/Denali/adsp_dtb.mbn",
+            "qcom/x1e80100/microsoft/Denali/adspr.jsn",
+            "qcom/x1e80100/microsoft/Denali/adsps.jsn",
+            "qcom/x1e80100/microsoft/Denali/adspua.jsn",
+            "qcom/x1e80100/microsoft/Denali/battmgr.jsn",
+            "qcom/x1e80100/microsoft/Denali/cdsp_dtb.mbn",
+            "qcom/x1e80100/microsoft/Denali/cdspr.jsn",
+            "qcom/x1e80100/microsoft/Denali/qcadsp8380.mbn",
+            "qcom/x1e80100/microsoft/Denali/qccdsp8380.mbn",
+            "qcom/x1e80100/microsoft/Denali/qcvss8380.mbn",
+            "qcom/x1e80100/microsoft/qcdxkmsuc8380.mbn"
+          ],
+          "microsoft-surface-pro-12in-2nd-edition-firmware": [
+            "qcom/kalambo/Microsoft/Surface12/adsp_dtbs.elf",
+            "qcom/kalambo/Microsoft/Surface12/adspr.jsn",
+            "qcom/kalambo/Microsoft/Surface12/adsps.jsn",
+            "qcom/kalambo/Microsoft/Surface12/adspua.jsn",
+            "qcom/kalambo/Microsoft/Surface12/cdsp_dtbs.elf",
+            "qcom/kalambo/Microsoft/Surface12/qcadsp8480.mbn",
+            "qcom/kalambo/Microsoft/Surface12/qccdsp8480.mbn"
+          ],
+          "microsoft-surface-pro-12in-firmware": [
+            "qcom/x1p42100/Microsoft/Surface12/adsp_dtbs.elf",
+            "qcom/x1p42100/Microsoft/Surface12/adspr.jsn",
+            "qcom/x1p42100/Microsoft/Surface12/adsps.jsn",
+            "qcom/x1p42100/Microsoft/Surface12/adspua.jsn",
+            "qcom/x1p42100/Microsoft/Surface12/battmgr.jsn",
+            "qcom/x1p42100/Microsoft/Surface12/cdsp_dtbs.elf",
+            "qcom/x1p42100/Microsoft/Surface12/cdspr.jsn",
+            "qcom/x1p42100/Microsoft/Surface12/qcadsp8380.mbn",
+            "qcom/x1p42100/Microsoft/Surface12/qccdsp8380.mbn",
+            "qcom/x1p42100/Microsoft/Surface12/qcdxkmsucpurwa.mbn"
+          ],
+          "microsoft-surface-pro-12th-edition-firmware": [
+            "qcom/glymur/microsoft/surface-pro-12th-edition/adsp_dtbs.elf",
+            "qcom/glymur/microsoft/surface-pro-12th-edition/adspr.jsn",
+            "qcom/glymur/microsoft/surface-pro-12th-edition/adsps.jsn",
+            "qcom/glymur/microsoft/surface-pro-12th-edition/adspua.jsn",
+            "qcom/glymur/microsoft/surface-pro-12th-edition/cdsp_dtbs.elf",
+            "qcom/glymur/microsoft/surface-pro-12th-edition/qcadsp8480.mbn",
+            "qcom/glymur/microsoft/surface-pro-12th-edition/qccdsp8480.mbn"
+          ],
+          "microsoft-surface-pro-9-5g-firmware": [
+            "qcom/sc8280xp/MICROSOFT/SurfacePro9/qcadsp8280.mbn",
+            "qcom/sc8280xp/MICROSOFT/SurfacePro9/qccdsp8280.mbn",
+            "qcom/sc8280xp/MICROSOFT/SurfacePro9/qcdxkmsuc8280.mbn"
+          ],
+          "microsoft-surface-pro-x-firmware": [
+            "qcom/sc8180x/microsoft/cambria/qcadsp8180.mbn",
+            "qcom/sc8180x/microsoft/cambria/qccdsp8180.mbn",
+            "qcom/sc8180x/microsoft/cambria/qcdxkmsuc8180.mbn",
+            "qcom/sc8180x/microsoft/cambria/qcmpss8180.mbn",
+            "qcom/sc8180x/microsoft/cambria/qcslpi8180.mbn",
+            "qcom/sc8180x/microsoft/carina/qcadsp8180.mbn",
+            "qcom/sc8180x/microsoft/carina/qccdsp8180.mbn",
+            "qcom/sc8180x/microsoft/carina/qcdxkmsuc8180.mbn",
+            "qcom/sc8180x/microsoft/carina/qcmpss8180.mbn",
+            "qcom/sc8180x/microsoft/carina/qcslpi8180.mbn",
+            "qcom/sc8180x/microsoft/caspar/qcadsp8180.mbn",
+            "qcom/sc8180x/microsoft/caspar/qccdsp8180.mbn",
+            "qcom/sc8180x/microsoft/caspar/qcdxkmsuc8180.mbn",
+            "qcom/sc8180x/microsoft/caspar/qcmpss8180_nm.mbn",
+            "qcom/sc8180x/microsoft/caspar/qcslpi8180.mbn"
+          ],
+          "microsoft-windows-dev-kit-2023-firmware": [
+            "qcom/sc8280xp/microsoft/blackrock/qcadsp8280.mbn",
+            "qcom/sc8280xp/microsoft/blackrock/qccdsp8280.mbn",
+            "qcom/sc8280xp/microsoft/blackrock/qcdxkmsuc8280.mbn"
+          ],
+          "qualcomm-snapdragon-dev-kit-firmware": [
+            "qcom/x1e80100/Thundercomm/DEVKIT/adsp_dtbs.elf",
+            "qcom/x1e80100/Thundercomm/DEVKIT/adspr.jsn",
+            "qcom/x1e80100/Thundercomm/DEVKIT/adsps.jsn",
+            "qcom/x1e80100/Thundercomm/DEVKIT/adspua.jsn",
+            "qcom/x1e80100/Thundercomm/DEVKIT/battmgr.jsn",
+            "qcom/x1e80100/Thundercomm/DEVKIT/cdsp_dtbs.elf",
+            "qcom/x1e80100/Thundercomm/DEVKIT/cdspr.jsn",
+            "qcom/x1e80100/Thundercomm/DEVKIT/qcadsp8380.mbn",
+            "qcom/x1e80100/Thundercomm/DEVKIT/qccdsp8380.mbn",
+            "qcom/x1e80100/Thundercomm/DEVKIT/qcdxkmsuc8380.mbn"
+          ],
+          "samsung-galaxy-book-go-5g-firmware": [
+            "qcom/sc8180xp/Samsung/galaxy-book-go-5g/qcadsp8180.mbn",
+            "qcom/sc8180xp/Samsung/galaxy-book-go-5g/qccdsp8180.mbn",
+            "qcom/sc8180xp/Samsung/galaxy-book-go-5g/qcdxkmsuc8180.mbn",
+            "qcom/sc8180xp/Samsung/galaxy-book-go-5g/qcmpss8180_nm.mbn"
+          ],
+          "samsung-galaxy-book-go-firmware": [
+            "qcom/sc7180/Samsung/galaxy-book-go/adspr.jsn",
+            "qcom/sc7180/Samsung/galaxy-book-go/adspua.jsn",
+            "qcom/sc7180/Samsung/galaxy-book-go/modemr.jsn",
+            "qcom/sc7180/Samsung/galaxy-book-go/modemuw.jsn",
+            "qcom/sc7180/Samsung/galaxy-book-go/qcadsp7180.mbn",
+            "qcom/sc7180/Samsung/galaxy-book-go/qcdxkmsuc7180.mbn",
+            "qcom/sc7180/Samsung/galaxy-book-go/qcmpss7180_nm.mbn",
+            "qcom/sc7180/Samsung/galaxy-book-go/qcvss7180.mbn",
+            "qcom/sc7180/Samsung/galaxy-book-go/wlanmdsp.mbn"
+          ],
+          "samsung-galaxy-book-s-firmware": [
+            "qcom/samsung/w767/qcadsp8180.mbn",
+            "qcom/samsung/w767/qccdsp8180.mbn",
+            "qcom/samsung/w767/qcdxkmsuc8180.mbn",
+            "qcom/samsung/w767/qcmpss8180_XEF.mbn"
+          ],
+          "samsung-galaxy-book2-go-firmware": [
+            "qcom/sc7280/Samsung/galaxy-book2-go/ipa_fws.elf",
+            "qcom/sc7280/Samsung/galaxy-book2-go/qcadsp7280.mbn",
+            "qcom/sc7280/Samsung/galaxy-book2-go/qccdsp7280.mbn",
+            "qcom/sc7280/Samsung/galaxy-book2-go/qcdxkmsuc7280.mbn",
+            "qcom/sc7280/Samsung/galaxy-book2-go/qcmpss7280.mbn",
+            "qcom/sc7280/Samsung/galaxy-book2-go/qcvss7280.mbn",
+            "qcom/sc7280/Samsung/galaxy-book2-go/wpss.mbn"
+          ],
+          "samsung-galaxy-book2-w737-firmware": [
+            "qcom/sdm850/samsung/w737/ipa_fws.elf",
+            "qcom/sdm850/samsung/w737/qcadsp850.mbn",
+            "qcom/sdm850/samsung/w737/qccdsp850.mbn",
+            "qcom/sdm850/samsung/w737/qcdsp1v2850.mbn",
+            "qcom/sdm850/samsung/w737/qcdsp2850.mbn",
+            "qcom/sdm850/samsung/w737/qcvss850.mbn"
+          ],
+          "samsung-galaxy-book4-edge-14-support": [
+            "qcom/x1e80100/X1E80100-GalaxyBook4Edge-tplg.bin"
+          ],
+          "samsung-galaxy-book4-edge-15-firmware": [
+            "qcom/x1p42100/SAMSUNG/galaxy-book4-edge/adsp_dtbs.elf",
+            "qcom/x1p42100/SAMSUNG/galaxy-book4-edge/adspr.jsn",
+            "qcom/x1p42100/SAMSUNG/galaxy-book4-edge/adsps.jsn",
+            "qcom/x1p42100/SAMSUNG/galaxy-book4-edge/adspua.jsn",
+            "qcom/x1p42100/SAMSUNG/galaxy-book4-edge/cdsp_dtbs.elf",
+            "qcom/x1p42100/SAMSUNG/galaxy-book4-edge/cdspr.jsn",
+            "qcom/x1p42100/SAMSUNG/galaxy-book4-edge/qcadsp8380.mbn",
+            "qcom/x1p42100/SAMSUNG/galaxy-book4-edge/qccdsp8380.mbn",
+            "qcom/x1p42100/SAMSUNG/galaxy-book4-edge/qcdxkmsucpurwa.mbn",
+            "qcom/x1p42100/SAMSUNG/galaxy-book4-edge/qcvss8380_pa.mbn"
+          ],
+          "samsung-galaxy-book4-edge-firmware": [
+            "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/adsp_dtbs.elf",
+            "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/cdsp_dtbs.elf",
+            "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcadsp8380.mbn",
+            "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qccdsp8380.mbn",
+            "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcdxkmsuc8380.mbn"
+          ],
+          "xiaomi-book-s-firmware": [
+            "qcom/sc8180xp/Xiaomi/book-s/qcadsp8180.mbn",
+            "qcom/sc8180xp/Xiaomi/book-s/qccdsp8180.mbn",
+            "qcom/sc8180xp/Xiaomi/book-s/qcdxkmsuc8180.mbn",
+            "qcom/sc8180xp/Xiaomi/book-s/qcmpss8180_nm.mbn",
+            "qcom/sc8180xp/Xiaomi/book-s/wlanmdsp.mbn"
+          ],
           "linux-firmware-qcom": [
+            "qcom/glymur/ASUSTeK/UX3407NA/GLYMUR-ASUS-Zenbook-A14-UX3407NA-tplg.bin",
+            "qcom/glymur/ASUSTeK/UX3607OA/GLYMUR-ASUS-Zenbook-A16-UX3607OA-tplg.bin",
+            "qcom/glymur/GLYMUR-ASUS-Zenbook-A14-UX3407NA-tplg.bin",
+            "qcom/glymur/GLYMUR-ASUS-Zenbook-A16-UX3607OA-tplg.bin",
             "qcom/glymur/GLYMUR-CRD-tplg.bin",
+            "qcom/glymur/LENOVO/22A8/Lenovo-ThinkPad-T14s-Gen-7-tplg.bin",
+            "qcom/glymur/Lenovo-ThinkPad-T14s-Gen-7-tplg.bin",
             "qcom/glymur/adsp.mbn",
             "qcom/glymur/adsp_dtb.mbn",
             "qcom/glymur/adspr.jsn",
@@ -127,6 +1193,9 @@
             "qcom/glymur/cdsp_dtb.mbn",
             "qcom/glymur/cdspr.jsn",
             "qcom/glymur/gen80100_zap.mbn",
+            "qcom/glymur/soccp.mbn",
+            "qcom/glymur/soccp_dtb.mbn",
+            "qcom/glymur/soccpr.jsn",
             "qcom/sc8280xp/LENOVO/21BX/adspr.jsn",
             "qcom/sc8280xp/LENOVO/21BX/adspua.jsn",
             "qcom/sc8280xp/LENOVO/21BX/audioreach-tplg.bin",
@@ -138,6 +1207,7 @@
             "qcom/sc8280xp/LENOVO/21BX/qcslpi8280.mbn",
             "qcom/sc8280xp/LENOVO/21BX/qcvss8280.mbn",
             "qcom/sc8280xp/SC8280XP-LENOVO-X13S-tplg.bin",
+            "qcom/sc8280xp/radxa/dragon-q8b/SC8280XP-Radxa-Dragon-Q8B-tplg.bin",
             "qcom/sc8280xp/radxa/dragon-q8b/qcadsp8280.mbn",
             "qcom/x1e80100/ASUSTeK/vivobook-16/X1E80100-ASUS-Vivobook-16-tplg.bin",
             "qcom/x1e80100/ASUSTeK/vivobook-s15/X1E80100-ASUS-Vivobook-S15-tplg.bin",
@@ -160,13 +1230,16 @@
             "qcom/x1e80100/LENOVO/83ED/adsps.jsn",
             "qcom/x1e80100/LENOVO/83ED/adspua.jsn",
             "qcom/x1e80100/LENOVO/83ED/battmgr.jsn",
+            "qcom/x1e80100/LENOVO/83ED/cdsp_dtbs.elf",
             "qcom/x1e80100/LENOVO/83ED/cdspr.jsn",
             "qcom/x1e80100/LENOVO/83ED/qcadsp8380.mbn",
             "qcom/x1e80100/LENOVO/83ED/qcav1e8380.mbn",
             "qcom/x1e80100/LENOVO/83ED/qccdsp8380.mbn",
             "qcom/x1e80100/LENOVO/83ED/qcdxkmsuc8380.mbn",
             "qcom/x1e80100/LENOVO/83ED/qcvss8380.mbn",
+            "qcom/x1e80100/LENOVO/91B6/X1E80100-LENOVO-IdeaCentre-Mini-tplg.bin",
             "qcom/x1e80100/X1E001DE-DEVKIT-tplg.bin",
+            "qcom/x1e80100/X1E80100-ACER-SWIFT-14-tplg.bin",
             "qcom/x1e80100/X1E80100-ASUS-Vivobook-16-tplg.bin",
             "qcom/x1e80100/X1E80100-ASUS-Vivobook-S15-tplg.bin",
             "qcom/x1e80100/X1E80100-ASUS-Zenbook-A14-tplg.bin",
@@ -176,8 +1249,11 @@
             "qcom/x1e80100/X1E80100-Dell-XPS-13-9345-tplg.bin",
             "qcom/x1e80100/X1E80100-EVK-tplg.bin",
             "qcom/x1e80100/X1E80100-HP-OMNIBOOK-X14-tplg.bin",
+            "qcom/x1e80100/X1E80100-LENOVO-IdeaCentre-Mini-tplg.bin",
             "qcom/x1e80100/X1E80100-LENOVO-Thinkpad-T14s-tplg.bin",
             "qcom/x1e80100/X1E80100-LENOVO-Yoga-Slim7x-tplg.bin",
+            "qcom/x1e80100/X1E80100-MEDION-SPRCHRGD-14-S1-tplg.bin",
+            "qcom/x1e80100/X1E80100-Microsoft-Surface-Pro-11-tplg.bin",
             "qcom/x1e80100/X1E80100-Romulus-tplg.bin",
             "qcom/x1e80100/X1E80100-TUXEDO-Elite-14-tplg.bin",
             "qcom/x1e80100/X1P42100-Microsoft-Surface-Pro-12in-tplg.bin",
@@ -1475,7 +2551,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.6-29",
+        "kernel": "7.3.6-32",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -2749,8 +3825,8 @@
   "summary": {
     "models": 88,
     "nvidia": 22,
-    "nvidiaWorks": 6,
-    "nvidiaExpected": 16,
+    "nvidiaWorks": 7,
+    "nvidiaExpected": 15,
     "works": 28,
     "should": 45,
     "workaround": 6,
@@ -2778,7 +3854,7 @@
         "available": 1,
         "upstream": 19,
         "channels": {
-          "stable": 19,
+          "stable": 83,
           "rc": 83,
           "edge": 83
         },
@@ -2884,7 +3960,7 @@
         "available": 0,
         "upstream": 30,
         "channels": {
-          "stable": 30,
+          "stable": 81,
           "rc": 81,
           "edge": 81
         },
@@ -2986,7 +4062,7 @@
         "available": 1,
         "upstream": 2,
         "channels": {
-          "stable": 1,
+          "stable": 69,
           "rc": 69,
           "edge": 71
         },
@@ -3168,7 +4244,7 @@
         "available": 0,
         "upstream": 13,
         "channels": {
-          "stable": 4,
+          "stable": 26,
           "rc": 26,
           "edge": 26
         },
@@ -3215,7 +4291,7 @@
         "available": 0,
         "upstream": 9,
         "channels": {
-          "stable": 9,
+          "stable": 25,
           "rc": 25,
           "edge": 25
         },
@@ -3261,7 +4337,7 @@
         "available": 0,
         "upstream": 1,
         "channels": {
-          "stable": 1,
+          "stable": 21,
           "rc": 21,
           "edge": 21
         },
@@ -3342,7 +4418,7 @@
         "available": 0,
         "upstream": 0,
         "channels": {
-          "stable": 0,
+          "stable": 1,
           "rc": 1,
           "edge": 1
         },
@@ -3363,7 +4439,7 @@
         "available": 0,
         "upstream": 0,
         "channels": {
-          "stable": 0,
+          "stable": 1,
           "rc": 1,
           "edge": 1
         },
@@ -3384,7 +4460,7 @@
         "available": 0,
         "upstream": 0,
         "channels": {
-          "stable": 0,
+          "stable": 1,
           "rc": 1,
           "edge": 1
         },
@@ -3437,7 +4513,7 @@
       ],
       "notes": "Reached the installer on the edge image. Nobody has installed it yet.",
       "outcome": "works",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [
         {
           "state": "works",
@@ -3448,21 +4524,21 @@
       ],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "acer-aspire-14-ai-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -3491,9 +4567,9 @@
           "chip": "X1-26-100",
           "compatible": "acer,aspire-a14-11m",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -3556,7 +4632,7 @@
       ],
       "notes": null,
       "outcome": "works",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [
         {
           "state": "works",
@@ -3566,21 +4642,21 @@
       ],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "acer-aspire-16-ai-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -3609,9 +4685,9 @@
           "chip": "X1-26-100",
           "compatible": "acer,aspire-a16-11m",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -4883,25 +5959,25 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "acer-swift-14-ai-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -4931,9 +6007,9 @@
           "chip": "X1P-64-100",
           "compatible": "acer,swift-sf14-11",
           "computed": "should",
-          "treeChannel": "rc",
+          "treeChannel": "stable",
           "idsChannel": "stable",
-          "bootChannel": "rc",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -4979,9 +6055,9 @@
           "chip": "X1E-78-100",
           "compatible": "acer,swift-sf14-11",
           "computed": "should",
-          "treeChannel": "rc",
+          "treeChannel": "stable",
           "idsChannel": "stable",
-          "bootChannel": "rc",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -5049,25 +6125,25 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "acer-swift-14-go-pro-ai-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "posted",
@@ -5107,9 +6183,9 @@
             }
           ],
           "computed": "should",
-          "treeChannel": "rc",
+          "treeChannel": "stable",
           "idsChannel": "stable",
-          "bootChannel": "rc",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -5169,25 +6245,25 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "acer-swift-go-14-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -5215,9 +6291,9 @@
           "chip": "X1P-42-100",
           "compatible": "acer,swift-go14-01",
           "computed": "should",
-          "treeChannel": "rc",
+          "treeChannel": "stable",
           "idsChannel": "stable",
-          "bootChannel": "rc",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -5284,25 +6360,25 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "acer-swift-spin-14-ai-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -5330,9 +6406,9 @@
         {
           "compatible": "acer,swift-sfsp14-q51t",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -5392,9 +6468,9 @@
       ],
       "machine": "team",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "windows",
         "firmwareChannel": null,
@@ -5402,8 +6478,8 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
+        "deviceTree": "stable",
+        "ids": "stable",
         "firmware": "none"
       },
       "upstream": {
@@ -5432,9 +6508,9 @@
         {
           "compatible": "anduril,bluechip",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -5499,21 +6575,21 @@
       ],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "asus-proart-pz13-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -5540,9 +6616,9 @@
           "chip": "X1P-42-100",
           "compatible": "asus,proart-pz13-ht5306qa",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -5603,25 +6679,25 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "asus-v400-aio-vm441qa-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -5649,9 +6725,9 @@
         {
           "compatible": "asus,v400-aio-vm441qa",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -5703,21 +6779,21 @@
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
         "ids": null,
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "asus-v400-aio-vm471qa-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "ids": "none",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -5745,7 +6821,7 @@
         {
           "compatible": "asus,v400-aio-vm471qa",
           "computed": "manual",
-          "treeChannel": "rc",
+          "treeChannel": "stable",
           "idsChannel": null,
           "bootChannel": null,
           "treePull": null,
@@ -5809,21 +6885,21 @@
       ],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "asus-vivobook-16-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -5855,9 +6931,9 @@
           "chip": "X1-26-100",
           "compatible": "asus,vivobook-14-x1407qa",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -5921,25 +6997,25 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "asus-vivobook-16-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "posted",
@@ -5977,9 +7053,9 @@
             }
           ],
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -6046,7 +7122,7 @@
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "asus-vivobook-s15-firmware"
         ],
@@ -6055,7 +7131,7 @@
       "pieces": {
         "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "released",
@@ -6232,7 +7308,7 @@
       ],
       "notes": null,
       "outcome": "works",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [
         {
           "state": "works",
@@ -6243,21 +7319,21 @@
       ],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "asus-vivobook-s14-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -6287,9 +7363,9 @@
           "chip": "X1-26-100",
           "compatible": "asus,vivobook-s14-s3407qa",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -6343,16 +7419,16 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "asus-vivobook-s14-s5408qa-firmware",
           "asus-zenbook-14-ux3480qa-firmware",
@@ -6361,9 +7437,9 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -6391,9 +7467,9 @@
         {
           "compatible": "asus,vivobook-s14-s5408qa",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -6452,16 +7528,16 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "asus-vivobook-s14-flip-firmware",
           "asus-zenbook-14-ux3480qa-firmware",
@@ -6470,9 +7546,9 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -6500,9 +7576,9 @@
         {
           "compatible": "asus,vivobook-s14-flip-tp5408qa",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -6562,7 +7638,7 @@
       ],
       "notes": null,
       "outcome": "works",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [
         {
           "state": "works",
@@ -6573,21 +7649,21 @@
       ],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "asus-vivobook-s16-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "posted",
@@ -6617,9 +7693,9 @@
           "chip": "X1-26-100",
           "compatible": "asus,vivobook-s16-s3607qa-oled",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -6660,9 +7736,9 @@
           "chip": "X1-26-100",
           "compatible": "asus,vivobook-s16-s3607qa-lcd",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -6723,16 +7799,16 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "asus-vivobook-s16-s5608qa-firmware",
           "asus-zenbook-14-ux3480qa-firmware",
@@ -6741,9 +7817,9 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -6771,9 +7847,9 @@
         {
           "compatible": "asus,vivobook-s16-s5608qa",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -6836,12 +7912,12 @@
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
         "ids": null,
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "asus-vivobook-s16-flip-firmware",
           "asus-zenbook-14-ux3480qa-firmware",
@@ -6850,9 +7926,9 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "ids": "none",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -6880,7 +7956,7 @@
         {
           "compatible": "asus,vivobook-s16-flip-tp5608qa",
           "computed": "manual",
-          "treeChannel": "rc",
+          "treeChannel": "stable",
           "idsChannel": null,
           "bootChannel": null,
           "treePull": null,
@@ -6942,7 +8018,7 @@
       ],
       "notes": null,
       "outcome": "works",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [
         {
           "state": "works",
@@ -6952,12 +8028,12 @@
       ],
       "machine": "team",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "asus-zenbook-14-ux3480qa-firmware",
           "asus-zenbook-a14-firmware"
@@ -6965,9 +8041,9 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -6997,9 +8073,9 @@
           "chip": "X1-26-100",
           "compatible": "asus,zenbook-14-ux3480qa",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -7085,7 +8161,7 @@
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "asus-zenbook-a14-firmware"
         ],
@@ -7094,7 +8170,7 @@
       "pieces": {
         "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "released",
@@ -7309,13 +8385,13 @@
       ],
       "notes": "Its device tree is Bjorn Andersson's, as posted to linux-arm-msm, and its hardware ID comes from the manufacturer and product name in an owner's boot log. ASUS publishes only a BIOS for it and Windows Update has no driver bundle, so its DSP firmware comes from its own Windows at install. Nobody has booted Omarchy on it yet.",
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "windows",
         "firmwareChannel": null,
@@ -7323,8 +8399,8 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
+        "deviceTree": "stable",
+        "ids": "stable",
         "firmware": "none"
       },
       "upstream": {
@@ -7359,9 +8435,9 @@
           "chip": "X2E-88-100",
           "compatible": "asus,ascent-qn10",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -7427,7 +8503,7 @@
       ],
       "notes": "Its device tree and hardware IDs are written from an owner's hardware report, on the Zenbook A14 X2's tree, and nobody has booted them yet.",
       "outcome": "works",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [
         {
           "state": "works",
@@ -7438,21 +8514,21 @@
       ],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "asus-proart-pz14-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -7482,9 +8558,9 @@
           "chip": "X2E-88-100",
           "compatible": "asus,proart-pz14-ht7407na",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -7544,25 +8620,25 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "asus-vivobook-s16-s3607na-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -7590,9 +8666,9 @@
         {
           "compatible": "asus,vivobook-s16-s3607na",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -7640,32 +8716,32 @@
       ],
       "notes": null,
       "outcome": "works",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-28. There, the installer from a USB stick works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-29. There, the installer from a USB stick works, and the disk password prompt works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
       ],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "asus-zenbook-a14-ux3407na-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "next",
@@ -7696,9 +8772,9 @@
           "model": "UX3407NA",
           "compatible": "asus,zenbook-a14-ux3407na",
           "computed": "should",
-          "treeChannel": "rc",
+          "treeChannel": "stable",
           "idsChannel": "stable",
-          "bootChannel": "rc",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -7740,7 +8816,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-28. There, the installer from a USB stick works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-29. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -7790,7 +8866,7 @@
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "asus-zenbook-a16-firmware"
         ],
@@ -7799,7 +8875,7 @@
       "pieces": {
         "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "released",
@@ -7920,21 +8996,21 @@
       ],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "dell-inspiron-14-5441-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "posted",
@@ -7965,9 +9041,9 @@
           "chip": "X1P-42-100",
           "compatible": "dell,purwa-inspiron-14-plus-5441",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -8001,9 +9077,9 @@
           "chip": "X1P-64-100",
           "compatible": "dell,inspiron-14-plus-5441",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -8083,7 +9159,7 @@
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "dell-inspiron-14-plus-7441-firmware"
         ],
@@ -8092,7 +9168,7 @@
       "pieces": {
         "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "released",
@@ -8197,25 +9273,25 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "dell-latitude-5455-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -8244,9 +9320,9 @@
           "chip": "X1P-64-100",
           "compatible": "dell,latitude-5455",
           "computed": "should",
-          "treeChannel": "rc",
+          "treeChannel": "stable",
           "idsChannel": "stable",
-          "bootChannel": "rc",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -8328,7 +9404,7 @@
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "dell-latitude-7455-firmware"
         ],
@@ -8337,7 +9413,7 @@
       "pieces": {
         "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "released",
@@ -8459,7 +9535,7 @@
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "dell-xps-13-9345-firmware",
           "linux-firmware-qcom"
@@ -8469,7 +9545,7 @@
       "pieces": {
         "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "released",
@@ -8683,13 +9759,13 @@
       ],
       "notes": "Dynabook also sells its board (DBIFXN00) directly as the dynabook XD/ZA, sometimes with the X1E-78-100. That version reports another product name and needs an X1E tree.",
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "windows",
         "firmwareChannel": null,
@@ -8697,8 +9773,8 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
+        "deviceTree": "stable",
+        "ids": "stable",
         "firmware": "none"
       },
       "upstream": {
@@ -8733,9 +9809,9 @@
         {
           "compatible": "dynabook,xd5",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -9097,7 +10173,7 @@
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "honor-magicbook-art-14-firmware"
         ],
@@ -9106,7 +10182,7 @@
       "pieces": {
         "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "released",
@@ -9205,25 +10281,25 @@
       ],
       "notes": "Its tree is for the X1P-42-100. An X1E-78-100 unit (SKU B16T2AV) matches the same hardware IDs and boots it, but then finds no Wi-Fi board data or DSP firmware, so the X Elite units need a tree on the X1E chip.",
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "hp-elitebook-6-g1q-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "posted",
@@ -9252,9 +10328,9 @@
           "chip": "X1P-42-100",
           "compatible": "hp,elitebook-6-g1q",
           "computed": "should",
-          "treeChannel": "rc",
+          "treeChannel": "stable",
           "idsChannel": "stable",
-          "bootChannel": "rc",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -9335,7 +10411,7 @@
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "hp-elitebook-ultra-g1q-firmware"
         ],
@@ -9344,7 +10420,7 @@
       "pieces": {
         "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "released",
@@ -9527,7 +10603,7 @@
       ],
       "notes": null,
       "outcome": "works",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [
         {
           "state": "works",
@@ -9538,21 +10614,21 @@
       ],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "hp-omnibook-3-14-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -9582,9 +10658,9 @@
           "chip": "X1-26-100",
           "compatible": "hp,omnibook-3-oled",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -9618,9 +10694,9 @@
           "chip": "X1P-42-100",
           "compatible": "hp,omnibook-3-lcd",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -9675,25 +10751,25 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "hp-omnibook-3-16-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -9722,9 +10798,9 @@
           "chip": "X1-26-100",
           "compatible": "hp,omnibook-3-16-bz0",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -9774,25 +10850,25 @@
       ],
       "notes": "HP's driver pack sp174797 is the 7c Gen 3's (SC7280 power driver, 8270 firmware), and its BIOS capsule holds the DSDT a device tree can be written from.",
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "hp-omnibook-3-16-ct0-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -9821,9 +10897,9 @@
         {
           "compatible": "hp,omnibook-3-16-ct0",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -9873,7 +10949,7 @@
       ],
       "notes": null,
       "outcome": "works",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [
         {
           "state": "works",
@@ -9884,21 +10960,21 @@
       ],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "hp-omnibook-5-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -9928,9 +11004,9 @@
           "chip": "X1P-42-100",
           "compatible": "hp,omnibook-5",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -9994,25 +11070,25 @@
       ],
       "notes": "Uses the OmniBook 5 14's device tree.",
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "hp-omnibook-5-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -10039,9 +11115,9 @@
           "chip": "X1P-42-100",
           "compatible": "hp,omnibook-5",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -10118,7 +11194,7 @@
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "hp-omnibook-x14-firmware"
         ],
@@ -10127,7 +11203,7 @@
       "pieces": {
         "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "released",
@@ -10282,25 +11358,25 @@
       ],
       "notes": "HP builds it on the EliteBook 6 G1q's mainboard (board 8E06, driver pack sp174046), so it takes that tree and firmware. Owners boot it with the OmniBook X 14's tree, and nobody has tried the EliteBook's yet.",
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "nobody",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "hp-elitebook-6-g1q-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -10328,9 +11404,9 @@
           "borrowed": true,
           "ids": [],
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -10378,25 +11454,25 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "hp-elitebook-6-g2q-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -10424,9 +11500,9 @@
         {
           "compatible": "hp,elitebook-6-g2q",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -10480,25 +11556,25 @@
       ],
       "notes": "Its upstream tree is for the 18-core Glymur chips with the OLED panel. A Kalambo (X2P-42-100) LCD split was posted on 30 November 2026, while the X2E-84-100 and X2E-80-100 Mahua units still need trees on mahua.dtsi.",
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "hp-elitebook-x-g2q-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "next",
@@ -10524,9 +11600,9 @@
         {
           "compatible": "hp,elitebook-x-g2q",
           "computed": "should",
-          "treeChannel": "rc",
+          "treeChannel": "stable",
           "idsChannel": "stable",
-          "bootChannel": "rc",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -10592,25 +11668,25 @@
       ],
       "notes": "HP builds it on the OmniBook 5 16's mainboard (board 8F47, driver pack sp173974), but its X2P-42-100 is the 6-core Kalambo chip, which the 16's Mahua tree doesn't describe. Its tree carries the 16's board over onto kalambo.dtsi. The hardware IDs come from Geekbench units.",
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "hp-omnibook-5-16-bf1-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -10638,9 +11714,9 @@
         {
           "compatible": "hp,omnibook-5-14-he1xxx",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -10687,7 +11763,7 @@
       ],
       "notes": "No GPU, Bluetooth or sound yet.",
       "outcome": "works",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [
         {
           "state": "works",
@@ -10698,21 +11774,21 @@
       ],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "hp-omnibook-5-16-bf1-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -10739,9 +11815,9 @@
           "chip": "X2E-84-100",
           "compatible": "hp,omnibook-5-16-bf1xxx",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -10804,7 +11880,7 @@
       ],
       "notes": "Its tree is for the 18-core X2E-90-100. The X2E-84-100 and X2P-64-100 units have Mahua chips, which need a tree on mahua.dtsi.",
       "outcome": "works",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [
         {
           "state": "works",
@@ -10814,9 +11890,9 @@
       ],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
         "firmwareChannel": "edge",
@@ -10826,8 +11902,8 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
+        "deviceTree": "stable",
+        "ids": "stable",
         "firmware": "edge"
       },
       "upstream": {
@@ -10856,9 +11932,9 @@
         {
           "compatible": "hp,omnibook-ultra-kg0xxx",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -10919,16 +11995,16 @@
       ],
       "notes": "HP builds it on board 8F45 with the OmniBook X 16 16-cp0 (driver pack sp172628), a different mainboard from the 14-fe's. Its tables, taken from the BIOS in that driver pack, match the OmniBook 5 14-he0's board, so its tree builds on that one. The hardware IDs come from Geekbench units.",
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "hp-omnibook-5-firmware",
           "hp-omnibook-x16-cp0-firmware"
@@ -10936,9 +12012,9 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -10966,9 +12042,9 @@
         {
           "compatible": "hp,omnibook-x14-kr0",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -11022,16 +12098,16 @@
       ],
       "notes": "HP builds it on board 8F45 with the OmniBook X 14 14-kr0 (driver pack sp172628). Every unit seen runs the X1P-42-100. Its tables, taken from the BIOS in that driver pack, match the OmniBook 5 14-he0's board, so its tree builds on that one. The hardware IDs come from Geekbench units.",
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "hp-omnibook-5-firmware",
           "hp-omnibook-x16-cp0-firmware"
@@ -11039,9 +12115,9 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -11069,9 +12145,9 @@
         {
           "compatible": "hp,omnibook-x16-cp0",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -11128,7 +12204,7 @@
       ],
       "notes": "HP builds it on the OmniBook X 16's mainboard (board 8F46, driver pack sp172895), so the X2P-64-100 and X2E-80-100 units take that tree and firmware. The X 16's hardware IDs include the one HP's own bundles use, made from the family and the board alone (103C_5335M8 HP OmniBook X, 8F46), which the X 14 shares, so systemd-stub picks the X 16 tree on it too. Inferred from the shared board, not from an X 14's own report. Nobody has tried it yet. The X2P-42-100 units have the 6-core Kalambo chip and need a tree on kalambo.dtsi. The 2025 14-kr0 is a Snapdragon X model on board 8F45, listed on its own.",
       "outcome": "works",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [
         {
           "state": "works",
@@ -11139,21 +12215,21 @@
       ],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "hp-omnibook-x16-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -11183,9 +12259,9 @@
           "borrowed": true,
           "ids": [],
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -11247,25 +12323,25 @@
       ],
       "notes": "Its tree is for the Mahua chips. The X2P-42-100 units have the 6-core Kalambo chip and need a tree on kalambo.dtsi. The 2025 16-cp0 is a Snapdragon X model on board 8F45, listed on its own.",
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "hp-omnibook-x16-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "posted",
@@ -11292,9 +12368,9 @@
           "model": "16-cp1",
           "compatible": "hp,omnibook-x16-cp1",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -11828,7 +12904,7 @@
       ],
       "notes": "Jens Glathe's posted series splits the tree and adds the X1-26-100 (Purwa) model, which he runs on Ubuntu 26.10 and can test. systemd has the Purwa model's hardware IDs. The Purwa model needs its own GPU and DSP firmware, under qcom/x1p42100/LENOVO/91B6.",
       "outcome": "works",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [
         {
           "state": "works",
@@ -11844,7 +12920,7 @@
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "lenovo-ideacentre-mini-x-firmware"
         ],
@@ -11853,7 +12929,7 @@
       "pieces": {
         "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "released",
@@ -11915,9 +12991,9 @@
           "chip": "X1-26-100",
           "compatible": "lenovo,purwa-ideacentre-mini-01q8x10",
           "computed": "should",
-          "treeChannel": "rc",
+          "treeChannel": "stable",
           "idsChannel": "stable",
-          "bootChannel": "rc",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -11989,25 +13065,25 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "lenovo-ideapad-5x-2-in-1-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -12036,9 +13112,9 @@
           "chip": "X1P-42-100",
           "compatible": "lenovo,ideapad-5-2in1",
           "computed": "should",
-          "treeChannel": "rc",
+          "treeChannel": "stable",
           "idsChannel": "stable",
-          "bootChannel": "rc",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -12108,7 +13184,7 @@
       ],
       "notes": null,
       "outcome": "works",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [
         {
           "state": "works",
@@ -12119,21 +13195,21 @@
       ],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "lenovo-ideapad-slim-3x-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -12163,9 +13239,9 @@
           "chip": "X1-26-100",
           "compatible": "lenovo,ideapad-slim3",
           "computed": "should",
-          "treeChannel": "rc",
+          "treeChannel": "stable",
           "idsChannel": "stable",
-          "bootChannel": "rc",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -12243,7 +13319,7 @@
       ],
       "notes": null,
       "outcome": "works",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [
         {
           "state": "works",
@@ -12254,21 +13330,21 @@
       ],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "lenovo-ideapad-slim-5x-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "posted",
@@ -12299,9 +13375,9 @@
           "chip": "X1P-42-100",
           "compatible": "lenovo,ideapad-slim5x-oled",
           "computed": "should",
-          "treeChannel": "rc",
+          "treeChannel": "stable",
           "idsChannel": "stable",
-          "bootChannel": "rc",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -12350,7 +13426,7 @@
           "chip": "X1P-42-100",
           "compatible": "lenovo,ideapad-slim5x-lcd",
           "computed": "manual",
-          "treeChannel": "rc",
+          "treeChannel": "stable",
           "idsChannel": null,
           "bootChannel": null,
           "treePull": null,
@@ -12487,13 +13563,13 @@
       ],
       "notes": "Its BIOS (VGCN13WW) is the IdeaPad Slim 3x 15Q8X10's LCFC platform, so that tree is the closest start, with a second USB-C port, the touchscreen at 0x24 and its own panel and EC.",
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "windows",
         "firmwareChannel": null,
@@ -12501,8 +13577,8 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
+        "deviceTree": "stable",
+        "ids": "stable",
         "firmware": "none"
       },
       "upstream": {
@@ -12538,9 +13614,9 @@
         {
           "compatible": "lenovo,ideapad-vibe-14q8x12",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -12590,13 +13666,13 @@
       ],
       "notes": "Shares the IdeaPad Vibe 14's BIOS (VGCN13WW) and DSDT.",
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "windows",
         "firmwareChannel": null,
@@ -12604,8 +13680,8 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
+        "deviceTree": "stable",
+        "ids": "stable",
         "firmware": "none"
       },
       "upstream": {
@@ -12641,9 +13717,9 @@
         {
           "compatible": "lenovo,ideapad-vibe-15q8x12",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -12702,7 +13778,7 @@
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "lenovo-thinkbook-16-g7-qoy-firmware"
         ],
@@ -12711,7 +13787,7 @@
       "pieces": {
         "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "released",
@@ -12806,7 +13882,7 @@
       ],
       "notes": "Its device tree and hardware IDs are written from an owner's hardware report, on the IdeaCentre Mini x's board file.",
       "outcome": "works",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [
         {
           "state": "works",
@@ -12816,21 +13892,21 @@
       ],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "lenovo-thinkcentre-neo-50q-qc-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -12860,9 +13936,9 @@
           "chip": "X1-26-100",
           "compatible": "lenovo,thinkcentre-neo-50q-qc",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -13115,7 +14191,7 @@
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "linux-firmware-qcom"
         ],
@@ -13124,7 +14200,7 @@
       "pieces": {
         "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "released",
@@ -13228,13 +14304,13 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "windows",
         "firmwareChannel": null,
@@ -13242,8 +14318,8 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
+        "deviceTree": "stable",
+        "ids": "stable",
         "firmware": "none"
       },
       "upstream": {
@@ -13277,9 +14353,9 @@
         {
           "compatible": "lenovo,ideapad-5x-2in1-14q8y11",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -13327,13 +14403,13 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "windows",
         "firmwareChannel": null,
@@ -13341,8 +14417,8 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
+        "deviceTree": "stable",
+        "ids": "stable",
         "firmware": "none"
       },
       "upstream": {
@@ -13376,9 +14452,9 @@
         {
           "compatible": "lenovo,ideapad-slim5x-13q8y11",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -13426,13 +14502,13 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "windows",
         "firmwareChannel": null,
@@ -13440,8 +14516,8 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
+        "deviceTree": "stable",
+        "ids": "stable",
         "firmware": "none"
       },
       "upstream": {
@@ -13475,9 +14551,9 @@
         {
           "compatible": "lenovo,ideapad-slim5x-15q8y11",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -13523,13 +14599,13 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "windows",
         "firmwareChannel": null,
@@ -13537,8 +14613,8 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
+        "deviceTree": "stable",
+        "ids": "stable",
         "firmware": "none"
       },
       "upstream": {
@@ -13572,9 +14648,9 @@
         {
           "compatible": "lenovo,thinkbook-14-gen9-q8y",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -13624,25 +14700,25 @@
       ],
       "notes": "Its tree is for the Mahua X2E-80-100. The X2P-42-100 units have the 6-core Kalambo chip and need a tree on kalambo.dtsi.",
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "lenovo-thinkpad-t14s-gen7-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "next",
@@ -13671,9 +14747,9 @@
           "model": "LCD",
           "compatible": "lenovo,thinkpad-t14s-gen7-lcd",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -13738,11 +14814,11 @@
       ],
       "notes": "Its tree is for the 18-core X2E-88-100. The X2E-80-100 units have the Mahua chip and the X2P-42-100 ones the 6-core Kalambo chip, which need trees on mahua.dtsi and kalambo.dtsi.",
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
         "ids": "stable",
         "idsPull": null,
@@ -13752,7 +14828,7 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "ids": "stable",
         "firmware": "none"
       },
@@ -13788,9 +14864,9 @@
           "model": "14Q8Y11",
           "compatible": "lenovo,yoga-slim7x-gen11",
           "computed": "should",
-          "treeChannel": "rc",
+          "treeChannel": "stable",
           "idsChannel": "stable",
-          "bootChannel": "rc",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -14193,7 +15269,7 @@
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "medion-sprchrgd-14-s1-firmware"
         ],
@@ -14202,7 +15278,7 @@
       "pieces": {
         "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "released",
@@ -14315,7 +15391,7 @@
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "microsoft-surface-laptop-7-firmware",
           "microsoft-surface-pro-11-firmware"
@@ -14325,7 +15401,7 @@
       "pieces": {
         "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "released",
@@ -14448,7 +15524,7 @@
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "microsoft-surface-laptop-7-firmware",
           "microsoft-surface-pro-11-firmware"
@@ -14458,7 +15534,7 @@
       "pieces": {
         "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "released",
@@ -14565,25 +15641,25 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "microsoft-surface-laptop-13-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -14610,9 +15686,9 @@
           "chip": "X1P-42-100",
           "compatible": "microsoft,surface-laptop-13",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -14801,8 +15877,8 @@
           "compatible": "microsoft,denali-lcd",
           "computed": "should",
           "treeChannel": "stable",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -14876,7 +15952,7 @@
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "microsoft-surface-pro-12in-firmware"
         ],
@@ -14885,7 +15961,7 @@
       "pieces": {
         "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "released",
@@ -14979,25 +16055,25 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "microsoft-surface-laptop-13-2nd-edition-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -15025,9 +16101,9 @@
         {
           "compatible": "microsoft,surface-laptop-13in-2nd-edition",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -15079,7 +16155,7 @@
       ],
       "notes": null,
       "outcome": "works",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [
         {
           "state": "works",
@@ -15090,21 +16166,21 @@
       ],
       "machine": "team",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "microsoft-surface-laptop-8-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "posted",
@@ -15132,9 +16208,9 @@
         {
           "compatible": "microsoft,surface-laptop-8-13p8",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -15196,25 +16272,25 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "microsoft-surface-laptop-8-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -15244,9 +16320,9 @@
           "chip": "X2E-78-100",
           "compatible": "microsoft,surface-laptop-8-15",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -15294,25 +16370,25 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "microsoft-surface-pro-12in-2nd-edition-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -15340,9 +16416,9 @@
         {
           "compatible": "microsoft,surface-pro-12in-2nd-edition",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -15394,13 +16470,13 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "team",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
         "firmwareChannel": "edge",
@@ -15410,8 +16486,8 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
+        "deviceTree": "stable",
+        "ids": "stable",
         "firmware": "edge"
       },
       "upstream": {
@@ -15441,9 +16517,9 @@
           "model": "OLED",
           "compatible": "microsoft,surface-pro-12th-edition",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -15894,7 +16970,7 @@
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "qualcomm-snapdragon-dev-kit-firmware"
         ],
@@ -15903,7 +16979,7 @@
       "pieces": {
         "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "released",
@@ -16000,7 +17076,7 @@
       ],
       "notes": null,
       "outcome": "works",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [
         {
           "state": "works",
@@ -16011,21 +17087,21 @@
       ],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "samsung-galaxy-book4-edge-15-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -16052,9 +17128,9 @@
           "chip": "X1P-42-100",
           "compatible": "samsung,galaxy-book4-edge-15",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -16127,21 +17203,21 @@
       ],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "samsung-galaxy-book4-edge-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "posted",
@@ -16169,9 +17245,9 @@
         {
           "compatible": "samsung,galaxy-book4-edge-16",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -16235,7 +17311,7 @@
       ],
       "notes": "The European NP940XMA has another baseboard name and BIOS line than the NP944XMA, so it has its own hardware IDs, on edge since linux-omarchy 7.3-42.",
       "outcome": "works",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [
         {
           "state": "works",
@@ -16245,21 +17321,21 @@
       ],
       "machine": "team",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "samsung-galaxy-book4-edge-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "posted",
@@ -16289,9 +17365,9 @@
           "chip": "X1E-80-100",
           "compatible": "samsung,galaxy-book4-edge-14",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -16330,9 +17406,9 @@
           "chip": "X1E-80-100",
           "compatible": "samsung,galaxy-book4-edge-14",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -16393,25 +17469,25 @@
       ],
       "notes": "Samsung built it on the Galaxy Book4 Edge 15's board (CA09144D, which Samsung's drivers call NX15) and added a 5G modem. Its Windows Update bundle installs its audio on that board ID, and its DSP board trees are byte for byte the Book4 Edge 15's, so it boots that tree with that firmware. Its hardware IDs come from the strings in its Geekbench results, with the SKU (GALAXY A5A5-PALD) confirmed by Windows Update, which serves Samsung's bundle for it. The tree doesn't describe the modem. Not booted on one yet.",
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "nobody",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "samsung-galaxy-book4-edge-15-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -16439,9 +17515,9 @@
           "borrowed": true,
           "ids": [],
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -16491,13 +17567,13 @@
       ],
       "notes": "An owner's hardware report gives its strings, hardware IDs and ACPI tables. It calls itself Galaxy Book6 Edge - PALF from the maker Samsung (earlier Galaxy Books report SAMSUNG ELECTRONICS CO., LTD.), SKU PALF-960XRD-GLYM-0, board NP960XRD-KB1DE, with the panel the Galaxy Book4 Edge 16 has. A device tree written from that report is on Omarchy's edge channel since 2026-11-20, and nobody has booted it yet. Its only drive is UFS, which Omarchy's kernel reaches on this chip from 7.3-73 on, the build that brought the tree. Its speakers and battery reading have no Linux driver. Samsung offers no driver pack for it and Windows Update has no bundle for its hardware IDs, so its firmware comes from the laptop's own Windows. Its audio DSP, GPU and video images are Samsung's own builds, and its compute DSP image is the one the other X2 laptops have.",
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "windows",
         "firmwareChannel": null,
@@ -16505,8 +17581,8 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
+        "deviceTree": "stable",
+        "ids": "stable",
         "firmware": "none"
       },
       "upstream": {
@@ -16541,9 +17617,9 @@
           "chip": "X2E-88-100",
           "compatible": "samsung,galaxy-book6-edge-16",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -16675,7 +17751,7 @@
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "huawei-matebook-e-go-firmware"
         ],
@@ -16684,7 +17760,7 @@
       "pieces": {
         "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "released",
@@ -16934,7 +18010,7 @@
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "microsoft-surface-pro-9-5g-firmware"
         ],
@@ -16943,7 +18019,7 @@
       "pieces": {
         "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "released",
@@ -17050,7 +18126,7 @@
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "microsoft-windows-dev-kit-2023-firmware"
         ],
@@ -17059,7 +18135,7 @@
       "pieces": {
         "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "released",
@@ -17159,11 +18235,11 @@
       ],
       "notes": "Acer points to Windows Update for its drivers, but Windows Update serves none for its hardware IDs. Its ACPI tables name the same reference board as the Lenovo 10w, whose firmware Lenovo publishes, so that firmware may run on it. Nobody has tried it yet.",
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
         "ids": "stable",
         "idsPull": null,
@@ -17173,7 +18249,7 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "ids": "stable",
         "firmware": "none"
       },
@@ -17208,9 +18284,9 @@
         {
           "compatible": "acer,aspire1",
           "computed": "should",
-          "treeChannel": "rc",
+          "treeChannel": "stable",
           "idsChannel": "stable",
-          "bootChannel": "rc",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -17275,25 +18351,25 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "acer-spin-7-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -17322,9 +18398,9 @@
           "chip": "SC8180XP",
           "compatible": "acer,spin-7-sp714-61na",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -17372,7 +18448,7 @@
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
         "ids": null,
         "idsPull": null,
@@ -17382,7 +18458,7 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "ids": "none",
         "firmware": "none"
       },
@@ -17417,7 +18493,7 @@
           "chip": "SC7180",
           "compatible": "apcsilmic,dot-1",
           "computed": "manual",
-          "treeChannel": "rc",
+          "treeChannel": "stable",
           "idsChannel": null,
           "bootChannel": null,
           "treePull": null,
@@ -17465,13 +18541,13 @@
       ],
       "notes": "Its hardware IDs come from the manufacturer, product and board in an owner's boot log, and no Windows Update bundle has been found to confirm them. ASUS publishes no driver download for it, so its firmware is only in its own Windows.",
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "windows",
         "firmwareChannel": null,
@@ -17479,8 +18555,8 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
+        "deviceTree": "stable",
+        "ids": "stable",
         "firmware": "none"
       },
       "upstream": {
@@ -17509,9 +18585,9 @@
         {
           "compatible": "asus,novago-tp370ql",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -17566,25 +18642,25 @@
       ],
       "notes": "Matt Durr's tree runs it from its NVMe drive, with CPU frequency scaling. Its NVMe drive needs the kernel to keep the firmware's PCIe PHY setup. Dell's audio DSP image on Windows Update is signed with Qualcomm's test key, like the Yoga C630's, and runs on the laptop.",
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "dell-inspiron-14-3420-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -17613,9 +18689,9 @@
           "chip": "SC8180XP",
           "compatible": "dell,inspiron-3420-sc8180xp",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -17660,11 +18736,11 @@
       ],
       "notes": "Windows Update serves no driver bundle for its hardware IDs. Its ACPI tables name the same reference board as the Lenovo 10w, whose firmware Lenovo publishes, so that firmware may run on it. Nobody has tried it yet.",
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
         "ids": "stable",
         "idsPull": null,
@@ -17674,7 +18750,7 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "ids": "stable",
         "firmware": "none"
       },
@@ -17709,9 +18785,9 @@
         {
           "compatible": "ecs,liva-qc710",
           "computed": "should",
-          "treeChannel": "rc",
+          "treeChannel": "stable",
           "idsChannel": "stable",
-          "bootChannel": "rc",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -17771,25 +18847,25 @@
       ],
       "notes": "Huawei built it on the MateBook E 2019's board, and its tables differ from the MateBook's only in the panel, keyboard and touchpad, so its tree includes the MateBook's and loads the MateBook's firmware, whose signatures name the same OEM and model. Not booted on the laptop yet.",
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "huawei-matebook-e-2019-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -17817,9 +18893,9 @@
         {
           "compatible": "acer,gateway-gwtn133-1",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -17944,25 +19020,25 @@
       ],
       "notes": "Its tree in Linux leaves the audio, modem and sensor DSPs and the video block off. Omarchy's tree package turns them on from linux-omarchy-dtbs 7.3-44, with their images from HP's Windows Update bundle in hp-envy-x2-firmware. Not booted on the laptop yet.",
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "hp-envy-x2-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "released",
@@ -17990,9 +19066,9 @@
         {
           "compatible": "hp,envy-x2",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -18054,25 +19130,25 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "huawei-matebook-e-2019-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "released",
@@ -18100,9 +19176,9 @@
         {
           "compatible": "huawei,planck",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -18164,25 +19240,25 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "lenovo-10w-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -18211,9 +19287,9 @@
           "chip": "SC7180",
           "compatible": "lenovo,10w",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -18261,25 +19337,25 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "lenovo-flex-5g-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "released",
@@ -18307,9 +19383,9 @@
         {
           "compatible": "lenovo,flex-5g",
           "computed": "should",
-          "treeChannel": "rc",
+          "treeChannel": "stable",
           "idsChannel": "stable",
-          "bootChannel": "rc",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -18382,25 +19458,25 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "lenovo-ideapad-5g-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -18430,9 +19506,9 @@
           "chip": "SC8180XP",
           "compatible": "lenovo,ideapad-5g-14q8x05",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -18479,25 +19555,25 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "lenovo-miix-630-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "released",
@@ -18525,9 +19601,9 @@
         {
           "compatible": "lenovo,miix-630",
           "computed": "should",
-          "treeChannel": "rc",
+          "treeChannel": "stable",
           "idsChannel": "stable",
-          "bootChannel": "rc",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -18589,25 +19665,25 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "lenovo-yoga-c630-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "released",
@@ -18635,9 +19711,9 @@
         {
           "compatible": "lenovo,yoga-c630",
           "computed": "should",
-          "treeChannel": "rc",
+          "treeChannel": "stable",
           "idsChannel": "stable",
-          "bootChannel": "rc",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -18719,21 +19795,21 @@
       ],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "microsoft-surface-pro-x-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "posted",
@@ -18766,9 +19842,9 @@
           "chip": "Microsoft SQ1",
           "compatible": "microsoft,cambria",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -18814,7 +19890,7 @@
           "chip": "Microsoft SQ2",
           "compatible": "microsoft,carina",
           "computed": "manual",
-          "treeChannel": "rc",
+          "treeChannel": "stable",
           "idsChannel": null,
           "bootChannel": null,
           "treePull": null,
@@ -18850,9 +19926,9 @@
           "chip": "Microsoft SQ1",
           "compatible": "microsoft,caspar",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -18913,25 +19989,25 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "samsung-galaxy-book2-w737-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "released",
@@ -18959,9 +20035,9 @@
         {
           "compatible": "samsung,w737",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -19007,25 +20083,25 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "samsung-galaxy-book2-go-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "posted",
@@ -19054,9 +20130,9 @@
           "chip": "SC7280",
           "compatible": "samsung,galaxy-book2-go",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -19105,25 +20181,25 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "samsung-galaxy-book-go-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -19152,9 +20228,9 @@
           "chip": "SC7180",
           "compatible": "samsung,galaxy-book-go",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -19198,25 +20274,25 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "samsung-galaxy-book-go-5g-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -19246,9 +20322,9 @@
           "chip": "SC8180XP",
           "compatible": "samsung,galaxy-book-go-5g",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -19294,25 +20370,25 @@
       ],
       "notes": "Anton Bambura's tree leaves the touchscreen, backlight and battery off.",
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "samsung-galaxy-book-s-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -19341,9 +20417,9 @@
           "chip": "SC8180X",
           "compatible": "samsung,w767",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -19387,13 +20463,13 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "windows",
         "firmwareChannel": null,
@@ -19401,8 +20477,8 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
+        "deviceTree": "stable",
+        "ids": "stable",
         "firmware": "none"
       },
       "upstream": {
@@ -19436,9 +20512,9 @@
           "chip": "SC7180",
           "compatible": "tclcomm,book-14-go",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -19481,25 +20557,25 @@
       ],
       "notes": null,
       "outcome": "should",
-      "bootable": "rc",
+      "bootable": "stable",
       "reports": [],
       "machine": "linux",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
-        "ids": "rc",
+        "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "xiaomi-book-s-firmware"
         ],
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
-        "ids": "rc",
-        "firmware": "rc"
+        "deviceTree": "stable",
+        "ids": "stable",
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -19528,9 +20604,9 @@
           "chip": "SC8180XP",
           "compatible": "xiaomi,book-s",
           "computed": "should",
-          "treeChannel": "rc",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -19703,7 +20779,7 @@
       "form": "desktop",
       "released": "2025-10",
       "status": null,
-      "notes": "Sleep is off on every GB10 for now.",
+      "notes": "The Omarchy team runs Omarchy on a unit. Sleep is off on every GB10 for now.",
       "sources": [
         "https://www.nvidia.com/en-us/products/workstations/dgx-spark/",
         "https://nvidianews.nvidia.com/news/nvidia-dgx-spark-arrives-for-worlds-ai-developers"
@@ -19723,7 +20799,7 @@
       "form": "laptop",
       "released": "2026-10",
       "status": null,
-      "notes": null,
+      "notes": "The Omarchy team runs Omarchy on a unit.",
       "sources": [
         "https://www.computerbase.de/artikel/notebooks/nvidia-rtx-spark-n1x-test.99679/",
         "https://blogs.windows.com/windowsexperience/2026/05/31/introducing-a-powerful-new-chapter-for-windows-pcs-accelerated-by-nvidia-rtx-spark/"
@@ -19743,7 +20819,7 @@
       "form": "laptop",
       "released": "2026-10",
       "status": null,
-      "notes": "Owners run Omarchy on it. With 128 GB, its BIOS keeps 96 GiB for the GPU whatever the reservation is set to, and suspend wakes up again within seconds.",
+      "notes": "The Omarchy team and community owners run Omarchy on it. With 128 GB, its BIOS keeps 96 GiB for the GPU whatever the reservation is set to, and suspend wakes up again within seconds.",
       "sources": [
         "https://www.notebookcheck.net/Asus-ProArt-P16-RTX-Spark-Laptop-Review-The-future-of-multimedia-laptops.1422366.0.html",
         "https://www.computerbase.de/artikel/notebooks/nvidia-rtx-spark-n1x-test.99679/"
@@ -19763,7 +20839,7 @@
       "form": "laptop",
       "released": "2026-10",
       "status": null,
-      "notes": null,
+      "notes": "The Omarchy team runs Omarchy on a unit, with haptic touchpad support and stereo speaker tuning.",
       "sources": [
         "https://notebookcheck.net/Dell-launches-Nvidia-RTX-Spark-laptop-with-18-core-CPU-3-2K-120Hz-OLED-display-and-99-Wh-battery.1418563.0.html",
         "https://nvidianews.nvidia.com/news/nvidia-microsoft-windows-pcs-agents-rtx-spark",
@@ -19776,7 +20852,7 @@
       "vendor": "Dell",
       "name": "XPS 16 Creator Edition",
       "generation": "n1x",
-      "omarchy": "expected",
+      "omarchy": "works",
       "linux": "omarchy",
       "kernel": "stable"
     },
