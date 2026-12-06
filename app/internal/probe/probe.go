@@ -34,6 +34,7 @@ type Facts struct {
 	SoundCard         string
 	Camera            string
 	Fingerprint       string // USB vendor:product of a known reader
+	TPM               string // TPM device and driver, like "tpm0 (tpm_qcom_tz)"
 	Encrypted         bool   // the root disk asks for a password at startup
 	Live              bool   // running from a Try Omarchy live session
 }
@@ -51,6 +52,7 @@ var (
 	sensor          = regexp.MustCompile(`^[a-z0-9]+ [0-9]+-[0-9a-f]{4}$`)
 	irCameraName    = regexp.MustCompile(`(?i)(^|[^a-z])(ir|infrared|mono|grey|gray|depth)([^a-z]|$)`)
 	selected        = regexp.MustCompile(`\[([^\]]*)\]`)
+	pcrDigest       = regexp.MustCompile(`^[0-9a-fA-F]{40,64}$`)
 )
 
 // Quick measures the machine. It fails only when the machine isn't an ARM one.
@@ -104,6 +106,7 @@ func Quick(sys machine.System) (*report.Run, Facts, error) {
 
 	// Each part on its own. These machines have half-working drivers and odd values in /sys, and one
 	// part tripping over them mustn't cost the others their results
+	tpmTested := false
 	for _, part := range []func(){
 		func() { screen(sys, measured) },
 		func() { gpu(sys, klog, measured) },
@@ -118,6 +121,7 @@ func Quick(sys machine.System) (*report.Run, Facts, error) {
 		func() { ports(sys, measured) },
 		func() { media(sys, platform, &facts, measured) },
 		func() { sensors(sys, &facts, measured) },
+		func() { tpmTested = tpm(sys, platform, klog, &facts, measured) },
 	} {
 		safely(part)
 	}
@@ -125,6 +129,10 @@ func Quick(sys machine.System) (*report.Run, Facts, error) {
 	run.MarkQuick()
 	// The disk password prompt was measured by what happened at this boot, which is a test of it
 	run.MarkTested("disk-unlock")
+	if tpmTested {
+		// Reading a PCR value through sysfs executes a live TPM2_PCR_Read in the driver
+		run.MarkTested("tpm")
+	}
 	return run, facts, nil
 }
 
@@ -613,6 +621,103 @@ func sensors(sys machine.System, facts *Facts, measured set) {
 			facts.Fingerprint = id + ":" + sys.Read(filepath.Dir(vendor)+"/idProduct")
 		}
 	}
+}
+
+// tpm inspects /sys/class/tpm without requiring root or tss permissions on /dev/tpm*.
+// Reading pcr-sha256/0 (or pcr-sha1/0) triggers a live TPM PCR read in the kernel driver;
+// it returns true when that live read answered with a valid digest.
+func tpm(sys machine.System, platform, klog string, facts *Facts, measured set) bool {
+	devices := sys.Glob("/sys/class/tpm/tpm*")
+	if len(devices) > 0 {
+		dev := devices[0]
+		name := filepath.Base(dev)
+		num := strings.TrimPrefix(name, "tpm")
+		driver := sys.LinkName(dev + "/device/driver")
+		version := sys.Read(dev + "/tpm_version_major")
+		rm := sys.Exists("/sys/class/tpmrm/tpmrm"+num) || sys.Exists("/dev/tpmrm"+num)
+
+		label := name
+		if driver != "" {
+			label += " (" + driver + ")"
+		}
+		facts.TPM = label
+
+		if version == "1" {
+			measured("tpm", report.Partial, label+", TPM 1.2 (not TPM 2.0)")
+			return false
+		}
+		if version != "2" && !rm {
+			measured("tpm", report.Partial, label+" present, but no TPM 2.0 version or resource manager (tpmrm"+num+")")
+			return false
+		}
+
+		parts := []string{label, "TPM 2.0"}
+		if rm {
+			parts = append(parts, "tpmrm"+num+" ready")
+		}
+
+		pcrFile := ""
+		for _, candidate := range []string{dev + "/pcr-sha256/0", dev + "/pcr-sha1/0"} {
+			if sys.Exists(candidate) {
+				pcrFile = candidate
+				break
+			}
+		}
+		if pcrFile != "" {
+			if pcrDigest.MatchString(sys.Read(pcrFile)) {
+				parts = append(parts, "PCR read answered")
+				measured("tpm", report.Works, strings.Join(parts, ", "))
+				return true
+			}
+			parts = append(parts, "PCR read failed")
+			measured("tpm", report.Partial, strings.Join(parts, ", "))
+			return false
+		}
+
+		measured("tpm", report.Works, strings.Join(parts, ", "))
+		return false
+	}
+
+	diag := tpmDiagnostic(klog)
+	switch platform {
+	case "qualcomm", "n1x", "gb10", "nvidia":
+		if diag != "" {
+			measured("tpm", report.Broken, "no TPM device under /sys/class/tpm ("+diag+")")
+		} else {
+			measured("tpm", report.Broken, "no TPM device under /sys/class/tpm")
+		}
+	default:
+		if diag != "" {
+			measured("tpm", report.Broken, "no TPM device under /sys/class/tpm ("+diag+")")
+		}
+	}
+	return false
+}
+
+// tpmDiagnostic finds the most recent TPM driver error or failure line in the kernel log,
+// ignoring boot command-line echoes like systemd.tpm2_wait=0.
+func tpmDiagnostic(klog string) string {
+	found := ""
+	for _, line := range strings.Split(klog, "\n") {
+		trimmed := strings.TrimSpace(line)
+		if trimmed == "" {
+			continue
+		}
+		lower := strings.ToLower(trimmed)
+		if strings.Contains(lower, "command line") || strings.Contains(lower, "tpm2_wait") {
+			continue
+		}
+		if !strings.Contains(lower, "tpm") {
+			continue
+		}
+		for _, cue := range []string{"fail", "error", "timeout", "timed out", "not ready", "unable", "cannot", "reject", "refus", "probe", "enoent", "-110", "-19", "-22", "-5", "-2"} {
+			if strings.Contains(lower, cue) {
+				found = trimmed
+				break
+			}
+		}
+	}
+	return found
 }
 
 // The families Omarchy sorts ARM machines into, each named by the line a pull request for

@@ -591,7 +591,7 @@ func TestTheOpeningMenuRunsEverythingOrOnePart(t *testing.T) {
 	// the machine stands overall and what fails that no part of the menu covers
 	plain := ansi.ReplaceAllString(drawn, "")
 	for _, text := range []string{"◐ Speakers and microphones", "19 Nov · Speakers: Both speakers play", "✓ Camera", "○ Headphones", "○ Headset", "○ Video decoding",
-		"3 working", "1 partly", "1 broken", "28 not tested", "✗ Audio and battery processor: no audio DSP firmware"} {
+		"3 working", "1 partly", "1 broken", "29 not tested", "✗ Audio and battery processor: no audio DSP firmware"} {
 		if !strings.Contains(plain, text) {
 			t.Errorf("the status lacks %q:\n%s", text, plain)
 		}
@@ -1759,7 +1759,7 @@ func TestStatusListsEveryCheckWithWhatFailsFirst(t *testing.T) {
 		"adsp":    {Result: report.Result{Check: "adsp", State: report.Broken, Evidence: "no audio DSP firmware"}, Kernel: "7.3.0-59-omarchy", When: when},
 		"suspend": {Result: report.Result{Check: "suspend", State: report.Partial, Note: "One sleep ended in a restart."}, Kernel: "7.3.0-59-omarchy", When: when},
 	})
-	if !strings.HasPrefix(listed, "1 working, 1 partly, 1 broken, 30 not tested") {
+	if !strings.HasPrefix(listed, "1 working, 1 partly, 1 broken, 31 not tested") {
 		t.Errorf("the head:\n%s", listed)
 	}
 	broken, partly, works, untested := strings.Index(listed, "✗ Audio and battery processor"), strings.Index(listed, "◐ Sleep and wake"), strings.Index(listed, "✓ Wi-Fi"), strings.Index(listed, "○ ")
@@ -1778,7 +1778,7 @@ func TestStatusListsEveryCheckWithWhatFailsFirst(t *testing.T) {
 			checks++
 		}
 	}
-	if checks != 33 {
+	if checks != 34 {
 		t.Errorf("it lists %d checks", checks)
 	}
 }

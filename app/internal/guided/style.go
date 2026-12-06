@@ -46,7 +46,7 @@ var checkTitle = map[string]string{
 	"headphones": "Headphone jack", "headset": "Wired headset", "adsp": "Audio and battery processor", "battery": "Battery readings", "charging": "USB-C charging",
 	"suspend": "Sleep and wake", "suspend-drain": "Battery use while asleep", "lid": "Lid switch", "usb": "USB ports",
 	"external-display": "External screen", "usb4": "USB4 and Thunderbolt", "ethernet": "Ethernet", "camera": "Webcam", "video-decode": "Hardware video decoding",
-	"cdsp": "Compute DSP (NPU)", "fans": "Fans and temperatures", "fingerprint": "Fingerprint reader", "modem": "Mobile broadband",
+	"cdsp": "Compute DSP (NPU)", "fans": "Fans and temperatures", "fingerprint": "Fingerprint reader", "tpm": "TPM 2.0", "modem": "Mobile broadband",
 }
 
 // Said wherever the microphones or the camera are used.

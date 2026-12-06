@@ -48,12 +48,15 @@ copy /sys/bus/thunderbolt/devices/*/{device_name,rx_speed,rx_lanes}
 dir /sys/bus/thunderbolt/devices/*
 copy /sys/class/video4linux/video*/name /sys/class/video4linux/v4l-subdev*/name
 copy /sys/class/hwmon/hwmon*/name /sys/class/hwmon/hwmon*/fan*_input /sys/class/thermal/thermal_zone*/temp
+copy /sys/class/tpm/tpm*/tpm_version_major /sys/class/tpm/tpm*/pcr-sha256/0 /sys/class/tpm/tpm*/pcr-sha1/0
+for t in /sys/class/tpm/tpm*; do [ -e "$t" ] || continue; dir "$t"; driver "$t/device/driver"; done
+dir /sys/class/tpmrm/tpmrm*
 
 mkdir -p "$out/cmd"
 uname -r >"$out/cmd/uname-r"
 uname -m >"$out/cmd/uname-m"
 command -v systemd-analyze >/dev/null 2>&1 && systemd-analyze chid >"$out/cmd/chids" 2>/dev/null
-{ journalctl -k -b --no-pager -q -o cat 2>/dev/null || dmesg 2>/dev/null; } | grep -iE 'zap|no GPU device was found' | head -n 20 >"$out/cmd/klog"
+{ journalctl -k -b --no-pager -q -o cat 2>/dev/null || dmesg 2>/dev/null; } | grep -iE 'zap|no GPU device was found|tpm' | head -n 40 >"$out/cmd/klog"
 command -v bluetoothctl >/dev/null 2>&1 && timeout 5 bluetoothctl show 2>/dev/null | grep -E '^\s*Powered:' >"$out/cmd/bluetoothctl-show"
 for p in linux-omarchy linux-firmware linux-firmware-qcom mesa systemd omarchy hyprland pipewire alsa-ucm-conf bluez libcamera; do
   command -v pacman >/dev/null 2>&1 && pacman -Q "$p" 2>/dev/null

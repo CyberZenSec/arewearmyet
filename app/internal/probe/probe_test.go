@@ -562,3 +562,87 @@ func TestThePasswordPromptIsNotMeasuredWhereTheLogDoesNotTell(t *testing.T) {
 		}
 	}
 }
+
+func TestMeasuresTPMDevicesAndDiagnostics(t *testing.T) {
+	// Default Qualcomm fixture has no /sys/class/tpm -> broken, ignoring cmdline systemd.tpm2_wait=0
+	run, facts := fixture(t, func(root string) {
+		write(t, root, "cmd/klog", "Kernel command line: cryptdevice=UUID=1 systemd.tpm2_wait=0 quiet\n")
+	})
+	expect(t, run, map[string]string{"tpm": report.Broken})
+	if res, _ := run.Get("tpm"); strings.Contains(res.Evidence, "tpm2_wait") {
+		t.Errorf("cmdline echo leaked into TPM evidence: %q", res.Evidence)
+	}
+	if facts.TPM != "" {
+		t.Errorf("missing TPM should leave facts.TPM empty, got %q", facts.TPM)
+	}
+
+	// Missing TPM with a driver error in klog surfaces the driver failure
+	run, _ = fixture(t, func(root string) {
+		write(t, root, "cmd/klog", "tpm_qcom_spss: probe failed with error -110\n")
+	})
+	expect(t, run, map[string]string{"tpm": report.Broken})
+	if res, _ := run.Get("tpm"); !strings.Contains(res.Evidence, "tpm_qcom_spss: probe failed with error -110") {
+		t.Errorf("expected klog diagnostic in TPM evidence, got %q", res.Evidence)
+	}
+
+	// Working TPM 2.0 with live PCR 0 read marks the check as tested without exposing raw PCR hex
+	const pcrHex = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+	run, facts = fixture(t, func(root string) {
+		write(t, root, "sys/class/tpm/tpm0/tpm_version_major", "2\n")
+		write(t, root, "sys/class/tpm/tpm0/pcr-sha256/0", pcrHex+"\n")
+		os.MkdirAll(filepath.Join(root, "sys/_drivers/tpm_qcom_tz"), 0o755)
+		os.MkdirAll(filepath.Join(root, "sys/class/tpm/tpm0/device"), 0o755)
+		os.Symlink("../../../../_drivers/tpm_qcom_tz", filepath.Join(root, "sys/class/tpm/tpm0/device/driver"))
+		os.MkdirAll(filepath.Join(root, "sys/class/tpmrm/tpmrm0"), 0o755)
+	})
+	expect(t, run, map[string]string{"tpm": report.Works})
+	res, _ := run.Get("tpm")
+	if run.Depth(res) != report.Test {
+		t.Errorf("live PCR read should mark tpm as tested, got depth %q", run.Depth(res))
+	}
+	for _, want := range []string{"tpm0 (tpm_qcom_tz)", "TPM 2.0", "tpmrm0 ready", "PCR read answered"} {
+		if !strings.Contains(res.Evidence, want) {
+			t.Errorf("TPM evidence %q missing %q", res.Evidence, want)
+		}
+	}
+	if strings.Contains(res.Evidence, pcrHex) {
+		t.Errorf("TPM evidence should not expose raw PCR digest: %q", res.Evidence)
+	}
+	if facts.TPM != "tpm0 (tpm_qcom_tz)" {
+		t.Errorf("facts.TPM = %q, want tpm0 (tpm_qcom_tz)", facts.TPM)
+	}
+
+	// Working TPM 2.0 without sysfs PCR file stays shallow (Look)
+	run, _ = fixture(t, func(root string) {
+		write(t, root, "sys/class/tpm/tpm0/tpm_version_major", "2\n")
+		os.MkdirAll(filepath.Join(root, "sys/class/tpmrm/tpmrm0"), 0o755)
+	})
+	expect(t, run, map[string]string{"tpm": report.Works})
+	if res, _ := run.Get("tpm"); run.Depth(res) != report.Look {
+		t.Errorf("sysfs-only TPM without PCR read should stay shallow, got %q", run.Depth(res))
+	}
+
+	// TPM 2.0 registered but PCR read returns empty (driver error / timeout) -> partial
+	run, _ = fixture(t, func(root string) {
+		write(t, root, "sys/class/tpm/tpm0/tpm_version_major", "2\n")
+		write(t, root, "sys/class/tpm/tpm0/pcr-sha256/0", "")
+		os.MkdirAll(filepath.Join(root, "sys/class/tpmrm/tpmrm0"), 0o755)
+	})
+	expect(t, run, map[string]string{"tpm": report.Partial})
+	if res, _ := run.Get("tpm"); !strings.Contains(res.Evidence, "PCR read failed") {
+		t.Errorf("failed PCR read evidence: %q", res.Evidence)
+	}
+
+	// TPM 1.2 -> partial
+	run, _ = fixture(t, func(root string) {
+		write(t, root, "sys/class/tpm/tpm0/tpm_version_major", "1\n")
+	})
+	expect(t, run, map[string]string{"tpm": report.Partial})
+
+	// Apple Silicon without /sys/class/tpm is not flagged as broken
+	run, _ = fixture(t, func(root string) {
+		write(t, root, "proc/device-tree/compatible", "apple,j414s\x00apple,t6020\x00")
+		write(t, root, "cmd/klog", "")
+	})
+	expect(t, run, map[string]string{"tpm": ""})
+}

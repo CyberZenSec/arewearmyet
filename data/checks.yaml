@@ -290,6 +290,14 @@ checks:
     optional: true
     debug: "Readers are USB devices, supported or not by libfprint. `grep -H . /sys/bus/usb/devices/*/{idVendor,idProduct,product}` gives the ID to look up in libfprint's list of supported devices. A reader that isn't among them sits on an internal USB port whose supply or controller isn't enabled in the tree."
 
+  - id: tpm
+    group: sensors
+    title: TPM 2.0
+    works: Linux exposes a working TPM 2.0 device (/dev/tpm0 and /dev/tpmrm0) that answers commands.
+    probe: Whether a TPM 2.0 device and resource manager exist under /sys/class/tpm, which driver owns it, and whether reading PCR 0 succeeds.
+    optional: true
+    debug: "Check `ls -la /dev/tpm* /sys/class/tpm/` and `journalctl -k -b | grep -iE 'tpm|spss|qseecom'`. On Snapdragon X1 laptops, TPM 2.0 typically runs on Qualcomm's SPSS (`tpm_qcom_spss`, requiring the SPSS remoteproc/IAR/NVM driver). On Snapdragon X2 (Glymur) machines, some models use Qualcomm TrustZone fTPM over QSEECOM (`qcom.tz.tpm` / `tpm_qcom_tz`) while others use Glymur SPSS sTPM. On NVIDIA N1x/GB10 or discrete-TPM machines, look for `tpm_crb`, `tpm_tis`, or `ftpm_tee`. Note that Omarchy's stock cmdline passes `systemd.tpm2_wait=0` so early boot does not stall waiting on missing TPM devices; that flag does not disable the TPM driver."
+
   - id: modem
     group: sensors
     title: Mobile broadband
