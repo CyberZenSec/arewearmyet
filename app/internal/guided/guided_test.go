@@ -540,7 +540,7 @@ func TestTheOpeningMenuRunsEverythingOrOnePart(t *testing.T) {
 	run.Set("wifi", report.Works, report.Measured, "wlan0 connected", "")
 	dir := t.TempDir()
 	video := newAuto(run, deep.Test{Name: "Video decoding", Checks: []string{"video-decode"}, Run: func(func(string)) []report.Result { return nil }})
-	steps := []step{newKeyboard(run), &effects{run: run}, newSpeakers(run, dir), newHeadphones(run, dir), newCamera(run, dir), newQuestions(run, probe.Facts{}, nil), video}
+	steps := []step{newKeyboard(run), &effects{run: run}, newSpeakers(run, dir), newHeadphones(run, dir), newHeadset(run, dir), newCamera(run, dir), newQuestions(run, probe.Facts{}, nil), video}
 	last := &summary{run: run, options: Options{Send: false}}
 	// What this machine found the last time each thing was tested
 	tested := time.Date(2026, 11, 19, 2, 0, 0, 0, time.UTC)
@@ -570,7 +570,7 @@ func TestTheOpeningMenuRunsEverythingOrOnePart(t *testing.T) {
 	// Only what this machine has is offered
 	m, start := open()
 	drawn := m.View().Content
-	for _, text := range []string{"Everything", "about fifteen minutes", "Keyboard, volume and brightness keys", "Speakers and microphones", "Headphones", "Camera", "hw-test camera", "Video decoding"} {
+	for _, text := range []string{"Everything", "about fifteen minutes", "Keyboard, volume and brightness keys", "Speakers and microphones", "Headphones", "Headset", "Camera", "hw-test camera", "Video decoding"} {
 		if !strings.Contains(drawn, text) {
 			t.Errorf("the menu lacks %q:\n%s", text, drawn)
 		}
@@ -590,8 +590,8 @@ func TestTheOpeningMenuRunsEverythingOrOnePart(t *testing.T) {
 	// Each part shows how it stood the last time it was tested here, and the screen says where
 	// the machine stands overall and what fails that no part of the menu covers
 	plain := ansi.ReplaceAllString(drawn, "")
-	for _, text := range []string{"◐ Speakers and microphones", "19 Nov · Speakers: Both speakers play", "✓ Camera", "○ Headphones", "○ Video decoding",
-		"3 working", "1 partly", "1 broken", "27 not tested", "✗ Audio and battery processor: no audio DSP firmware"} {
+	for _, text := range []string{"◐ Speakers and microphones", "19 Nov · Speakers: Both speakers play", "✓ Camera", "○ Headphones", "○ Headset", "○ Video decoding",
+		"3 working", "1 partly", "1 broken", "28 not tested", "✗ Audio and battery processor: no audio DSP firmware"} {
 		if !strings.Contains(plain, text) {
 			t.Errorf("the status lacks %q:\n%s", text, plain)
 		}
@@ -624,7 +624,7 @@ func TestTheOpeningMenuRunsEverythingOrOnePart(t *testing.T) {
 	}
 	// Enter on the first entry runs it all
 	m.Update(press(tea.KeyEnter))
-	if m.at != 1 || len(m.steps) != 9 || run.State("wifi") != report.Works {
+	if m.at != 1 || len(m.steps) != 10 || run.State("wifi") != report.Works {
 		t.Errorf("the whole test: at %d of %d", m.at, len(m.steps))
 	}
 
@@ -1214,7 +1214,7 @@ func TestTouchscreenFallsBackToClicksWithoutAnInterrupt(t *testing.T) {
 // The tests don't ask this machine's sound server what it offers.
 func init() {
 	headphoneOutput = func() (bool, bool) { return false, false }
-	headsetMicInput = func() (bool, bool, bool) { return false, false, false }
+	headsetMicInput = func() tools.HeadsetMicState { return tools.HeadsetMicState{} }
 }
 
 // Where the sound server offers no headphone output, the step asks first whether there is a
@@ -1273,73 +1273,149 @@ func TestHeadphonesAskOnlyAfterPlaying(t *testing.T) {
 	}
 }
 
-func TestHeadphonesSwappedChannelsAndHeadsetMic(t *testing.T) {
-	// Swapped L/R channels with TRS headphones only records partial
+func TestHeadphonesSwappedChannels(t *testing.T) {
+	// Swapped L/R channels with TRS headphones records partial immediately, leaving headset untested
 	run := &report.Run{}
 	jack := newHeadphones(run, t.TempDir())
 	jack.update(playedMsg{})
 	jack.update(press('2'))
-	if jack.done() || jack.phase != "headset" {
-		t.Fatalf("expected headset follow-up after swapped channels, got phase=%q done=%v", jack.phase, jack.done())
-	}
-	jack.update(press('1'))
 	if result, _ := run.Get("headphones"); !jack.done() || result.State != report.Partial || !strings.Contains(result.Note, "swapped") {
 		t.Errorf("swapped TRS result: %+v", result)
 	}
+	if _, ok := run.Get("headset"); ok {
+		t.Error("headphones step should not record a headset result")
+	}
+}
 
-	// Normal playback + TRRS headset mic working cleanly
-	headsetMicInput = func() (bool, bool, bool) { return true, true, true }
-	defer func() { headsetMicInput = func() (bool, bool, bool) { return false, false, false } }()
-	run = &report.Run{}
-	jack = newHeadphones(run, t.TempDir())
-	jack.update(playedMsg{})
-	jack.update(press('1'))
-	jack.update(press('2'))
-	if jack.phase != "mic-intro" {
-		t.Fatalf("expected mic-intro, got %q", jack.phase)
+func TestHeadsetSeparatePlaybackAndMicDetection(t *testing.T) {
+	defer func() { headsetMicInput = func() tools.HeadsetMicState { return tools.HeadsetMicState{} } }()
+
+	// 1. Working TRRS headset: playback + detected headset mic + clear voice -> works
+	headsetMicInput = func() tools.HeadsetMicState { return tools.HeadsetMicState{Known: true, Offered: true, Available: true} }
+	run := &report.Run{}
+	hs := newHeadset(run, t.TempDir())
+	hs.update(press('1'))
+	if hs.done() || hs.phase != "intro" {
+		t.Fatal("headset accepted an answer before anything played")
 	}
-	jack.phase = "mic-recording"
-	jack.update(recordedMsg{samples: []int16{8000, -8000, 8000, -8000}})
-	jack.update(playedMsg{})
-	if jack.phase != "mic-ask" {
-		t.Fatalf("expected mic-ask, got %q", jack.phase)
+	hs.phase = "playing"
+	hs.update(playedMsg{})
+	hs.update(press('1'))
+	if hs.phase != "mic-intro" {
+		t.Fatalf("expected mic-intro when headset mic is available, got %q", hs.phase)
 	}
-	jack.update(press('1'))
-	if result, _ := run.Get("headphones"); !jack.done() || result.State != report.Works || !strings.Contains(result.Evidence, "headset mic recorded") {
+	hs.phase = "mic-recording"
+	hs.update(recordedMsg{samples: []int16{8000, -8000, 8000, -8000}})
+	hs.update(playedMsg{})
+	if hs.phase != "mic-ask" {
+		t.Fatalf("expected mic-ask, got %q", hs.phase)
+	}
+	hs.update(press('1'))
+	if result, _ := run.Get("headset"); !hs.done() || result.State != report.Works || !strings.Contains(result.Evidence, "headset mic recorded") {
 		t.Errorf("working TRRS headset result: %+v", result)
 	}
-
-	// Normal playback + missing headset mic port on built-in card records partial with evidence
-	headsetMicInput = func() (bool, bool, bool) { return false, false, true }
-	run = &report.Run{}
-	jack = newHeadphones(run, t.TempDir())
-	jack.update(playedMsg{})
-	jack.update(press('1'))
-	jack.update(press('2'))
-	if !strings.Contains(jack.view(80, 24), "offers no headset microphone input") {
-		t.Errorf("mic-intro should note missing headset mic port: %q", jack.view(80, 24))
-	}
-	jack.phase = "mic-recording"
-	jack.update(recordedMsg{samples: []int16{8000, -8000, 8000, -8000}})
-	jack.update(playedMsg{})
-	jack.update(press('1'))
-	if result, _ := run.Get("headphones"); !jack.done() || result.State != report.Partial || !strings.Contains(result.Evidence, noHeadsetMic) {
-		t.Errorf("missing headset mic port result: %+v", result)
+	if _, ok := run.Get("headphones"); ok {
+		t.Error("headset step should not record a headphones result")
 	}
 
-	// Normal playback + headset mic silent records partial
-	headsetMicInput = func() (bool, bool, bool) { return true, true, true }
+	// 2. Unavailable headset mic (e.g. wpctl lists Mic Headset, pactl marks not available):
+	// shows "No headset microphone was detected", supports retrying, and transitions when detected
+	calls := 0
+	headsetMicInput = func() tools.HeadsetMicState {
+		calls++
+		if calls < 3 {
+			return tools.HeadsetMicState{Known: true, Offered: true, Unavailable: true}
+		}
+		return tools.HeadsetMicState{Known: true, Offered: true, Available: true}
+	}
 	run = &report.Run{}
-	jack = newHeadphones(run, t.TempDir())
-	jack.update(playedMsg{})
-	jack.update(press('1'))
-	jack.update(press('2'))
-	jack.phase = "mic-recording"
-	jack.update(recordedMsg{samples: []int16{0, 0, 0, 0}})
-	jack.update(playedMsg{})
-	jack.update(press('3'))
-	if result, _ := run.Get("headphones"); !jack.done() || result.State != report.Partial || !strings.Contains(result.Note, "headset microphone did not record") {
-		t.Errorf("silent headset mic result: %+v", result)
+	hs = newHeadset(run, t.TempDir())
+	hs.phase = "playing"
+	hs.update(playedMsg{})
+	hs.update(press('1'))
+	if hs.phase != "mic-missing" {
+		t.Fatalf("expected mic-missing when headset mic is unavailable, got %q", hs.phase)
+	}
+	view1 := hs.view(80, 24)
+	if !strings.Contains(view1, "No headset microphone was detected") || !strings.Contains(view1, "marked unavailable") {
+		t.Errorf("mic-missing view did not explain unavailable port: %q", view1)
+	}
+	// Retry once: still unavailable -> updates attempt count so user sees clear response
+	hs.update(press('1'))
+	if hs.phase != "mic-missing" || !strings.Contains(hs.view(80, 24), "attempt 2") {
+		t.Errorf("retry while still unavailable should update view: phase=%q view=%q", hs.phase, hs.view(80, 24))
+	}
+	// Retry again after plugging a working headset -> transitions to mic-intro
+	hs.update(press('1'))
+	if hs.phase != "mic-intro" {
+		t.Fatalf("expected mic-intro once headset mic became available, got %q", hs.phase)
+	}
+
+	// 3. Unavailable headset mic -> user records partial without needing to fake-record
+	headsetMicInput = func() tools.HeadsetMicState { return tools.HeadsetMicState{Known: true, Offered: true, Unavailable: true} }
+	run = &report.Run{}
+	hs = newHeadset(run, t.TempDir())
+	hs.phase = "playing"
+	hs.update(playedMsg{})
+	hs.update(press('2')) // swapped channels on TRRS headset
+	if hs.phase != "mic-missing" {
+		t.Fatalf("expected mic-missing after swapped TRRS playback, got %q", hs.phase)
+	}
+	hs.update(press('2')) // record that headset mic was not detected
+	if result, _ := run.Get("headset"); !hs.done() || result.State != report.Partial || !strings.Contains(result.Note, "swapped") || !strings.Contains(result.Note, "no headset microphone was detected") || !strings.Contains(result.Evidence, unavailableHeadsetMic) {
+		t.Errorf("swapped TRRS + unavailable mic result: %+v", result)
+	}
+
+	// 4. Missing headset mic port -> user skips -> headset stays untested
+	headsetMicInput = func() tools.HeadsetMicState { return tools.HeadsetMicState{Known: true, Offered: false} }
+	run = &report.Run{}
+	hs = newHeadset(run, t.TempDir())
+	hs.phase = "playing"
+	hs.update(playedMsg{})
+	hs.update(press('1'))
+	if hs.phase != "mic-missing" || !strings.Contains(hs.view(80, 24), "offers no headset microphone input") {
+		t.Fatalf("expected mic-missing for absent port, phase=%q view=%q", hs.phase, hs.view(80, 24))
+	}
+	hs.update(press('4')) // skip headset test
+	if !hs.done() || len(run.Results) != 0 {
+		t.Errorf("skipping from mic-missing should leave headset untested: done=%v results=%+v", hs.done(), run.Results)
+	}
+
+	// 5. Missing headset mic port -> user tries recording anyway -> still recorded partial with evidence
+	run = &report.Run{}
+	hs = newHeadset(run, t.TempDir())
+	hs.phase = "playing"
+	hs.update(playedMsg{})
+	hs.update(press('1'))
+	hs.update(press('3')) // try recording anyway
+	if hs.phase != "mic-intro" {
+		t.Fatalf("expected mic-intro on try-anyway, got %q", hs.phase)
+	}
+	hs.phase = "mic-recording"
+	hs.update(recordedMsg{samples: []int16{8000, -8000, 8000, -8000}})
+	hs.update(playedMsg{})
+	hs.update(press('1'))
+	if result, _ := run.Get("headset"); !hs.done() || result.State != report.Partial || !strings.Contains(result.Evidence, noHeadsetMic) {
+		t.Errorf("missing headset mic port recorded anyway result: %+v", result)
+	}
+
+	// 6. Auto-absent when Headphones step already marked the 3.5 mm jack absent, and skip duplicate
+	// socket prompt when Headphones already confirmed the jack exists
+	headphoneOutput = func() (bool, bool) { return false, true }
+	defer func() { headphoneOutput = func() (bool, bool) { return false, false } }()
+	run = &report.Run{}
+	run.Set("headphones", report.Absent, report.Owner, noOutput, "")
+	hs = newHeadset(run, t.TempDir())
+	hs.start()
+	if result, _ := run.Get("headset"); !hs.done() || result.State != report.Absent || result.Evidence != noOutput {
+		t.Errorf("headset should mirror absent headphones jack automatically: done=%v result=%+v", hs.done(), result)
+	}
+	run = &report.Run{}
+	run.Set("headphones", report.Broken, report.Owner, noOutput, "With headphones plugged in, there is no sound at all.")
+	hs = newHeadset(run, t.TempDir())
+	hs.start()
+	if hs.done() || hs.phase != "intro" || !hs.none {
+		t.Errorf("headset should skip duplicate socket prompt when headphones already confirmed a jack: done=%v phase=%q none=%v", hs.done(), hs.phase, hs.none)
 	}
 }
 
@@ -1683,7 +1759,7 @@ func TestStatusListsEveryCheckWithWhatFailsFirst(t *testing.T) {
 		"adsp":    {Result: report.Result{Check: "adsp", State: report.Broken, Evidence: "no audio DSP firmware"}, Kernel: "7.3.0-59-omarchy", When: when},
 		"suspend": {Result: report.Result{Check: "suspend", State: report.Partial, Note: "One sleep ended in a restart."}, Kernel: "7.3.0-59-omarchy", When: when},
 	})
-	if !strings.HasPrefix(listed, "1 working, 1 partly, 1 broken, 29 not tested") {
+	if !strings.HasPrefix(listed, "1 working, 1 partly, 1 broken, 30 not tested") {
 		t.Errorf("the head:\n%s", listed)
 	}
 	broken, partly, works, untested := strings.Index(listed, "✗ Audio and battery processor"), strings.Index(listed, "◐ Sleep and wake"), strings.Index(listed, "✓ Wi-Fi"), strings.Index(listed, "○ ")
@@ -1702,7 +1778,7 @@ func TestStatusListsEveryCheckWithWhatFailsFirst(t *testing.T) {
 			checks++
 		}
 	}
-	if checks != 32 {
+	if checks != 33 {
 		t.Errorf("it lists %d checks", checks)
 	}
 }

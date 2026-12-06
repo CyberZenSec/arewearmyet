@@ -43,7 +43,7 @@ var checkTitle = map[string]string{
 	"webgl": "WebGL in the browser", "webgpu": "WebGPU in the browser",
 	"backlight": "Screen brightness", "keyboard": "Built-in keyboard", "touchpad": "Touchpad", "touchscreen": "Touchscreen and pen",
 	"wifi": "Wi-Fi", "wifi-address": "Fixed Wi-Fi address", "bluetooth": "Bluetooth", "speakers": "Speakers", "microphones": "Built-in microphones",
-	"headphones": "Headphone jack", "adsp": "Audio and battery processor", "battery": "Battery readings", "charging": "USB-C charging",
+	"headphones": "Headphone jack", "headset": "Wired headset", "adsp": "Audio and battery processor", "battery": "Battery readings", "charging": "USB-C charging",
 	"suspend": "Sleep and wake", "suspend-drain": "Battery use while asleep", "lid": "Lid switch", "usb": "USB ports",
 	"external-display": "External screen", "usb4": "USB4 and Thunderbolt", "ethernet": "Ethernet", "camera": "Webcam", "video-decode": "Hardware video decoding",
 	"cdsp": "Compute DSP (NPU)", "fans": "Fans and temperatures", "fingerprint": "Fingerprint reader", "modem": "Mobile broadband",

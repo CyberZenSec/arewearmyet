@@ -152,10 +152,18 @@ checks:
   - id: headphones
     group: sound
     title: Headphone jack
-    works: Headphones play on the right channels when plugged in, the speakers go quiet, and a TRRS headset microphone records if present.
-    person: Plug in wired 3.5 mm headphones (TRS) or a headset with a microphone (TRRS), play something, and test the headset microphone if you have one.
+    works: Wired headphones (3-ring TRS) play on the right channels when plugged in, and the speakers go quiet.
+    person: Plug in wired 3.5 mm headphones (3-ring TRS) and play something.
     optional: true
-    debug: "The jack runs through a WCD9378, WCD938x or WCD939x codec on SoundWire, which also detects TRS headphone and TRRS headset plugs. The UCM profile switches the output (and input for a TRRS headset mic) when a plug is seen, and `wpctl status` then shows the headphones/headset ports as available. No switch means jack detection (the codec's interrupt or its settings in the tree). Sound that doesn't come after a switch, or swapped left/right channels, means the codec's supplies, port mapping, or the profile's routing."
+    debug: "The jack runs through a WCD9378, WCD938x or WCD939x codec on SoundWire, which also detects the plug. The UCM profile switches the output when a plug is seen, and `wpctl status` then shows the headphones port as available. No switch means jack detection (the codec's interrupt or its settings in the tree). Sound that doesn't come after a switch, or swapped left/right channels, means the codec's supplies, port mapping, or the profile's routing."
+
+  - id: headset
+    group: sound
+    title: Wired headset
+    works: A wired 3.5 mm headset (4-ring TRRS) plays on the right channels when plugged in, the speakers go quiet, and its microphone records clearly.
+    person: Plug in a wired 3.5 mm headset with a microphone (4-ring TRRS), check playback, and record a few seconds through the headset microphone.
+    optional: true
+    debug: "A 4-ring TRRS headset runs through a WCD9378, WCD938x or WCD939x codec on SoundWire, which detects the headset plug and microphone separately from 3-ring TRS headphones. Both playback (including left/right channel mapping) and the headset microphone input depend on jack detection and the UCM profile's Headset/Mic2 routing. If `wpctl status` lists a headset mic node that stays hidden in the audio picker or `pactl list cards` marks its input port `not available`, jack detection or the UCM JackControl/Mic2 switch is not matching the codec."
 
   - id: adsp
     group: sound

@@ -736,24 +736,47 @@ func TestAHeadsetMicInputIsReadFromTheBuiltInCards(t *testing.T) {
 		[Out] Headphones: Headphones playback (type: Headphones, priority: 200, latency offset: 0 usec, available)
 		[In] Mic: Internal microphones (type: Mic, priority: 100, latency offset: 0 usec, availability unknown)
 `
-	if offered, available := headsetMicPort(yoga); offered || available {
-		t.Errorf("internal mic counted as headset mic: offered=%v available=%v", offered, available)
+	if got := headsetMicPort(yoga); got.Offered || got.Available || got.Unavailable {
+		t.Errorf("internal mic counted as headset mic: %+v", got)
 	}
 	unplugged := yoga + "		[In] Headset: Headset Microphone (type: Headset, priority: 200, latency offset: 0 usec, not available)\n"
-	if offered, available := headsetMicPort(unplugged); !offered || available {
-		t.Errorf("unplugged headset mic: offered=%v available=%v", offered, available)
+	if got := headsetMicPort(unplugged); !got.Offered || got.Available || !got.Unavailable {
+		t.Errorf("unplugged headset mic: %+v", got)
 	}
 	plugged := strings.Replace(unplugged, "not available", "available", 1)
-	if offered, available := headsetMicPort(plugged); !offered || !available {
-		t.Errorf("plugged headset mic: offered=%v available=%v", offered, available)
+	if got := headsetMicPort(plugged); !got.Offered || !got.Available || got.Unavailable {
+		t.Errorf("plugged headset mic: %+v", got)
+	}
+	unknown := strings.Replace(unplugged, "not available", "availability unknown", 1)
+	if got := headsetMicPort(unknown); !got.Offered || got.Available || got.Unavailable {
+		t.Errorf("unknown-availability headset mic: %+v", got)
+	}
+	legacy := `Card #77
+	Name: alsa_card.platform-sound
+	Ports:
+		analog-input-headset-mic: Headset Microphone (type: Headset, priority: 88, latency offset: 0 usec, not available)
+`
+	if got := headsetMicPort(legacy); !got.Offered || got.Available || !got.Unavailable {
+		t.Errorf("legacy analog-input-headset-mic: %+v", got)
+	}
+	if headphonePort(legacy) {
+		t.Error("legacy analog-input-headset-mic counted as a headphone output")
 	}
 	usb := yoga + `Card #91
 	Name: alsa_card.usb-Generic_USB-C_Audio_Adapter-00
 	Ports:
 		[In] headset-mic: Headset Microphone (type: Headset, priority: 200, latency offset: 0 usec, available)
 `
-	if offered, available := headsetMicPort(usb); offered || available {
-		t.Errorf("USB headset mic counted as built-in: offered=%v available=%v", offered, available)
+	if got := headsetMicPort(usb); got.Offered || got.Available || got.Unavailable {
+		t.Errorf("USB headset mic counted as built-in: %+v", got)
+	}
+	bluez := yoga + `Card #95
+	Name: bluez_card.AA_BB_CC_DD_EE_FF
+	Ports:
+		[In] headset-input: Headset (type: Headset, priority: 0, latency offset: 0 usec, available)
+`
+	if got := headsetMicPort(bluez); got.Offered || got.Available || got.Unavailable {
+		t.Errorf("Bluetooth headset mic counted as built-in: %+v", got)
 	}
 }
 

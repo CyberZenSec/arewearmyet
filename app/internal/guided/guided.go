@@ -88,11 +88,12 @@ var stepWords = []struct {
 	{"keys", []string{"Volume and brightness keys"}},
 	{"touchpad", []string{"Touchpad"}},
 	{"touchscreen", []string{"Touchscreen"}},
-	{"sound", []string{"Sound", "Headphones"}},
+	{"sound", []string{"Sound", "Headphones", "Headset"}},
 	{"speakers", []string{"Sound"}},
 	{"microphone", []string{"Sound"}},
 	{"voice", []string{"Voice"}},
 	{"headphones", []string{"Headphones"}},
+	{"headset", []string{"Headset"}},
 	{"camera", []string{"Camera"}},
 	{"usb", []string{"USB ports"}},
 	{"screen", []string{"External screen"}},
@@ -100,7 +101,7 @@ var stepWords = []struct {
 	{"sleep", []string{"Sleep"}},
 	{"questions", []string{"Questions"}},
 	{"auto", []string{"Sound", "Graphics", "Browser", "Wireless", "Ethernet", "Video decoding", "Temperatures"}},
-	{"manual", []string{"Keyboard", "Volume and brightness keys", "Touchpad", "Touchscreen", "Headphones", "Camera", "USB ports", "External screen", "Lid", "Sleep", heatByEar, "Questions"}},
+	{"manual", []string{"Keyboard", "Volume and brightness keys", "Touchpad", "Touchscreen", "Headphones", "Headset", "Camera", "USB ports", "External screen", "Lid", "Sleep", heatByEar, "Questions"}},
 	{"graphics", []string{"Graphics", "Browser"}},
 	{"vulkan", []string{"Graphics"}},
 	{"browser", []string{"Browser"}},
@@ -122,7 +123,7 @@ var automaticWords = []string{"auto", "graphics", "vulkan", "browser", "webgl", 
 // The check a crash during a step is recorded for.
 var stepCheck = map[string]string{
 	"Keyboard": "keyboard", "Volume and brightness keys": "keyboard", "Touchpad": "touchpad", "Touchscreen": "touchscreen",
-	"Sound": "speakers", "Voice": "microphones", "Headphones": "headphones", "Camera": "camera",
+	"Sound": "speakers", "Voice": "microphones", "Headphones": "headphones", "Headset": "headset", "Camera": "camera",
 	"USB ports": "usb", "External screen": "external-display", "Lid": "lid", "Sleep": "suspend",
 	"Graphics": "gpu", "Browser": "webgl", "Ethernet": "ethernet", "Video decoding": "video-decode", heatAlone: "fans", heatByEar: "fans",
 }
@@ -187,7 +188,7 @@ func build(run *report.Run, facts probe.Facts, dir string) []step {
 		microphones.speakers = speakers
 		// The sound step measures the speakers and the microphones together. The voice step,
 		// with the owner speaking, is only for microphones that step couldn't hear anything with
-		add("speakers microphones headphones", speakers, &skippable{step: microphones, skip: speakers.heardTone}, newHeadphones(run, dir))
+		add("speakers microphones headphones headset", speakers, &skippable{step: microphones, skip: speakers.heardTone}, newHeadphones(run, dir), newHeadset(run, dir))
 	}
 	if facts.Camera != "" {
 		camera := newCamera(run, dir)
@@ -235,7 +236,7 @@ func build(run *report.Run, facts probe.Facts, dir string) []step {
 func records(steps []step) bool {
 	for _, s := range steps {
 		switch s.name() {
-		case "Sound", "Voice", "Camera":
+		case "Sound", "Voice", "Headset", "Camera":
 			return true
 		}
 	}
@@ -686,6 +687,7 @@ var menu = []menuEntry{
 	{word: "touchpad", label: "Touchpad", checks: []string{"touchpad"}},
 	{word: "touchscreen", label: "Touchscreen", checks: []string{"touchscreen"}},
 	{word: "headphones", label: "Headphones", checks: []string{"headphones"}},
+	{word: "headset", label: "Headset", checks: []string{"headset"}},
 	{word: "camera", label: "Camera", checks: []string{"camera"}},
 	{word: "usb", label: "USB ports", checks: []string{"usb"}},
 	{word: "screen", label: "External screen", checks: []string{"external-display"}},

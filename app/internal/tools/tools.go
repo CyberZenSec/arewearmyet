@@ -48,8 +48,9 @@ func HeadphoneOutput() (offered, known bool) {
 	return headphonePort(string(out)), true
 }
 
-var outputPort = regexp.MustCompile(`(?m)^\s*\[Out\] ([^:]+):.*\(type: (\w+)`)
-var inputPort = regexp.MustCompile(`(?m)^\s*\[In\] ([^:]+):([^\n]*)`)
+var outputPort = regexp.MustCompile(`(?m)^\s*(?:\[Out\]\s+)?([^:\n]+):([^\n]*)`)
+var inputPort = regexp.MustCompile(`(?m)^\s*\[In\]\s+([^:\n]+):([^\n]*)`)
+var legacyInputPort = regexp.MustCompile(`(?m)^\s*(analog-input-[^:\s]+):([^\n]*)`)
 
 // headphonePort reads pactl's list of cards for a headphone output on a built-in card.
 func headphonePort(cards string) bool {
@@ -58,7 +59,15 @@ func headphonePort(cards string) bool {
 			continue
 		}
 		for _, port := range outputPort.FindAllStringSubmatch(card, -1) {
-			if port[2] == "Headphones" || port[2] == "Headset" || strings.Contains(strings.ToLower(port[1]), "headphone") {
+			trimmed := strings.TrimSpace(port[0])
+			if strings.HasPrefix(trimmed, "[In]") || strings.HasPrefix(strings.ToLower(strings.TrimSpace(port[1])), "analog-input-") {
+				continue
+			}
+			rest := port[2]
+			if !strings.Contains(rest, "(type: ") {
+				continue
+			}
+			if strings.Contains(rest, "(type: Headphones") || strings.Contains(rest, "(type: Headset") || strings.Contains(strings.ToLower(port[1]), "headphone") {
 				return true
 			}
 		}
@@ -66,19 +75,39 @@ func headphonePort(cards string) bool {
 	return false
 }
 
-// HeadsetMicInput says whether the sound server offers a headset microphone input on a built-in
-// sound card, and whether that port is currently available (a TRRS headset is detected).
-func HeadsetMicInput() (offered, available, known bool) {
+// HeadsetMicState describes what the sound server reports for a built-in 3.5 mm headset microphone.
+type HeadsetMicState struct {
+	// Known is true when the sound server could be queried.
+	Known bool
+	// Offered is true when a built-in sound card lists a headset microphone input port.
+	Offered bool
+	// Available is true when a built-in headset microphone port is explicitly marked available.
+	Available bool
+	// Unavailable is true when the built-in card lists headset mic port(s) and all are explicitly marked not available.
+	Unavailable bool
+}
+
+// Detected says whether a headset microphone is definitively absent or unavailable.
+// It returns false only when the sound server could be queried and confirmed either no headset
+// mic port exists on the built-in card or every headset mic port is marked not available.
+func (s HeadsetMicState) NotDetected() bool {
+	return s.Known && (!s.Offered || s.Unavailable)
+}
+
+// HeadsetMicInput says what the sound server reports for a headset microphone input on a built-in
+// sound card (whether any port is offered, available, or explicitly not available).
+func HeadsetMicInput() HeadsetMicState {
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 	command := exec.CommandContext(ctx, "pactl", "list", "cards")
 	command.Env = append(os.Environ(), "LC_ALL=C")
 	out, err := command.Output()
 	if err != nil || !strings.Contains(string(out), "Card #") {
-		return false, false, false
+		return HeadsetMicState{}
 	}
-	offered, available = headsetMicPort(string(out))
-	return offered, available, true
+	state := headsetMicPort(string(out))
+	state.Known = true
+	return state
 }
 
 func builtInCard(card string) bool {
@@ -90,12 +119,17 @@ func builtInCard(card string) bool {
 }
 
 // headsetMicPort reads pactl's list of cards for a headset microphone input on a built-in card.
-func headsetMicPort(cards string) (offered, available bool) {
+func headsetMicPort(cards string) HeadsetMicState {
+	var state HeadsetMicState
+	seenUnavailable := false
+	seenUnknown := false
 	for _, card := range strings.Split(cards, "Card #")[1:] {
 		if !builtInCard(card) {
 			continue
 		}
-		for _, port := range inputPort.FindAllStringSubmatch(card, -1) {
+		matches := inputPort.FindAllStringSubmatch(card, -1)
+		matches = append(matches, legacyInputPort.FindAllStringSubmatch(card, -1)...)
+		for _, port := range matches {
 			name, rest := strings.ToLower(port[1]), strings.ToLower(port[2])
 			isHeadset := strings.Contains(rest, "type: headset") ||
 				strings.Contains(rest, "type: headphones") ||
@@ -105,13 +139,19 @@ func headsetMicPort(cards string) (offered, available bool) {
 			if !isHeadset {
 				continue
 			}
-			offered = true
-			if strings.Contains(rest, ", available)") {
-				available = true
+			state.Offered = true
+			switch {
+			case strings.Contains(rest, ", available)"):
+				state.Available = true
+			case strings.Contains(rest, ", not available)"):
+				seenUnavailable = true
+			default:
+				seenUnknown = true
 			}
 		}
 	}
-	return offered, available
+	state.Unavailable = state.Offered && !state.Available && !seenUnknown && seenUnavailable
+	return state
 }
 
 // Play plays a sound file and returns when it ends, or after limit.
@@ -132,17 +172,37 @@ type Recording struct {
 	File    string
 	command *exec.Cmd
 	done    chan error
+	stderr  bytes.Buffer
 }
 
 // Record starts recording the default microphone to a mono WAV file.
 func Record(file string) (*Recording, error) {
 	command := exec.Command("pw-record", "--rate", "48000", "--channels", "1", "--format", "s16", file)
+	recording := &Recording{File: file, command: command, done: make(chan error, 1)}
+	command.Stderr = &recording.stderr
 	if err := command.Start(); err != nil {
 		return nil, err
 	}
-	recording := &Recording{File: file, command: command, done: make(chan error, 1)}
 	go func() { recording.done <- command.Wait() }()
 	return recording, nil
+}
+
+// EarlyError reports whether the recorder exited prematurely with an error before Stop was called.
+func (r *Recording) EarlyError() error {
+	select {
+	case err := <-r.done:
+		// Put the error back so a later Stop doesn't block waiting for done.
+		r.done <- err
+		if err != nil {
+			if msg := strings.TrimSpace(r.stderr.String()); msg != "" {
+				return fmt.Errorf("%v: %s", err, lastLine(msg))
+			}
+			return err
+		}
+		return errors.New("recorder exited early")
+	default:
+		return nil
+	}
 }
 
 // Stop ends the recording, asking first and killing after a second, and returns the file's bytes.

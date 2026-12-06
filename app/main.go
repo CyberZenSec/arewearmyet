@@ -1353,7 +1353,7 @@ func usageText() string {
   hw-test STEP...    one part alone, reporting only that part:
                      ` + wrapWords(guided.StepWords()) + `
   hw-test manual     every test that asks you to do something (keyboard, touchpad, touchscreen,
-                     headphones, camera, USB ports, external screen, sleep and a few questions)
+                     headphones, headset, camera, USB ports, external screen, sleep and a few questions)
   hw-test auto       every test that runs by itself (sound, graphics, WebGL and
                      WebGPU, Wi-Fi and Bluetooth, the network cable, video decoding,
                      temperatures). Without a terminal it runs all but the sound, which
