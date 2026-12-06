@@ -496,6 +496,33 @@
     }
    }
   },
+  "acer-aspire-16-ai-a16-11m": {
+   "machines": 1,
+   "checks": {
+    "video-decode": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "60 frames of 720p H.264 decoded on the hardware decoder in 0.2 s",
+       "depth": "test",
+       "kernel": "7.3.6-29-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-05T18:49:11.144Z",
+       "run": "RUN-JZPERFS3FH"
+      }
+     ]
+    }
+   }
+  },
   "asus-proart-p16-h7607ba": {
    "machines": 2,
    "checks": {

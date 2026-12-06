@@ -1,23 +1,23 @@
 {
-  "collected": "2026-12-05T05:27:37.453Z",
+  "collected": "2026-12-06T05:27:25.576Z",
   "stale": [],
   "linuxNext": "20261204",
   "firmwareRelease": "20261124",
   "omarchy": {
     "channel": "edge",
-    "kernel": "7.3.6-32",
+    "kernel": "7.3.6-34",
     "systemd": "262.2-1",
     "kernelBase": "v7.3",
     "systemdRelease": "v262",
     "image": {
-      "version": "2026.12.04.530",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.04.530/omarchy-edge-2026.12.04.530-snapdragon.iso",
-      "kernel": "7.3.6-30-omarchy"
+      "version": "2026.12.06.532",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.06.532/omarchy-edge-2026.12.06.532-snapdragon.iso",
+      "kernel": "7.3.6-34-omarchy"
     },
     "armImage": {
-      "version": "2026.12.04.530",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.04.530/omarchy-edge-2026.12.04.530-aarch64.iso",
-      "kernel": "7.3.6-30-omarchy"
+      "version": "2026.12.06.532",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.06.532/omarchy-edge-2026.12.06.532-aarch64.iso",
+      "kernel": "7.3.6-34-omarchy"
     },
     "channels": [
       {
@@ -2551,7 +2551,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.6-32",
+        "kernel": "7.3.6-34",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -3293,7 +3293,8 @@
             "qcom/x1p42100/hp/omnibook-5/cdspr.jsn",
             "qcom/x1p42100/hp/omnibook-5/qcadsp8380.mbn",
             "qcom/x1p42100/hp/omnibook-5/qccdsp8380.mbn",
-            "qcom/x1p42100/hp/omnibook-5/qcdxkmsucpurwa.mbn"
+            "qcom/x1p42100/hp/omnibook-5/qcdxkmsucpurwa.mbn",
+            "qcom/x1p42100/hp/omnibook-5/qcvss8380_pa.mbn"
           ],
           "hp-omnibook-ultra-14-audio": [
             "qcom/glymur/GLYMUR-HP-OmniBook-Ultra-14-kg0xxx-tplg.bin"
@@ -3329,6 +3330,9 @@
             "qcom/x1p42100/hp/omnibook-x14/qcadsp8380.mbn",
             "qcom/x1p42100/hp/omnibook-x14/qccdsp8380.mbn",
             "qcom/x1p42100/hp/omnibook-x14/qcdxkmsucpurwa.mbn"
+          ],
+          "hp-omnibook-x16-audio": [
+            "qcom/glymur/HP-OmniBook-X16-tplg.bin"
           ],
           "hp-omnibook-x16-cp0-firmware": [
             "qcom/x1p42100/hp/omnibook-x16-cp0/adsp_dtbs.elf",

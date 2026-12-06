@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-05T05:27:37.453Z",
+  "collected": "2026-12-06T05:27:25.576Z",
   "kernelReleases": [
     "v5.10",
     "v5.11",
@@ -8919,7 +8919,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.6-32",
+        "kernel": "7.3.6-34",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -9661,7 +9661,8 @@
             "qcom/x1p42100/hp/omnibook-5/cdspr.jsn",
             "qcom/x1p42100/hp/omnibook-5/qcadsp8380.mbn",
             "qcom/x1p42100/hp/omnibook-5/qccdsp8380.mbn",
-            "qcom/x1p42100/hp/omnibook-5/qcdxkmsucpurwa.mbn"
+            "qcom/x1p42100/hp/omnibook-5/qcdxkmsucpurwa.mbn",
+            "qcom/x1p42100/hp/omnibook-5/qcvss8380_pa.mbn"
           ],
           "hp-omnibook-ultra-14-audio": [
             "qcom/glymur/GLYMUR-HP-OmniBook-Ultra-14-kg0xxx-tplg.bin"
@@ -9697,6 +9698,9 @@
             "qcom/x1p42100/hp/omnibook-x14/qcadsp8380.mbn",
             "qcom/x1p42100/hp/omnibook-x14/qccdsp8380.mbn",
             "qcom/x1p42100/hp/omnibook-x14/qcdxkmsucpurwa.mbn"
+          ],
+          "hp-omnibook-x16-audio": [
+            "qcom/glymur/HP-OmniBook-X16-tplg.bin"
           ],
           "hp-omnibook-x16-cp0-firmware": [
             "qcom/x1p42100/hp/omnibook-x16-cp0/adsp_dtbs.elf",
@@ -12062,7 +12066,17 @@
           "121b925d-79f6-5f99-8ac8-e4c87721fce4",
           "fe677703-82d5-509f-a5e9-e9120cb05b31",
           "aa6aabc1-159d-5330-9248-e374fd32cbc4",
-          "1a7fd50c-3a81-5b8e-a4f8-8f21648fdd72"
+          "1a7fd50c-3a81-5b8e-a4f8-8f21648fdd72",
+          "015bf4ad-625d-5f13-b1c8-d91e23969ce9",
+          "65ba0acd-04e1-5aaa-a6dd-8d377d6e6ef2",
+          "a386f8e4-a9bc-5106-9b3b-384f20f4ab91",
+          "6d356c7d-d619-5e13-8f3d-2217c69688da",
+          "5c935299-d7f5-58ff-a3b6-811752a1726f",
+          "0d636bff-362c-56c5-b0d4-61da85c262c8",
+          "a0f5fba7-7718-5098-8dbf-6a98d1cc0ecb",
+          "2113f058-88a8-5818-b812-f2540cc4b873",
+          "98cda6c6-d20a-597f-89aa-4e2d4cd383af",
+          "89c1e486-aa63-5dfe-9972-c067eed9596f"
         ]
       },
       {
@@ -12729,47 +12743,36 @@
       }
     ],
     "image": {
-      "version": "2026.12.04.530",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.04.530/omarchy-edge-2026.12.04.530-snapdragon.iso",
-      "kernel": "7.3.6-30-omarchy"
+      "version": "2026.12.06.532",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.06.532/omarchy-edge-2026.12.06.532-snapdragon.iso",
+      "kernel": "7.3.6-34-omarchy"
     },
     "armImage": {
-      "version": "2026.12.04.530",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.04.530/omarchy-edge-2026.12.04.530-aarch64.iso",
-      "kernel": "7.3.6-30-omarchy"
+      "version": "2026.12.06.532",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.06.532/omarchy-edge-2026.12.06.532-aarch64.iso",
+      "kernel": "7.3.6-34-omarchy"
     },
     "pulls": [
       {
-        "number": 4543,
-        "title": "hp-omnibook-5-firmware (20261102-3): add HP-signed qcvss8380_pa.mbn video firmware",
-        "url": "https://github.com/omacom/omarchy-pkgs/pull/4543",
+        "number": 4915,
+        "title": "linux-omarchy-dtbs (7.3-113), alsa-ucm-conf (1.2.16.1.r45.gd260eed-12): ASUS Vivobook S 14 S3407QA LCD backlight, DMICs and audio profile",
+        "url": "https://github.com/omacom/omarchy-pkgs/pull/4915",
         "draft": false,
-        "deviceTrees": [],
-        "ids": [],
-        "firmware": [
-          "qcom/x1p42100/hp/omnibook-5/adsp_dtbs.elf",
-          "qcom/x1p42100/hp/omnibook-5/adspr.jsn",
-          "qcom/x1p42100/hp/omnibook-5/adsps.jsn",
-          "qcom/x1p42100/hp/omnibook-5/adspua.jsn",
-          "qcom/x1p42100/hp/omnibook-5/battmgr.jsn",
-          "qcom/x1p42100/hp/omnibook-5/cdsp_dtbs.elf",
-          "qcom/x1p42100/hp/omnibook-5/cdspr.jsn",
-          "qcom/x1p42100/hp/omnibook-5/qcadsp8380.mbn",
-          "qcom/x1p42100/hp/omnibook-5/qccdsp8380.mbn",
-          "qcom/x1p42100/hp/omnibook-5/qcdxkmsucpurwa.mbn",
-          "qcom/x1p42100/hp/omnibook-5/qcvss8380_pa.mbn"
-        ]
-      },
-      {
-        "number": 4503,
-        "title": "linux-omarchy-dtbs (7.3-106): bring up the HP OmniBook 3 16-ct0",
-        "url": "https://github.com/omacom/omarchy-pkgs/pull/4503",
-        "draft": false,
-        "deviceTrees": [],
+        "deviceTrees": [
+          {
+            "file": "x1p42100-asus-vivobook-s14-lcd.dts",
+            "model": "ASUS Vivobook S14 (S3407QA, LCD)",
+            "compatible": [
+              "asus,vivobook-s14-s3407qa-lcd",
+              "asus,vivobook-s14-s3407qa",
+              "qcom,x1p42100"
+            ]
+          }
+        ],
         "ids": [
           {
-            "file": "sc7280-hp-omnibook-3-16-ct0.json",
-            "compatible": "hp,omnibook-3-16-ct0"
+            "file": "x1p42100-asus-vivobook-s14-lcd.json",
+            "compatible": "asus,vivobook-s14-s3407qa-lcd"
           }
         ],
         "firmware": []
