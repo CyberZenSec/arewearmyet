@@ -319,19 +319,36 @@ func Send(api string, run *Run) (Sent, error) {
 	return sent, nil
 }
 
-// AddModelURL is the form that adds a machine the board doesn't know, with what identifies
-// it filled in.
+// AddModelURL is the Models discussion form that adds a machine the board doesn't know,
+// with what identifies it filled in.
 func AddModelURL(run *Run, id string) string {
 	name := strings.TrimSpace(run.Hardware["maker"] + " " + first(run.Hardware["family"], run.Hardware["product"]))
+	product := strings.TrimSpace(run.Hardware["product"])
+	title := name
+	if product != "" && !strings.Contains(strings.ToLower(name), strings.ToLower(product)) {
+		title = strings.TrimSpace(name + " (" + product + ")")
+	}
 	query := url.Values{}
-	query.Set("template", "model.yml")
-	query.Set("model", name)
-	query.Set("model-number", run.Hardware["product"])
-	query.Set("probe", id)
+	query.Set("category", "models")
+	if title != "" {
+		query.Set("title", title)
+	}
+	if name != "" {
+		query.Set("model", name)
+	}
+	if product != "" {
+		query.Set("model-number", product)
+	}
+	if distro := strings.TrimSpace(run.OS); distro != "" {
+		query.Set("distro", distro)
+	}
+	if id != "" {
+		query.Set("run", id)
+	}
 	if len(run.Chids) > 0 {
 		query.Set("hwids", strings.ReplaceAll(strings.Join(run.Chids, "\n"), ":", " "))
 	}
-	return "https://github.com/birkskyum/arewearmyet/issues/new?" + query.Encode()
+	return "https://github.com/birkskyum/arewearmyet/discussions/new?" + query.Encode()
 }
 
 func first(values ...string) string {
