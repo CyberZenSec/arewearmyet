@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-06T05:27:25.576Z",
+  "collected": "2026-12-07T05:30:40.953Z",
   "kernelReleases": [
     "v5.10",
     "v5.11",
@@ -8919,7 +8919,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.6-34",
+        "kernel": "7.3.6-42",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -9022,6 +9022,7 @@
           "x1p42100-acer-swift-go14-01.dts",
           "x1p42100-asus-proart-pz13.dts",
           "x1p42100-asus-vivobook-s14.dts",
+          "x1p42100-asus-vivobook-s14-lcd.dts",
           "x1p42100-asus-vivobook-s15.dts",
           "x1p42100-asus-vivobook-s16.dts",
           "x1p42100-asus-vivobook-s16-lcd.dts",
@@ -9162,6 +9163,7 @@
           "x1p42100-acer-aspire-14-ai.json",
           "x1p42100-acer-aspire-16-ai.json",
           "x1p42100-asus-proart-pz13.json",
+          "x1p42100-asus-vivobook-s14-lcd.json",
           "x1p42100-asus-vivobook-s14.json",
           "x1p42100-asus-vivobook-s16-lcd.json",
           "x1p42100-asus-vivobook-s16.json",
@@ -10527,6 +10529,7 @@
         "patch": "linux-omarchy-aarch64/2651-arm64-dts-qcom-Add-the-HP-OmniBook-5-14.patch",
         "firmware": [
           "qcom/x1p42100/hp/omnibook-5/qcdxkmsucpurwa.mbn",
+          "qcom/x1p42100/hp/omnibook-5/qcvss8380_pa.mbn",
           "qcom/x1p42100/hp/omnibook-5/qcadsp8380.mbn",
           "qcom/x1p42100/hp/omnibook-5/adsp_dtbs.elf",
           "qcom/x1p42100/hp/omnibook-5/qccdsp8380.mbn",
@@ -11250,6 +11253,7 @@
           "qcom/x1p42100/hp/omnibook-x16-cp0/qccdsp8380.mbn",
           "qcom/x1p42100/hp/omnibook-x16-cp0/cdsp_dtbs.elf",
           "qcom/x1p42100/hp/omnibook-5/qcdxkmsucpurwa.mbn",
+          "qcom/x1p42100/hp/omnibook-5/qcvss8380_pa.mbn",
           "qcom/x1p42100/hp/omnibook-5/qcadsp8380.mbn",
           "qcom/x1p42100/hp/omnibook-5/adsp_dtbs.elf",
           "qcom/x1p42100/hp/omnibook-5/qccdsp8380.mbn",
@@ -11271,6 +11275,7 @@
           "qcom/x1p42100/hp/omnibook-x16-cp0/qccdsp8380.mbn",
           "qcom/x1p42100/hp/omnibook-x16-cp0/cdsp_dtbs.elf",
           "qcom/x1p42100/hp/omnibook-5/qcdxkmsucpurwa.mbn",
+          "qcom/x1p42100/hp/omnibook-5/qcvss8380_pa.mbn",
           "qcom/x1p42100/hp/omnibook-5/qcadsp8380.mbn",
           "qcom/x1p42100/hp/omnibook-5/adsp_dtbs.elf",
           "qcom/x1p42100/hp/omnibook-5/qccdsp8380.mbn",
@@ -11616,6 +11621,23 @@
           "qcom/glymur/microsoft/surface-pro-12th-edition/soccp_dtb.mbn",
           "qcom/glymur/surface-pro-12th-edition/usb4-router-legacy.bin",
           "qcom/glymur/surface-pro-12th-edition/usb4-router-v2.bin"
+        ]
+      },
+      {
+        "file": "x1p42100-asus-vivobook-s14-lcd.dts",
+        "model": "ASUS Vivobook S14 (S3407QA, LCD)",
+        "compatible": [
+          "asus,vivobook-s14-s3407qa-lcd",
+          "asus,vivobook-s14-s3407qa",
+          "qcom,x1p42100"
+        ],
+        "patch": "linux-omarchy-dtbs/0127-arm64-dts-qcom-x1p42100-asus-vivobook-s14-Add-LCD-panel-variant.patch",
+        "firmware": [
+          "qcom/x1p42100/ASUSTeK/vivobook-s14/qcdxkmsucpurwa.mbn",
+          "qcom/x1p42100/ASUSTeK/vivobook-s14/qcadsp8380.mbn",
+          "qcom/x1p42100/ASUSTeK/vivobook-s14/adsp_dtbs.elf",
+          "qcom/x1p42100/ASUSTeK/vivobook-s14/qccdsp8380.mbn",
+          "qcom/x1p42100/ASUSTeK/vivobook-s14/cdsp_dtbs.elf"
         ]
       }
     ],
@@ -12474,6 +12496,16 @@
         ]
       },
       {
+        "file": "x1p42100-asus-vivobook-s14-lcd.json",
+        "recipe": "pkgbuilds/linux-omarchy-dtbs",
+        "name": "ASUS Vivobook S 14 S3407QA (LCD)",
+        "compatible": "asus,vivobook-s14-s3407qa-lcd",
+        "hwids": [
+          "1e8c254e-e554-500b-9552-70ed1d4feb4e",
+          "4300a5b5-6c5a-589e-9668-a7877d4e88ca"
+        ]
+      },
+      {
         "file": "x1p42100-asus-vivobook-s14.json",
         "recipe": "pkgbuilds/linux-omarchy-dtbs",
         "name": "ASUS Vivobook S14 S3407QA",
@@ -12743,40 +12775,16 @@
       }
     ],
     "image": {
-      "version": "2026.12.06.532",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.06.532/omarchy-edge-2026.12.06.532-snapdragon.iso",
+      "version": "2026.12.06.533",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.06.533/omarchy-edge-2026.12.06.533-snapdragon.iso",
       "kernel": "7.3.6-34-omarchy"
     },
     "armImage": {
-      "version": "2026.12.06.532",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.06.532/omarchy-edge-2026.12.06.532-aarch64.iso",
+      "version": "2026.12.06.533",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.06.533/omarchy-edge-2026.12.06.533-aarch64.iso",
       "kernel": "7.3.6-34-omarchy"
     },
     "pulls": [
-      {
-        "number": 4915,
-        "title": "linux-omarchy-dtbs (7.3-113), alsa-ucm-conf (1.2.16.1.r45.gd260eed-12): ASUS Vivobook S 14 S3407QA LCD backlight, DMICs and audio profile",
-        "url": "https://github.com/omacom/omarchy-pkgs/pull/4915",
-        "draft": false,
-        "deviceTrees": [
-          {
-            "file": "x1p42100-asus-vivobook-s14-lcd.dts",
-            "model": "ASUS Vivobook S14 (S3407QA, LCD)",
-            "compatible": [
-              "asus,vivobook-s14-s3407qa-lcd",
-              "asus,vivobook-s14-s3407qa",
-              "qcom,x1p42100"
-            ]
-          }
-        ],
-        "ids": [
-          {
-            "file": "x1p42100-asus-vivobook-s14-lcd.json",
-            "compatible": "asus,vivobook-s14-s3407qa-lcd"
-          }
-        ],
-        "firmware": []
-      },
       {
         "number": 3989,
         "title": "Add the Dell XPS 13 9345 Googlebook (Snapdragon X1E80100, Chrome OS firmware)",
@@ -12794,38 +12802,6 @@
         ],
         "ids": [],
         "firmware": []
-      },
-      {
-        "number": 3305,
-        "title": "asus-vivobook-s15-firmware: install the ADSP image signed for each board",
-        "url": "https://github.com/omacom/omarchy-pkgs/pull/3305",
-        "draft": true,
-        "deviceTrees": [],
-        "ids": [],
-        "firmware": [
-          "qcom/x1e80100/ASUSTeK/vivobook-s15/adsp_dtbs.elf",
-          "qcom/x1e80100/ASUSTeK/vivobook-s15/adspr.jsn",
-          "qcom/x1e80100/ASUSTeK/vivobook-s15/adsps.jsn",
-          "qcom/x1e80100/ASUSTeK/vivobook-s15/adspua.jsn",
-          "qcom/x1e80100/ASUSTeK/vivobook-s15/battmgr.jsn",
-          "qcom/x1e80100/ASUSTeK/vivobook-s15/cdsp_dtbs.elf",
-          "qcom/x1e80100/ASUSTeK/vivobook-s15/cdspr.jsn",
-          "qcom/x1e80100/ASUSTeK/vivobook-s15/qcadsp8380.mbn",
-          "qcom/x1e80100/ASUSTeK/vivobook-s15/qccdsp8380.mbn",
-          "qcom/x1e80100/ASUSTeK/vivobook-s15/qcdxkmsuc8380.mbn",
-          "qcom/x1e80100/ASUSTeK/vivobook-s15/qcvss8380.mbn",
-          "qcom/x1p42100/ASUSTeK/vivobook-s15/adsp_dtbs.elf",
-          "qcom/x1p42100/ASUSTeK/vivobook-s15/adspr.jsn",
-          "qcom/x1p42100/ASUSTeK/vivobook-s15/adsps.jsn",
-          "qcom/x1p42100/ASUSTeK/vivobook-s15/adspua.jsn",
-          "qcom/x1p42100/ASUSTeK/vivobook-s15/battmgr.jsn",
-          "qcom/x1p42100/ASUSTeK/vivobook-s15/cdsp_dtbs.elf",
-          "qcom/x1p42100/ASUSTeK/vivobook-s15/cdspr.jsn",
-          "qcom/x1p42100/ASUSTeK/vivobook-s15/qcadsp8380.mbn",
-          "qcom/x1p42100/ASUSTeK/vivobook-s15/qccdsp8380.mbn",
-          "qcom/x1p42100/ASUSTeK/vivobook-s15/qcdxkmsucpurwa.mbn",
-          "qcom/x1p42100/ASUSTeK/vivobook-s15/qcvss8380.mbn"
-        ]
       }
     ]
   }

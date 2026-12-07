@@ -1,22 +1,22 @@
 {
-  "collected": "2026-12-06T05:27:25.576Z",
+  "collected": "2026-12-07T05:30:40.953Z",
   "stale": [],
   "linuxNext": "20261204",
   "firmwareRelease": "20261124",
   "omarchy": {
     "channel": "edge",
-    "kernel": "7.3.6-34",
+    "kernel": "7.3.6-42",
     "systemd": "262.2-1",
     "kernelBase": "v7.3",
     "systemdRelease": "v262",
     "image": {
-      "version": "2026.12.06.532",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.06.532/omarchy-edge-2026.12.06.532-snapdragon.iso",
+      "version": "2026.12.06.533",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.06.533/omarchy-edge-2026.12.06.533-snapdragon.iso",
       "kernel": "7.3.6-34-omarchy"
     },
     "armImage": {
-      "version": "2026.12.06.532",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.06.532/omarchy-edge-2026.12.06.532-aarch64.iso",
+      "version": "2026.12.06.533",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.06.533/omarchy-edge-2026.12.06.533-aarch64.iso",
       "kernel": "7.3.6-34-omarchy"
     },
     "channels": [
@@ -2551,7 +2551,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.6-34",
+        "kernel": "7.3.6-42",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -2654,6 +2654,7 @@
           "x1p42100-acer-swift-go14-01.dts",
           "x1p42100-asus-proart-pz13.dts",
           "x1p42100-asus-vivobook-s14.dts",
+          "x1p42100-asus-vivobook-s14-lcd.dts",
           "x1p42100-asus-vivobook-s15.dts",
           "x1p42100-asus-vivobook-s16.dts",
           "x1p42100-asus-vivobook-s16-lcd.dts",
@@ -2794,6 +2795,7 @@
           "x1p42100-acer-aspire-14-ai.json",
           "x1p42100-acer-aspire-16-ai.json",
           "x1p42100-asus-proart-pz13.json",
+          "x1p42100-asus-vivobook-s14-lcd.json",
           "x1p42100-asus-vivobook-s14.json",
           "x1p42100-asus-vivobook-s16-lcd.json",
           "x1p42100-asus-vivobook-s16.json",
@@ -3831,8 +3833,8 @@
     "nvidia": 22,
     "nvidiaWorks": 7,
     "nvidiaExpected": 15,
-    "works": 28,
-    "should": 45,
+    "works": 31,
+    "should": 42,
     "workaround": 6,
     "problems": 2,
     "notYet": 7,
@@ -3845,8 +3847,8 @@
     "acpiWanted": 4,
     "machine": {
       "team": 8,
-      "omarchy": 33,
-      "linux": 41,
+      "omarchy": 35,
+      "linux": 39,
       "nobody": 6
     },
     "byPiece": {
@@ -4066,8 +4068,8 @@
         "available": 1,
         "upstream": 2,
         "channels": {
-          "stable": 69,
-          "rc": 69,
+          "stable": 65,
+          "rc": 65,
           "edge": 71
         },
         "models": {
@@ -6882,7 +6884,7 @@
       "reports": [
         {
           "state": "workaround",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-20. There, the installer from a USB stick partly works, and the disk password prompt works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-29. There, the installer from a USB stick partly works, and the disk password prompt works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -6966,7 +6968,7 @@
           "reports": [
             {
               "state": "workaround",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-20. There, the installer from a USB stick partly works, and the disk password prompt works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-29. There, the installer from a USB stick partly works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -8724,7 +8726,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-29. There, the installer from a USB stick works, and the disk password prompt works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-38. There, the installer from a USB stick works, and the disk password prompt works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -8820,7 +8822,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-29. There, the installer from a USB stick works, and the disk password prompt works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-38. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -8858,7 +8860,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-28. There, the installer from a USB stick works, and the disk password prompt works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-29. There, the installer from a USB stick works, and the disk password prompt works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -8953,7 +8955,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-28. There, the installer from a USB stick works, and the disk password prompt works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-29. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -10957,7 +10959,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-29. There, the installer from a USB stick works, and the disk password prompt works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-40. There, the installer from a USB stick works, and the disk password prompt works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -10969,7 +10971,7 @@
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "stable",
+        "firmwareChannel": "edge",
         "firmwarePackages": [
           "hp-omnibook-5-firmware"
         ],
@@ -10978,7 +10980,7 @@
       "pieces": {
         "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "stable"
+        "firmware": "edge"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -11022,6 +11024,7 @@
           },
           "firmwareNeeded": [
             "qcom/x1p42100/hp/omnibook-5/qcdxkmsucpurwa.mbn",
+            "qcom/x1p42100/hp/omnibook-5/qcvss8380_pa.mbn",
             "qcom/x1p42100/hp/omnibook-5/qcadsp8380.mbn",
             "qcom/x1p42100/hp/omnibook-5/adsp_dtbs.elf",
             "qcom/x1p42100/hp/omnibook-5/qccdsp8380.mbn",
@@ -11039,7 +11042,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-29. There, the installer from a USB stick works, and the disk password prompt works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-40. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -11083,7 +11086,7 @@
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "stable",
+        "firmwareChannel": "edge",
         "firmwarePackages": [
           "hp-omnibook-5-firmware"
         ],
@@ -11092,7 +11095,7 @@
       "pieces": {
         "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "stable"
+        "firmware": "edge"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -11133,6 +11136,7 @@
           },
           "firmwareNeeded": [
             "qcom/x1p42100/hp/omnibook-5/qcdxkmsucpurwa.mbn",
+            "qcom/x1p42100/hp/omnibook-5/qcvss8380_pa.mbn",
             "qcom/x1p42100/hp/omnibook-5/qcadsp8380.mbn",
             "qcom/x1p42100/hp/omnibook-5/adsp_dtbs.elf",
             "qcom/x1p42100/hp/omnibook-5/qccdsp8380.mbn",
@@ -12008,7 +12012,7 @@
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "stable",
+        "firmwareChannel": "edge",
         "firmwarePackages": [
           "hp-omnibook-5-firmware",
           "hp-omnibook-x16-cp0-firmware"
@@ -12018,7 +12022,7 @@
       "pieces": {
         "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "stable"
+        "firmware": "edge"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -12065,6 +12069,7 @@
             "qcom/x1p42100/hp/omnibook-x16-cp0/qccdsp8380.mbn",
             "qcom/x1p42100/hp/omnibook-x16-cp0/cdsp_dtbs.elf",
             "qcom/x1p42100/hp/omnibook-5/qcdxkmsucpurwa.mbn",
+            "qcom/x1p42100/hp/omnibook-5/qcvss8380_pa.mbn",
             "qcom/x1p42100/hp/omnibook-5/qcadsp8380.mbn",
             "qcom/x1p42100/hp/omnibook-5/adsp_dtbs.elf",
             "qcom/x1p42100/hp/omnibook-5/qccdsp8380.mbn",
@@ -12111,7 +12116,7 @@
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "stable",
+        "firmwareChannel": "edge",
         "firmwarePackages": [
           "hp-omnibook-5-firmware",
           "hp-omnibook-x16-cp0-firmware"
@@ -12121,7 +12126,7 @@
       "pieces": {
         "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "stable"
+        "firmware": "edge"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -12168,6 +12173,7 @@
             "qcom/x1p42100/hp/omnibook-x16-cp0/qccdsp8380.mbn",
             "qcom/x1p42100/hp/omnibook-x16-cp0/cdsp_dtbs.elf",
             "qcom/x1p42100/hp/omnibook-5/qcdxkmsucpurwa.mbn",
+            "qcom/x1p42100/hp/omnibook-5/qcvss8380_pa.mbn",
             "qcom/x1p42100/hp/omnibook-5/qcadsp8380.mbn",
             "qcom/x1p42100/hp/omnibook-5/adsp_dtbs.elf",
             "qcom/x1p42100/hp/omnibook-5/qccdsp8380.mbn",
@@ -12212,7 +12218,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-28. There, the installer from a USB stick works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-38. There, the installer from a USB stick works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -12292,7 +12298,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-28. There, the installer from a USB stick works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-38. There, the installer from a USB stick works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -13068,10 +13074,17 @@
         "https://github.com/aarch64-laptops/build/tree/master/misc/lenovo-ideapad-5-2in1-83GH-14Q8X9"
       ],
       "notes": null,
-      "outcome": "should",
+      "outcome": "works",
       "bootable": "stable",
-      "reports": [],
-      "machine": "linux",
+      "reports": [
+        {
+          "state": "works",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-32.",
+          "checked": "2026-12",
+          "from": "hw-test"
+        }
+      ],
+      "machine": "omarchy",
       "omarchy": {
         "deviceTree": "stable",
         "deviceTreePull": null,
@@ -13157,8 +13170,15 @@
               "url": "https://github.com/ubuntu/stubble/pull/125"
             }
           ],
-          "outcome": "should",
-          "reports": []
+          "outcome": "works",
+          "reports": [
+            {
+              "state": "works",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-32.",
+              "checked": "2026-12",
+              "from": "hw-test"
+            }
+          ]
         }
       ],
       "boot": "uefi",
@@ -14004,10 +14024,17 @@
         "https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s-oled.dts"
       ],
       "notes": null,
-      "outcome": "should",
+      "outcome": "works",
       "bootable": "stable",
-      "reports": [],
-      "machine": "linux",
+      "reports": [
+        {
+          "state": "works",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-34. There, the installer from a USB stick works, and the disk password prompt works.",
+          "checked": "2026-12",
+          "from": "hw-test"
+        }
+      ],
+      "machine": "omarchy",
       "omarchy": {
         "deviceTree": "stable",
         "deviceTreePull": null,
@@ -14104,8 +14131,15 @@
               "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/x1e78100-lenovo-thinkpad-t14s.json"
             }
           ],
-          "outcome": "should",
-          "reports": []
+          "outcome": "works",
+          "reports": [
+            {
+              "state": "works",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-34. There, the installer from a USB stick works, and the disk password prompt works.",
+              "checked": "2026-12",
+              "from": "hw-test"
+            }
+          ]
         },
         {
           "model": "OLED",
@@ -14148,8 +14182,15 @@
               "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/x1e78100-lenovo-thinkpad-t14s-oled.json"
             }
           ],
-          "outcome": "should",
-          "reports": []
+          "outcome": "works",
+          "reports": [
+            {
+              "state": "works",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-34. There, the installer from a USB stick works, and the disk password prompt works.",
+              "checked": "2026-12",
+              "from": "hw-test"
+            }
+          ]
         }
       ],
       "boot": "uefi",
@@ -17570,9 +17611,16 @@
         "https://browser.geekbench.com/v6/cpu/18993073"
       ],
       "notes": "An owner's hardware report gives its strings, hardware IDs and ACPI tables. It calls itself Galaxy Book6 Edge - PALF from the maker Samsung (earlier Galaxy Books report SAMSUNG ELECTRONICS CO., LTD.), SKU PALF-960XRD-GLYM-0, board NP960XRD-KB1DE, with the panel the Galaxy Book4 Edge 16 has. A device tree written from that report is on Omarchy's edge channel since 2026-11-20, and nobody has booted it yet. Its only drive is UFS, which Omarchy's kernel reaches on this chip from 7.3-73 on, the build that brought the tree. Its speakers and battery reading have no Linux driver. Samsung offers no driver pack for it and Windows Update has no bundle for its hardware IDs, so its firmware comes from the laptop's own Windows. Its audio DSP, GPU and video images are Samsung's own builds, and its compute DSP image is the one the other X2 laptops have.",
-      "outcome": "should",
+      "outcome": "works",
       "bootable": "stable",
-      "reports": [],
+      "reports": [
+        {
+          "state": "works",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-32.",
+          "checked": "2026-12",
+          "from": "hw-test"
+        }
+      ],
       "machine": "omarchy",
       "omarchy": {
         "deviceTree": "stable",
@@ -17641,8 +17689,15 @@
           ],
           "ids": [],
           "stubble": [],
-          "outcome": "should",
-          "reports": []
+          "outcome": "works",
+          "reports": [
+            {
+              "state": "works",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-32.",
+              "checked": "2026-12",
+              "from": "hw-test"
+            }
+          ]
         }
       ],
       "boot": "uefi",
