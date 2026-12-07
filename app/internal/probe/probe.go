@@ -534,10 +534,14 @@ func ports(sys machine.System, measured set) {
 	if len(controllers) > 0 && fast == 0 {
 		measured("usb", report.Partial, "no USB controller offers SuperSpeed (5 Gb/s or more)")
 	}
-	external := append(sys.Glob("/sys/class/drm/card*-DP-*"), sys.Glob("/sys/class/drm/card*-HDMI-*")...)
-	for _, screen := range external {
+	for _, screen := range sys.Glob("/sys/class/drm/card*-DP-*") {
 		if sys.Read(screen+"/status") == "connected" {
 			measured("external-display", report.Works, connector(screen)+" "+sys.Read(screen+"/modes")+" connected")
+		}
+	}
+	for _, screen := range sys.Glob("/sys/class/drm/card*-HDMI-*") {
+		if sys.Read(screen+"/status") == "connected" {
+			measured("hdmi", report.Works, connector(screen)+" "+sys.Read(screen+"/modes")+" connected")
 		}
 	}
 	for _, device := range sys.Glob("/sys/bus/thunderbolt/devices/[0-9]-[0-9]*") {

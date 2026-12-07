@@ -97,11 +97,12 @@ var stepWords = []struct {
 	{"camera", []string{"Camera"}},
 	{"usb", []string{"USB ports"}},
 	{"screen", []string{"External screen"}},
+	{"hdmi", []string{"HDMI port"}},
 	{"lid", []string{"Lid"}},
 	{"sleep", []string{"Sleep"}},
 	{"questions", []string{"Questions"}},
 	{"auto", []string{"Sound", "Graphics", "Browser", "Wireless", "Ethernet", "Video decoding", "Temperatures"}},
-	{"manual", []string{"Keyboard", "Volume and brightness keys", "Touchpad", "Touchscreen", "Headphones", "Headset", "Camera", "USB ports", "External screen", "Lid", "Sleep", heatByEar, "Questions"}},
+	{"manual", []string{"Keyboard", "Volume and brightness keys", "Touchpad", "Touchscreen", "Headphones", "Headset", "Camera", "USB ports", "External screen", "HDMI port", "Lid", "Sleep", heatByEar, "Questions"}},
 	{"graphics", []string{"Graphics", "Browser"}},
 	{"vulkan", []string{"Graphics"}},
 	{"browser", []string{"Browser"}},
@@ -124,7 +125,7 @@ var automaticWords = []string{"auto", "graphics", "vulkan", "browser", "webgl", 
 var stepCheck = map[string]string{
 	"Keyboard": "keyboard", "Volume and brightness keys": "keyboard", "Touchpad": "touchpad", "Touchscreen": "touchscreen",
 	"Sound": "speakers", "Voice": "microphones", "Headphones": "headphones", "Headset": "headset", "Camera": "camera",
-	"USB ports": "usb", "External screen": "external-display", "Lid": "lid", "Sleep": "suspend",
+	"USB ports": "usb", "External screen": "external-display", "HDMI port": "hdmi", "Lid": "lid", "Sleep": "suspend",
 	"Graphics": "gpu", "Browser": "webgl", "Ethernet": "ethernet", "Video decoding": "video-decode", heatAlone: "fans", heatByEar: "fans",
 }
 
@@ -200,6 +201,7 @@ func build(run *report.Run, facts probe.Facts, dir string) []step {
 	}
 	add("usb", newUSB(run, sys))
 	add("external-display", newScreen(run, sys))
+	add("hdmi", newHDMI(run, sys))
 	if facts.Laptop && facts.Lid != "" {
 		add("lid suspend", newLid(run, sys), newSleep(run, facts))
 	} else {
@@ -690,7 +692,8 @@ var menu = []menuEntry{
 	{word: "headset", label: "Headset", checks: []string{"headset"}},
 	{word: "camera", label: "Camera", checks: []string{"camera"}},
 	{word: "usb", label: "USB ports", checks: []string{"usb"}},
-	{word: "screen", label: "External screen", checks: []string{"external-display"}},
+	{word: "screen", label: "External screen (USB-C / DisplayPort)", checks: []string{"external-display"}},
+	{word: "hdmi", label: "HDMI port", checks: []string{"hdmi"}},
 	{word: "lid", label: "Lid switch", checks: []string{"lid"}},
 	{word: "sleep", label: "Sleep", checks: []string{"suspend"}},
 	{word: "temperatures", label: "Temperatures, and the fan by ear", checks: []string{"fans"}, step: heatByEar},

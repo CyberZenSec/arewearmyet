@@ -68,7 +68,7 @@ const ALL_IN_ONE_LACKS = ['keyboard', 'touchpad', 'battery', 'charging', 'suspen
 // Parts a desktop has by rule and few laptops do. On other machines the check shows once something is known about it
 const DESK_ONLY = ['ethernet'];
 // Parts many models lack. Their row shows on a model whose maker lists the part, or once an owner's test finds it
-const WHERE_LISTED = ['touchscreen', 'fingerprint', 'modem'];
+const WHERE_LISTED = ['touchscreen', 'fingerprint', 'modem', 'hdmi'];
 const DESKS = new Set(['desktop', 'devkit', 'all-in-one']);
 function notOn(model: Subject, check: string): Finding | null {
   if (NVIDIA.has(model.generation) && QUALCOMM_ONLY.includes(check)) return { state: 'absent', note: 'A Qualcomm processor. NVIDIA machines have no such part.', basis: 'maker-spec' };

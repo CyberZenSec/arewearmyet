@@ -223,14 +223,23 @@ checks:
   - id: external-display
     group: ports
     title: External screen
-    works: A screen on USB-C (or HDMI, if it has one) shows a picture and can be plugged in and out.
-    probe: The external display connectors and whether any is connected.
-    person: Plug in a screen through USB-C, unplug it and plug it in again.
+    works: A screen on USB-C or DisplayPort shows a picture and can be plugged in and out.
+    probe: The DisplayPort and USB-C external display connectors and whether any is connected.
+    person: Plug in a screen through USB-C or DisplayPort, unplug it and plug it in again.
     desk:
       title: Screen
-      works: A screen on HDMI, DisplayPort or USB-C shows a picture at its full resolution, and can be plugged in and out.
+      works: A screen on DisplayPort or USB-C shows a picture at its full resolution, and can be plugged in and out.
       person: Say which socket the screen is on, then unplug it and plug it in again.
-    debug: "DisplayPort over USB-C needs the port's DP controller, the combo PHY, the orientation switch and on many machines a retimer (Parade PS883x) in the tree. `cat /sys/class/drm/card*-DP-*/status` and `journalctl -k -b | grep -iE 'typec|altmode|ps883|msm_dp'` show how far it gets. An HDMI port is a DisplayPort output behind a converter chip with a node and supplies of its own. `hw-test screen` reads the connection and mode when a screen is plugged in."
+    debug: "DisplayPort over USB-C needs the port's DP controller, the combo PHY, the orientation switch and on many machines a retimer (Parade PS883x) in the tree. `cat /sys/class/drm/card*-DP-*/status` and `journalctl -k -b | grep -iE 'typec|altmode|ps883|msm_dp'` show how far it gets. A built-in HDMI port is tracked separately under the `hdmi` check (`hw-test hdmi`). `hw-test screen` reads the connection and mode when a USB-C or DisplayPort screen is plugged in."
+
+  - id: hdmi
+    group: ports
+    title: HDMI port
+    works: A screen plugged directly into the computer's HDMI port shows a picture and can be plugged in and out.
+    probe: The HDMI display connectors and whether any is connected.
+    person: Plug a screen directly into the HDMI port (not through a USB-C adapter), unplug it and plug it in again.
+    optional: true
+    debug: "An HDMI port on Snapdragon laptops is usually a DisplayPort output behind a converter chip (such as Parade PS185HDM or Lontium LT9611) with its own device-tree node, bridge supplies and `hdmi-connector`. `cat /sys/class/drm/card*-HDMI-*/status` and `journalctl -k -b | grep -iE 'hdmi|bridge|ps185|lt9611|msm_dp'` show whether the bridge probed and detected a screen. `hw-test hdmi` tests the built-in HDMI port independently from USB-C and DisplayPort."
 
   - id: usb4
     group: ports

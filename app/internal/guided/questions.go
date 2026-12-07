@@ -50,7 +50,7 @@ func newQuestions(run *report.Run, facts probe.Facts, covered map[string]bool) *
 	add(facts.SoundCard != "" && !covered["microphones"], "microphones", "Does the microphone pick you up in calls or recordings?")
 	add(facts.Camera != "" && !covered["camera"], "camera", "Does the webcam give a picture in the browser?")
 	add(!covered["usb"], "usb", "Have USB sticks and other devices worked in every USB port you've tried?")
-	add(!covered["external-display"] && unmeasured("external-display"), "external-display", "An external screen, if you've tried one, did it show a picture?")
+	add(!covered["external-display"] && unmeasured("external-display"), "external-display", "An external screen on USB-C or DisplayPort, if you've tried one, did it show a picture?")
 	add(facts.Laptop && unmeasured("charging"), "charging", "With its own charger plugged in, does the battery percentage go up?")
 	add(facts.Ethernet != "" && unmeasured("ethernet"), "ethernet", "The network socket, if you've had a cable in it, did the network come up?")
 	add(facts.Fingerprint != "", "fingerprint", "The fingerprint reader, if you've set it up, does it unlock with your finger?")

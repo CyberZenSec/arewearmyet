@@ -14,7 +14,7 @@ hw-test
 It opens on a menu of what it can test on your computer, with where each part stands. A full round takes about a quarter of an hour.
 
 - **By itself** it tests the speakers and microphones (it plays test tones and listens to them), graphics, Wi-Fi and Bluetooth, the network cable, video decoding, and temperatures under load.
-- **With you** it tests the keyboard, touchpad, touchscreen, headphones, headset, camera, USB ports, an external screen, the lid and sleep.
+- **With you** it tests the keyboard, touchpad, touchscreen, headphones, headset, camera, USB ports, an external screen, the HDMI port, the lid and sleep.
 - **The results** are shown to you, and sent to the model's page unless you say no. A recording or a camera picture is only for you to check. It never leaves the computer and is deleted when its step ends.
 
 `hw-test` says at its start when a newer release is out, and `hw-test update` downloads it directly, checks its SHA-256, and replaces the binary. `hw-test version` prints the one you have. Releases are on [GitHub](https://github.com/birkskyum/arewearmyet/releases), built for Linux on ARM and on x86.
@@ -26,7 +26,7 @@ It opens on a menu of what it can test on your computer, with where each part st
 | `hw-test` | The guided test. It opens with where the computer stands, runs the quick check, then takes you through the parts |
 | `hw-test quick` | The quick check alone. It reads what the system says about each part, takes a few seconds, asks nothing and changes nothing |
 | `hw-test auto` | Every test that runs by itself, which is sound, graphics, WebGL and WebGPU, Wi-Fi and Bluetooth, the network cable, video decoding and temperatures. It heats the computer for a few minutes |
-| `hw-test manual` | Every test that asks you to do something, which is the keyboard, touchpad, touchscreen, headphones, headset, camera, USB ports, an external screen, the lid, sleep and a few questions |
+| `hw-test manual` | Every test that asks you to do something, which is the keyboard, touchpad, touchscreen, headphones, headset, camera, USB ports, an external screen, the HDMI port, the lid, sleep and a few questions |
 | `hw-test STEP...` | One part alone, or a few, like `hw-test camera` or `hw-test wifi bluetooth`. Only those parts are reported |
 | `hw-test status` | The latest result of every check on this computer. Nothing is run |
 | `hw-test facts` | The devices the test found to work with. Nothing is sent |
@@ -47,7 +47,8 @@ It opens on a menu of what it can test on your computer, with where each part st
 | `headset` | Playback and headset microphone on a plugged-in wired headset (4-ring TRRS) | yes |
 | `camera` | A picture from the webcam, shown to you | yes |
 | `usb` | Each USB port, with something plugged in | yes |
-| `screen` | An external screen | yes |
+| `screen` | An external screen over USB-C or DisplayPort | yes |
+| `hdmi` | A screen plugged directly into the built-in HDMI port | yes |
 | `lid` | Closing and opening the lid | yes |
 | `sleep` | Sleep and wake. On a laptop you close the lid. A computer without a lid is put to sleep by the test, and you wake it | yes |
 | `questions` | What no test can see, like whether a USB stick worked in every port. The disk password prompt is asked about only where the quick check couldn't measure it | yes |

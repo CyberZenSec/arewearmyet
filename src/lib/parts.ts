@@ -16,7 +16,7 @@ export const PARTS: Part[] = [
   { id: 'input', title: 'Keyboard and touch', question: 'The built-in keyboard, the touchpad, and the touchscreen and pen where the model has them.', checks: ['keyboard', 'touchpad', 'touchscreen'] },
   { id: 'wireless', title: 'Wi-Fi and Bluetooth', question: 'Wi-Fi, its fixed address, and Bluetooth.', checks: ['wifi', 'wifi-address', 'bluetooth'] },
   { id: 'sound', title: 'Sound', question: 'Speakers, built-in microphones and the headphone jack.', checks: ['speakers', 'microphones', 'headphones'] },
-  { id: 'ports', title: 'Ports', question: 'USB ports, an external screen, USB4, and the network socket where the model has one.', checks: ['usb', 'external-display', 'usb4', 'ethernet'] },
+  { id: 'ports', title: 'Ports', question: 'USB ports, an external screen, HDMI where present, USB4, and the network socket where the model has one.', checks: ['usb', 'external-display', 'hdmi', 'usb4', 'ethernet'] },
   { id: 'camera', title: 'Camera', question: 'The webcam, in the browser and in video calls.', checks: ['camera'] },
   { id: 'video', title: 'Video decoding', question: 'Hardware video decoding on the video engine or GPU.', checks: ['video-decode'] },
   { id: 'battery', title: 'Battery', question: 'Battery readings and USB-C charging.', checks: ['battery', 'charging'] },

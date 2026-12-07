@@ -591,7 +591,7 @@ func TestTheOpeningMenuRunsEverythingOrOnePart(t *testing.T) {
 	// the machine stands overall and what fails that no part of the menu covers
 	plain := ansi.ReplaceAllString(drawn, "")
 	for _, text := range []string{"◐ Speakers and microphones", "19 Nov · Speakers: Both speakers play", "✓ Camera", "○ Headphones", "○ Headset", "○ Video decoding",
-		"3 working", "1 partly", "1 broken", "29 not tested", "✗ Audio and battery processor: no audio DSP firmware"} {
+		"3 working", "1 partly", "1 broken", "30 not tested", "✗ Audio and battery processor: no audio DSP firmware"} {
 		if !strings.Contains(plain, text) {
 			t.Errorf("the status lacks %q:\n%s", text, plain)
 		}
@@ -1032,6 +1032,101 @@ func TestAnExternalScreenIsReadWhenItIsPluggedIn(t *testing.T) {
 	s.update(press('n'))
 	if result, _ := run.Get("external-display"); result.State != report.Partial {
 		t.Errorf("no hotplug: %+v", result)
+	}
+}
+
+func TestHDMIPortIsTrackedIndependentlyFromExternalDisplay(t *testing.T) {
+	root := t.TempDir()
+	set := func(path, text string) {
+		os.MkdirAll(filepath.Dir(filepath.Join(root, path)), 0o755)
+		os.WriteFile(filepath.Join(root, path), []byte(text), 0o644)
+	}
+	set("sys/class/drm/card0-eDP-1/status", "connected\n")
+	set("sys/class/drm/card0-DP-1/status", "disconnected\n")
+	set("sys/class/drm/card0-HDMI-A-1/status", "disconnected\n")
+	sys := machine.Fixture(root)
+	sys.Command = func(name string, args ...string) (string, error) {
+		if name == "hyprctl" {
+			return `[{"name":"eDP-1","width":2880,"height":1800,"refreshRate":60.0},{"name":"HDMI-A-1","width":2560,"height":1440,"refreshRate":60.0},{"name":"DP-1","width":3840,"height":2160,"refreshRate":60.0}]`, nil
+		}
+		return "", os.ErrNotExist
+	}
+
+	// Plugging into HDMI during the USB-C / DisplayPort step does not claim external-display, and hints about hw-test hdmi
+	run := &report.Run{}
+	dpStep := newScreen(run, sys)
+	dpStep.start()
+	set("sys/class/drm/card0-HDMI-A-1/status", "connected\n")
+	dpStep.update(screenMsg{dpStep.external()})
+	if dpStep.phase != "waiting" || !strings.Contains(dpStep.view(90, 30), "hw-test hdmi") {
+		t.Fatalf("DP step should ignore HDMI and hint hw-test hdmi: phase=%q\n%s", dpStep.phase, dpStep.view(90, 30))
+	}
+
+	// HDMI step tests HDMI-A-1 independently and records hdmi: works without touching external-display
+	set("sys/class/drm/card0-HDMI-A-1/status", "disconnected\n")
+	hdmiStep := newHDMI(run, sys)
+	hdmiStep.start()
+	// Plugging a USB-C adapter during HDMI step does not trigger hdmi and hints hw-test screen
+	set("sys/class/drm/card0-DP-1/status", "connected\n")
+	os.MkdirAll(filepath.Join(root, "sys/class/typec/port0-partner"), 0o755)
+	hdmiStep.update(screenMsg{hdmiStep.external()})
+	if hdmiStep.phase != "waiting" || !strings.Contains(hdmiStep.view(90, 30), "hw-test screen") {
+		t.Fatalf("HDMI step should ignore DP over USB-C and hint hw-test screen: phase=%q\n%s", hdmiStep.phase, hdmiStep.view(90, 30))
+	}
+	set("sys/class/drm/card0-HDMI-A-1/status", "connected\n")
+	hdmiStep.update(screenMsg{hdmiStep.external()})
+	if hdmiStep.phase != "picture" || hdmiStep.details != "HDMI-A-1 (HDMI), 2560x1440 at 60 Hz" {
+		t.Fatalf("HDMI phase=%q details=%q", hdmiStep.phase, hdmiStep.details)
+	}
+	hdmiStep.update(press('1'))
+	set("sys/class/drm/card0-HDMI-A-1/status", "disconnected\n")
+	hdmiStep.update(screenMsg{hdmiStep.external()})
+	set("sys/class/drm/card0-HDMI-A-1/status", "connected\n")
+	hdmiStep.update(screenMsg{hdmiStep.external()})
+	if res, _ := run.Get("hdmi"); !hdmiStep.done() || res.State != report.Works || !strings.Contains(res.Evidence, "HDMI-A-1 (HDMI), 2560x1440 at 60 Hz, and it came back") {
+		t.Errorf("hdmi result: done=%v %+v", hdmiStep.done(), res)
+	}
+	if got := run.State("external-display"); got != "" {
+		t.Errorf("hdmi step modified external-display: %q", got)
+	}
+
+	// Laptop exposing no card*-HDMI-* connector (e.g. HDMI bridge not yet wired, or USB-C-only laptop)
+	noHDMIRoot := t.TempDir()
+	setNoHDMI := func(path, text string) {
+		os.MkdirAll(filepath.Dir(filepath.Join(noHDMIRoot, path)), 0o755)
+		os.WriteFile(filepath.Join(noHDMIRoot, path), []byte(text), 0o644)
+	}
+	setNoHDMI("sys/class/drm/card0-eDP-1/status", "connected\n")
+	setNoHDMI("sys/class/drm/card0-DP-1/status", "connected\n")
+	noHDMISys := machine.Fixture(noHDMIRoot)
+
+	// Case A: USB-C-only laptop -> owner answers no HDMI port -> hdmi: absent
+	runAbsent := &report.Run{}
+	hAbsent := newHDMI(runAbsent, noHDMISys)
+	hAbsent.start()
+	if hAbsent.phase != "socket" {
+		t.Fatalf("expected socket phase when no HDMI connector exists, got %q", hAbsent.phase)
+	}
+	hAbsent.update(press('1'))
+	if res, _ := runAbsent.Get("hdmi"); !hAbsent.done() || res.State != report.Absent {
+		t.Errorf("expected hdmi absent, got done=%v %+v", hAbsent.done(), res)
+	}
+
+	// Case B: Laptop HAS an HDMI port not wired in DT yet -> owner confirms port, plugs in, presses n -> hdmi: broken
+	runBroken := &report.Run{}
+	runBroken.Set("external-display", report.Works, report.Owner, "DP-1 (DisplayPort over USB-C)", "")
+	hBroken := newHDMI(runBroken, noHDMISys)
+	hBroken.start()
+	hBroken.update(press('2'))
+	if hBroken.phase != "waiting" {
+		t.Fatalf("expected waiting phase after confirming HDMI port, got %q", hBroken.phase)
+	}
+	hBroken.update(press('n'))
+	if res, _ := runBroken.Get("hdmi"); !hBroken.done() || res.State != report.Broken || !strings.Contains(res.Evidence, "no HDMI display connector") {
+		t.Errorf("expected hdmi broken, got done=%v %+v", hBroken.done(), res)
+	}
+	if ext, _ := runBroken.Get("external-display"); ext.State != report.Works {
+		t.Errorf("broken hdmi overwrote external-display: %+v", ext)
 	}
 }
 
@@ -1759,7 +1854,7 @@ func TestStatusListsEveryCheckWithWhatFailsFirst(t *testing.T) {
 		"adsp":    {Result: report.Result{Check: "adsp", State: report.Broken, Evidence: "no audio DSP firmware"}, Kernel: "7.3.0-59-omarchy", When: when},
 		"suspend": {Result: report.Result{Check: "suspend", State: report.Partial, Note: "One sleep ended in a restart."}, Kernel: "7.3.0-59-omarchy", When: when},
 	})
-	if !strings.HasPrefix(listed, "1 working, 1 partly, 1 broken, 31 not tested") {
+	if !strings.HasPrefix(listed, "1 working, 1 partly, 1 broken, 32 not tested") {
 		t.Errorf("the head:\n%s", listed)
 	}
 	broken, partly, works, untested := strings.Index(listed, "✗ Audio and battery processor"), strings.Index(listed, "◐ Sleep and wake"), strings.Index(listed, "✓ Wi-Fi"), strings.Index(listed, "○ ")
@@ -1778,7 +1873,7 @@ func TestStatusListsEveryCheckWithWhatFailsFirst(t *testing.T) {
 			checks++
 		}
 	}
-	if checks != 34 {
+	if checks != 35 {
 		t.Errorf("it lists %d checks", checks)
 	}
 }

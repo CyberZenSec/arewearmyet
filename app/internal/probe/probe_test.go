@@ -646,3 +646,33 @@ func TestMeasuresTPMDevicesAndDiagnostics(t *testing.T) {
 	})
 	expect(t, run, map[string]string{"tpm": ""})
 }
+
+func TestProbesExternalDisplayAndHDMIIndependently(t *testing.T) {
+	// DP connected only -> external-display works, hdmi untouched
+	run, _ := fixture(t, func(root string) {
+		write(t, root, "sys/class/drm/card0-DP-1/status", "connected\n")
+		write(t, root, "sys/class/drm/card0-DP-1/modes", "3840x2160\n")
+		write(t, root, "sys/class/drm/card0-HDMI-A-1/status", "disconnected\n")
+	})
+	expect(t, run, map[string]string{"external-display": report.Works, "hdmi": ""})
+
+	// HDMI connected only -> hdmi works, external-display untouched
+	run, _ = fixture(t, func(root string) {
+		write(t, root, "sys/class/drm/card0-DP-1/status", "disconnected\n")
+		write(t, root, "sys/class/drm/card0-HDMI-A-1/status", "connected\n")
+		write(t, root, "sys/class/drm/card0-HDMI-A-1/modes", "2560x1440\n")
+	})
+	expect(t, run, map[string]string{"external-display": "", "hdmi": report.Works})
+	if res, _ := run.Get("hdmi"); !strings.Contains(res.Evidence, "HDMI-A-1 2560x1440 connected") {
+		t.Errorf("hdmi evidence = %q", res.Evidence)
+	}
+
+	// Both connected -> both measured independently
+	run, _ = fixture(t, func(root string) {
+		write(t, root, "sys/class/drm/card0-DP-1/status", "connected\n")
+		write(t, root, "sys/class/drm/card0-DP-1/modes", "3840x2160\n")
+		write(t, root, "sys/class/drm/card0-HDMI-A-1/status", "connected\n")
+		write(t, root, "sys/class/drm/card0-HDMI-A-1/modes", "2560x1440\n")
+	})
+	expect(t, run, map[string]string{"external-display": report.Works, "hdmi": report.Works})
+}

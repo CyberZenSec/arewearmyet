@@ -300,23 +300,34 @@ func TestAMiniPCIsNotAskedToUnplugItsOnlyScreen(t *testing.T) {
 	sys := machine.Fixture(root)
 	sys.Command = func(string, ...string) (string, error) { return "", os.ErrNotExist }
 	run := &report.Run{}
-	s := newScreen(run, sys)
+	s := newHDMI(run, sys)
 	s.start()
 	if !s.only || s.phase != "picture" || !strings.Contains(s.view(90, 30), "This computer's screen is the one on HDMI-A-1") {
 		t.Fatalf("only %v, phase %q:\n%s", s.only, s.phase, s.view(90, 30))
 	}
 	s.update(press('1'))
-	result, _ := run.Get("external-display")
+	result, _ := run.Get("hdmi")
 	if !s.done() || result.State != report.Works || strings.Contains(result.Evidence, "came back") {
 		t.Errorf("done %v, result %+v", s.done(), result)
 	}
+	// The DisplayPort / USB-C step does not claim the HDMI monitor
+	dpOnly := newScreen(&report.Run{}, sys)
+	dpOnly.start()
+	if dpOnly.phase != "waiting" {
+		t.Errorf("DP step picked up HDMI monitor: phase %q", dpOnly.phase)
+	}
 
-	// With a second monitor there is one to read on while the other is unplugged
+	// With a second monitor on DisplayPort, neither step treats its screen as the only one
 	set("sys/class/drm/card0-DP-1/status", "connected\n")
 	s = newScreen(&report.Run{}, sys)
 	s.start()
-	if s.only {
-		t.Error("two monitors counted as one")
+	if s.only || s.phase != "picture" {
+		t.Errorf("two monitors counted as one: only=%v phase=%q", s.only, s.phase)
+	}
+	h := newHDMI(&report.Run{}, sys)
+	h.start()
+	if h.only || h.phase != "picture" {
+		t.Errorf("two monitors counted as one on HDMI: only=%v phase=%q", h.only, h.phase)
 	}
 
 	// And its questions don't speak of a laptop's keyboard or touchpad

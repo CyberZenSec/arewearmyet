@@ -55,7 +55,7 @@ func editable(in io.Reader, ready func(line *term.Terminal) (done func(), err er
 var partWords = map[string]string{
 	"sleep": "suspend", "wake": "suspend", "resume": "suspend", "wi-fi": "wifi", "wlan": "wifi", "network": "wifi", "internet": "wifi",
 	"sound": "speakers", "speaker": "speakers", "audio": "speakers", "mic": "microphones", "microphone": "microphones",
-	"headphone": "headphones", "headset": "headset", "jack": "headphones", "screen": "display", "monitor": "external-display", "hdmi": "external-display",
+	"headphone": "headphones", "headset": "headset", "jack": "headphones", "screen": "display", "monitor": "external-display", "displayport": "external-display", "dp": "external-display", "hdmi": "hdmi",
 	"fan": "fans", "heat": "fans", "temperature": "fans", "temperatures": "fans", "bt": "bluetooth", "webcam": "camera",
 	"graphics": "gpu", "trackpad": "touchpad", "brightness": "backlight", "charger": "charging", "power": "charging",
 	"password": "disk-unlock", "unlock": "disk-unlock", "install": "installer", "video": "video-decode",

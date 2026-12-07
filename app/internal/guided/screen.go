@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"path/filepath"
+	"sort"
 	"strings"
 	"time"
 
@@ -15,36 +16,72 @@ import (
 
 type screenMsg struct{ connected map[string]bool }
 
-// screen waits for an external screen to be plugged in and reads what kind of connection it
-// is and the picture it got, so the owner only says whether there is a picture.
+// screen waits for an external screen to be plugged in on one port kind (USB-C / DisplayPort or
+// HDMI) and reads what kind of connection it is and the picture it got, so the owner only says
+// whether there is a picture.
 type screen struct {
-	run   *report.Run
-	sys   machine.System
-	phase string // waiting, picture, replug-out, replug-in
-	// before is what was connected when the step began.
-	before    map[string]bool
-	connector string
-	details   string
-	replugged string
-	since     time.Time
+	run          *report.Run
+	sys          machine.System
+	check        string
+	title        string
+	pattern      string
+	otherPattern string
+	hdmi         bool
+	phase        string // socket, waiting, picture, replug-out, replug-in
+	// before is what was connected on this port kind when the step began.
+	before      map[string]bool
+	otherBefore map[string]bool
+	otherSeen   string
+	none        bool
+	connector   string
+	details     string
+	replugged   string
+	since       time.Time
 	// only is set when the screen under test is the only one the computer has, like a mini PC's
 	// monitor, which nobody is asked to unplug.
-	only bool
-	ask  choice
-	over bool
+	only   bool
+	socket choice
+	ask    choice
+	over   bool
 }
 
 func newScreen(run *report.Run, sys machine.System) *screen {
-	return &screen{run: run, sys: sys, phase: "waiting"}
+	return &screen{
+		run:          run,
+		sys:          sys,
+		check:        "external-display",
+		title:        "External screen",
+		pattern:      "/sys/class/drm/card*-DP-*",
+		otherPattern: "/sys/class/drm/card*-HDMI-*",
+		phase:        "waiting",
+	}
 }
 
-func (s *screen) name() string { return "External screen" }
+func newHDMI(run *report.Run, sys machine.System) *screen {
+	return &screen{
+		run:          run,
+		sys:          sys,
+		check:        "hdmi",
+		title:        "HDMI port",
+		pattern:      "/sys/class/drm/card*-HDMI-*",
+		otherPattern: "/sys/class/drm/card*-DP-*",
+		hdmi:         true,
+		phase:        "waiting",
+	}
+}
+
+func (s *screen) name() string { return s.title }
 func (s *screen) done() bool   { return s.over }
 
 func (s *screen) keys() string {
 	switch s.phase {
+	case "socket":
+		return choiceKeys + " · s to skip"
 	case "waiting":
-		return "Plug in an external screen · n if you plugged one in and nothing shows here · s if you have none at hand"
+		if s.hdmi {
+			return "Plug a screen into the HDMI port · n if you plugged one in and nothing shows here · s if you have none at hand · a if it has no HDMI port"
+		}
+		return "Plug in a USB-C or DisplayPort screen · n if you plugged one in and nothing shows here · s if you have none at hand"
 	case "picture":
 		return choiceKeys
 	case "replug-out":
@@ -53,15 +90,17 @@ func (s *screen) keys() string {
 	return "Plug it back in · n if it doesn't come back · s to skip this part"
 }
 
-// external lists the connectors for screens other than the built-in one, and which have a screen.
-func (s *screen) external() map[string]bool {
+func (s *screen) connectors(pattern string) map[string]bool {
 	connected := map[string]bool{}
-	for _, pattern := range []string{"/sys/class/drm/card*-DP-*", "/sys/class/drm/card*-HDMI-*"} {
-		for _, path := range s.sys.Glob(pattern) {
-			connected[connector(path)] = s.sys.Read(path+"/status") == "connected"
-		}
+	for _, path := range s.sys.Glob(pattern) {
+		connected[connector(path)] = s.sys.Read(path+"/status") == "connected"
 	}
 	return connected
+}
+
+// external lists the connectors watched by this step and which have a screen.
+func (s *screen) external() map[string]bool {
+	return s.connectors(s.pattern)
 }
 
 func (s *screen) poll() tea.Cmd {
@@ -80,20 +119,45 @@ func (s *screen) builtIn() bool {
 	return false
 }
 
+func sortedNames(m map[string]bool) []string {
+	names := make([]string, 0, len(m))
+	for name := range m {
+		names = append(names, name)
+	}
+	sort.Strings(names)
+	return names
+}
+
 func (s *screen) start() tea.Cmd {
 	s.before = s.external()
+	s.otherBefore = s.connectors(s.otherPattern)
+	if s.hdmi && len(s.before) == 0 {
+		s.none = true
+		s.phase = "socket"
+		s.socket = choice{
+			question: "Does this computer have a built-in HDMI port?",
+			options:  []string{"No, it has no HDMI port", "Yes, it has one"},
+		}
+		return nil
+	}
 	plugged := 0
 	for _, connected := range s.before {
 		if connected {
 			plugged++
 		}
 	}
-	// On a computer without a screen of its own, the one monitor it has is what this is read on
-	s.only = plugged == 1 && !s.builtIn()
-	// A screen that is already plugged in is the one to test
-	for name, connected := range s.before {
+	for _, connected := range s.otherBefore {
 		if connected {
+			plugged++
+		}
+	}
+	// On a computer without a screen of its own, the one monitor it has is what this is read on.
+	s.only = plugged == 1 && !s.builtIn()
+	// A screen that is already plugged in on this port kind is the one to test.
+	for _, name := range sortedNames(s.before) {
+		if s.before[name] {
 			s.found(name)
+			break
 		}
 	}
 	return s.poll()
@@ -111,7 +175,7 @@ func (s *screen) describe(name string) string {
 		how = "DisplayPort over USB-C"
 	}
 	mode := ""
-	// Hyprland knows the mode in use. Without it, the first mode the screen offers
+	// Hyprland knows the mode in use. Without it, the first mode the screen offers.
 	var monitors []struct {
 		Name        string  `json:"name"`
 		Width       int     `json:"width"`
@@ -155,8 +219,15 @@ func (s *screen) evidence() string {
 	return s.details
 }
 
+func (s *screen) absentEvidence() string {
+	if s.none {
+		return "no HDMI display connector exposed by the kernel"
+	}
+	return ""
+}
+
 func (s *screen) finish(state, how, note string) {
-	s.run.Set("external-display", state, how, s.evidence(), note)
+	s.run.Set(s.check, state, how, s.evidence(), note)
 	s.over = true
 }
 
@@ -168,10 +239,20 @@ func (s *screen) update(msg tea.Msg) tea.Cmd {
 		}
 		switch s.phase {
 		case "waiting":
-			for name, connected := range msg.connected {
-				if connected && !s.before[name] {
-					// The mode settles a moment after the plug
+			for _, name := range sortedNames(msg.connected) {
+				if msg.connected[name] && !s.before[name] {
+					// The mode settles a moment after the plug.
 					s.found(name)
+					break
+				}
+			}
+			if s.phase == "waiting" {
+				other := s.connectors(s.otherPattern)
+				for _, name := range sortedNames(other) {
+					if other[name] && !s.otherBefore[name] {
+						s.otherSeen = s.describe(name)
+						break
+					}
 				}
 			}
 		case "replug-out":
@@ -190,21 +271,52 @@ func (s *screen) update(msg tea.Msg) tea.Cmd {
 		return s.poll()
 	case tea.KeyPressMsg:
 		switch s.phase {
+		case "socket":
+			if msg.String() == "s" {
+				s.over = true
+				return nil
+			}
+			switch s.socket.update(msg) {
+			case 0:
+				s.run.Set(s.check, report.Absent, report.Owner, s.absentEvidence(), "")
+				s.over = true
+			case 1:
+				s.phase = "waiting"
+				return s.poll()
+			}
 		case "waiting":
 			switch msg.String() {
 			case "n":
-				s.details = "no screen detected on any connector"
-				s.finish(report.Broken, report.Owner, "A screen was plugged in and the computer didn't see it.")
+				if s.hdmi {
+					if s.none {
+						s.details = "no HDMI display connector exposed by the kernel"
+					} else {
+						s.details = "no screen detected on any HDMI connector"
+					}
+					s.finish(report.Broken, report.Owner, "A screen was plugged into the HDMI port and the computer didn't see it.")
+				} else {
+					if len(s.before) == 0 {
+						s.details = "no DisplayPort or USB-C display connector exposed by the kernel"
+					} else {
+						s.details = "no screen detected on any DisplayPort or USB-C connector"
+					}
+					s.finish(report.Broken, report.Owner, "A screen was plugged in through USB-C or DisplayPort and the computer didn't see it.")
+				}
+			case "a":
+				if s.hdmi {
+					s.run.Set(s.check, report.Absent, report.Owner, s.absentEvidence(), "")
+					s.over = true
+				}
 			case "s":
 				s.over = true
 			}
 		case "picture":
-			// Refresh what's known, now that the mode has settled
+			// Refresh what's known, now that the mode has settled.
 			s.details = s.describe(s.connector)
 			switch s.ask.update(msg) {
 			case 0:
 				if s.only {
-					// Unplugging it would leave nothing to read the test on
+					// Unplugging it would leave nothing to read the test on.
 					s.finish(report.Works, report.Owner, "")
 					return nil
 				}
@@ -233,14 +345,26 @@ func (s *screen) update(msg tea.Msg) tea.Cmd {
 
 func (s *screen) view(width, height int) string {
 	switch s.phase {
+	case "socket":
+		return wrap("Now the HDMI port. Linux exposes no HDMI display connector on this computer, as on laptops that only have USB-C ports (or where the HDMI bridge is not wired in the device tree yet). USB-C HDMI adapters are tested in External screen, not here.", width) + "\n\n" + s.socket.view(width)
 	case "waiting":
-		var names []string
-		for name := range s.before {
-			names = append(names, name)
-		}
-		text := "Now an external screen. Plug one in, through USB-C, a dock or HDMI. It shows here when the computer sees it, with the kind of connection and the picture it got."
-		if len(names) == 0 {
-			text += "\n\n" + close_.Render("This computer shows no connector for an external screen at all.")
+		var text string
+		if s.hdmi {
+			text = "Now the HDMI port. Plug a screen directly into the built-in HDMI port (not through a USB-C adapter). It shows here when the computer sees it, with the picture it got."
+			if len(s.before) == 0 {
+				text += "\n\n" + close_.Render("This computer exposes no HDMI display connector (card*-HDMI-*). If a plugged-in screen shows nothing, press n to record the HDMI port as broken.")
+			}
+			if s.otherSeen != "" {
+				text += "\n\n" + close_.Render("Saw "+s.otherSeen+". That is DisplayPort / USB-C, which is tested in External screen (hw-test screen), not here.")
+			}
+		} else {
+			text = "Now an external screen over USB-C or DisplayPort. Plug one in through USB-C, a dock or DisplayPort. Built-in HDMI ports are tested separately in the HDMI port step."
+			if len(s.before) == 0 {
+				text += "\n\n" + close_.Render("This computer shows no DisplayPort or USB-C display connector at all.")
+			}
+			if s.otherSeen != "" {
+				text += "\n\n" + close_.Render("Saw "+s.otherSeen+". That is the HDMI port, which is tested separately in HDMI port (hw-test hdmi).")
+			}
 		}
 		return wrap(text, width) + "\n\n  ○ Waiting for a screen…"
 	case "picture":
