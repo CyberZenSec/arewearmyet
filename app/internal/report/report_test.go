@@ -21,7 +21,7 @@ func TestAddModelURL(t *testing.T) {
 	}
 
 	got := AddModelURL(run, "RUN-K7Q2M9XH4P")
-	if !strings.HasPrefix(got, "https://github.com/birkskyum/arewearmyet/discussions/new?") {
+	if !strings.HasPrefix(got, Site+"/add-model?") {
 		t.Fatalf("unexpected base URL: %s", got)
 	}
 
@@ -31,7 +31,6 @@ func TestAddModelURL(t *testing.T) {
 	}
 	q := parsed.Query()
 	for key, want := range map[string]string{
-		"category":     "models",
 		"title":        "ASUS Zenbook 14 (UX3480QA)",
 		"model":        "ASUS Zenbook 14",
 		"model-number": "UX3480QA",

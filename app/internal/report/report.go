@@ -319,8 +319,9 @@ func Send(api string, run *Run) (Sent, error) {
 	return sent, nil
 }
 
-// AddModelURL is the Models discussion form that adds a machine the board doesn't know,
-// with what identifies it filled in.
+// AddModelURL is the site redirect to the Models discussion form for a machine the board doesn't
+// know yet, with what identifies it filled in. Routing through arewearmyet.com lets the target
+// form move without breaking older hw-test binaries.
 func AddModelURL(run *Run, id string) string {
 	name := strings.TrimSpace(run.Hardware["maker"] + " " + first(run.Hardware["family"], run.Hardware["product"]))
 	product := strings.TrimSpace(run.Hardware["product"])
@@ -329,7 +330,6 @@ func AddModelURL(run *Run, id string) string {
 		title = strings.TrimSpace(name + " (" + product + ")")
 	}
 	query := url.Values{}
-	query.Set("category", "models")
 	if title != "" {
 		query.Set("title", title)
 	}
@@ -348,7 +348,7 @@ func AddModelURL(run *Run, id string) string {
 	if len(run.Chids) > 0 {
 		query.Set("hwids", strings.ReplaceAll(strings.Join(run.Chids, "\n"), ":", " "))
 	}
-	return "https://github.com/birkskyum/arewearmyet/discussions/new?" + query.Encode()
+	return Site + "/add-model?" + query.Encode()
 }
 
 func first(values ...string) string {

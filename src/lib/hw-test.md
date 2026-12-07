@@ -17,7 +17,7 @@ It opens on a menu of what it can test on your computer, with where each part st
 - **With you** it tests the keyboard, touchpad, touchscreen, headphones, headset, camera, USB ports, an external screen, the HDMI port, the lid and sleep.
 - **The results** are shown to you, and sent to the model's page unless you say no. A recording or a camera picture is only for you to check. It never leaves the computer and is deleted when its step ends.
 
-`hw-test` says at its start when a newer release is out, and `hw-test update` downloads it directly, checks its SHA-256, and replaces the binary. `hw-test version` prints the one you have. Releases are on [GitHub](https://github.com/birkskyum/arewearmyet/releases), built for Linux on ARM and on x86.
+`hw-test` says at its start when a newer release is out. Press `u` in the menu to update and restart in place, or run `hw-test update` to download it directly, check its SHA-256, and replace the binary. `hw-test version` prints the one you have. Releases are on [GitHub](https://github.com/birkskyum/arewearmyet/releases), built for Linux on ARM and on x86.
 
 ## Commands
 

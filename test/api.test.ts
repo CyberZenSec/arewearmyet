@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { getPlatformProxy } from 'wrangler';
+import { addModelRedirect } from '../worker/index.ts';
 import { askForRebuild } from '../worker/rebuild.ts';
 import { reports } from '../worker/reports.ts';
 
@@ -631,4 +632,20 @@ test('asks for the site to be built again when results come in, once a minute at
   assert.match(asked[0].url, /\/actions\/workflows\/refresh\.yml\/dispatches$/);
   assert.equal((asked[0].init.headers as Record<string, string>).authorization, 'Bearer github-token');
   assert.deepEqual(JSON.parse(String(asked[0].init.body)), { ref: 'main', inputs: { results: true } });
+});
+
+test('redirects /add-model to Models Discussions with allowlisted form params', () => {
+  const res = addModelRedirect(new URL('https://arewearmyet.com/add-model?title=ASUS+Zenbook+14&model=ASUS+Zenbook+14&model-number=UX3480QA&distro=Omarchy&probe=RUN-K7Q2M9XH4P&hwids=abc&category=evil&ignored=1'));
+  assert.equal(res.status, 302);
+  const location = new URL(res.headers.get('location') ?? '');
+  assert.equal(location.origin + location.pathname, 'https://github.com/birkskyum/arewearmyet/discussions/new');
+  assert.equal(location.searchParams.get('category'), 'models');
+  assert.equal(location.searchParams.get('title'), 'ASUS Zenbook 14');
+  assert.equal(location.searchParams.get('model'), 'ASUS Zenbook 14');
+  assert.equal(location.searchParams.get('model-number'), 'UX3480QA');
+  assert.equal(location.searchParams.get('distro'), 'Omarchy');
+  assert.equal(location.searchParams.get('run'), 'RUN-K7Q2M9XH4P');
+  assert.equal(location.searchParams.get('hwids'), 'abc');
+  assert.equal(location.searchParams.get('probe'), null);
+  assert.equal(location.searchParams.get('ignored'), null);
 });

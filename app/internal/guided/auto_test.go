@@ -287,6 +287,66 @@ func TestTheMenuSaysWhenANewerReleaseIsOut(t *testing.T) {
 	}
 }
 
+func TestMenuCanUpdateInPlace(t *testing.T) {
+	run := &report.Run{Hardware: map[string]string{"maker": "LENOVO", "product": "83ED"}}
+	var fail error
+	start := &welcome{
+		run:  run,
+		parts: menu,
+		kept: map[string]report.Kept{},
+		options: Options{
+			Version: "0.31.0",
+			Update: func() (string, string, error) {
+				if fail != nil {
+					return "", "", fail
+				}
+				return "0.32.0", "/tmp/hw-test", nil
+			},
+		},
+	}
+
+	// Pressing u before a newer release is known does nothing
+	if cmd := start.update(press('u')); cmd != nil || start.updating {
+		t.Fatal("u triggered an update before a newer release was known")
+	}
+
+	start.update(releaseMsg{"0.32.0"})
+	if drawn := start.view(100, 60); !strings.Contains(drawn, "Press u to update now") {
+		t.Errorf("missing in-app update prompt:\n%s", drawn)
+	}
+	if !strings.Contains(start.keys(), "u to update") {
+		t.Errorf("missing key hint in %q", start.keys())
+	}
+
+	// Failed update reports cleanly and lets the user keep going or retry
+	fail = os.ErrPermission
+	cmd := start.update(press('u'))
+	if cmd == nil || !start.updating {
+		t.Fatal("pressing u did not start async update")
+	}
+	if drawn := start.view(100, 60); !strings.Contains(drawn, "Updating to hw-test 0.32.0") {
+		t.Errorf("missing updating indicator:\n%s", drawn)
+	}
+	start.update(cmd())
+	if start.updating || start.updated != nil || !strings.Contains(start.view(100, 60), "Update failed") {
+		t.Errorf("unexpected state after failed update: updating=%v updated=%v\n%s", start.updating, start.updated, start.view(100, 60))
+	}
+
+	// Successful update records the installed binary and quits the TUI so main can re-exec it
+	fail = nil
+	cmd = start.update(press('u'))
+	if cmd == nil || !start.updating {
+		t.Fatal("pressing u on retry did not start async update")
+	}
+	quit := start.update(cmd())
+	if quit == nil || start.updating || start.updated == nil {
+		t.Fatalf("expected updated result and quit cmd, got quit=%v updating=%v updated=%v", quit != nil, start.updating, start.updated)
+	}
+	if start.updated.Version != "0.32.0" || start.updated.Target != "/tmp/hw-test" {
+		t.Errorf("updated = %+v", start.updated)
+	}
+}
+
 func TestAMiniPCIsNotAskedToUnplugItsOnlyScreen(t *testing.T) {
 	root := t.TempDir()
 	set := func(path, text string) {

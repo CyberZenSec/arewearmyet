@@ -24,6 +24,15 @@ import (
 	"github.com/birkskyum/arewearmyet/app/internal/tools"
 )
 
+// UpdatedError is returned by Run when the owner triggered an in-app self-update from the menu,
+// so the caller can re-exec the newly installed binary in place.
+type UpdatedError struct {
+	Version string
+	Target  string
+}
+
+func (e *UpdatedError) Error() string { return "updated to hw-test " + e.Version }
+
 // Options are the guided test's settings.
 type Options struct {
 	API  string
@@ -35,6 +44,9 @@ type Options struct {
 	// Once ends the test after the steps named in Only, without the last screen. It is for a step an
 	// agent opened for the owner, whose result goes back to the agent.
 	Once bool
+	// Update downloads and installs the newest hw-test release, returning its version and installed
+	// path. When set, the opening menu lets the owner press u to update and restart in place.
+	Update func() (version, target string, err error)
 	// launch opens the agent, which tests replace, and guide fetches the guide for a copy
 	// beside the brief, which tests leave out.
 	launch func(dir, prompt string) error
@@ -397,6 +409,8 @@ func once(run *report.Run, facts probe.Facts, options Options, dir string, initi
 		report.ClearPending()
 	}
 	switch {
+	case start.updated != nil:
+		return outcome{}, start.updated
 	case ended.aborted:
 		return outcome{said: "Stopped. Nothing more was sent."}, nil
 	case start.quit:
@@ -771,8 +785,12 @@ type welcome struct {
 	// options are the test's, for handing a failing part to an agent, and handed how that went.
 	options Options
 	handed  string
-	// newer is the newest release when this isn't it.
-	newer string
+	// newer is the newest release when this isn't it, and updating/updateErr/updated track an
+	// in-app self-update triggered from the menu.
+	newer     string
+	updating  bool
+	updateErr string
+	updated   *UpdatedError
 	// offer is the choice put up for a part that fails or is worth a look, which is to test it again
 	// or have an agent look into it. Nil when the menu is up.
 	offer *choice
@@ -801,6 +819,13 @@ func (w *welcome) agentLine() string {
 
 // releaseMsg carries the newest release, when it is newer than the running one.
 type releaseMsg struct{ newer string }
+
+// updatedMsg carries the outcome of an in-app self-update triggered by pressing u in the menu.
+type updatedMsg struct {
+	version string
+	target  string
+	err     error
+}
 
 // modelMsg is the site's answer to which model this computer is.
 type modelMsg struct {
@@ -886,6 +911,9 @@ func (w *welcome) keys() string {
 	if w.model.Page != "" {
 		keys += " · o to open this computer's page"
 	}
+	if w.newer != "" && w.options.Update != nil && !w.updating {
+		keys += " · u to update"
+	}
 	return keys
 }
 
@@ -943,9 +971,30 @@ func (w *welcome) update(msg tea.Msg) tea.Cmd {
 		w.newer = answer.newer
 		return nil
 	}
+	if answer, ok := msg.(updatedMsg); ok {
+		w.updating = false
+		if answer.err != nil {
+			w.updateErr = answer.err.Error()
+			return nil
+		}
+		w.updated = &UpdatedError{Version: answer.version, Target: answer.target}
+		return tea.Quit
+	}
 	press, ok := msg.(tea.KeyPressMsg)
 	if !ok {
 		return nil
+	}
+	if w.updating {
+		return nil
+	}
+	if press.String() == "u" && w.newer != "" && w.options.Update != nil && w.offer == nil {
+		w.updating = true
+		w.updateErr = ""
+		doUpdate := w.options.Update
+		return func() tea.Msg {
+			v, target, err := doUpdate()
+			return updatedMsg{version: v, target: target, err: err}
+		}
 	}
 	if press.String() == "o" && w.model.Page != "" {
 		tools.Open(w.model.Page)
@@ -1034,7 +1083,14 @@ func (w *welcome) view(width, height int) string {
 	case w.looked && w.model.ID == "" && w.api != "":
 		intro += "\n" + wrap("The board doesn't have this computer yet. Sending a test adds what it finds, with a form to put the model on the board.", width)
 	}
-	if w.newer != "" {
+	switch {
+	case w.updating:
+		intro += "\n" + accent.Render(wrap(fmt.Sprintf("Updating to hw-test %s…", w.newer), width))
+	case w.updateErr != "":
+		intro += "\n" + bad.Render(wrap(fmt.Sprintf("Update failed (%s). Run hw-test update to try again.", w.updateErr), width))
+	case w.newer != "" && w.options.Update != nil:
+		intro += "\n" + close_.Render(wrap(fmt.Sprintf("hw-test %s is out, and this is %s. Press u to update now, or run hw-test update later.", w.newer, w.options.Version), width))
+	case w.newer != "":
 		intro += "\n" + close_.Render(wrap(fmt.Sprintf("hw-test %s is out, and this is %s. Leave with Quit and run hw-test update to get it.", w.newer, w.options.Version), width))
 	}
 	standing := wrap(w.standing(width), width)

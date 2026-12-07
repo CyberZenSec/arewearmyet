@@ -18,8 +18,8 @@
  * worker/backup.ts copies to the same bucket every night.
  */
 
-import { backup } from './backup';
-import { reports } from './reports';
+import { backup } from './backup.ts';
+import { reports } from './reports.ts';
 
 // Agents and pages on other sites may call the reports API from a browser
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, POST', 'access-control-allow-headers': 'content-type, x-machine-token, authorization', 'access-control-max-age': '86400' };
@@ -36,10 +36,33 @@ const SHA256 = /^[0-9a-f]{64}$/;
 const UNSAFE = /[\u0000-\u001f\u007f\\/]/;
 const MACHINE_KEYS = ['manufacturer', 'product', 'family', 'sku', 'baseboard', 'bios'] as const;
 const CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTVWXYZ23456789';
+const ADD_MODEL_URL = 'https://github.com/birkskyum/arewearmyet/discussions/new';
+const ADD_MODEL_PARAMS = [
+  'title', 'model', 'model-number', 'chip', 'distro', 'boots', 'run',
+  'report', 'firmware-code', 'hwids', 'devicetree', 'acpi', 'drivers', 'notes',
+] as const;
+
+/** Redirects /add-model to the GitHub Models Discussion form, forwarding allowlisted form fields. */
+export function addModelRedirect(url: URL): Response {
+  const dest = new URL(ADD_MODEL_URL);
+  dest.searchParams.set('category', 'models');
+  for (const key of ADD_MODEL_PARAMS) {
+    const value = url.searchParams.get(key);
+    if (value) dest.searchParams.set(key, value);
+  }
+  if (!dest.searchParams.has('run')) {
+    const legacy = url.searchParams.get('probe');
+    if (legacy) dest.searchParams.set('run', legacy);
+  }
+  return new Response(null, { status: 302, headers: { location: dest.toString(), 'cache-control': 'no-store' } });
+}
 
 export default {
   async fetch(request, env, ctx): Promise<Response> {
     const url = new URL(request.url);
+    if ((url.pathname === '/add-model' || url.pathname === '/add-model/') && (request.method === 'GET' || request.method === 'HEAD')) {
+      return addModelRedirect(url);
+    }
     // /api itself answers with the list of routes. Every other path outside /api/ is a page
     if (url.pathname !== '/api' && !url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
     if (!url.pathname.startsWith('/api/firmware/')) {

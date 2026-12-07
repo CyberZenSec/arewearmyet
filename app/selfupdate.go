@@ -14,6 +14,7 @@ import (
 	"path/filepath"
 	"runtime"
 	"strings"
+	"syscall"
 	"time"
 
 	"github.com/birkskyum/arewearmyet/app/internal/report"
@@ -28,55 +29,63 @@ var (
 	updateHTTP      = &http.Client{Timeout: 2 * time.Minute}
 )
 
-// update downloads the newest release, checks its SHA-256, and replaces the installed binary.
-func update() int {
+// errAlreadyNewest is returned when the running binary is already on the latest release.
+var errAlreadyNewest = errors.New("already on newest release")
+
+// installLatest downloads the newest release, verifies its SHA-256, and replaces the binary.
+func installLatest() (wanted, target string, migrated bool, err error) {
 	if updateOS != "linux" || (updateArch != "arm64" && updateArch != "amd64") {
-		fmt.Fprintf(os.Stderr, "hw-test has no build for %s/%s. The releases are at https://github.com/birkskyum/arewearmyet/releases\n", updateOS, updateArch)
-		return 1
+		return "", "", false, fmt.Errorf("hw-test has no build for %s/%s (see https://github.com/birkskyum/arewearmyet/releases)", updateOS, updateArch)
 	}
-	wanted := report.NewestRelease()
+	wanted = report.NewestRelease()
 	switch {
 	case wanted == "":
-		fmt.Fprintln(os.Stderr, "hw-test: the newest release couldn't be looked up. Is the network up?")
-		return 1
+		return "", "", false, errors.New("the newest release couldn't be looked up. Is the network up?")
 	case !report.After(wanted, version) && version != "dev":
-		fmt.Fprintf(os.Stderr, "This is the newest release, %s.\n", version)
 		report.ForgetRelease()
-		return 0
+		return wanted, "", false, errAlreadyNewest
 	}
 	archive := fmt.Sprintf("hw-test-%s-%s-%s.tar.gz", wanted, updateOS, updateArch)
 	base := fmt.Sprintf("%s/v%s", strings.TrimRight(releaseDownload, "/"), wanted)
 
 	sums, err := fetchReleaseBytes(base+"/checksums.txt", 64<<10)
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "hw-test: could not fetch checksums.txt:", err)
-		return 1
+		return "", "", false, fmt.Errorf("could not fetch checksums.txt: %w", err)
 	}
 	wantSum := checksumFor(string(sums), archive)
 	if wantSum == "" {
-		fmt.Fprintf(os.Stderr, "hw-test: %s is missing from checksums.txt\n", archive)
-		return 1
+		return "", "", false, fmt.Errorf("%s is missing from checksums.txt", archive)
 	}
 	tarball, err := fetchReleaseBytes(base+"/"+archive, 64<<20)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "hw-test: could not fetch %s: %v\n", archive, err)
-		return 1
+		return "", "", false, fmt.Errorf("could not fetch %s: %w", archive, err)
 	}
 	if gotSum := fmt.Sprintf("%x", sha256.Sum256(tarball)); gotSum != wantSum {
-		fmt.Fprintf(os.Stderr, "hw-test: checksum mismatch for %s\n", archive)
-		return 1
+		return "", "", false, fmt.Errorf("checksum mismatch for %s", archive)
 	}
 	binary, err := extractBinary(tarball)
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "hw-test: could not unpack release:", err)
-		return 1
+		return "", "", false, fmt.Errorf("could not unpack release: %w", err)
 	}
-	target, migrated, err := installBinary(binary)
+	target, migrated, err = installBinary(binary)
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "hw-test: the update didn't go through:", err)
-		return 1
+		return "", "", false, fmt.Errorf("the update didn't go through: %w", err)
 	}
 	report.ForgetRelease()
+	return wanted, target, migrated, nil
+}
+
+// update downloads the newest release, checks its SHA-256, and replaces the installed binary.
+func update() int {
+	wanted, target, migrated, err := installLatest()
+	if errors.Is(err, errAlreadyNewest) {
+		fmt.Fprintf(os.Stderr, "This is the newest release, %s.\n", version)
+		return 0
+	}
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "hw-test:", err)
+		return 1
+	}
 	if out, err := exec.Command(target, "version").Output(); err == nil {
 		fmt.Fprintf(os.Stderr, "Now on %s (this run was %s).\n", strings.TrimSpace(string(out)), version)
 	} else {
@@ -86,6 +95,21 @@ func update() int {
 		fmt.Fprintf(os.Stderr, "Installed to %s.\n", target)
 	}
 	return 0
+}
+
+// updateInApp installs the latest release for the guided menu without writing to stderr.
+func updateInApp() (string, string, error) {
+	wanted, target, _, err := installLatest()
+	if err != nil {
+		return "", "", err
+	}
+	return wanted, target, nil
+}
+
+// execUpdated replaces the current process with the newly installed binary and the same flags.
+func execUpdated(target string) error {
+	args := append([]string{target}, os.Args[1:]...)
+	return syscall.Exec(target, args, os.Environ())
 }
 
 func fetchReleaseBytes(url string, limit int64) ([]byte, error) {

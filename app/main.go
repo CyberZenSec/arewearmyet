@@ -17,6 +17,7 @@ package main
 import (
 	"bufio"
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"io"
@@ -379,7 +380,15 @@ func main() {
 	if command == "guided" && guided.Interactive() {
 		// The quick results are kept aside, so they are still sent if the guided test can't run here
 		measured := append([]report.Result(nil), run.Results...)
-		err := guided.Run(run, facts, guided.Options{API: *api, Send: !*noSend, Only: only, Version: version, Once: *once})
+		err := guided.Run(run, facts, guided.Options{API: *api, Send: !*noSend, Only: only, Version: version, Once: *once, Update: updateInApp})
+		var updated *guided.UpdatedError
+		if errors.As(err, &updated) {
+			fmt.Fprintf(os.Stderr, "Updated to hw-test %s. Restarting...\n", updated.Version)
+			if execErr := execUpdated(updated.Target); execErr != nil {
+				fmt.Fprintf(os.Stderr, "Installed hw-test %s to %s. Start hw-test again to use it.\n", updated.Version, updated.Target)
+			}
+			return
+		}
 		// The steps' results go back to whoever opened them for the owner
 		if *done != "" {
 			results := run.Results
