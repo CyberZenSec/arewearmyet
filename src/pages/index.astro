@@ -228,7 +228,7 @@ import { SHELL } from '../lib/shell';
         NVIDIA's ARM laptops and desktops start through ACPI, so they need no device tree or hardware IDs. Omarchy's kernel carries the patches they need, which Linux itself doesn't have yet, so what counts here is whether someone has booted into Omarchy on them.
       </p>
       <p class={HELP}>
-        To help, install Omarchy's ARM image or another distro and report whether it boots, through <a class={LINK} href={`${REPO}/issues/new?template=model.yml`}>Add your model</a>. On Omarchy, <a class={LINK} href="/docs/hw-test">hw-test</a> checks the rest and puts the results on the model's page.
+        To help, install Omarchy's ARM image or another distro and report whether it boots, through <a class={LINK} href={`${REPO}/discussions/new?category=models`}>Add your model</a>. On Omarchy, <a class={LINK} href="/docs/hw-test">hw-test</a> checks the rest and puts the results on the model's page.
       </p>
       <div class="group/views mt-4" data-views data-view="hardware">
         <ViewState prefix="nvidia-" views={nvidiaViews.map((v) => v.id)} />
@@ -329,7 +329,7 @@ import { SHELL } from '../lib/shell';
         )}
         <p class="mt-2">Made by the <a class={`${LINK} whitespace-nowrap`} href="https://omarchy.org"><OmarchyIcon class="mr-1 inline h-3.5 w-3.5 align-[-2px] text-[#9ece6a]" aria-hidden="true" />Omarchy</a> team. The code and data are <a class={LINK} href={REPO}>on GitHub</a>.</p>
         <div class="mt-4 flex flex-wrap gap-3">
-          <a href={`${REPO}/issues/new?template=model.yml`} class="rounded-md px-3 py-1.5 text-zinc-200 ring-1 ring-zinc-700 hover:bg-zinc-800">Add your model</a>
+          <a href={`${REPO}/discussions/new?category=models`} class="rounded-md px-3 py-1.5 text-zinc-200 ring-1 ring-zinc-700 hover:bg-zinc-800">Add your model</a>
           <a href={`${REPO}/blob/main/data/models.yaml`} class="rounded-md px-3 py-1.5 text-zinc-200 ring-1 ring-zinc-700 hover:bg-zinc-800">Edit the model list</a>
           <a href="/docs" class="rounded-md px-3 py-1.5 text-zinc-200 ring-1 ring-zinc-700 hover:bg-zinc-800">Docs and API</a>
         </div>

@@ -197,7 +197,7 @@ hw-test</code></pre>
     </section>
 
     <p class="mt-10 text-xs text-zinc-500">
-      Machine-readable: <a class={LINK} href={`/api/models/${model.id}`}>/api/models/{model.id}</a>. Something wrong or missing? <a class={LINK} href={`${REPO}/edit/main/data/findings.yaml`}>Edit the findings</a> or <a class={LINK} href={`${REPO}/issues/new?template=model.yml`}>open an issue</a>.
+      Machine-readable: <a class={LINK} href={`/api/models/${model.id}`}>/api/models/{model.id}</a>. Something wrong or missing? <a class={LINK} href={`${REPO}/edit/main/data/findings.yaml`}>Edit the findings</a> or {model.discussion ? <a class={LINK} href={model.discussion}>join the discussion</a> : <a class={LINK} href={`${REPO}/discussions/new?category=models`}>start a discussion</a>}.
     </p>
   </div>
   </main>

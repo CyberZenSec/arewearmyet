@@ -4640,7 +4640,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "Installs from the edge channel's image and reaches the desktop, with sound, Wi-Fi and video decoding working. The owner confirmed the fix for the dark disk password prompt on the laptop, on edge since omacom/omarchy#18743 (birkskyum/arewearmyet#5).",
+          "note": "Installs from the edge channel's image and reaches the desktop, with sound, Wi-Fi and video decoding working. The owner confirmed the fix for the dark disk password prompt on the laptop, on edge since omacom/omarchy#18743 (birkskyum/arewearmyet#33).",
           "checked": "2026-11"
         }
       ],
@@ -4721,7 +4721,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "Installs from the edge channel's image and reaches the desktop, with sound, Wi-Fi and video decoding working. The owner confirmed the fix for the dark disk password prompt on the laptop, on edge since omacom/omarchy#18743 (birkskyum/arewearmyet#5).",
+              "note": "Installs from the edge channel's image and reaches the desktop, with sound, Wi-Fi and video decoding working. The owner confirmed the fix for the dark disk password prompt on the laptop, on edge since omacom/omarchy#18743 (birkskyum/arewearmyet#33).",
               "checked": "2026-11"
             }
           ]
@@ -4730,7 +4730,7 @@
       "boot": "uefi",
       "bootloader": null,
       "linuxImage": null,
-      "discussion": null
+      "discussion": "https://github.com/birkskyum/arewearmyet/discussions/33"
     },
     {
       "id": "acer-aspire-go-15-ag15-q31p",
@@ -4910,7 +4910,7 @@
       "status": null,
       "sources": [
         "https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor.dtsi",
-        "https://github.com/birkskyum/arewearmyet/issues/9"
+        "https://github.com/birkskyum/arewearmyet/discussions/38"
       ],
       "notes": "Google's board name for it is Lazor, and Linux has a tree for each board revision, with or without the keyboard backlight and LTE. An owner runs Debian 13 on it with Linux's own tree for revisions 3 to 8 with the keyboard backlight.",
       "outcome": "notCarried",
@@ -5258,7 +5258,7 @@
       "boot": "depthcharge",
       "bootloader": "unlockable",
       "linuxImage": "boots",
-      "discussion": "https://github.com/birkskyum/arewearmyet/issues/9"
+      "discussion": "https://github.com/birkskyum/arewearmyet/discussions/38"
     },
     {
       "id": "acer-chromebook-511-c741l",
@@ -6912,7 +6912,7 @@
         "devicetreeOutOfTree": "https://github.com/omacom/omarchy-pkgs/pull/2340",
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/asus-vivobook-14-x1407qa",
         "ids": "posted",
-        "idsCollected": "https://github.com/birkskyum/arewearmyet/issues/7",
+        "idsCollected": "https://github.com/birkskyum/arewearmyet/discussions/36",
         "idsStubble": "https://github.com/ubuntu/stubble/pull/127",
         "firmware": "download",
         "firmwareMissing": [],
@@ -6976,7 +6976,7 @@
       "boot": "uefi",
       "bootloader": null,
       "linuxImage": null,
-      "discussion": null
+      "discussion": "https://github.com/birkskyum/arewearmyet/discussions/36"
     },
     {
       "id": "asus-vivobook-16-x1607qa",
@@ -7782,7 +7782,7 @@
       "boot": "uefi",
       "bootloader": null,
       "linuxImage": null,
-      "discussion": null
+      "discussion": "https://github.com/birkskyum/arewearmyet/discussions/32"
     },
     {
       "id": "asus-vivobook-s16-s5608qa",
@@ -8026,7 +8026,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner installed it from an ISO built from the edge channel, where Omarchy carries its device tree, hardware IDs and firmware, and runs it daily (birkskyum/arewearmyet#2).",
+          "note": "An owner installed it from an ISO built from the edge channel, where Omarchy carries its device tree, hardware IDs and firmware, and runs it daily (birkskyum/arewearmyet#31).",
           "checked": "2026-11"
         }
       ],
@@ -8056,7 +8056,7 @@
         "devicetreeOutOfTree": "https://github.com/omacom/omarchy-pkgs/pull/2273",
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/asus-zenbook-14-ux3480qa",
         "ids": "posted",
-        "idsCollected": "https://github.com/birkskyum/arewearmyet/issues/2",
+        "idsCollected": "https://github.com/birkskyum/arewearmyet/discussions/31",
         "idsStubble": "https://github.com/ubuntu/stubble/pull/96",
         "firmware": "download",
         "firmwareMissing": [],
@@ -8114,7 +8114,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner installed it from an ISO built from the edge channel, where Omarchy carries its device tree, hardware IDs and firmware, and runs it daily (birkskyum/arewearmyet#2).",
+              "note": "An owner installed it from an ISO built from the edge channel, where Omarchy carries its device tree, hardware IDs and firmware, and runs it daily (birkskyum/arewearmyet#31).",
               "checked": "2026-11"
             }
           ]
@@ -8123,7 +8123,7 @@
       "boot": "uefi",
       "bootloader": null,
       "linuxImage": null,
-      "discussion": null
+      "discussion": "https://github.com/birkskyum/arewearmyet/discussions/31"
     },
     {
       "id": "asus-zenbook-a14-ux3407",
@@ -12913,7 +12913,7 @@
         {
           "state": "works",
           "variant": "Snapdragon X",
-          "note": "Installs from the edge channel's image and reaches the desktop on linux-omarchy 7.3, with the Adreno X1-45 driving an external display. The owner confirmed by hand the two fixes edge has since 16 November, the disk password prompt on the screen (omacom/omarchy#18629) and the audio DSP starting with the root disk on a USB-A port (omacom/omarchy#18776), which brings up a Lenovo 40B0 dock's displays, sound and USB-C power negotiation (birkskyum/arewearmyet#6).",
+          "note": "Installs from the edge channel's image and reaches the desktop on linux-omarchy 7.3, with the Adreno X1-45 driving an external display. The owner confirmed by hand the two fixes edge has since 16 November, the disk password prompt on the screen (omacom/omarchy#18629) and the audio DSP starting with the root disk on a USB-A port (omacom/omarchy#18776), which brings up a Lenovo 40B0 dock's displays, sound and USB-C power negotiation (birkskyum/arewearmyet#34).",
           "checked": "2026-11"
         }
       ],
@@ -13036,7 +13036,7 @@
             {
               "state": "works",
               "variant": "Snapdragon X",
-              "note": "Installs from the edge channel's image and reaches the desktop on linux-omarchy 7.3, with the Adreno X1-45 driving an external display. The owner confirmed by hand the two fixes edge has since 16 November, the disk password prompt on the screen (omacom/omarchy#18629) and the audio DSP starting with the root disk on a USB-A port (omacom/omarchy#18776), which brings up a Lenovo 40B0 dock's displays, sound and USB-C power negotiation (birkskyum/arewearmyet#6).",
+              "note": "Installs from the edge channel's image and reaches the desktop on linux-omarchy 7.3, with the Adreno X1-45 driving an external display. The owner confirmed by hand the two fixes edge has since 16 November, the disk password prompt on the screen (omacom/omarchy#18629) and the audio DSP starting with the root disk on a USB-A port (omacom/omarchy#18776), which brings up a Lenovo 40B0 dock's displays, sound and USB-C power negotiation (birkskyum/arewearmyet#34).",
               "checked": "2026-11"
             }
           ]
@@ -13045,7 +13045,7 @@
       "boot": "uefi",
       "bootloader": null,
       "linuxImage": null,
-      "discussion": null
+      "discussion": "https://github.com/birkskyum/arewearmyet/discussions/34"
     },
     {
       "id": "lenovo-ideapad-5x-2-in-1-14q8x9",
@@ -15623,7 +15623,7 @@
       "boot": "uefi",
       "bootloader": null,
       "linuxImage": null,
-      "discussion": null
+      "discussion": "https://github.com/birkskyum/arewearmyet/discussions/40"
     },
     {
       "id": "microsoft-surface-laptop-13in-1st-edition",
@@ -17348,7 +17348,7 @@
         "devicetreeOutOfTree": "https://github.com/omacom/omarchy-pkgs/blob/master/pkgbuilds/linux-omarchy-aarch64/2592-arm64-dts-qcom-Add-hamoa-Samsung-Galaxy-Book4-Edge-d.patch",
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/samsung-galaxy-book4-edge-14",
         "ids": "posted",
-        "idsCollected": "https://github.com/birkskyum/arewearmyet/issues/1",
+        "idsCollected": "https://github.com/birkskyum/arewearmyet/discussions/30",
         "idsStubble": "https://github.com/ubuntu/stubble/pull/98",
         "firmware": "download",
         "firmwareMissing": [],
@@ -17450,7 +17450,7 @@
       "boot": "uefi",
       "bootloader": null,
       "linuxImage": null,
-      "discussion": null
+      "discussion": "https://github.com/birkskyum/arewearmyet/discussions/30"
     },
     {
       "id": "samsung-galaxy-book5-edge-5g",
@@ -17983,7 +17983,7 @@
       "boot": "uefi",
       "bootloader": null,
       "linuxImage": null,
-      "discussion": null
+      "discussion": "https://github.com/birkskyum/arewearmyet/discussions/35"
     },
     {
       "id": "microsoft-surface-pro-9-5g",

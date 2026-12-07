@@ -1,8 +1,14 @@
 blank_issues_enabled: true
 contact_links:
+  - name: Add your model or share a hardware report
+    url: https://github.com/birkskyum/arewearmyet/discussions/new?category=models
+    about: Start a thread in Models Discussions with your hardware IDs, device tree, or boot results.
+  - name: Ask a question
+    url: https://github.com/birkskyum/arewearmyet/discussions/new?category=q-a
+    about: Questions about installing, edge releases, or hardware support.
   - name: My laptop still has Windows
     url: https://arewearmyet.com/docs/help#windows
-    about: The Omarchy Arm Installer reads the laptop and files a hardware report by itself. No issue needed here.
+    about: The Omarchy Arm Installer reads the laptop and files a hardware report by itself. No thread needed here.
   - name: Linux boots on it, and I want to say what works
     url: https://arewearmyet.com/docs/help#check
-    about: Run the hardware test, hw-test, on Omarchy. It measures what works and puts it on the model's page, without an issue.
+    about: Run the hardware test, hw-test. It measures what works and puts it on the model's page directly.

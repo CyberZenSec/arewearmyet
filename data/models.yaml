@@ -76,8 +76,9 @@ models:
       - "https://gist.githubusercontent.com/birkskyum/f4cfc5f07ff54c6a20b43f2c514bcfc1/raw/x1p42100-acer-aspire-16-ai.dts"
       - "https://gist.githubusercontent.com/birkskyum/f4cfc5f07ff54c6a20b43f2c514bcfc1/raw/x1p42100-acer-aspire-ai.dtsi"
     ids_collected: "https://github.com/turbineBMW/omarchy-hardware-reports/issues/3"
+    discussion: "https://github.com/birkskyum/arewearmyet/discussions/33"
     reports:
-      - { state: "works", note: "Installs from the edge channel's image and reaches the desktop, with sound, Wi-Fi and video decoding working. The owner confirmed the fix for the dark disk password prompt on the laptop, on edge since omacom/omarchy#18743 (birkskyum/arewearmyet#5).", checked: "2026-11" }
+      - { state: "works", note: "Installs from the edge channel's image and reaches the desktop, with sound, Wi-Fi and video decoding working. The owner confirmed the fix for the dark disk password prompt on the laptop, on edge since omacom/omarchy#18743 (birkskyum/arewearmyet#33).", checked: "2026-11" }
     sources:
       - https://news.acer.com/acer-expands-aspire-ai-series-with-six-new-copilot-pcs-powered-by-next-gen-processors
       - https://www.qualcomm.com/snapdragon/laptops-and-tablets/laptop-device-finder/acer-aspire-16-ai
@@ -132,11 +133,11 @@ models:
     boot: depthcharge
     bootloader: unlockable
     linux_image: boots
-    discussion: "https://github.com/birkskyum/arewearmyet/issues/9"
+    discussion: "https://github.com/birkskyum/arewearmyet/discussions/38"
     notes: "Google's board name for it is Lazor, and Linux has a tree for each board revision, with or without the keyboard backlight and LTE. An owner runs Debian 13 on it with Linux's own tree for revisions 3 to 8 with the keyboard backlight."
     sources:
       - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor.dtsi
-      - https://github.com/birkskyum/arewearmyet/issues/9
+      - https://github.com/birkskyum/arewearmyet/discussions/38
 
   - id: acer-chromebook-511-c741l
     vendor: "Acer"
@@ -348,7 +349,8 @@ models:
     devicetree_out_of_tree: "https://github.com/omacom/omarchy-pkgs/pull/2340"
     devicetree_files:
       - "https://raw.githubusercontent.com/omacom/omarchy-pkgs/6c50f70430edbe3a9854df5834a2946afb34570e/pkgbuilds/linux-omarchy-aarch64/2801-arm64-dts-qcom-Add-the-ASUS-Vivobook-14-X1407QA.patch#x126100-asus-vivobook-14.dts"
-    ids_collected: "https://github.com/birkskyum/arewearmyet/issues/7"
+    ids_collected: "https://github.com/birkskyum/arewearmyet/discussions/36"
+    discussion: "https://github.com/birkskyum/arewearmyet/discussions/36"
     notes: "Its tree builds on the Vivobook 16 X1607QA's, since ASUS ships both the same firmware files."
     sources:
       - https://www.asus.com/laptops/for-home/vivobook/asus-vivobook-14-x1407q/techspec/
@@ -467,6 +469,7 @@ models:
       - "https://gist.githubusercontent.com/birkskyum/12a97d928f7d8721ed3a0622c9edeab3/raw/x1p42100-asus-vivobook-s16-lcd.dts"
       - "https://gist.githubusercontent.com/birkskyum/12a97d928f7d8721ed3a0622c9edeab3/raw/x1p42100-asus-vivobook-s16.dtsi"
     ids_collected: "https://github.com/turbineBMW/omarchy-hardware-reports/issues/2"
+    discussion: "https://github.com/birkskyum/arewearmyet/discussions/32"
     sources:
       - https://www.asus.com/laptops/for-home/vivobook/asus-vivobook-s16-s3607q/techspec/
       - https://nasilemaktech.com/asus-vivobook-s14-s16-snapdragon-x-launch-malaysia/
@@ -521,9 +524,10 @@ models:
     firmware_download: "https://www.asus.com/supportonly/ux3480qa/helpdesk_download/"
     devicetree_out_of_tree: "https://github.com/omacom/omarchy-pkgs/pull/2273"
     devicetree_files: ["https://raw.githubusercontent.com/omacom/omarchy-pkgs/2aa4b94c/pkgbuilds/linux-omarchy-aarch64/2751-arm64-dts-qcom-Add-the-ASUS-Zenbook-14-UX3480QA.patch#x1p42100-asus-zenbook-14-ux3480qa.dts"]
-    ids_collected: "https://github.com/birkskyum/arewearmyet/issues/2"
+    ids_collected: "https://github.com/birkskyum/arewearmyet/discussions/31"
+    discussion: "https://github.com/birkskyum/arewearmyet/discussions/31"
     reports:
-      - { state: "works", note: "An owner installed it from an ISO built from the edge channel, where Omarchy carries its device tree, hardware IDs and firmware, and runs it daily (birkskyum/arewearmyet#2).", checked: "2026-11" }
+      - { state: "works", note: "An owner installed it from an ISO built from the edge channel, where Omarchy carries its device tree, hardware IDs and firmware, and runs it daily (birkskyum/arewearmyet#31).", checked: "2026-11" }
     sources:
       - https://www.asus.com/laptops/for-home/zenbook/asus-zenbook-14-ux3480-qualcomm/techspec/
       - https://www.windowscentral.com/hardware/laptops/asus-zenbook-14-snapdragon-x-2026-review
@@ -1245,8 +1249,9 @@ models:
     firmware: ["qcom/x1e80100/LENOVO/91B6", "qcom/x1p42100/LENOVO/91B6"]
     acpi: ["lenovo-ideacentre-01q8x10"]
     devicetree_posted: "https://lore.kernel.org/all/20260905-x1-ideacentre-mini-prettify-v1-0-9a87882973bb@oldschoolsolutions.biz/"
+    discussion: "https://github.com/birkskyum/arewearmyet/discussions/34"
     reports:
-      - { state: "works", variant: "Snapdragon X", note: "Installs from the edge channel's image and reaches the desktop on linux-omarchy 7.3, with the Adreno X1-45 driving an external display. The owner confirmed by hand the two fixes edge has since 16 November, the disk password prompt on the screen (omacom/omarchy#18629) and the audio DSP starting with the root disk on a USB-A port (omacom/omarchy#18776), which brings up a Lenovo 40B0 dock's displays, sound and USB-C power negotiation (birkskyum/arewearmyet#6).", checked: "2026-11" }
+      - { state: "works", variant: "Snapdragon X", note: "Installs from the edge channel's image and reaches the desktop on linux-omarchy 7.3, with the Adreno X1-45 driving an external display. The owner confirmed by hand the two fixes edge has since 16 November, the disk password prompt on the screen (omacom/omarchy#18629) and the audio DSP starting with the root disk on a USB-A port (omacom/omarchy#18776), which brings up a Lenovo 40B0 dock's displays, sound and USB-C power negotiation (birkskyum/arewearmyet#34).", checked: "2026-11" }
     notes: "Jens Glathe's posted series splits the tree and adds the X1-26-100 (Purwa) model, which he runs on Ubuntu 26.10 and can test. systemd has the Purwa model's hardware IDs. The Purwa model needs its own GPU and DSP firmware, under qcom/x1p42100/LENOVO/91B6."
     sources:
       - https://psref.lenovo.com/Product/IdeaCentre/IdeaCentre_Mini_01Q8X10
@@ -1618,6 +1623,7 @@ models:
     variants:
       - { chip: "X1E-80-100", compatible: "microsoft,romulus15" }
     acpi: ["microsoft-surface-romulus13_and_15", "linux-surface/surface_laptop_7_qcom"]
+    discussion: "https://github.com/birkskyum/arewearmyet/discussions/40"
     reports:
       - { state: "workaround", note: "Installed from the edge nightly and used daily since 14 November (omacom/omarchy#18966). On a stock install the disk unlock prompt is black and the built-in keyboard is dead there, Wi-Fi only works after the first update, the touchpad is a one-finger mouse, Wi-Fi and Bluetooth have no fixed address (Bluetooth doesn't work), the touchscreen, camera and video decode are missing, and suspend wakes by itself. The Surface Pro 11's unlock and address fixes, iptsd and three device tree additions make all but suspend work. The touchpad's physical click still fails under iptsd.", checked: "2026-11" }
     sources:
@@ -1885,7 +1891,8 @@ models:
     acpi: ["samsung-galaxybook4-edge"]
     firmware_download: "https://www.samsung.com/global/galaxybooks-downloadcenter/"
     devicetree_posted: "https://patchwork.kernel.org/project/linux-arm-msm/patch/20260930212421.4810-4-mstoretv@cern.ch/"
-    ids_collected: "https://github.com/birkskyum/arewearmyet/issues/1"
+    ids_collected: "https://github.com/birkskyum/arewearmyet/discussions/30"
+    discussion: "https://github.com/birkskyum/arewearmyet/discussions/30"
     notes: "The European NP940XMA has another baseboard name and BIOS line than the NP944XMA, so it has its own hardware IDs, on edge since linux-omarchy 7.3-42."
     reports:
       - { state: "works", note: "Boots and installs on edge without an external board package since omacom/omarchy-pkgs#2968 and omacom/omarchy#19219, with the disk password prompt, keyboard, sound, camera, USB-C, battery and charging working (confirmed on NP944XMA and NP940XMA on 7.3.0-79 and 7.3.6-6).", checked: "2026-11" }
@@ -1966,6 +1973,7 @@ models:
       - { compatible: "lenovo,thinkpad-x13s" }
     firmware: ["qcom/sc8280xp/LENOVO/21BX"]
     acpi: ["lenovo-thinkpad-x13s"]
+    discussion: "https://github.com/birkskyum/arewearmyet/discussions/35"
     sources:
       - https://psref.lenovo.com/Product/ThinkPad/ThinkPad_X13s_Gen_1
       - https://github.com/systemd/systemd/blob/main/src/boot/hwids/aa64/sc8280xp-lenovo-thinkpad-x13s-21bx.json

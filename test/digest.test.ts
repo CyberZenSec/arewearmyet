@@ -2,7 +2,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { added, digest, render, type Findings, type Known, type Owners } from '../scripts/digest.ts';
+import { added, digest, render, unlinkedDiscussions, type Findings, type Known, type Owners } from '../scripts/digest.ts';
 
 const known: Known = {
   checks: [{ id: 'wifi', title: 'Wi-Fi' }, { id: 'suspend', title: 'Sleep and wake' }, { id: 'camera', title: 'Webcam' }, { id: 'usb4', title: 'USB4 and Thunderbolt' }, { id: 'speakers', title: 'Speakers' }],
@@ -87,4 +87,19 @@ test('says nothing when reports only confirm the findings', () => {
 
 test('tells which items are new since the last digest', () => {
   assert.deepEqual(added('intro\n- a\n- b\n- c\n', 'older intro\n- a\n- c\n'), ['- b']);
+});
+
+test('flags open Models discussions not yet linked in data files', () => {
+  const all = [
+    { number: 30, title: 'ASUS Vivobook 14', url: 'https://github.com/birkskyum/arewearmyet/discussions/30', createdAt: '2026-12-07T01:00:00Z', comments: 1 },
+    { number: 31, title: 'Dell Inspiron 14 Plus', url: 'https://github.com/birkskyum/arewearmyet/discussions/31', createdAt: '2026-12-07T02:00:00Z', comments: 0 },
+  ];
+  const pending = unlinkedDiscussions(all, 'discussion: "https://github.com/birkskyum/arewearmyet/discussions/30"');
+  assert.equal(pending.length, 1);
+  assert.equal(pending[0].number, 31);
+
+  const owners: Owners = { models: { yoga: { machines: 1, checks: { wifi: check({ works: 1 }) } } }, unmatched: [] };
+  const body = render(digest(owners, findings, known, pending));
+  assert.match(body, /## New model discussions/);
+  assert.match(body, /#31 Dell Inspiron 14 Plus/);
 });

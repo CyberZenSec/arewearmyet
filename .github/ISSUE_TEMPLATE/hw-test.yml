@@ -1,0 +1,47 @@
+name: hw-test bug or improvement
+description: A bug, false result, or improvement in the hw-test hardware test CLI
+labels: [hw-test]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this for bugs or improvements in `hw-test` itself. To add a computer model or share hardware IDs and boot reports, start a thread in [Models Discussions](https://github.com/birkskyum/arewearmyet/discussions/new?category=models).
+
+  - type: input
+    id: version
+    attributes:
+      label: hw-test version
+      description: Output of `hw-test version`
+      placeholder: v0.30.0
+    validations:
+      required: true
+
+  - type: input
+    id: machine
+    attributes:
+      label: Machine, distro, and kernel
+      placeholder: ASUS Zenbook A14 X2 (UX3407NA), Omarchy edge, 7.3.6-40-omarchy
+    validations:
+      required: true
+
+  - type: input
+    id: check
+    attributes:
+      label: Check or command affected
+      description: Which check (`camera`, `headphones`, `hdmi`, `suspend`, `tpm`, etc.) or subcommand (`hw-test fix`, `hw-test update`, summary UI)
+      placeholder: hdmi
+
+  - type: input
+    id: run
+    attributes:
+      label: Run ID (optional)
+      description: If you sent a run with `hw-test`, paste its `RUN-...` code
+      placeholder: RUN-K7Q2M9XH4P
+
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened and what you expected
+      description: Include relevant terminal output or logs without serial numbers or personal paths.
+    validations:
+      required: true

@@ -31,18 +31,47 @@ function gh(args: string[]): string {
   return execFileSync('gh', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] });
 }
 
-/** Every code an owner posted, with the issue it stands in. */
+/** Every code an owner posted, with the issue or discussion it stands in. */
 function posted(): { code: string; where: string; title: string }[] {
   const found = new Map<string, { code: string; where: string; title: string }>();
   for (const repo of REPOS) {
     const issues = JSON.parse(gh(['api', '--paginate', '--slurp', `repos/${repo}/issues?state=all&per_page=100`])).flat() as { number: number; title: string; body: string | null; html_url: string }[];
     const titles = new Map(issues.map((issue) => [issue.html_url, issue.title]));
-    const note = (text: string | null, url: string) => {
-      for (const code of text?.match(/FW-[0-9A-Z]{10}/g) ?? []) if (!found.has(code)) found.set(code, { code, where: url, title: titles.get(url.replace(/#.*$/, '')) ?? '' });
+    const note = (text: string | null, url: string, title?: string) => {
+      for (const code of text?.match(/FW-[0-9A-Z]{10}/g) ?? []) {
+        if (!found.has(code)) found.set(code, { code, where: url, title: title ?? titles.get(url.replace(/#.*$/, '')) ?? '' });
+      }
     };
-    for (const issue of issues) note(issue.body, issue.html_url);
+    for (const issue of issues) note(issue.body, issue.html_url, issue.title);
     const comments = JSON.parse(gh(['api', '--paginate', '--slurp', `repos/${repo}/issues/comments?per_page=100`])).flat() as { body: string | null; html_url: string }[];
     for (const comment of comments) note(comment.body, comment.html_url);
+
+    // Also scan Discussions (posts, comments, and replies) when the repository has them enabled
+    const [owner, name] = repo.split('/');
+    const query = `query($owner:String!,$name:String!,$after:String){repository(owner:$owner,name:$name){discussions(first:50,after:$after){pageInfo{hasNextPage endCursor}nodes{title url body comments(first:100){nodes{url body replies(first:100){nodes{url body}}}}}}}}`;
+    try {
+      let after: string | null = null;
+      for (;;) {
+        const args = ['api', 'graphql', '-f', `query=${query}`, '-f', `owner=${owner}`, '-f', `name=${name}`];
+        if (after) args.push('-f', `after=${after}`);
+        const page = JSON.parse(gh(args)).data?.repository?.discussions as {
+          pageInfo: { hasNextPage: boolean; endCursor: string | null };
+          nodes: { title: string; url: string; body: string; comments: { nodes: { url: string; body: string; replies: { nodes: { url: string; body: string }[] } }[] } }[];
+        } | null;
+        if (!page) break;
+        for (const d of page.nodes) {
+          note(d.body, d.url, d.title);
+          for (const c of d.comments.nodes) {
+            note(c.body, c.url, d.title);
+            for (const r of c.replies.nodes) note(r.body, r.url, d.title);
+          }
+        }
+        if (!page.pageInfo.hasNextPage || !page.pageInfo.endCursor) break;
+        after = page.pageInfo.endCursor;
+      }
+    } catch {
+      // Repositories without Discussions enabled (such as omarchy-hardware-reports) simply skip this pass
+    }
   }
   return [...found.values()];
 }

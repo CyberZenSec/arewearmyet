@@ -1,0 +1,30 @@
+name: Site, board data, or firmware catalog issue
+description: A bug on arewearmyet.com, wrong board status, API issue, or firmware catalog task
+labels: [site]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this for website bugs, API issues, firmware catalog gaps, or wrong board data. To add a model or share a hardware report, use [Models Discussions](https://github.com/birkskyum/arewearmyet/discussions/new?category=models).
+
+  - type: input
+    id: page
+    attributes:
+      label: Page, model, or API route
+      placeholder: https://arewearmyet.com/models/asus-vivobook-14-x1407qa or /firmware
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: What's wrong or missing
+    validations:
+      required: true
+
+  - type: input
+    id: source
+    attributes:
+      label: Source link (optional)
+      description: Pull request, commit, vendor page, or discussion backing the change
+      placeholder: https://github.com/omacom/omarchy-pkgs/pull/...

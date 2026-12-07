@@ -58,6 +58,7 @@ async function read(url: string): Promise<string> {
     const query = `query{repository(owner:"${owner}",name:"${repo}"){discussion(number:${number}){title body comments(first:100){nodes{body replies(first:100){nodes{body}}}}}}}`;
     const data = JSON.parse(gh(['api', 'graphql', '-f', `query=${query}`])).data.repository.discussion;
     text = [data.title, data.body, ...data.comments.nodes.flatMap((c: { body: string; replies: { nodes: { body: string }[] } }) => [c.body, ...c.replies.nodes.map((r) => r.body)])].join('\n\n');
+    text += '\n\n' + (await attachments(text)).join('\n\n');
   } else if (thread) {
     const [, owner, repo, kind, number] = thread;
     const issue = JSON.parse(gh(['api', `repos/${owner}/${repo}/issues/${number}`]));

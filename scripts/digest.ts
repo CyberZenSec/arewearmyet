@@ -26,6 +26,8 @@ type Finding = { state: string; note?: string; basis?: string; where?: string };
 export type Findings = { families?: Record<string, { checks?: Record<string, Finding> }>; models?: Record<string, { checks?: Record<string, Finding> }> };
 export type Known = { checks: { id: string; title: string }[]; models: { id: string; vendor: string; name: string; generation: string }[] };
 
+export type ModelDiscussion = { number: number; title: string; url: string; createdAt: string; comments: number };
+
 export type Digest = {
   machines: number;
   models: number;
@@ -36,6 +38,7 @@ export type Digest = {
   ready: string[];
   first: string[];
   unmatched: string[];
+  discussions: string[];
 };
 
 const bad = (states: Record<string, number>) => (states.broken ?? 0) + (states.partial ?? 0);
@@ -48,9 +51,13 @@ const status = (finding?: Finding) => (finding && (!finding.basis || finding.bas
 const lead = (finding?: Finding) => (finding && (finding.basis === 'other-distro' || finding.basis === 'tree-author') ? finding : undefined);
 const kernels = (change: Change) => `${change.from ?? 'an earlier kernel'} to ${change.to ?? 'a newer kernel'}`;
 
-export function digest(owners: Owners, findings: Findings, known: Known): Digest {
+export function unlinkedDiscussions(discussions: ModelDiscussion[], linkedText: string): ModelDiscussion[] {
+  return discussions.filter((d) => !linkedText.includes(d.url));
+}
+
+export function digest(owners: Owners, findings: Findings, known: Known, modelDiscussions: ModelDiscussion[] = []): Digest {
   const title = new Map(known.checks.map((check) => [check.id, check.title]));
-  const out: Digest = { machines: 0, models: 0, regressions: [], contradictions: [], fixed: [], elsewhere: [], ready: [], first: [], unmatched: [] };
+  const out: Digest = { machines: 0, models: 0, regressions: [], contradictions: [], fixed: [], elsewhere: [], ready: [], first: [], unmatched: [], discussions: [] };
 
   for (const model of known.models) {
     const reported = owners.models[model.id];
@@ -95,6 +102,10 @@ export function digest(owners: Owners, findings: Findings, known: Known): Digest
     const label = [machine.hardware.maker, machine.hardware.product, machine.hardware.family].filter(Boolean).join(' ') || 'An unnamed machine';
     out.unmatched.push(`- ${label}${machine.hardware.sku ? `, SKU ${machine.hardware.sku}` : ''}${machine.compatible ? `, device tree \`${machine.compatible}\`` : ''}${machine.chids?.length ? `, ${machine.chids.length} hardware IDs sent` : ''}, with ${machine.runs} run${machine.runs === 1 ? '' : 's'} from ${machine.machines} machine${machine.machines === 1 ? '' : 's'}`);
   }
+  for (const d of modelDiscussions) {
+    const replies = d.comments === 1 ? '1 comment' : `${d.comments} comments`;
+    out.discussions.push(`- [#${d.number} ${d.title}](${d.url}) (${d.createdAt.slice(0, 10)}, ${replies})`);
+  }
   return out;
 }
 
@@ -106,6 +117,7 @@ const SECTIONS: [keyof Digest, string, string][] = [
   ['ready', 'Ready to write up', 'Two or more machines agree and the model has no finding from Omarchy for the check. The line is ready for `data/findings.yaml`.'],
   ['first', 'First reports', 'One machine so far, or machines that disagree, for checks the model has no finding from Omarchy for.'],
   ['unmatched', "Machines the board doesn't know", 'Runs that matched no model. They need a model entry, a model number or a hardware report.'],
+  ['discussions', 'New model discussions', 'Open threads in Models Discussions not yet linked from `data/models.yaml` or `data/findings.yaml`.'],
 ];
 
 export function render(result: Digest): string {
@@ -128,13 +140,37 @@ export function added(body: string, before: string): string[] {
 
 const gh = (...args: string[]) => execFileSync('gh', args, { encoding: 'utf8' });
 
+function fetchModelDiscussions(): ModelDiscussion[] {
+  const [owner, name] = REPO.split('/');
+  const query = `query($owner:String!,$name:String!){repository(owner:$owner,name:$name){discussions(first:50,states:[OPEN],orderBy:{field:CREATED_AT,direction:DESC}){nodes{number title url createdAt category{slug}comments{totalCount}}}}}`;
+  try {
+    const raw = gh('api', 'graphql', '-f', `query=${query}`, '-f', `owner=${owner}`, '-f', `name=${name}`);
+    const nodes = (JSON.parse(raw).data?.repository?.discussions?.nodes ?? []) as {
+      number: number;
+      title: string;
+      url: string;
+      createdAt: string;
+      category: { slug: string } | null;
+      comments: { totalCount: number };
+    }[];
+    return nodes
+      .filter((d) => d.category?.slug === 'models')
+      .map((d) => ({ number: d.number, title: d.title, url: d.url, createdAt: d.createdAt, comments: d.comments.totalCount }));
+  } catch {
+    return [];
+  }
+}
+
 async function main() {
   const response = await fetch(`${SITE}/api/owners`);
   if (!response.ok) throw new Error(`${response.status} from ${SITE}/api/owners`);
   const owners = (await response.json()) as Owners;
   const status = JSON.parse(readFileSync('src/data/status.json', 'utf8'));
   const known: Known = { checks: parse(readFileSync('data/checks.yaml', 'utf8')).checks, models: status.models };
-  const body = render(digest(owners, parse(readFileSync('data/findings.yaml', 'utf8')), known));
+  const findingsText = readFileSync('data/findings.yaml', 'utf8');
+  const modelsText = readFileSync('data/models.yaml', 'utf8');
+  const pendingDiscussions = unlinkedDiscussions(fetchModelDiscussions(), `${modelsText}\n${findingsText}`);
+  const body = render(digest(owners, parse(findingsText), known, pendingDiscussions));
 
   if (!process.argv.includes('--issue')) {
     console.log(body || "Nothing to report. No owners' reports add to or disagree with the findings.");

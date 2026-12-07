@@ -1,0 +1,23 @@
+name: Triage model discussions
+
+on:
+  discussion:
+    types: [created]
+
+permissions:
+  contents: read
+  discussions: write
+
+jobs:
+  triage:
+    if: github.event.discussion.category.slug == 'models'
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Post model triage summary
+        run: node scripts/model-discussion.ts --comment
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

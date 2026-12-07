@@ -16,6 +16,7 @@ on:
 permissions:
   actions: write
   contents: write
+  discussions: read
   issues: write
 
 # One run at a time, and the newest of the waiting ones. A results build that arrives while a scheduled
