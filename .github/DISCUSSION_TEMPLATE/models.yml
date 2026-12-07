@@ -1,0 +1,111 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping. Every Snapdragon model needs a device tree and its hardware IDs, which let a boot image pick that device tree by itself. NVIDIA and Chromebook models need boot and hardware reports too. Send what you have; one field is already useful.
+
+        Don't paste serial numbers or the `MSDM` ACPI table.
+
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: Brand and name, as the vendor sells it
+      placeholder: ASUS Zenbook 14
+    validations:
+      required: true
+
+  - type: input
+    id: model-number
+    attributes:
+      label: Model number
+      description: From the sticker underneath or system information
+      placeholder: UX3480QA
+    validations:
+      required: true
+
+  - type: input
+    id: chip
+    attributes:
+      label: Processor
+      placeholder: Snapdragon X X1-26-100, Snapdragon X2 Elite, or NVIDIA N1X
+
+  - type: input
+    id: distro
+    attributes:
+      label: Distro
+      description: Which Linux distribution you ran on it, if any (Omarchy, Ubuntu, Fedora, NixOS, Arch, Debian, etc.)
+      placeholder: Omarchy edge, Ubuntu 26.10, Fedora 44, NixOS, Arch, Debian
+
+  - type: dropdown
+    id: boots
+    attributes:
+      label: Booting
+      description: How far that distro got on it
+      options:
+        - Reached the desktop
+        - Started, but didn't reach the desktop
+        - Didn't start
+        - Haven't tried
+
+  - type: input
+    id: run
+    attributes:
+      label: Test run (hw-test)
+      description: If Linux boots on it, run `curl -fsSL https://arewearmyet.com/install.sh | sh` and then `hw-test` instead of listing what works by hand, and paste the run ID it prints.
+      placeholder: RUN-K7Q2M9XH4P
+
+  - type: input
+    id: report
+    attributes:
+      label: Hardware report (Windows)
+      description: Link to the report the [Omarchy Arm Installer](https://github.com/turbineBMW/omarchy-arm-installer/releases/latest) filed in omarchy-hardware-reports. It holds the ACPI tables, hardware IDs and firmware list.
+      placeholder: https://github.com/turbineBMW/omarchy-hardware-reports/issues/1
+
+  - type: input
+    id: firmware-code
+    attributes:
+      label: Firmware report code (optional)
+      description: If the Omarchy Arm Installer uploaded firmware files and printed a `FW-...` code, paste it here.
+      placeholder: FW-K7Q2M9XH4P
+
+  - type: textarea
+    id: hwids
+    attributes:
+      label: Hardware IDs
+      description: |
+        Not needed with a hardware report. On Linux, the output of `systemd-analyze chid` (systemd 258 or later, no root needed), `wudrivers chids --stubble` (includes EDID panel IDs), or `sudo fwupdtool hwids`. On Windows, the output of this in PowerShell:
+        `Get-CimInstance Win32_ComputerSystem | fl Manufacturer,Model,SystemFamily,SystemSKUNumber; Get-CimInstance Win32_BaseBoard | fl Manufacturer,Product; Get-CimInstance Win32_BIOS | fl Manufacturer,SMBIOSBIOSVersion,SystemBiosMajorVersion,SystemBiosMinorVersion; Get-CimInstance Win32_SystemEnclosure | fl ChassisTypes`
+      render: text
+
+  - type: textarea
+    id: devicetree
+    attributes:
+      label: Device tree it boots with (Linux)
+      description: |
+        If Linux already runs on it, with another model's device tree or your own, drag in the file from `dtc -I fs -O dts /sys/firmware/devicetree/base > tree.dts` (remove any `serial-number` line first), and say which tree you started from and what you changed.
+
+  - type: textarea
+    id: acpi
+    attributes:
+      label: ACPI tables (optional)
+      description: Only if you have a dump and no hardware report. Leave out the `MSDM` table, which holds the Windows product key.
+
+  - type: input
+    id: drivers
+    attributes:
+      label: Driver download
+      description: The vendor's support page with the Windows driver package for this model, where the firmware files come from
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes (optional)
+      description: Anything else worth knowing (panel/RAM/SKU variant, image version, where boot stopped, or what works and breaks).
+
+  - type: checkboxes
+    id: tester
+    attributes:
+      label: Testing
+      options:
+        - label: I own this machine and can test boot images on it
