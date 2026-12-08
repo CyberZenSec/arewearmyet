@@ -947,6 +947,8 @@ models:
     devicetree_files:
       - "https://raw.githubusercontent.com/jglathe/linux_ms_dev_kit/35e73a004cbe4eaa238b10e43ddd611ebb660868/arch/arm64/boot/dts/qcom/x1p42100-hp-omnibook-5.dts"
     ids_collected: "https://github.com/aarch64-laptops/build/blob/master/misc/hp-omnibook-5-14-he0xxx/HWiNFO-ARM64.LOG"
+    reports:
+      - { state: "works", note: "Installs cleanly from USB and boots to the desktop on stock Omarchy with disk unlock, OLED display, Adreno X1-45 GPU, Iris hardware video decode, WCN6855 Wi-Fi and Bluetooth, speakers, microphones, DisplayPort audio, deep sleep (0.57%/hr), and SPSS TPM 2.0 working on 7.3.6-47-omarchy (RUN-A7KQ49E6T8, RUN-JKWQWCAYHH).", checked: "2026-12" }
     sources:
       - https://www.energystar.gov/productfinder/product/certified-computers/details/4021617
       - https://www.qualcomm.com/snapdragon/laptops-and-tablets/laptop-device-finder/hp-omnibook-5

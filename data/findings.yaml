@@ -9200,7 +9200,31 @@ models:
         where: HP Australia product page, HP OmniBook 3 16 inch Laptop AI 16-ct0030QU (E5HS8PA), Ports row (the page writes the registered mark as &#xAE;)
         quote: 2 USB Type-A 5Gbps signaling rate; 1 HDMI-out 1.4b; 1 headphone/microphone combo; 2 USB Type-C® 10Gbps signaling rate
   hp-omnibook-5-14-he0:
+    links:
+      - title: "HP-signed Purwa Iris video firmware (omarchy-pkgs#4543)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/4543
+      - title: "Iris hardware video decoding DT node (omarchy-pkgs#4544)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/4544
+      - title: "Drop rising-edge lid wakeup action for reliable sleep (omarchy-pkgs#4689)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/4689
+      - title: "DisplayPort audio DT links and ALSA UCM profile (omarchy-pkgs#4538)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/4538
+      - title: "HP 8E33 USB/PCIe sleep wakeup udev tuning (omarchy#21582)"
+        url: https://github.com/omacom/omarchy/pull/21582
+      - title: "drm/msm DP AUX I2C STOP on DDC/CI brightness writes (omarchy-pkgs#5026)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/5026
+      - title: "SPSS TPM 2.0 storage DT node (omarchy-pkgs#5090)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/5090
     checks:
+      installer: { state: works, note: "Installs cleanly from USB with keyboard and touchpad working (RUN-A7KQ49E6T8).", version: "7.3.6-28", checked: 2026-12 }
+      disk-unlock: { state: works, note: "Disk password prompt appears on the built-in screen (~0.3 s) with the built-in keyboard ready (~1.4 s) out of the box (RUN-A7KQ49E6T8).", version: "7.3.6-28", checked: 2026-12 }
+      display: { state: works, note: "1920x1200 Samsung OLED panel (eDP-1) works at native resolution (RUN-A7KQ49E6T8, RUN-JKWQWCAYHH).", version: "7.3.6-47", checked: 2026-12 }
+      backlight: { state: works, note: "eDP brightness control and brightness keys work across the full range (RUN-A7KQ49E6T8).", version: "7.3.6-28", checked: 2026-12 }
+      gpu: { state: works, note: "Adreno X1-45 hardware acceleration (msm + Mesa/Turnip) works out of the box (RUN-A7KQ49E6T8, RUN-JKWQWCAYHH).", version: "7.3.6-47", checked: 2026-12 }
+      webgl: { state: works, note: "WebGL 2.0 runs on Adreno X1-45 via ANGLE/GLES 3.2 in Chrome (RUN-SPXTCN9MP3).", version: "7.3.6-28", checked: 2026-12 }
+      webgpu: { state: partial, note: "Works in Chromium/Chrome on Adreno X1-45 when Vulkan is enabled, but remains off by default on Wayland pending Mesa Turnip GL/Vulkan interop fixes (omacom/omarchy#21438).", version: "7.3.6-42", checked: 2026-12 }
+      keyboard: { state: works, note: "Built-in I2C-HID keyboard (0416:C300) and function keys work (RUN-ZYMMEVHABZ); HP BIOS F.07 requires the UEFI boot entry to be named Windows Boot Manager for top-row hotkeys and keyboard backlight (omacom/omarchy#21403).", version: "7.3.6-28", checked: 2026-12 }
+      touchpad: { state: works, note: "Built-in I2C-HID touchpad (04F3:32ED) pointer, click, and two-finger scrolling work (RUN-A7KQ49E6T8).", version: "7.3.6-28", checked: 2026-12 }
       touchscreen:
         state: untested
         note: A touchscreen is on some configurations.
@@ -9209,6 +9233,22 @@ models:
         basis: maker-spec
         where: HP Maintenance and Service Guide, HP OmniBook 5 14 inch Laptop Next Gen AI PC, model numbers 14-he0xxx, 14-he1xxx, second edition 2026-05
         quote: For models equipped with touchscreen displays Q02684-001
+      wifi: { state: works, note: "WCN6855 (ath11k_pci) connects on 5 GHz (960.7 Mb/s) and reconnects cleanly after sleep (RUN-A7KQ49E6T8).", version: "7.3.6-28", checked: 2026-12 }
+      wifi-address: { state: works, note: "System sets a stable MAC address on wlo1 (RUN-JKWQWCAYHH).", version: "7.3.6-47", checked: 2026-12 }
+      bluetooth: { state: works, note: "WCN6855 Bluetooth scans and connects cleanly (RUN-A7KQ49E6T8, RUN-JKWQWCAYHH).", version: "7.3.6-47", checked: 2026-12 }
+      ethernet: { state: absent, note: "No built-in Ethernet port on this model (RUN-MHJF5MXV47).", checked: 2026-12 }
+      modem: { state: absent, note: "No cellular/WWAN modem on this model (RUN-3VSJSB9K4A).", checked: 2026-12 }
+      adsp: { state: works, note: "ADSP runs cleanly with hp-omnibook-5-firmware (RUN-JKWQWCAYHH).", version: "7.3.6-47", checked: 2026-12 }
+      speakers: { state: works, note: "Stereo WSA8845 speakers play cleanly and evenly on both channels (RUN-HKHTMTAG4D).", version: "7.3.6-28", checked: 2026-12 }
+      microphones: { state: works, note: "Internal digital microphones record cleanly (RUN-HKHTMTAG4D).", version: "7.3.6-28", checked: 2026-12 }
+      headphones: { state: works, note: "3.5 mm headphone playback and jack detection work via WCD9385 (RUN-DTAYWYXJ93).", version: "7.3.6-28", checked: 2026-12 }
+      headset: { state: partial, note: "4-ring TRRS playback and inline microphone work cleanly on stock alsa-ucm-conf (omarchy-pkgs#4538, RUN-MEDZE9SQV4), but WirePlumber does not auto-switch from HiFi (HDMI0, ...) to HiFi (Headphones, ...) on hotplug when DisplayPort audio is active (omacom/omarchy#22274).", version: "7.3.6-42", checked: 2026-12 }
+      battery: { state: works, note: "Battery percentage, charging state, and charge limit reporting work via qcom-battmgr (RUN-JKWQWCAYHH).", version: "7.3.6-47", checked: 2026-12 }
+      charging: { state: works, note: "USB-C Power Delivery charging works cleanly on both Type-C ports (RUN-JKWQWCAYHH).", version: "7.3.6-47", checked: 2026-12 }
+      lid: { state: works, note: "Lid switch reports close and open events cleanly without spurious rising-edge sleep wakes since linux-omarchy-dtbs 7.3-125 (omarchy-pkgs#4689, RUN-A7KQ49E6T8).", version: "7.3.6-42", checked: 2026-12 }
+      suspend: { state: works, note: "Deep sleep (s2idle [deep]) suspends and wakes cleanly with Wi-Fi, Bluetooth, audio, webcam, keyboard, and touchpad intact via omarchy-pkgs#4689 and omarchy#21582.", version: "7.3.6-42", checked: 2026-12 }
+      suspend-drain: { state: works, note: "Overnight closed-lid deep sleep (8h 43m) drained 5% (0.57%/hr, ~0.35 W average) with zero spurious wakes (RUN-JB2RCASFBM).", version: "7.3.6-29", checked: 2026-12 }
+      usb: { state: works, note: "USB-A and both USB-C 10 Gbps ports detect USB 2.0 and 5 Gbps SuperSpeed devices (RUN-A7KQ49E6T8).", version: "7.3.6-28", checked: 2026-12 }
       usb4:
         state: absent
         note: It has no USB4 or Thunderbolt port.
@@ -9217,6 +9257,14 @@ models:
         basis: maker-spec
         where: HP Maintenance and Service Guide, HP OmniBook 5 14 inch Laptop Next Gen AI PC, model numbers 14-he0xxx, 14-he1xxx, second edition 2026-05
         quote: USB Type-C® 10 Gbps port Connects a USB device, provides high-speed data transfer,
+      hdmi: { state: absent, note: "No physical HDMI port on HP OmniBook 5 14-he0xxx (RUN-77Y7AXE5PC).", checked: 2026-12 }
+      external-display: { state: works, note: "USB-C DisplayPort Alt Mode drives 3440x1440 at 144 Hz with hotplug recovery (RUN-A7KQ49E6T8), DisplayPort audio via omarchy-pkgs#4538, and DDC/CI brightness writes via omarchy-pkgs#5026.", version: "7.3.6-42", checked: 2026-12 }
+      camera: { state: works, note: "1080p RGB UVC webcam (30c9:00d9, HP True Vision FHD Camera) works cleanly (RUN-5RCRCDYPRA).", version: "7.3.6-28", checked: 2026-12 }
+      video-decode: { state: works, note: "Qualcomm Iris hardware video decoding works out of the box with hp-omnibook-5-firmware 20261102-3 (omarchy-pkgs#4543) and linux-omarchy-dtbs 7.3-124 (omarchy-pkgs#4544), decoding 60 frames of 720p H.264 in 0.3 s (RUN-WZ2TV5G8T5).", version: "7.3.6-40", checked: 2026-12 }
+      cdsp: { state: works, note: "CDSP (Hexagon NPU) runs cleanly with hp-omnibook-5-firmware (RUN-JKWQWCAYHH).", version: "7.3.6-47", checked: 2026-12 }
+      fans: { state: works, note: "43 thermal sensors respond to load and the fan ramps up and cools cleanly under sustained load, with no RPM sensor exposed (RUN-A7KQ49E6T8).", version: "7.3.6-28", checked: 2026-12 }
+      fingerprint: { state: absent, note: "No fingerprint reader on this model (RUN-TXEJMAJNJZ).", checked: 2026-12 }
+      tpm: { state: works, note: "Qualcomm SPSS TPM 2.0 (/dev/tpm0 and /dev/tpmrm0 via tpm_qcom_spss, MSFT Pluton.TPM.Q) works out of the box since linux-omarchy-dtbs 7.3-134 (omarchy-pkgs#5090), confirmed on stock 7.3.6-47-omarchy (RUN-JKWQWCAYHH).", version: "7.3.6-47", checked: 2026-12 }
   hp-omnibook-5-14-he1:
     checks:
       touchscreen:
