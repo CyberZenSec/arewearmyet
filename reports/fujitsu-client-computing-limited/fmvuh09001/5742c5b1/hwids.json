@@ -1,0 +1,21 @@
+{
+  "type": "devicetree",
+  "name": "FUJITSU CLIENT COMPUTING LIMITED FMVUH09001",
+  "compatible": "",
+  "hwids": [
+    "15545326-cde4-5323-b365-588777577320",
+    "9f5c48d1-f36d-56d3-9bb8-37a76394f502",
+    "1073b17d-34f3-5904-847e-182013f82eff",
+    "a7de9dcf-e00e-557e-bf1f-1547cbac9d79",
+    "796f37e2-0d12-5cc8-a6e3-1488a34c9015",
+    "61bad8b2-9c27-5d8b-a164-88d50a4b95f0",
+    "035d7322-c190-5996-b80e-4ee102a4b5b0",
+    "2a829f26-15a9-5c5f-9580-03caf5c64720",
+    "c0bbecca-2ea0-5b91-b91a-ba89138ad772",
+    "55c5c81d-40f6-5130-936a-dad680ba37a4",
+    "1025febc-2980-5a1e-bbdf-2947aee9d5ca",
+    "08caafc6-4c00-5743-b563-eaec91330ec7",
+    "deceea11-62ff-5fc4-8291-13126ea2bf4f",
+    "f2440e98-a2e9-526b-902f-81d74a76d700"
+  ]
+}

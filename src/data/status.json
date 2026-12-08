@@ -1,28 +1,28 @@
 {
-  "collected": "2026-12-07T05:30:40.953Z",
+  "collected": "2026-12-08T16:53:07.784Z",
   "stale": [],
-  "linuxNext": "20261204",
+  "linuxNext": "20261208",
   "firmwareRelease": "20261124",
   "omarchy": {
     "channel": "edge",
-    "kernel": "7.3.6-42",
+    "kernel": "7.3.6-49",
     "systemd": "262.2-1",
     "kernelBase": "v7.3",
     "systemdRelease": "v262",
     "image": {
-      "version": "2026.12.06.533",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.06.533/omarchy-edge-2026.12.06.533-snapdragon.iso",
-      "kernel": "7.3.6-34-omarchy"
+      "version": "2026.12.08.535",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.08.535/omarchy-edge-2026.12.08.535-snapdragon.iso",
+      "kernel": "7.3.6-47-omarchy"
     },
     "armImage": {
-      "version": "2026.12.06.533",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.06.533/omarchy-edge-2026.12.06.533-aarch64.iso",
-      "kernel": "7.3.6-34-omarchy"
+      "version": "2026.12.08.535",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.08.535/omarchy-edge-2026.12.08.535-aarch64.iso",
+      "kernel": "7.3.6-47-omarchy"
     },
     "channels": [
       {
         "name": "stable",
-        "kernel": "7.3.6-29",
+        "kernel": "7.3.6-47",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -55,6 +55,7 @@
           "mahua-hp-omnibook-x16.dts",
           "mahua-lenovo-thinkpad-t14s-gen7-lcd.dts",
           "mahua-microsoft-surface-pro-12th-edition.dts",
+          "mahua-microsoft-surface-pro-12th-edition-lcd.dts",
           "msm8998-asus-novago-tp370ql.dts",
           "msm8998-hp-envy-x2.dts",
           "msm8998-lenovo-miix-630.dts",
@@ -124,6 +125,7 @@
           "x1p42100-acer-swift-go14-01.dts",
           "x1p42100-asus-proart-pz13.dts",
           "x1p42100-asus-vivobook-s14.dts",
+          "x1p42100-asus-vivobook-s14-lcd.dts",
           "x1p42100-asus-vivobook-s15.dts",
           "x1p42100-asus-vivobook-s16.dts",
           "x1p42100-asus-vivobook-s16-lcd.dts",
@@ -228,6 +230,7 @@
           "mahua-hp-omnibook-5-bf1xxx.json",
           "mahua-hp-omnibook-x16.json",
           "mahua-lenovo-thinkpad-t14s-gen7-lcd.json",
+          "mahua-microsoft-surface-pro-12th-edition-lcd.json",
           "mahua-microsoft-surface-pro-12th-edition.json",
           "msm8998-asus-novago-tp370ql.json",
           "msm8998-hp-envy-x2.json",
@@ -263,6 +266,7 @@
           "x1p42100-acer-aspire-14-ai.json",
           "x1p42100-acer-aspire-16-ai.json",
           "x1p42100-asus-proart-pz13.json",
+          "x1p42100-asus-vivobook-s14-lcd.json",
           "x1p42100-asus-vivobook-s14.json",
           "x1p42100-asus-vivobook-s16-lcd.json",
           "x1p42100-asus-vivobook-s16.json",
@@ -1288,7 +1292,7 @@
       },
       {
         "name": "rc",
-        "kernel": "7.3.6-29",
+        "kernel": "7.3.6-47",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -1321,6 +1325,7 @@
           "mahua-hp-omnibook-x16.dts",
           "mahua-lenovo-thinkpad-t14s-gen7-lcd.dts",
           "mahua-microsoft-surface-pro-12th-edition.dts",
+          "mahua-microsoft-surface-pro-12th-edition-lcd.dts",
           "msm8998-asus-novago-tp370ql.dts",
           "msm8998-hp-envy-x2.dts",
           "msm8998-lenovo-miix-630.dts",
@@ -1390,6 +1395,7 @@
           "x1p42100-acer-swift-go14-01.dts",
           "x1p42100-asus-proart-pz13.dts",
           "x1p42100-asus-vivobook-s14.dts",
+          "x1p42100-asus-vivobook-s14-lcd.dts",
           "x1p42100-asus-vivobook-s15.dts",
           "x1p42100-asus-vivobook-s16.dts",
           "x1p42100-asus-vivobook-s16-lcd.dts",
@@ -1494,6 +1500,7 @@
           "mahua-hp-omnibook-5-bf1xxx.json",
           "mahua-hp-omnibook-x16.json",
           "mahua-lenovo-thinkpad-t14s-gen7-lcd.json",
+          "mahua-microsoft-surface-pro-12th-edition-lcd.json",
           "mahua-microsoft-surface-pro-12th-edition.json",
           "msm8998-asus-novago-tp370ql.json",
           "msm8998-hp-envy-x2.json",
@@ -1529,6 +1536,7 @@
           "x1p42100-acer-aspire-14-ai.json",
           "x1p42100-acer-aspire-16-ai.json",
           "x1p42100-asus-proart-pz13.json",
+          "x1p42100-asus-vivobook-s14-lcd.json",
           "x1p42100-asus-vivobook-s14.json",
           "x1p42100-asus-vivobook-s16-lcd.json",
           "x1p42100-asus-vivobook-s16.json",
@@ -2551,7 +2559,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.6-42",
+        "kernel": "7.3.6-49",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -3833,8 +3841,8 @@
     "nvidia": 22,
     "nvidiaWorks": 7,
     "nvidiaExpected": 15,
-    "works": 31,
-    "should": 42,
+    "works": 32,
+    "should": 41,
     "workaround": 6,
     "problems": 2,
     "notYet": 7,
@@ -6152,10 +6160,10 @@
         "firmware": "stable"
       },
       "upstream": {
-        "deviceTree": "posted",
+        "deviceTree": "next",
         "firstRelease": null,
         "devicetreePosted": "https://patchwork.kernel.org/project/linux-arm-msm/patch/20261030064149.14736-3-kaipeng94@gmail.com/",
-        "devicetreeOutOfTree": "https://github.com/omacom/omarchy-pkgs/blob/master/pkgbuilds/linux-omarchy-aarch64/2581-arm64-dts-qcom-Add-support-for-Acer-Swift-Go-Pro-AI-.patch",
+        "devicetreeOutOfTree": null,
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/acer-swift-go-pro-ai-sfa14-11",
         "ids": "listed",
         "idsCollected": null,
@@ -6197,9 +6205,9 @@
           "deviceTree": {
             "file": "x1e78100-acer-sfa14-11.dts",
             "firstRelease": null,
-            "inNext": false,
-            "upstream": false,
-            "patch": "linux-omarchy-aarch64/2581-arm64-dts-qcom-Add-support-for-Acer-Swift-Go-Pro-AI-.patch"
+            "inNext": true,
+            "upstream": true,
+            "patch": null
           },
           "firmwareNeeded": [
             "qcom/x1e80100/ACER/SFA14-11/qcdxkmsuc8380.mbn",
@@ -6884,7 +6892,7 @@
       "reports": [
         {
           "state": "workaround",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-29. There, the installer from a USB stick partly works, and the disk password prompt works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-42. There, the installer from a USB stick partly works, and the disk password prompt works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -6968,7 +6976,7 @@
           "reports": [
             {
               "state": "workaround",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-29. There, the installer from a USB stick partly works, and the disk password prompt works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-42. There, the installer from a USB stick partly works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -9669,9 +9677,9 @@
       "omarchy": {
         "deviceTree": null,
         "deviceTreePull": {
-          "url": "https://github.com/omacom/omarchy-pkgs/pull/3989",
-          "number": 3989,
-          "title": "Add the Dell XPS 13 9345 Googlebook (Snapdragon X1E80100, Chrome OS firmware)"
+          "url": "https://github.com/omacom/omarchy-pkgs/pull/5190",
+          "number": 5190,
+          "title": "linux-omarchy-dtbs: add the base Mica Googlebook device tree"
         },
         "ids": null,
         "idsPull": null,
@@ -9717,9 +9725,9 @@
           "idsChannel": null,
           "bootChannel": null,
           "treePull": {
-            "url": "https://github.com/omacom/omarchy-pkgs/pull/3989",
-            "number": 3989,
-            "title": "Add the Dell XPS 13 9345 Googlebook (Snapdragon X1E80100, Chrome OS firmware)"
+            "url": "https://github.com/omacom/omarchy-pkgs/pull/5190",
+            "number": 5190,
+            "title": "linux-omarchy-dtbs: add the base Mica Googlebook device tree"
           },
           "idsPull": null,
           "deviceTree": null,
@@ -10959,7 +10967,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-40. There, the installer from a USB stick works, and the disk password prompt works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -11042,7 +11050,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-40. There, the installer from a USB stick works, and the disk password prompt works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -13371,10 +13379,10 @@
         "firmware": "stable"
       },
       "upstream": {
-        "deviceTree": "posted",
+        "deviceTree": "next",
         "firstRelease": null,
         "devicetreePosted": "https://patchwork.kernel.org/project/linux-arm-msm/patch/20260906-x1-ideapad-slim5x-v1-3-7ccffbe6bc4a@oldschoolsolutions.biz/",
-        "devicetreeOutOfTree": "https://github.com/omacom/omarchy-pkgs/blob/master/pkgbuilds/linux-omarchy-aarch64/2602-arm64-dts-qcom-Add-Lenovo-IdeaPad-Slim-5x-14Q8X9.patch",
+        "devicetreeOutOfTree": null,
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/lenovo-ideapad-slim-5x-14q8x9",
         "ids": "listed",
         "idsCollected": null,
@@ -13407,9 +13415,9 @@
           "deviceTree": {
             "file": "x1p42100-lenovo-ideapad-slim5x-oled.dts",
             "firstRelease": null,
-            "inNext": false,
-            "upstream": false,
-            "patch": "linux-omarchy-aarch64/2602-arm64-dts-qcom-Add-Lenovo-IdeaPad-Slim-5x-14Q8X9.patch"
+            "inNext": true,
+            "upstream": true,
+            "patch": null
           },
           "firmwareNeeded": [
             "qcom/x1p42100/LENOVO/83HL/qcdxkmsucpurwa.mbn",
@@ -13458,9 +13466,9 @@
           "deviceTree": {
             "file": "x1p42100-lenovo-ideapad-slim5x-lcd.dts",
             "firstRelease": null,
-            "inNext": false,
-            "upstream": false,
-            "patch": "linux-omarchy-aarch64/2602-arm64-dts-qcom-Add-Lenovo-IdeaPad-Slim-5x-14Q8X9.patch"
+            "inNext": true,
+            "upstream": true,
+            "patch": null
           },
           "firmwareNeeded": [
             "qcom/x1p42100/LENOVO/83HL/qcdxkmsucpurwa.mbn",
@@ -16514,9 +16522,16 @@
         "https://www.cdw.com/product/microsoft-surface-pro-for-business-12th-edition-copilot-pc-13-qua/9186879"
       ],
       "notes": null,
-      "outcome": "should",
+      "outcome": "works",
       "bootable": "stable",
-      "reports": [],
+      "reports": [
+        {
+          "state": "works",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the disk password prompt works.",
+          "checked": "2026-12",
+          "from": "hw-test"
+        }
+      ],
       "machine": "team",
       "omarchy": {
         "deviceTree": "stable",
@@ -16583,17 +16598,24 @@
           ],
           "ids": [],
           "stubble": [],
-          "outcome": "should",
-          "reports": []
+          "outcome": "works",
+          "reports": [
+            {
+              "state": "works",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the disk password prompt works.",
+              "checked": "2026-12",
+              "from": "hw-test"
+            }
+          ]
         },
         {
           "model": "LCD",
           "chip": "X2P-64-100",
           "compatible": "microsoft,surface-pro-12th-edition-lcd",
           "computed": "should",
-          "treeChannel": "edge",
-          "idsChannel": "edge",
-          "bootChannel": "edge",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -16612,8 +16634,15 @@
           ],
           "ids": [],
           "stubble": [],
-          "outcome": "should",
-          "reports": []
+          "outcome": "works",
+          "reports": [
+            {
+              "state": "works",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the disk password prompt works.",
+              "checked": "2026-12",
+              "from": "hw-test"
+            }
+          ]
         }
       ],
       "boot": "uefi",
@@ -17265,10 +17294,10 @@
         "firmware": "stable"
       },
       "upstream": {
-        "deviceTree": "posted",
+        "deviceTree": "next",
         "firstRelease": null,
         "devicetreePosted": "https://patchwork.kernel.org/project/linux-arm-msm/patch/20260930212421.4810-4-mstoretv@cern.ch/",
-        "devicetreeOutOfTree": "https://github.com/omacom/omarchy-pkgs/blob/master/pkgbuilds/linux-omarchy-aarch64/2592-arm64-dts-qcom-Add-hamoa-Samsung-Galaxy-Book4-Edge-d.patch",
+        "devicetreeOutOfTree": null,
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/samsung-galaxy-book4-edge-16",
         "ids": "posted",
         "idsCollected": "https://github.com/anatase-org/kernel-anatase/blob/anatase-7.0/x1e84100-samsung-galaxy-book4-edge-16.json",
@@ -17298,9 +17327,9 @@
           "deviceTree": {
             "file": "x1e84100-samsung-galaxy-book4-edge-16.dts",
             "firstRelease": null,
-            "inNext": false,
-            "upstream": false,
-            "patch": "linux-omarchy-aarch64/2592-arm64-dts-qcom-Add-hamoa-Samsung-Galaxy-Book4-Edge-d.patch"
+            "inNext": true,
+            "upstream": true,
+            "patch": null
           },
           "firmwareNeeded": [
             "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcdxkmsuc8380.mbn",
@@ -17383,10 +17412,10 @@
         "firmware": "stable"
       },
       "upstream": {
-        "deviceTree": "posted",
+        "deviceTree": "next",
         "firstRelease": null,
         "devicetreePosted": "https://patchwork.kernel.org/project/linux-arm-msm/patch/20260930212421.4810-4-mstoretv@cern.ch/",
-        "devicetreeOutOfTree": "https://github.com/omacom/omarchy-pkgs/blob/master/pkgbuilds/linux-omarchy-aarch64/2592-arm64-dts-qcom-Add-hamoa-Samsung-Galaxy-Book4-Edge-d.patch",
+        "devicetreeOutOfTree": null,
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/samsung-galaxy-book4-edge-14",
         "ids": "posted",
         "idsCollected": "https://github.com/birkskyum/arewearmyet/discussions/30",
@@ -17418,9 +17447,9 @@
           "deviceTree": {
             "file": "x1e80100-samsung-galaxy-book4-edge-14.dts",
             "firstRelease": null,
-            "inNext": false,
-            "upstream": false,
-            "patch": "linux-omarchy-aarch64/2592-arm64-dts-qcom-Add-hamoa-Samsung-Galaxy-Book4-Edge-d.patch"
+            "inNext": true,
+            "upstream": true,
+            "patch": null
           },
           "firmwareNeeded": [
             "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcdxkmsuc8380.mbn",
@@ -17459,9 +17488,9 @@
           "deviceTree": {
             "file": "x1e80100-samsung-galaxy-book4-edge-14.dts",
             "firstRelease": null,
-            "inNext": false,
-            "upstream": false,
-            "patch": "linux-omarchy-aarch64/2592-arm64-dts-qcom-Add-hamoa-Samsung-Galaxy-Book4-Edge-d.patch"
+            "inNext": true,
+            "upstream": true,
+            "patch": null
           },
           "firmwareNeeded": [
             "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcdxkmsuc8380.mbn",
@@ -20163,10 +20192,10 @@
         "firmware": "stable"
       },
       "upstream": {
-        "deviceTree": "posted",
+        "deviceTree": "next",
         "firstRelease": null,
         "devicetreePosted": "https://patchwork.kernel.org/project/linux-arm-msm/patch/20261112-book2go-v2-1-12691134e34e@fairphone.com/",
-        "devicetreeOutOfTree": "https://github.com/omacom/omarchy-pkgs/blob/master/pkgbuilds/linux-omarchy-aarch64/2910-arm64-dts-qcom-Add-Samsung-Galaxy-Book2-Go.patch",
+        "devicetreeOutOfTree": null,
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/samsung-galaxy-book2-go",
         "ids": "collected",
         "idsCollected": "https://github.com/ubuntu/stubble/issues/32",
@@ -20197,9 +20226,9 @@
           "deviceTree": {
             "file": "sc7280-samsung-galaxy-book2-go.dts",
             "firstRelease": null,
-            "inNext": false,
-            "upstream": false,
-            "patch": "linux-omarchy-aarch64/2910-arm64-dts-qcom-Add-Samsung-Galaxy-Book2-Go.patch"
+            "inNext": true,
+            "upstream": true,
+            "patch": null
           },
           "firmwareNeeded": [
             "qcom/sc7280/Samsung/galaxy-book2-go/qcdxkmsuc7280.mbn",
@@ -21183,6 +21212,11 @@
       },
       {
         "file": "sc7180-trogdor-wormdingler-rev0-inx.dts"
+      },
+      {
+        "file": "x1p42100-asus-vivobook-16-x1607qa.dts",
+        "model": "ASUS Vivobook 16 (X1607QA)",
+        "compatible": "asus,vivobook-16-x1607qa"
       }
     ],
     "ids": [
@@ -21210,6 +21244,9 @@
       "lenovo-thinkcentre-neo-50q-qc",
       "samsung-galaxy-book4-edge-16-np960xmb",
       "samsung-galaxy-book6-edge-16",
+      "hardware-reports/lenovo/83ed",
+      "hardware-reports/fujitsu-client-computing-limited/fmvuh09001",
+      "hardware-reports/lenovo/83hl",
       "hardware-reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon",
       "hardware-reports/hp/hp-omnibook-ultra-laptop-14-kg0xxx",
       "hardware-reports/asus/zenbook-a14-ux3407na"
