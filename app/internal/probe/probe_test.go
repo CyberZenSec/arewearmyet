@@ -563,6 +563,24 @@ func TestThePasswordPromptIsNotMeasuredWhereTheLogDoesNotTell(t *testing.T) {
 	}
 }
 
+func TestVirtualInputDevicesDoNotOverrideTheBuiltInKeyboard(t *testing.T) {
+	// Userspace daemons (e.g. logid / uinput) register virtual keyboards after unlock.
+	log := bootLog(
+		"0.3", screenLine,
+		"1.5", keyboardLine,
+		"7.0", diskLine,
+		"8.7", "input: LogiOps Virtual Input as /devices/virtual/input/input9",
+	)
+	run, facts := encrypted(t, log, func(root string) {
+		write(t, root, "sys/class/input/event9/device/name", "LogiOps Virtual Input\n")
+		write(t, root, "udev/event9", "DEVPATH=/devices/virtual/input/input9/event9\nID_INPUT=1\nID_INPUT_KEY=1\nID_INPUT_KEYBOARD=1\n")
+	})
+	if facts.Keyboard != "hid-over-i2c 048D:8987" {
+		t.Fatalf("facts.Keyboard = %q, want built-in keyboard", facts.Keyboard)
+	}
+	expect(t, run, map[string]string{"disk-unlock": report.Works})
+}
+
 func TestMeasuresTPMDevicesAndDiagnostics(t *testing.T) {
 	// Default Qualcomm fixture has no /sys/class/tpm -> broken, ignoring cmdline systemd.tpm2_wait=0
 	run, facts := fixture(t, func(root string) {

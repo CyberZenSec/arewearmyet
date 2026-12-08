@@ -266,7 +266,7 @@ func input(sys machine.System, facts *Facts, measured set) {
 		}
 		properties := sys.Run("udevadm", "info", "-q", "property", "-p", event)
 		has := func(line string) bool { return strings.Contains("\n"+properties+"\n", "\n"+line+"\n") }
-		if has("ID_BUS=usb") || has("ID_BUS=bluetooth") {
+		if has("ID_BUS=usb") || has("ID_BUS=bluetooth") || strings.Contains("\n"+properties+"\n", "\nDEVPATH=/devices/virtual/") {
 			continue
 		}
 		lower := strings.ToLower(name)
