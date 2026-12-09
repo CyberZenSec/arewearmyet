@@ -16978,6 +16978,516 @@
   "microsoft-surface-pro-12th-edition": {
    "machines": 1,
    "checks": {
+    "usb": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": "Both USB-C ports detect 5 Gb/s SuperSpeed USB devices cleanly.",
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.6-50-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-08T19:41:58.962Z",
+       "run": "RUN-PGH94TWFEJ",
+       "setup": {
+        "options": [
+         "lockdown",
+         "sysctl.kernel.kexec_load_disabled"
+        ]
+       }
+      }
+     ]
+    },
+    "suspend": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": "Suspends and resumes cleanly in s2idle with Wi-Fi, Bluetooth, ADSP, and touchscreen (iptsd) intact.",
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.6-50-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-08T19:41:58.271Z",
+       "run": "RUN-HWKVXHNNS8",
+       "setup": {
+        "options": [
+         "lockdown",
+         "sysctl.kernel.kexec_load_disabled"
+        ]
+       }
+      }
+     ]
+    },
+    "lid": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": "Lid switch reports close and open cleanly and sleeps while closed.",
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.6-50-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-08T19:41:57.466Z",
+       "run": "RUN-ZTACPSVSPQ",
+       "setup": {
+        "options": [
+         "lockdown",
+         "sysctl.kernel.kexec_load_disabled"
+        ]
+       }
+      }
+     ]
+    },
+    "external-display": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": "DP-1 (DisplayPort over USB-C) drives 3840x2160 at 60 Hz and recovers after replug.",
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.6-50-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-08T19:41:56.759Z",
+       "run": "RUN-ERNRJHZ6D5",
+       "setup": {
+        "options": [
+         "lockdown",
+         "sysctl.kernel.kexec_load_disabled"
+        ]
+       }
+      }
+     ]
+    },
+    "touchscreen": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": "hid-over-i2c 04F3:44F5 touchscreen and pen work cleanly (3 simultaneous touches verified, iptsd restarted across suspend).",
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.6-50-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-08T19:41:56.054Z",
+       "run": "RUN-H3S6KZJT5P",
+       "setup": {
+        "options": [
+         "lockdown",
+         "sysctl.kernel.kexec_load_disabled"
+        ]
+       }
+      }
+     ]
+    },
+    "touchpad": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": "Microsoft Surface 045E:09AF Touchpad pointer, click, and two-finger scrolling work.",
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.6-50-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-08T19:41:55.353Z",
+       "run": "RUN-W4VHNYZZQS",
+       "setup": {
+        "options": [
+         "lockdown",
+         "sysctl.kernel.kexec_load_disabled"
+        ]
+       }
+      }
+     ]
+    },
+    "keyboard": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": "Attached Surface Pro Keyboard registers all keys (50 keys tested, letters, numbers, arrows).",
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.6-50-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-08T19:41:54.636Z",
+       "run": "RUN-VKA92E8XQ2",
+       "setup": {
+        "options": [
+         "lockdown",
+         "sysctl.kernel.kexec_load_disabled"
+        ]
+       }
+      }
+     ]
+    },
+    "backlight": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": "Both brightness keys work; backlight moved cleanly between 1433 and 2252.",
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.6-50-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-08T19:41:53.923Z",
+       "run": "RUN-HXWCXNZT44",
+       "setup": {
+        "options": [
+         "lockdown",
+         "sysctl.kernel.kexec_load_disabled"
+        ]
+       }
+      }
+     ]
+    },
+    "installer": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": "Installed cleanly from the Omarchy ARM USB installer with screen, keyboard, and touchpad working.",
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.6-50-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-08T19:41:53.237Z",
+       "run": "RUN-TPZRW8WXBK",
+       "setup": {
+        "options": [
+         "lockdown",
+         "sysctl.kernel.kexec_load_disabled"
+        ]
+       }
+      }
+     ]
+    },
+    "camera": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": "a 4216x3136 frame, brightness 75 of 255, contrast 26, after 9 s of adjusting to the light; front IMX681 and rear OV13858 both working on stock 7.3.6-50-omarchy",
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.6-50-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-08T19:30:40.881Z",
+       "run": "RUN-8ZA2SGVYQY",
+       "setup": {
+        "options": [
+         "lockdown",
+         "sysctl.kernel.kexec_load_disabled"
+        ]
+       }
+      }
+     ],
+     "fixed": {
+      "machines": 1,
+      "from": "7.3.6-47-omarchy",
+      "to": "7.3.6-50-omarchy",
+      "since": "2026-12-08T19:30:40.881Z"
+     }
+    },
+    "display": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "eDP-1 connected, 2880x1920",
+       "depth": "look",
+       "kernel": "7.3.6-50-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-08T19:28:15.410Z",
+       "run": "RUN-P567SGWQTY",
+       "setup": {
+        "options": [
+         "lockdown",
+         "sysctl.kernel.kexec_load_disabled"
+        ]
+       }
+      }
+     ]
+    },
+    "disk-unlock": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "the screen came up at 0.2 s and the built-in keyboard at 1.0 s, and the encrypted disk opened at 5.0 s",
+       "depth": "test",
+       "kernel": "7.3.6-50-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-08T19:28:15.410Z",
+       "run": "RUN-P567SGWQTY",
+       "setup": {
+        "options": [
+         "lockdown",
+         "sysctl.kernel.kexec_load_disabled"
+        ]
+       }
+      }
+     ]
+    },
+    "wifi-address": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "wlP4p1s0 (ath12k_wifi7_pci) has an address set by the system (not from the card)",
+       "depth": "look",
+       "kernel": "7.3.6-50-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-08T19:28:15.410Z",
+       "run": "RUN-P567SGWQTY",
+       "setup": {
+        "options": [
+         "lockdown",
+         "sysctl.kernel.kexec_load_disabled"
+        ]
+       }
+      }
+     ]
+    },
+    "adsp": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "adsp running (qcom/glymur/microsoft/surface-pro-12th-edition/qcadsp8480.mbn)",
+       "depth": "look",
+       "kernel": "7.3.6-50-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-08T19:28:15.410Z",
+       "run": "RUN-P567SGWQTY",
+       "setup": {
+        "options": [
+         "lockdown",
+         "sysctl.kernel.kexec_load_disabled"
+        ]
+       }
+      }
+     ]
+    },
+    "cdsp": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "cdsp running (qcom/glymur/microsoft/surface-pro-12th-edition/qccdsp8480.mbn)",
+       "depth": "look",
+       "kernel": "7.3.6-50-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-08T19:28:15.410Z",
+       "run": "RUN-P567SGWQTY",
+       "setup": {
+        "options": [
+         "lockdown",
+         "sysctl.kernel.kexec_load_disabled"
+        ]
+       }
+      }
+     ]
+    },
+    "battery": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "hid-0018:04F3:44F5.0001-battery-7 at 0%, Unknown",
+       "depth": "look",
+       "kernel": "7.3.6-50-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-08T19:28:15.410Z",
+       "run": "RUN-P567SGWQTY",
+       "setup": {
+        "options": [
+         "lockdown",
+         "sysctl.kernel.kexec_load_disabled"
+        ]
+       }
+      }
+     ]
+    },
+    "charging": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "ucsi-source-psy-pmic_glink.ucsi.01 PD, 2250 mA",
+       "depth": "look",
+       "kernel": "7.3.6-50-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-08T19:28:15.410Z",
+       "run": "RUN-P567SGWQTY",
+       "setup": {
+        "options": [
+         "lockdown",
+         "sysctl.kernel.kexec_load_disabled"
+        ]
+       }
+      }
+     ]
+    },
+    "tpm": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "tpm0 (tpm_qcom_spss), TPM 2.0, tpmrm0 ready, PCR read answered",
+       "depth": "test",
+       "kernel": "7.3.6-50-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-08T19:28:15.410Z",
+       "run": "RUN-P567SGWQTY",
+       "setup": {
+        "options": [
+         "lockdown",
+         "sysctl.kernel.kexec_load_disabled"
+        ]
+       }
+      }
+     ]
+    },
     "speakers": {
      "machines": 1,
      "states": {
@@ -17227,258 +17737,6 @@
        "os": "Omarchy",
        "created": "2026-12-08T09:36:36.164Z",
        "run": "RUN-CRBETPF82M",
-       "setup": {
-        "options": [
-         "lockdown",
-         "sysctl.kernel.kexec_load_disabled"
-        ]
-       }
-      }
-     ]
-    },
-    "display": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "eDP-1 connected, 2880x1920",
-       "depth": "look",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-08T09:31:06.470Z",
-       "run": "RUN-ZYBWRN5DAK",
-       "setup": {
-        "options": [
-         "lockdown",
-         "sysctl.kernel.kexec_load_disabled"
-        ]
-       }
-      }
-     ]
-    },
-    "disk-unlock": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "the screen came up at 0.2 s and the built-in keyboard at 1.4 s, and the encrypted disk opened at 6.7 s",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-08T09:31:06.470Z",
-       "run": "RUN-ZYBWRN5DAK",
-       "setup": {
-        "options": [
-         "lockdown",
-         "sysctl.kernel.kexec_load_disabled"
-        ]
-       }
-      }
-     ]
-    },
-    "wifi-address": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "wlP4p1s0 (ath12k_wifi7_pci) has an address set by the system (not from the card)",
-       "depth": "look",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-08T09:31:06.470Z",
-       "run": "RUN-ZYBWRN5DAK",
-       "setup": {
-        "options": [
-         "lockdown",
-         "sysctl.kernel.kexec_load_disabled"
-        ]
-       }
-      }
-     ]
-    },
-    "adsp": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "adsp running (qcom/glymur/microsoft/surface-pro-12th-edition/qcadsp8480.mbn)",
-       "depth": "look",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-08T09:31:06.470Z",
-       "run": "RUN-ZYBWRN5DAK",
-       "setup": {
-        "options": [
-         "lockdown",
-         "sysctl.kernel.kexec_load_disabled"
-        ]
-       }
-      }
-     ]
-    },
-    "cdsp": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "cdsp running (qcom/glymur/microsoft/surface-pro-12th-edition/qccdsp8480.mbn)",
-       "depth": "look",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-08T09:31:06.470Z",
-       "run": "RUN-ZYBWRN5DAK",
-       "setup": {
-        "options": [
-         "lockdown",
-         "sysctl.kernel.kexec_load_disabled"
-        ]
-       }
-      }
-     ]
-    },
-    "battery": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "hid-0018:04F3:44F5.0005-battery-7 at 0%, Unknown",
-       "depth": "look",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-08T09:31:06.470Z",
-       "run": "RUN-ZYBWRN5DAK",
-       "setup": {
-        "options": [
-         "lockdown",
-         "sysctl.kernel.kexec_load_disabled"
-        ]
-       }
-      }
-     ]
-    },
-    "charging": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "ucsi-source-psy-pmic_glink.ucsi.02 PD, 2250 mA",
-       "depth": "look",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-08T09:31:06.470Z",
-       "run": "RUN-ZYBWRN5DAK",
-       "setup": {
-        "options": [
-         "lockdown",
-         "sysctl.kernel.kexec_load_disabled"
-        ]
-       }
-      }
-     ]
-    },
-    "camera": {
-     "machines": 1,
-     "states": {
-      "broken": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "broken",
-       "how": "measured",
-       "note": null,
-       "evidence": "no camera device",
-       "depth": "look",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-08T09:31:06.470Z",
-       "run": "RUN-ZYBWRN5DAK",
-       "setup": {
-        "options": [
-         "lockdown",
-         "sysctl.kernel.kexec_load_disabled"
-        ]
-       }
-      }
-     ]
-    },
-    "tpm": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "tpm0 (tpm_qcom_spss), TPM 2.0, tpmrm0 ready, PCR read answered",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-08T09:31:06.470Z",
-       "run": "RUN-ZYBWRN5DAK",
        "setup": {
         "options": [
          "lockdown",

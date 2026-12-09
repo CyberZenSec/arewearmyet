@@ -1,23 +1,23 @@
 {
-  "collected": "2026-12-08T16:53:07.784Z",
+  "collected": "2026-12-09T19:06:24.256Z",
   "stale": [],
-  "linuxNext": "20261208",
+  "linuxNext": "20261209",
   "firmwareRelease": "20261124",
   "omarchy": {
     "channel": "edge",
-    "kernel": "7.3.6-49",
+    "kernel": "7.3.6-52",
     "systemd": "262.2-1",
     "kernelBase": "v7.3",
     "systemdRelease": "v262",
     "image": {
-      "version": "2026.12.08.535",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.08.535/omarchy-edge-2026.12.08.535-snapdragon.iso",
-      "kernel": "7.3.6-47-omarchy"
+      "version": "2026.12.09.536",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.09.536/omarchy-edge-2026.12.09.536-snapdragon.iso",
+      "kernel": "7.3.6-51-omarchy"
     },
     "armImage": {
-      "version": "2026.12.08.535",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.08.535/omarchy-edge-2026.12.08.535-aarch64.iso",
-      "kernel": "7.3.6-47-omarchy"
+      "version": "2026.12.09.536",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.09.536/omarchy-edge-2026.12.09.536-aarch64.iso",
+      "kernel": "7.3.6-51-omarchy"
     },
     "channels": [
       {
@@ -2559,7 +2559,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.6-49",
+        "kernel": "7.3.6-52",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -2646,6 +2646,7 @@
           "x1e80100-dell-inspiron-14-plus-7441.dts",
           "x1e80100-dell-latitude-7455.dts",
           "x1e80100-dell-xps13-9345.dts",
+          "x1e80100-google-mica.dts",
           "x1e80100-honor-magicbook-art-14.dts",
           "x1e80100-hp-elitebook-ultra-g1q.dts",
           "x1e80100-hp-omnibook-x14.dts",
@@ -2817,6 +2818,7 @@
           "x1p42100-hp-omnibook-x14-kr0.json",
           "x1p42100-hp-omnibook-x16-cp0.json",
           "x1p42100-hp-probook-4-g1q.json",
+          "x1p42100-lenovo-ideapad-slim5x-lcd.json",
           "x1p42100-microsoft-surface-laptop-13.json",
           "x1p42100-microsoft-surface-pro-12in.json",
           "x1p42100-samsung-galaxy-book4-edge-15.json",
@@ -9675,12 +9677,8 @@
       ],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": null,
-        "deviceTreePull": {
-          "url": "https://github.com/omacom/omarchy-pkgs/pull/5190",
-          "number": 5190,
-          "title": "linux-omarchy-dtbs: add the base Mica Googlebook device tree"
-        },
+        "deviceTree": "edge",
+        "deviceTreePull": null,
         "ids": null,
         "idsPull": null,
         "firmware": "windows",
@@ -9689,7 +9687,7 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "pr",
+        "deviceTree": "edge",
         "ids": "none",
         "firmware": "none"
       },
@@ -9720,18 +9718,23 @@
         {
           "chip": "X1E-80-100",
           "compatible": "google,mica",
-          "computed": "none",
-          "treeChannel": null,
+          "computed": "manual",
+          "treeChannel": "edge",
           "idsChannel": null,
           "bootChannel": null,
-          "treePull": {
-            "url": "https://github.com/omacom/omarchy-pkgs/pull/5190",
-            "number": 5190,
-            "title": "linux-omarchy-dtbs: add the base Mica Googlebook device tree"
-          },
+          "treePull": null,
           "idsPull": null,
-          "deviceTree": null,
-          "firmwareNeeded": [],
+          "deviceTree": {
+            "file": "x1e80100-google-mica.dts",
+            "firstRelease": null,
+            "inNext": false,
+            "upstream": false,
+            "patch": "linux-omarchy-dtbs/0136-arm64-dts-qcom-Add-the-Dell-XPS-13-9345-Googlebook.patch"
+          },
+          "firmwareNeeded": [
+            "qcom/x1e80100/google/mica/adsp.mdt",
+            "qcom/x1e80100/google/mica/adsp_dtb.mdt"
+          ],
           "ids": [],
           "stubble": [],
           "outcome": "works",
@@ -13457,10 +13460,10 @@
           "model": "LCD",
           "chip": "X1P-42-100",
           "compatible": "lenovo,ideapad-slim5x-lcd",
-          "computed": "manual",
+          "computed": "should",
           "treeChannel": "stable",
-          "idsChannel": null,
-          "bootChannel": null,
+          "idsChannel": "edge",
+          "bootChannel": "edge",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -16527,7 +16530,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the disk password prompt works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-50. There, the installer from a USB stick works, and the disk password prompt works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -16556,9 +16559,9 @@
         "devicetreePosted": null,
         "devicetreeOutOfTree": "https://github.com/omacom/omarchy-pkgs/pull/2774",
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/microsoft-surface-pro-12th-edition",
-        "ids": "collected",
+        "ids": "posted",
         "idsCollected": "https://github.com/turbineBMW/omarchy-hardware-reports/issues/68",
-        "idsStubble": null,
+        "idsStubble": "https://github.com/ubuntu/stubble/pull/130",
         "firmware": "download",
         "firmwareMissing": [],
         "firmwareAudioOnly": false,
@@ -16597,12 +16600,18 @@
             "qcom/glymur/microsoft/surface-pro-12th-edition/cdsp_dtbs.elf"
           ],
           "ids": [],
-          "stubble": [],
+          "stubble": [
+            {
+              "file": "mahua-microsoft-surface-pro-12th-edition.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/130"
+            }
+          ],
           "outcome": "works",
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the disk password prompt works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-50. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -16633,12 +16642,18 @@
             "qcom/glymur/microsoft/surface-pro-12th-edition/cdsp_dtbs.elf"
           ],
           "ids": [],
-          "stubble": [],
+          "stubble": [
+            {
+              "file": "mahua-microsoft-surface-pro-12th-edition-lcd.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/130"
+            }
+          ],
           "outcome": "works",
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the disk password prompt works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-50. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -17064,13 +17079,25 @@
         "ids": "listed",
         "idsCollected": null,
         "idsStubble": null,
-        "firmware": "download",
-        "firmwareMissing": [],
+        "firmware": "next-release",
+        "firmwareMissing": [
+          "qcdxkmsuc8380.mbn",
+          "qcadsp8380.mbn",
+          "adsp_dtbs.elf",
+          "qccdsp8380.mbn",
+          "cdsp_dtbs.elf"
+        ],
         "firmwareAudioOnly": false,
         "firmwareDownload": "/firmware/#qcom-x1e80100-Thundercomm-DEVKIT",
         "firmwarePosted": null,
-        "firmwareUpstream": "missing",
-        "firmwareUpstreamMissing": [],
+        "firmwareUpstream": "next-release",
+        "firmwareUpstreamMissing": [
+          "qcdxkmsuc8380.mbn",
+          "qcadsp8380.mbn",
+          "adsp_dtbs.elf",
+          "qccdsp8380.mbn",
+          "cdsp_dtbs.elf"
+        ],
         "firmwareFolders": [],
         "acpi": "collected",
         "acpiUrls": [
@@ -21226,7 +21253,9 @@
         "compatible": "hp,kalambo-elitebook-x-g2q-lcd"
       }
     ],
-    "firmware": [],
+    "firmware": [
+      "qcom/x1e80100/Thundercomm/DEVKIT"
+    ],
     "acpi": [
       "acer-aspire-14-ai-a14-11m",
       "acer-aspire-16-ai-a16-11m",
@@ -21244,6 +21273,7 @@
       "lenovo-thinkcentre-neo-50q-qc",
       "samsung-galaxy-book4-edge-16-np960xmb",
       "samsung-galaxy-book6-edge-16",
+      "hardware-reports/lenovo/21n1001qus",
       "hardware-reports/lenovo/83ed",
       "hardware-reports/fujitsu-client-computing-limited/fmvuh09001",
       "hardware-reports/lenovo/83hl",
