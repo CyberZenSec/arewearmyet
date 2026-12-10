@@ -1,23 +1,23 @@
 {
-  "collected": "2026-12-09T19:06:24.256Z",
+  "collected": "2026-12-10T21:01:57.436Z",
   "stale": [],
-  "linuxNext": "20261209",
+  "linuxNext": "20261210",
   "firmwareRelease": "20261124",
   "omarchy": {
     "channel": "edge",
-    "kernel": "7.3.6-52",
+    "kernel": "7.3.8-1",
     "systemd": "262.2-1",
     "kernelBase": "v7.3",
     "systemdRelease": "v262",
     "image": {
-      "version": "2026.12.09.536",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.09.536/omarchy-edge-2026.12.09.536-snapdragon.iso",
-      "kernel": "7.3.6-51-omarchy"
+      "version": "2026.12.10.537",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.10.537/omarchy-edge-2026.12.10.537-snapdragon.iso",
+      "kernel": "7.3.6-52-omarchy"
     },
     "armImage": {
-      "version": "2026.12.09.536",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.09.536/omarchy-edge-2026.12.09.536-aarch64.iso",
-      "kernel": "7.3.6-51-omarchy"
+      "version": "2026.12.10.537",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.10.537/omarchy-edge-2026.12.10.537-aarch64.iso",
+      "kernel": "7.3.6-52-omarchy"
     },
     "channels": [
       {
@@ -2559,7 +2559,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.6-52",
+        "kernel": "7.3.8-1",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -4533,7 +4533,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.0-20.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -4614,7 +4614,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.0-20.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -12229,7 +12229,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-38. There, the installer from a USB stick works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-51. There, the installer from a USB stick works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -12309,7 +12309,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-38. There, the installer from a USB stick works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-51. There, the installer from a USB stick works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -17321,10 +17321,10 @@
         "firmware": "stable"
       },
       "upstream": {
-        "deviceTree": "next",
+        "deviceTree": "posted",
         "firstRelease": null,
         "devicetreePosted": "https://patchwork.kernel.org/project/linux-arm-msm/patch/20260930212421.4810-4-mstoretv@cern.ch/",
-        "devicetreeOutOfTree": null,
+        "devicetreeOutOfTree": "https://github.com/omacom/omarchy-pkgs/blob/master/pkgbuilds/linux-omarchy-aarch64/2592-arm64-dts-qcom-Add-hamoa-Samsung-Galaxy-Book4-Edge-d.patch",
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/samsung-galaxy-book4-edge-16",
         "ids": "posted",
         "idsCollected": "https://github.com/anatase-org/kernel-anatase/blob/anatase-7.0/x1e84100-samsung-galaxy-book4-edge-16.json",
@@ -17354,9 +17354,9 @@
           "deviceTree": {
             "file": "x1e84100-samsung-galaxy-book4-edge-16.dts",
             "firstRelease": null,
-            "inNext": true,
-            "upstream": true,
-            "patch": null
+            "inNext": false,
+            "upstream": false,
+            "patch": "linux-omarchy-aarch64/2592-arm64-dts-qcom-Add-hamoa-Samsung-Galaxy-Book4-Edge-d.patch"
           },
           "firmwareNeeded": [
             "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcdxkmsuc8380.mbn",
@@ -17439,10 +17439,10 @@
         "firmware": "stable"
       },
       "upstream": {
-        "deviceTree": "next",
+        "deviceTree": "posted",
         "firstRelease": null,
         "devicetreePosted": "https://patchwork.kernel.org/project/linux-arm-msm/patch/20260930212421.4810-4-mstoretv@cern.ch/",
-        "devicetreeOutOfTree": null,
+        "devicetreeOutOfTree": "https://github.com/omacom/omarchy-pkgs/blob/master/pkgbuilds/linux-omarchy-aarch64/2592-arm64-dts-qcom-Add-hamoa-Samsung-Galaxy-Book4-Edge-d.patch",
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/samsung-galaxy-book4-edge-14",
         "ids": "posted",
         "idsCollected": "https://github.com/birkskyum/arewearmyet/discussions/30",
@@ -17474,9 +17474,9 @@
           "deviceTree": {
             "file": "x1e80100-samsung-galaxy-book4-edge-14.dts",
             "firstRelease": null,
-            "inNext": true,
-            "upstream": true,
-            "patch": null
+            "inNext": false,
+            "upstream": false,
+            "patch": "linux-omarchy-aarch64/2592-arm64-dts-qcom-Add-hamoa-Samsung-Galaxy-Book4-Edge-d.patch"
           },
           "firmwareNeeded": [
             "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcdxkmsuc8380.mbn",
@@ -17515,9 +17515,9 @@
           "deviceTree": {
             "file": "x1e80100-samsung-galaxy-book4-edge-14.dts",
             "firstRelease": null,
-            "inNext": true,
-            "upstream": true,
-            "patch": null
+            "inNext": false,
+            "upstream": false,
+            "patch": "linux-omarchy-aarch64/2592-arm64-dts-qcom-Add-hamoa-Samsung-Galaxy-Book4-Edge-d.patch"
           },
           "firmwareNeeded": [
             "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcdxkmsuc8380.mbn",
@@ -21273,6 +21273,7 @@
       "lenovo-thinkcentre-neo-50q-qc",
       "samsung-galaxy-book4-edge-16-np960xmb",
       "samsung-galaxy-book6-edge-16",
+      "hardware-reports/samsung-electronics-co-ltd/galaxy-book-go-lte",
       "hardware-reports/lenovo/21n1001qus",
       "hardware-reports/lenovo/83ed",
       "hardware-reports/fujitsu-client-computing-limited/fmvuh09001",

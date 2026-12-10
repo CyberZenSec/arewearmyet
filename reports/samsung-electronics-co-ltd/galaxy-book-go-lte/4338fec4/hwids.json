@@ -1,0 +1,21 @@
+{
+  "type": "devicetree",
+  "name": "SAMSUNG ELECTRONICS CO., LTD. Galaxy Book Go (LTE)",
+  "compatible": "",
+  "hwids": [
+    "6e4af798-15c9-5946-ba23-8dbf4061d598",
+    "bb0de41b-97a2-55f3-a198-8645119bf25a",
+    "6424c152-8985-5bef-b434-f25fb5184960",
+    "2ed9f547-57f6-5ccf-a7d5-f7e632255914",
+    "82e2ebed-8ade-5aec-ad6f-d040ef549d29",
+    "1997af35-39cc-579f-be9a-85ccfe042324",
+    "b1cf5c22-39c9-555f-97ce-ac00d5f725e4",
+    "c3625f39-2d65-5331-b55a-bed8b2eb7aa7",
+    "17954a1e-5797-5354-9dd6-f62beeb4b1f1",
+    "8b389e7e-b3c5-5f2d-8f9f-7e6b238a9407",
+    "ec066dc6-037d-53a4-89ba-94a8aa2d53d1",
+    "8cbe519f-049b-5a4a-a7fb-326c91e13f8d",
+    "f9af0b10-be6d-589f-a51d-56f05e33237b",
+    "22bfc7e6-3470-5978-a38e-f40f6f8a6250"
+  ]
+}

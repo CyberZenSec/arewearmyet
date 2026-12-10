@@ -1,0 +1,299 @@
+{
+  "format": 2,
+  "tool": "1.4.0",
+  "id": "a1c78b83",
+  "created": "2026-12-10",
+  "os": "Windows 11 Professional 26H2 (build 26300.10248, Arm64)",
+  "identity": {
+    "manufacturer": "Dell Inc.",
+    "family": "Inspiron",
+    "productName": "Inspiron 14 5441",
+    "sku": "0C84",
+    "version": null,
+    "baseboardManufacturer": "Dell Inc.",
+    "baseboardProduct": "0DM3W1",
+    "biosVendor": "Dell Inc.",
+    "biosVersion": "2.17.0",
+    "biosDate": "09/ 1/2026",
+    "biosMajor": 2,
+    "biosMinor": 17,
+    "enclosureType": 10
+  },
+  "processor": "Snapdragon(R) X Plus - X1P42100 - Qualcomm(R) Oryon(TM) CPU",
+  "panel": "LGD07a6",
+  "chids": [
+    {
+      "type": "0",
+      "fields": "MFPS--BvRr--",
+      "value": "91c32e66-9d0e-57ab-8feb-9b1071e5b05f"
+    },
+    {
+      "type": "1",
+      "fields": "MFP---BvRr--",
+      "value": "af59c7b4-86bb-532c-b983-bddf8b370947"
+    },
+    {
+      "type": "2",
+      "fields": "M-P---BvRr--",
+      "value": "2835655a-bda7-5448-868e-98acdc162067"
+    },
+    {
+      "type": "3",
+      "fields": "MFPSmp------",
+      "value": "d8bc7a2f-05f0-5983-abb2-b0ffcbe47bf4"
+    },
+    {
+      "type": "4",
+      "fields": "MFPS--------",
+      "value": "2d64da22-4984-5a97-8d25-f27e4794e196"
+    },
+    {
+      "type": "5",
+      "fields": "MFP---------",
+      "value": "90eab468-ac3a-5857-bac2-606a088a539b"
+    },
+    {
+      "type": "6",
+      "fields": "M--Smp------",
+      "value": "f2d7abf1-668c-5adf-94f8-5231d3f92e0f"
+    },
+    {
+      "type": "7",
+      "fields": "M--S--------",
+      "value": "8dd6ba4a-10ab-594e-95c5-aa78f81c0621"
+    },
+    {
+      "type": "8",
+      "fields": "M-P-mp------",
+      "value": "be47367f-a666-5bc3-aa35-ef681c846099"
+    },
+    {
+      "type": "9",
+      "fields": "M-P---------",
+      "value": "924908db-a80b-5fff-8917-7e9b79e933eb"
+    },
+    {
+      "type": "10",
+      "fields": "MF--mp------",
+      "value": "c97daef6-221d-5565-974a-9e14acc519bd"
+    },
+    {
+      "type": "11",
+      "fields": "MF----------",
+      "value": "717bca8b-c237-5776-9736-3922a63c6938"
+    },
+    {
+      "type": "12",
+      "fields": "M---------e-",
+      "value": "5c163113-9296-5c8d-a92d-ae04eb59a0f7"
+    },
+    {
+      "type": "13",
+      "fields": "M---mp------",
+      "value": "1683f9ac-a3d1-557d-8890-affe263329da"
+    },
+    {
+      "type": "14",
+      "fields": "M-----------",
+      "value": "85d38fda-fc0e-5c6f-808f-076984ae7978"
+    },
+    {
+      "type": "ext0",
+      "fields": "MFP--------E",
+      "value": "d353e84c-b5f1-59f1-8474-965cc2c85049"
+    },
+    {
+      "type": "ext1",
+      "fields": "MF---------E",
+      "value": "38d94ebd-2634-5789-ba13-68531da756dd"
+    },
+    {
+      "type": "ext2",
+      "fields": "M--S-------E",
+      "value": "af211230-85da-5ddb-bd57-caa2624c0506"
+    }
+  ],
+  "windowsChids": [
+    "91c32e66-9d0e-57ab-8feb-9b1071e5b05f",
+    "af59c7b4-86bb-532c-b983-bddf8b370947",
+    "2835655a-bda7-5448-868e-98acdc162067",
+    "2d64da22-4984-5a97-8d25-f27e4794e196",
+    "90eab468-ac3a-5857-bac2-606a088a539b",
+    "8dd6ba4a-10ab-594e-95c5-aa78f81c0621",
+    "924908db-a80b-5fff-8917-7e9b79e933eb",
+    "717bca8b-c237-5776-9736-3922a63c6938",
+    "5c163113-9296-5c8d-a92d-ae04eb59a0f7",
+    "85d38fda-fc0e-5c6f-808f-076984ae7978"
+  ],
+  "smbiosVersion": "3.3",
+  "acpi": [
+    {
+      "signature": "FACP",
+      "file": "acpi/facp.dat",
+      "size": 276,
+      "revision": 5,
+      "oemId": "QCOM",
+      "oemTableId": "QCOMEDK2",
+      "oemRevision": 33664
+    },
+    {
+      "signature": "DSDT",
+      "file": "acpi/dsdt.dat",
+      "size": 291448,
+      "revision": 2,
+      "oemId": "QCOMM",
+      "oemTableId": "SDM8380",
+      "oemRevision": 3
+    },
+    {
+      "signature": "APIC",
+      "file": "acpi/apic.dat",
+      "size": 1049,
+      "revision": 5,
+      "oemId": "QCOM",
+      "oemTableId": "QCOMEDK2",
+      "oemRevision": 33664
+    },
+    {
+      "signature": "BGRT",
+      "file": "acpi/bgrt.dat",
+      "size": 56,
+      "revision": 1,
+      "oemId": "QCOM",
+      "oemTableId": "QCOMEDK2",
+      "oemRevision": 1
+    },
+    {
+      "signature": "CSRT",
+      "file": "acpi/csrt.dat",
+      "size": 47454,
+      "revision": 0,
+      "oemId": "QCOM",
+      "oemTableId": "QCOMEDK2",
+      "oemRevision": 33664
+    },
+    {
+      "signature": "DBG2",
+      "file": "acpi/dbg2.dat",
+      "size": 1518,
+      "revision": 1,
+      "oemId": "QCOM",
+      "oemTableId": "QCOMEDK2",
+      "oemRevision": 33664
+    },
+    {
+      "signature": "FACS",
+      "file": "acpi/facs.dat",
+      "size": 64,
+      "revision": 65,
+      "oemId": "??",
+      "oemTableId": "",
+      "oemRevision": 0
+    },
+    {
+      "signature": "FPDT",
+      "file": "acpi/fpdt.dat",
+      "size": 52,
+      "revision": 1,
+      "oemId": "QCOM",
+      "oemTableId": "QCOMEDK2",
+      "oemRevision": 1
+    },
+    {
+      "signature": "GTDT",
+      "file": "acpi/gtdt.dat",
+      "size": 156,
+      "revision": 2,
+      "oemId": "QCOM",
+      "oemTableId": "QCOMEDK2",
+      "oemRevision": 33664
+    },
+    {
+      "signature": "IORT",
+      "file": "acpi/iort.dat",
+      "size": 5366,
+      "revision": 0,
+      "oemId": "QCOM",
+      "oemTableId": "QCOMEDK2",
+      "oemRevision": 33664
+    },
+    {
+      "signature": "MCFG",
+      "file": "acpi/mcfg.dat",
+      "size": 172,
+      "revision": 1,
+      "oemId": "QCOM",
+      "oemTableId": "QCOMEDK2",
+      "oemRevision": 33664
+    },
+    {
+      "signature": "PPTT",
+      "file": "acpi/pptt.dat",
+      "size": 570,
+      "revision": 1,
+      "oemId": "QCOM",
+      "oemTableId": "QCOMEDK2",
+      "oemRevision": 33664
+    },
+    {
+      "signature": "SDEV",
+      "file": "acpi/sdev.dat",
+      "size": 110,
+      "revision": 1,
+      "oemId": "QCOM",
+      "oemTableId": "QCOMEDK2",
+      "oemRevision": 33664
+    },
+    {
+      "signature": "SPCR",
+      "file": "acpi/spcr.dat",
+      "size": 80,
+      "revision": 2,
+      "oemId": "QCOM",
+      "oemTableId": "QCOMEDK2",
+      "oemRevision": 33664
+    },
+    {
+      "signature": "TPM2",
+      "file": "acpi/tpm2.dat",
+      "size": 84,
+      "revision": 3,
+      "oemId": "QCOM",
+      "oemTableId": "QCOMEDK2",
+      "oemRevision": 33664
+    },
+    {
+      "signature": "XSDT",
+      "file": "acpi/xsdt.dat",
+      "size": 156,
+      "revision": 1,
+      "oemId": "QCOM",
+      "oemTableId": "QCOMEDK2",
+      "oemRevision": 33664
+    }
+  ],
+  "displays": [
+    {
+      "file": "edid/0-LGD07a6-internal.bin",
+      "panel": "LGD07a6",
+      "internal": true
+    }
+  ],
+  "redactions": [
+    "Processor serial number",
+    "Battery serial number",
+    "System serial number",
+    "System UUID",
+    "Baseboard serial number",
+    "Chassis serial number",
+    "SoC serial number in the ACPI tables (SOSN)",
+    "Display serial numbers in EDID",
+    "MSDM ACPI table (holds the Windows product key)",
+    "58 Bluetooth, printer, drive, network and audio-endpoint devices",
+    "USB serial numbers and MAC addresses in device IDs",
+    "The computer and user names, wherever they appear",
+    "Serial numbers and the system UUID, wherever else they appear",
+    "8 registry values and properties named as serial numbers, addresses or identifiers"
+  ],
+  "problems": []
+}
