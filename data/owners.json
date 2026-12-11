@@ -5320,6 +5320,74 @@
   "asus-zenbook-a14-ux3407na": {
    "machines": 2,
    "checks": {
+    "headphones": {
+     "machines": 2,
+     "states": {
+      "works": 1,
+      "broken": 1
+     },
+     "how": {
+      "owner": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.8-6-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-11T18:56:37.746Z",
+       "run": "RUN-N6NJKSK6TY",
+       "needs": {
+        "text": "Local test WCD9378/SoundWire/SDCA kernel modules, hw-test test DTB, updated AudioReach topology, and UCM profile (pending omacom/omarchy-pkgs#4365, #4366, #4367, #4368).",
+        "how": "agent",
+        "created": "2026-12-01T22:06:58.859Z"
+       }
+      },
+      {
+       "state": "broken",
+       "how": "owner",
+       "note": "With headphones plugged in, the sound stays on the speakers.",
+       "evidence": "the sound server offers no headphone output on the built-in sound card",
+       "depth": "test",
+       "kernel": "7.3.6-29-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-04T14:39:18.003Z",
+       "run": "RUN-CMX3YAM7AN"
+      }
+     ],
+     "changed": 1,
+     "fixed": {
+      "machines": 1,
+      "from": "7.3.6-38-omarchy",
+      "to": "7.3.8-6-omarchy",
+      "since": "2026-12-11T18:56:37.746Z"
+     }
+    },
+    "headset": {
+     "machines": 1,
+     "states": {
+      "partial": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "partial",
+       "how": "owner",
+       "note": "Headset playback works, but the headset microphone records quietly, 36 dB below the test tone.",
+       "evidence": "headset mic recorded at -48 dB, where the test tone plays at -12 dB, input volume 100%",
+       "depth": "test",
+       "kernel": "7.3.8-6-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-11T18:53:35.587Z",
+       "run": "RUN-MCT7P4HPPF"
+      }
+     ]
+    },
     "external-display": {
      "machines": 1,
      "states": {
@@ -5369,46 +5437,6 @@
        "run": "RUN-XRV4DZFZMV"
       }
      ]
-    },
-    "headphones": {
-     "machines": 2,
-     "states": {
-      "partial": 1,
-      "broken": 1
-     },
-     "how": {
-      "owner": 2
-     },
-     "latest": [
-      {
-       "state": "partial",
-       "how": "owner",
-       "note": "Left and right headphone channels are swapped.",
-       "evidence": null,
-       "depth": "test",
-       "kernel": "7.3.6-38-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-07T07:46:41.833Z",
-       "run": "RUN-JXFRSC4CSC",
-       "needs": {
-        "text": "Local test WCD9378/SoundWire/SDCA kernel modules, hw-test test DTB, updated AudioReach topology, and UCM profile (pending omacom/omarchy-pkgs#4365, #4366, #4367, #4368).",
-        "how": "agent",
-        "created": "2026-12-01T22:06:58.859Z"
-       }
-      },
-      {
-       "state": "broken",
-       "how": "owner",
-       "note": "With headphones plugged in, the sound stays on the speakers.",
-       "evidence": "the sound server offers no headphone output on the built-in sound card",
-       "depth": "test",
-       "kernel": "7.3.6-29-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-04T14:39:18.003Z",
-       "run": "RUN-CMX3YAM7AN"
-      }
-     ],
-     "changed": 1
     },
     "video-decode": {
      "machines": 2,
@@ -10119,6 +10147,98 @@
   "hp-omnibook-x-14-kr": {
    "machines": 1,
    "checks": {
+    "speakers": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "by the microphones at half volume, left speaker heard at -42 dB, right speaker heard at -47 dB, the left side 5 dB louder than the right at the microphones",
+       "depth": "test",
+       "kernel": "7.3.8-6-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-11T19:18:43.804Z",
+       "run": "RUN-6MPNQBNF4B",
+       "needs": {
+        "text": "Local hp-omnibook-x16-audio package from omacom/omarchy-pkgs PR #4584, which supplies the board-named AudioReach topology and ALSA UCM profile so the sound card registers.",
+        "how": "agent",
+        "proved": true,
+        "created": "2026-12-03T12:54:43.022Z"
+       }
+      }
+     ],
+     "changed": 1,
+     "fixed": {
+      "machines": 1,
+      "from": "7.3.0-72-omarchy",
+      "to": "7.3.6-38-omarchy",
+      "since": "2026-12-06T19:17:45.706Z"
+     }
+    },
+    "microphones": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "the speakers at half volume recorded as 300 Hz at -51 dB, 1000 Hz at -49 dB, 3000 Hz at -49 dB, and noise with nothing playing -61 dB, input volume 100%",
+       "depth": "test",
+       "kernel": "7.3.8-6-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-11T19:18:43.804Z",
+       "run": "RUN-6MPNQBNF4B",
+       "needs": {
+        "text": "Local hp-omnibook-x16-audio package from omacom/omarchy-pkgs PR #4584, which supplies the board-named AudioReach topology and ALSA UCM profile so the sound card registers.",
+        "how": "agent",
+        "proved": true,
+        "created": "2026-12-03T12:54:43.616Z"
+       }
+      }
+     ],
+     "changed": 1,
+     "fixed": {
+      "machines": 1,
+      "from": "7.3.0-72-omarchy",
+      "to": "7.3.6-38-omarchy",
+      "since": "2026-12-06T19:17:45.706Z"
+     }
+    },
+    "headset": {
+     "machines": 1,
+     "states": {
+      "partial": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "partial",
+       "how": "owner",
+       "note": "Headset playback works, but the headset microphone records quietly, 29 dB below the test tone.",
+       "evidence": "headset mic recorded at -41 dB, where the test tone plays at -12 dB, input volume 100%",
+       "depth": "test",
+       "kernel": "7.3.8-6-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-11T19:15:59.773Z",
+       "run": "RUN-WPTBK7CVCV"
+      }
+     ]
+    },
     "hdmi": {
      "machines": 1,
      "states": {
@@ -10169,76 +10289,6 @@
       }
      ],
      "changed": 1
-    },
-    "speakers": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "by the microphones at half volume, left speaker heard at -46 dB, right speaker heard at -47 dB, both sides about equally loud at the microphones",
-       "depth": "test",
-       "kernel": "7.3.6-38-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-06T19:17:45.706Z",
-       "run": "RUN-FJKGXQ78AT",
-       "needs": {
-        "text": "Local hp-omnibook-x16-audio package from omacom/omarchy-pkgs PR #4584, which supplies the board-named AudioReach topology and ALSA UCM profile so the sound card registers.",
-        "how": "agent",
-        "proved": true,
-        "created": "2026-12-03T12:54:43.022Z"
-       }
-      }
-     ],
-     "changed": 1,
-     "fixed": {
-      "machines": 1,
-      "from": "7.3.0-72-omarchy",
-      "to": "7.3.6-38-omarchy",
-      "since": "2026-12-06T19:17:45.706Z"
-     }
-    },
-    "microphones": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "the speakers at half volume recorded as 300 Hz at -51 dB, 1000 Hz at -49 dB, 3000 Hz at -43 dB, and noise with nothing playing -59 dB, input volume 100%",
-       "depth": "test",
-       "kernel": "7.3.6-38-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-06T19:17:45.706Z",
-       "run": "RUN-FJKGXQ78AT",
-       "needs": {
-        "text": "Local hp-omnibook-x16-audio package from omacom/omarchy-pkgs PR #4584, which supplies the board-named AudioReach topology and ALSA UCM profile so the sound card registers.",
-        "how": "agent",
-        "proved": true,
-        "created": "2026-12-03T12:54:43.616Z"
-       }
-      }
-     ],
-     "changed": 1,
-     "fixed": {
-      "machines": 1,
-      "from": "7.3.0-72-omarchy",
-      "to": "7.3.6-38-omarchy",
-      "since": "2026-12-06T19:17:45.706Z"
-     }
     },
     "camera": {
      "machines": 1,

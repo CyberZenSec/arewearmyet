@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-10T21:01:57.436Z",
+  "collected": "2026-12-11T22:05:28.319Z",
   "kernelReleases": [
     "v5.10",
     "v5.11",
@@ -44,7 +44,7 @@
     "v261",
     "v262"
   ],
-  "linuxNext": "20261210",
+  "linuxNext": "20261211",
   "deviceTrees": [
     {
       "file": "glymur-asus-ascent-qn10.dts",
@@ -9148,7 +9148,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.8-1",
+        "kernel": "7.3.8-7",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -13030,44 +13030,31 @@
       }
     ],
     "image": {
-      "version": "2026.12.10.537",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.10.537/omarchy-edge-2026.12.10.537-snapdragon.iso",
-      "kernel": "7.3.6-52-omarchy"
+      "version": "2026.12.11.538",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.11.538/omarchy-edge-2026.12.11.538-snapdragon.iso",
+      "kernel": "7.3.8-2-omarchy"
     },
     "armImage": {
-      "version": "2026.12.10.537",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.10.537/omarchy-edge-2026.12.10.537-aarch64.iso",
-      "kernel": "7.3.6-52-omarchy"
+      "version": "2026.12.11.538",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.11.538/omarchy-edge-2026.12.11.538-aarch64.iso",
+      "kernel": "7.3.8-2-omarchy"
     },
     "pulls": [
       {
-        "number": 5257,
-        "title": "asus-zenbook-a14-firmware: install the NPU's CDSP shells",
-        "url": "https://github.com/omacom/omarchy-pkgs/pull/5257",
+        "number": 5493,
+        "title": "microsoft-surface-laptop-8-firmware (20261102-3), linux-omarchy-dtbs (7.3-162): Surface Laptop 8 13.8″ Mahua Iris video codec",
+        "url": "https://github.com/omacom/omarchy-pkgs/pull/5493",
         "draft": false,
         "deviceTrees": [],
         "ids": [],
         "firmware": [
-          "qcom/x1e80100/ASUSTeK/zenbook-a14/adsp_dtbs.elf",
-          "qcom/x1e80100/ASUSTeK/zenbook-a14/adspr.jsn",
-          "qcom/x1e80100/ASUSTeK/zenbook-a14/adsps.jsn",
-          "qcom/x1e80100/ASUSTeK/zenbook-a14/adspua.jsn",
-          "qcom/x1e80100/ASUSTeK/zenbook-a14/battmgr.jsn",
-          "qcom/x1e80100/ASUSTeK/zenbook-a14/cdsp_dtbs.elf",
-          "qcom/x1e80100/ASUSTeK/zenbook-a14/cdspr.jsn",
-          "qcom/x1e80100/ASUSTeK/zenbook-a14/qcadsp8380.mbn",
-          "qcom/x1e80100/ASUSTeK/zenbook-a14/qccdsp8380.mbn",
-          "qcom/x1e80100/ASUSTeK/zenbook-a14/qcdxkmsuc8380.mbn",
-          "qcom/x1p42100/ASUSTeK/zenbook-a14/adsp_dtbs.elf",
-          "qcom/x1p42100/ASUSTeK/zenbook-a14/adspr.jsn",
-          "qcom/x1p42100/ASUSTeK/zenbook-a14/adsps.jsn",
-          "qcom/x1p42100/ASUSTeK/zenbook-a14/adspua.jsn",
-          "qcom/x1p42100/ASUSTeK/zenbook-a14/battmgr.jsn",
-          "qcom/x1p42100/ASUSTeK/zenbook-a14/cdsp_dtbs.elf",
-          "qcom/x1p42100/ASUSTeK/zenbook-a14/cdspr.jsn",
-          "qcom/x1p42100/ASUSTeK/zenbook-a14/qcadsp8380.mbn",
-          "qcom/x1p42100/ASUSTeK/zenbook-a14/qccdsp8380.mbn",
-          "qcom/x1p42100/ASUSTeK/zenbook-a14/qcdxkmsucpurwa.mbn"
+          "qcom/glymur/microsoft/mahua/adsp_dtbs.elf",
+          "qcom/glymur/microsoft/mahua/adspr.jsn",
+          "qcom/glymur/microsoft/mahua/adsps.jsn",
+          "qcom/glymur/microsoft/mahua/adspua.jsn",
+          "qcom/glymur/microsoft/mahua/cdsp_dtbs.elf",
+          "qcom/glymur/microsoft/mahua/qcadsp8480.mbn",
+          "qcom/glymur/microsoft/mahua/qccdsp8480.mbn"
         ]
       }
     ]

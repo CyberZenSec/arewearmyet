@@ -1,23 +1,23 @@
 {
-  "collected": "2026-12-10T21:01:57.436Z",
+  "collected": "2026-12-11T22:05:28.319Z",
   "stale": [],
-  "linuxNext": "20261210",
+  "linuxNext": "20261211",
   "firmwareRelease": "20261124",
   "omarchy": {
     "channel": "edge",
-    "kernel": "7.3.8-1",
+    "kernel": "7.3.8-7",
     "systemd": "262.2-1",
     "kernelBase": "v7.3",
     "systemdRelease": "v262",
     "image": {
-      "version": "2026.12.10.537",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.10.537/omarchy-edge-2026.12.10.537-snapdragon.iso",
-      "kernel": "7.3.6-52-omarchy"
+      "version": "2026.12.11.538",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.11.538/omarchy-edge-2026.12.11.538-snapdragon.iso",
+      "kernel": "7.3.8-2-omarchy"
     },
     "armImage": {
-      "version": "2026.12.10.537",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.10.537/omarchy-edge-2026.12.10.537-aarch64.iso",
-      "kernel": "7.3.6-52-omarchy"
+      "version": "2026.12.11.538",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.11.538/omarchy-edge-2026.12.11.538-aarch64.iso",
+      "kernel": "7.3.8-2-omarchy"
     },
     "channels": [
       {
@@ -2559,7 +2559,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.8-1",
+        "kernel": "7.3.8-7",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -8736,7 +8736,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-38. There, the installer from a USB stick works, and the disk password prompt works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-6. There, the installer from a USB stick works, and the disk password prompt works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -8832,7 +8832,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-38. There, the installer from a USB stick works, and the disk password prompt works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-6. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -12229,7 +12229,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-51. There, the installer from a USB stick works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-6. There, the installer from a USB stick works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -12309,7 +12309,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-51. There, the installer from a USB stick works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-6. There, the installer from a USB stick works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
