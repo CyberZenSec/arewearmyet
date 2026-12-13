@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-12T20:52:31.565Z",
+  "collected": "2026-12-13T20:03:46.817Z",
   "kernelReleases": [
     "v5.10",
     "v5.11",
@@ -9148,7 +9148,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.8-11",
+        "kernel": "7.3.8-12",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -13047,15 +13047,33 @@
       }
     ],
     "image": {
-      "version": "2026.12.12.539",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.12.539/omarchy-edge-2026.12.12.539-snapdragon.iso",
-      "kernel": "7.3.8-8-omarchy"
+      "version": "2026.12.13.540",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.13.540/omarchy-edge-2026.12.13.540-snapdragon.iso",
+      "kernel": "7.3.8-12-omarchy"
     },
     "armImage": {
-      "version": "2026.12.12.539",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.12.539/omarchy-edge-2026.12.12.539-aarch64.iso",
-      "kernel": "7.3.8-8-omarchy"
+      "version": "2026.12.13.540",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.13.540/omarchy-edge-2026.12.13.540-aarch64.iso",
+      "kernel": "7.3.8-12-omarchy"
     },
-    "pulls": []
+    "pulls": [
+      {
+        "number": 5591,
+        "title": "hp-omnibook-x16-firmware (20261102-3), linux-omarchy-dtbs (7.3-170): HP OmniBook X 14-kr1xxx Iris video codec",
+        "url": "https://github.com/omacom/omarchy-pkgs/pull/5591",
+        "draft": false,
+        "deviceTrees": [],
+        "ids": [],
+        "firmware": [
+          "qcom/glymur/hp/omnibook-x16/adsp_dtbs.elf",
+          "qcom/glymur/hp/omnibook-x16/adspr.jsn",
+          "qcom/glymur/hp/omnibook-x16/adsps.jsn",
+          "qcom/glymur/hp/omnibook-x16/adspua.jsn",
+          "qcom/glymur/hp/omnibook-x16/cdsp_dtbs.elf",
+          "qcom/glymur/hp/omnibook-x16/qcadsp8480.mbn",
+          "qcom/glymur/hp/omnibook-x16/qccdsp8480.mbn"
+        ]
+      }
+    ]
   }
 }
