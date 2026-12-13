@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-12T05:31:35.487Z",
+  "collected": "2026-12-13T05:31:44.682Z",
   "kernelReleases": [
     "v5.10",
     "v5.11",
@@ -9148,7 +9148,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.8-8",
+        "kernel": "7.3.8-12",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -10263,7 +10263,8 @@
             "qcom/glymur/microsoft/mahua/adspua.jsn",
             "qcom/glymur/microsoft/mahua/cdsp_dtbs.elf",
             "qcom/glymur/microsoft/mahua/qcadsp8480.mbn",
-            "qcom/glymur/microsoft/mahua/qccdsp8480.mbn"
+            "qcom/glymur/microsoft/mahua/qccdsp8480.mbn",
+            "qcom/glymur/microsoft/mahua/qcvss8480-rel0048.mbn"
           ],
           "microsoft-surface-laptop-8-support": [
             "qcom/glymur/GLYMUR-Microsoft-Surface-Laptop-8-tplg.bin"
@@ -12823,7 +12824,19 @@
           "292909ae-0328-5ee8-b965-f8d64266ea1f",
           "f110a06d-0540-5b88-9dab-25f4f1f2073d",
           "11c02816-fd4f-554c-945d-06331bb5089a",
-          "402dea86-8a39-50fc-84b4-2e373e1bb25a"
+          "402dea86-8a39-50fc-84b4-2e373e1bb25a",
+          "0f0af504-ffe8-5467-8bb6-1f9264c0dd0f",
+          "3e6ea0af-af3b-5d85-b760-63adf6355e75",
+          "c4327e0d-24d9-5f4f-bda7-e6e0f946f34c",
+          "adff40e6-76ea-596b-b37f-d4cb9e273222",
+          "d99b548c-4145-5ef9-af27-3dff731f8512",
+          "8afa7d9f-3f01-582d-a186-7bd542298f91",
+          "8c278044-0423-535d-91fb-b9f737c3773a",
+          "0f494011-e802-510e-8134-d6770c153adf",
+          "d8bc7a2f-05f0-5983-abb2-b0ffcbe47bf4",
+          "f2d7abf1-668c-5adf-94f8-5231d3f92e0f",
+          "be47367f-a666-5bc3-aa35-ef681c846099",
+          "c97daef6-221d-5565-974a-9e14acc519bd"
         ]
       },
       {
@@ -13014,7 +13027,11 @@
           "5e6923e9-1305-5d37-b507-953cf63f106c",
           "3ab0bff8-9444-58e8-9130-eb9469bb0078",
           "7f89e5f5-d13c-5489-a568-af56ff6fdbed",
-          "60620447-0951-5151-8768-e9bca54efaff"
+          "60620447-0951-5151-8768-e9bca54efaff",
+          "a625fbe7-d5a7-5ccf-86cf-1e70c6f9d2aa",
+          "3528b670-da67-5665-8a08-a122a99dc3fa",
+          "771df721-9a0c-5909-b4f4-85f7242986cf",
+          "7223fb22-3965-51b6-ba75-5413c11e23d6"
         ]
       },
       {
@@ -13030,31 +13047,31 @@
       }
     ],
     "image": {
-      "version": "2026.12.11.538",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.11.538/omarchy-edge-2026.12.11.538-snapdragon.iso",
-      "kernel": "7.3.8-2-omarchy"
+      "version": "2026.12.12.539",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.12.539/omarchy-edge-2026.12.12.539-snapdragon.iso",
+      "kernel": "7.3.8-8-omarchy"
     },
     "armImage": {
-      "version": "2026.12.11.538",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.11.538/omarchy-edge-2026.12.11.538-aarch64.iso",
-      "kernel": "7.3.8-2-omarchy"
+      "version": "2026.12.12.539",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.12.539/omarchy-edge-2026.12.12.539-aarch64.iso",
+      "kernel": "7.3.8-8-omarchy"
     },
     "pulls": [
       {
-        "number": 5493,
-        "title": "microsoft-surface-laptop-8-firmware (20261102-3), linux-omarchy-dtbs (7.3-162): Surface Laptop 8 13.8″ Mahua Iris video codec",
-        "url": "https://github.com/omacom/omarchy-pkgs/pull/5493",
+        "number": 5591,
+        "title": "hp-omnibook-x16-firmware (20261102-3), linux-omarchy-dtbs (7.3-170): HP OmniBook X 14-kr1xxx Iris video codec",
+        "url": "https://github.com/omacom/omarchy-pkgs/pull/5591",
         "draft": false,
         "deviceTrees": [],
         "ids": [],
         "firmware": [
-          "qcom/glymur/microsoft/mahua/adsp_dtbs.elf",
-          "qcom/glymur/microsoft/mahua/adspr.jsn",
-          "qcom/glymur/microsoft/mahua/adsps.jsn",
-          "qcom/glymur/microsoft/mahua/adspua.jsn",
-          "qcom/glymur/microsoft/mahua/cdsp_dtbs.elf",
-          "qcom/glymur/microsoft/mahua/qcadsp8480.mbn",
-          "qcom/glymur/microsoft/mahua/qccdsp8480.mbn"
+          "qcom/glymur/hp/omnibook-x16/adsp_dtbs.elf",
+          "qcom/glymur/hp/omnibook-x16/adspr.jsn",
+          "qcom/glymur/hp/omnibook-x16/adsps.jsn",
+          "qcom/glymur/hp/omnibook-x16/adspua.jsn",
+          "qcom/glymur/hp/omnibook-x16/cdsp_dtbs.elf",
+          "qcom/glymur/hp/omnibook-x16/qcadsp8480.mbn",
+          "qcom/glymur/hp/omnibook-x16/qccdsp8480.mbn"
         ]
       }
     ]

@@ -1,23 +1,23 @@
 {
-  "collected": "2026-12-12T05:31:35.487Z",
+  "collected": "2026-12-13T05:31:44.682Z",
   "stale": [],
   "linuxNext": "20261211",
   "firmwareRelease": "20261124",
   "omarchy": {
     "channel": "edge",
-    "kernel": "7.3.8-8",
+    "kernel": "7.3.8-12",
     "systemd": "262.2-1",
     "kernelBase": "v7.3",
     "systemdRelease": "v262",
     "image": {
-      "version": "2026.12.11.538",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.11.538/omarchy-edge-2026.12.11.538-snapdragon.iso",
-      "kernel": "7.3.8-2-omarchy"
+      "version": "2026.12.12.539",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.12.539/omarchy-edge-2026.12.12.539-snapdragon.iso",
+      "kernel": "7.3.8-8-omarchy"
     },
     "armImage": {
-      "version": "2026.12.11.538",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.11.538/omarchy-edge-2026.12.11.538-aarch64.iso",
-      "kernel": "7.3.8-2-omarchy"
+      "version": "2026.12.12.539",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.12.539/omarchy-edge-2026.12.12.539-aarch64.iso",
+      "kernel": "7.3.8-8-omarchy"
     },
     "channels": [
       {
@@ -2559,7 +2559,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.8-8",
+        "kernel": "7.3.8-12",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -3674,7 +3674,8 @@
             "qcom/glymur/microsoft/mahua/adspua.jsn",
             "qcom/glymur/microsoft/mahua/cdsp_dtbs.elf",
             "qcom/glymur/microsoft/mahua/qcadsp8480.mbn",
-            "qcom/glymur/microsoft/mahua/qccdsp8480.mbn"
+            "qcom/glymur/microsoft/mahua/qccdsp8480.mbn",
+            "qcom/glymur/microsoft/mahua/qcvss8480-rel0048.mbn"
           ],
           "microsoft-surface-laptop-8-support": [
             "qcom/glymur/GLYMUR-Microsoft-Surface-Laptop-8-tplg.bin"
@@ -10624,9 +10625,9 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner has Omarchy running on it, going by the 11 checks written up from it. There, the installer from a USB stick works.",
-          "checked": "2026-11",
-          "from": "findings"
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+          "checked": "2026-12",
+          "from": "hw-test"
         }
       ],
       "machine": "omarchy",
@@ -10700,9 +10701,9 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner has Omarchy running on it, going by the 11 checks written up from it. There, the installer from a USB stick works.",
-              "checked": "2026-11",
-              "from": "findings"
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+              "checked": "2026-12",
+              "from": "hw-test"
             }
           ]
         },
@@ -10736,9 +10737,9 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner has Omarchy running on it, going by the 11 checks written up from it. There, the installer from a USB stick works.",
-              "checked": "2026-11",
-              "from": "findings"
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+              "checked": "2026-12",
+              "from": "hw-test"
             }
           ]
         }
