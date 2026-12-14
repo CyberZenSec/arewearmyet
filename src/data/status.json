@@ -1,23 +1,23 @@
 {
-  "collected": "2026-12-13T05:31:44.682Z",
+  "collected": "2026-12-14T05:34:48.133Z",
   "stale": [],
   "linuxNext": "20261211",
   "firmwareRelease": "20261124",
   "omarchy": {
     "channel": "edge",
-    "kernel": "7.3.8-12",
+    "kernel": "7.3.8-14",
     "systemd": "262.2-1",
     "kernelBase": "v7.3",
     "systemdRelease": "v262",
     "image": {
-      "version": "2026.12.12.539",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.12.539/omarchy-edge-2026.12.12.539-snapdragon.iso",
-      "kernel": "7.3.8-8-omarchy"
+      "version": "2026.12.13.540",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.13.540/omarchy-edge-2026.12.13.540-snapdragon.iso",
+      "kernel": "7.3.8-12-omarchy"
     },
     "armImage": {
-      "version": "2026.12.12.539",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.12.539/omarchy-edge-2026.12.12.539-aarch64.iso",
-      "kernel": "7.3.8-8-omarchy"
+      "version": "2026.12.13.540",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.13.540/omarchy-edge-2026.12.13.540-aarch64.iso",
+      "kernel": "7.3.8-12-omarchy"
     },
     "channels": [
       {
@@ -2559,7 +2559,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.8-12",
+        "kernel": "7.3.8-14",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -7329,8 +7329,8 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.0-72. There, the installer from a USB stick works.",
-          "checked": "2026-11",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-12. There, the installer from a USB stick works.",
+          "checked": "2026-12",
           "from": "hw-test"
         }
       ],
@@ -7405,8 +7405,8 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.0-72. There, the installer from a USB stick works.",
-              "checked": "2026-11",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-12. There, the installer from a USB stick works.",
+              "checked": "2026-12",
               "from": "hw-test"
             }
           ]
@@ -8871,7 +8871,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-29. There, the installer from a USB stick works, and the disk password prompt works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -8966,7 +8966,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-29. There, the installer from a USB stick works, and the disk password prompt works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -17969,9 +17969,9 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner has Omarchy running on it, going by the 9 checks written up from it.",
-          "checked": "2026-11",
-          "from": "findings"
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47.",
+          "checked": "2026-12",
+          "from": "hw-test"
         }
       ],
       "machine": "omarchy",
@@ -18083,9 +18083,9 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner has Omarchy running on it, going by the 9 checks written up from it.",
-              "checked": "2026-11",
-              "from": "findings"
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47.",
+              "checked": "2026-12",
+              "from": "hw-test"
             }
           ]
         }

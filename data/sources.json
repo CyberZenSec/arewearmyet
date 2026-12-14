@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-13T05:31:44.682Z",
+  "collected": "2026-12-14T05:34:48.133Z",
   "kernelReleases": [
     "v5.10",
     "v5.11",
@@ -9148,7 +9148,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.8-12",
+        "kernel": "7.3.8-14",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -13047,14 +13047,14 @@
       }
     ],
     "image": {
-      "version": "2026.12.12.539",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.12.539/omarchy-edge-2026.12.12.539-snapdragon.iso",
-      "kernel": "7.3.8-8-omarchy"
+      "version": "2026.12.13.540",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.13.540/omarchy-edge-2026.12.13.540-snapdragon.iso",
+      "kernel": "7.3.8-12-omarchy"
     },
     "armImage": {
-      "version": "2026.12.12.539",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.12.539/omarchy-edge-2026.12.12.539-aarch64.iso",
-      "kernel": "7.3.8-8-omarchy"
+      "version": "2026.12.13.540",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.13.540/omarchy-edge-2026.12.13.540-aarch64.iso",
+      "kernel": "7.3.8-12-omarchy"
     },
     "pulls": [
       {
