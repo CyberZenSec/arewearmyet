@@ -1,0 +1,15 @@
+{
+  "type": "devicetree",
+  "name": "ASUS Vivobook S16 S3607NA",
+  "compatible": "",
+  "hwids": [
+    "0f34b620-85fe-5ea1-a2cc-f335e0ffd3ef",
+    "e460f80f-e997-5355-842f-ccb5e5e1fc9b",
+    "2b1324fd-ae4f-58e2-b496-f0e16c699f43",
+    "be6c9db8-5407-551c-8a31-e6baf2be10fb",
+    "185f7553-ed73-5379-ab10-77cbe7f3a2f0",
+    "846511b0-8cc9-502f-969c-4da75d718144",
+    "9e9ea956-6b81-511f-a6d6-07adfbbdc7d8",
+    "235d00e3-01a6-551b-94ff-ce620f7d2cb2"
+  ]
+}

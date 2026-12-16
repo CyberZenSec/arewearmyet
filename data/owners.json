@@ -685,6 +685,441 @@
     }
    }
   },
+  "asus-ascent-qn10": {
+   "machines": 2,
+   "checks": {
+    "suspend": {
+     "machines": 2,
+     "states": {
+      "partial": 1,
+      "works": 1
+     },
+     "how": {
+      "owner": 2
+     },
+     "latest": [
+      {
+       "state": "partial",
+       "how": "owner",
+       "note": "keyboard and mouse over usb don't wake the computer, and sometimes don't work for typing in the password if awoken by pressing the power button. Wifi doesn't work after sleep",
+       "evidence": "slept and woke in s2idle [deep], the audio processor is running, but Wi-Fi hadn't reconnected 60 s after waking",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T16:17:17.636Z",
+       "run": "RUN-KQR9PXJ5RJ"
+      },
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": "slept and woke in s2idle [deep], Wi-Fi was back 10 s after waking, the audio processor is running",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T09:34:25.370Z",
+       "run": "RUN-9DPW7TZ2S7"
+      }
+     ]
+    },
+    "gpu": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "adreno bound to 3d00000.gpu, render node from msm_dpu",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T09:34:25.370Z",
+       "run": "RUN-9DPW7TZ2S7"
+      }
+     ]
+    },
+    "wifi": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "connected at 6435 MHz, signal -59 dBm, sending at 1297.1 Mb/s",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T09:34:25.370Z",
+       "run": "RUN-9DPW7TZ2S7"
+      }
+     ]
+    },
+    "wifi-address": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "wlP4p1s0 (ath12k_wifi7_pci) has an address set by the system (not from the card)",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T09:34:25.370Z",
+       "run": "RUN-9DPW7TZ2S7"
+      }
+     ]
+    },
+    "bluetooth": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "heard 35 Bluetooth devices nearby in 8 s",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T09:34:25.370Z",
+       "run": "RUN-9DPW7TZ2S7"
+      }
+     ]
+    },
+    "ethernet": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "enP6p1s0 (r8169) connected at 1000 Mb/s, and the router answered 3 of 3 pings through it",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T09:34:25.370Z",
+       "run": "RUN-9DPW7TZ2S7"
+      }
+     ]
+    },
+    "adsp": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "adsp running (qcom/glymur/ASUSTeK/QN10/qcadsp8480.mbn)",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T09:34:25.370Z",
+       "run": "RUN-9DPW7TZ2S7"
+      }
+     ]
+    },
+    "cdsp": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "cdsp running (qcom/glymur/ASUSTeK/QN10/qccdsp8480.mbn)",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T09:34:25.370Z",
+       "run": "RUN-9DPW7TZ2S7"
+      }
+     ]
+    },
+    "battery": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "qcom-battmgr-bat at 100%, Discharging",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T09:34:25.370Z",
+       "run": "RUN-9DPW7TZ2S7"
+      }
+     ]
+    },
+    "hdmi": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": "HDMI-A-1 (HDMI), 2560x1440 at 60 Hz, and it came back 7 s after plugging it in again",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T09:34:25.370Z",
+       "run": "RUN-9DPW7TZ2S7"
+      }
+     ]
+    },
+    "video-decode": {
+     "machines": 1,
+     "states": {
+      "broken": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": null,
+       "evidence": "the hardware decoder gave no frames ([h264_v4l2m2m @ 0xc0d6c4961090] Could not find a valid device; Error opening output files: Invalid argument)",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T09:34:25.370Z",
+       "run": "RUN-9DPW7TZ2S7"
+      }
+     ]
+    },
+    "tpm": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "tpm0 (tpm_qcom_ftpm), TPM 2.0, tpmrm0 ready, PCR read answered",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T09:34:25.370Z",
+       "run": "RUN-9DPW7TZ2S7"
+      }
+     ]
+    },
+    "usb": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "7 plug-ins detected, on 1-1.1 at 12 Mb/s, 1-1.2 at 12 Mb/s, 1-1.3 at 12 Mb/s, 2-1.4 at 5 Gb/s, 4-1 at 5 Gb/s, 4-1 at 5 Gb/s, 4-1 at 5 Gb/s",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T09:34:25.370Z",
+       "run": "RUN-9DPW7TZ2S7"
+      }
+     ]
+    },
+    "external-display": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": "DP-1 (DisplayPort over USB-C), 2560x1440 at 60 Hz",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T09:34:25.370Z",
+       "run": "RUN-9DPW7TZ2S7"
+      }
+     ]
+    },
+    "fans": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": "The fan's speed can't be read, for want of a sensor.",
+       "evidence": "104 temperature sensors. The hottest went from 53 to 95 °C in 24 s with every core and the GPU busy, and back to 66 °C after. No fan speed sensor. The owner heard the fan speed up at 92 °C, 23 s in",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T09:34:25.370Z",
+       "run": "RUN-9DPW7TZ2S7"
+      }
+     ]
+    },
+    "disk-unlock": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T09:34:25.370Z",
+       "run": "RUN-9DPW7TZ2S7"
+      }
+     ]
+    },
+    "installer": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T09:34:25.370Z",
+       "run": "RUN-9DPW7TZ2S7"
+      }
+     ]
+    },
+    "webgl": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "Chrome on ANGLE (angleisbroken, Adreno (TM) X2-90, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T09:34:25.370Z",
+       "run": "RUN-9DPW7TZ2S7"
+      }
+     ]
+    },
+    "webgpu": {
+     "machines": 1,
+     "states": {
+      "partial": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "partial",
+       "how": "measured",
+       "note": "Chrome doesn't offer WebGPU by itself here. It works when started with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU.",
+       "evidence": "Chrome has WebGPU on qualcomm adreno-8xx with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU, and without them no adapter",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T09:34:25.370Z",
+       "run": "RUN-9DPW7TZ2S7"
+      }
+     ]
+    }
+   }
+  },
   "asus-proart-p16-h7607ba": {
    "machines": 2,
    "checks": {
@@ -4405,6 +4840,1278 @@
       }
      ],
      "changed": 1
+    }
+   }
+  },
+  "asus-vivobook-s16-s3607na": {
+   "machines": 2,
+   "checks": {
+    "usb4": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "agent": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "agent",
+       "note": "Both ports passed with the long active cable, USB 2 and 3 hubs, input devices and DisplayPort. A later trial confirmed PCIe tunneling to dock Ethernet on both. An earlier USB audio dropout cleared on reconnect. Dock resume remains untested.",
+       "evidence": "On each USB-C port the CalDigit TS4 linked at 40 Gb/s. Its Intel I225 negotiated 2.5 Gb/s full duplex, got IPv4 and passed traffic both ways with no NIC errors or drops in the samples. These are link rates.",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T18:28:35.978Z",
+       "run": "RUN-YT97SXJWSD",
+       "setup": {
+        "modules": [
+         "thunderbolt_qcom"
+        ]
+       },
+       "needs": {
+        "text": "Both ports use local USB4 routing, early router firmware and redriver support for the active cable, plus PCIe root ports in the device tree for tunneling.",
+        "how": "agent",
+        "created": "2026-12-15T18:28:36.825Z"
+       }
+      }
+     ],
+     "changed": 1
+    },
+    "video-decode": {
+     "machines": 2,
+     "states": {
+      "works": 1,
+      "broken": 1
+     },
+     "how": {
+      "agent": 1,
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "agent",
+       "note": "Hardware decoding worked in a separate local FFmpeg build. The system FFmpeg and browser were unchanged. Browser acceleration and other codecs remain unverified.",
+       "evidence": "Qualcomm Iris decoded H.264 on V4L2. All 60 frames per MP4 at 640×384, 1920×1080 and 3840×2160 matched the software reference by SHA-256. The 640×384 and 4K checks passed again after a normal restart.",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T18:28:21.641Z",
+       "run": "RUN-R8ZW58K6T6",
+       "setup": {
+        "modules": [
+         "thunderbolt_qcom"
+        ]
+       },
+       "needs": {
+        "text": "The local board tree enables Iris with corrected firmware compression, and the separate FFmpeg build waits for the initial format event before starting capture.",
+        "how": "agent",
+        "created": "2026-12-15T18:28:22.573Z"
+       }
+      },
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": null,
+       "evidence": "the hardware decoder gave no frames ([h264_v4l2m2m @ 0xaca545e76090] Could not find a valid device; Error opening output files: Invalid argument)",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T06:58:04.145Z",
+       "run": "RUN-6YTGARPS2A",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ],
+     "changed": 1
+    },
+    "camera": {
+     "machines": 2,
+     "states": {
+      "works": 1,
+      "broken": 1
+     },
+     "how": {
+      "owner": 1,
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": "The owner saw an upright, clear picture and confirmed the privacy light and faster startup. The sensor suspended after close. Tested in local previews with the camera fixes installed. Browser calls remain unverified.",
+       "evidence": "The built-in OV02C10 delivered 295 frames in a 10-second 1920×1080 preview through the installed relay. Brightness stabilized in 1.64 seconds with 8× initial gain.",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T18:28:20.200Z",
+       "run": "RUN-JRWBMVVGSG",
+       "setup": {
+        "modules": [
+         "thunderbolt_qcom"
+        ]
+       },
+       "needs": {
+        "text": "The local device tree enables CAMSS and the OV02C10 with its rotation and privacy light, and a configured libcamera relay provides the front camera to applications.",
+        "how": "agent",
+        "created": "2026-12-15T18:28:20.990Z"
+       }
+      },
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": null,
+       "evidence": "no camera device",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T06:58:04.145Z",
+       "run": "RUN-6YTGARPS2A",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ],
+     "changed": 1
+    },
+    "fans": {
+     "machines": 2,
+     "states": {
+      "works": 1,
+      "partial": 1
+     },
+     "how": {
+      "agent": 1,
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "agent",
+       "note": "On BIOS 313 the firmware controlled cooling during a short CPU load. A temporary read-only driver measured RPM on a test boot without changing fan control. The regular image lacks RPM telemetry. Cooling after sleep remains untested.",
+       "evidence": "Idle at 50.4 °C and 0 RPM. Peak temperature 57.6 °C. The fan started at 1,920 RPM under load, peaked at 2,040 RPM and slowed to 1,560 RPM as the hottest sensor fell to 50.0 °C.",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T18:28:03.807Z",
+       "run": "RUN-QGVT3GT44Y",
+       "setup": {
+        "modules": [
+         "thunderbolt_qcom"
+        ]
+       }
+      },
+      {
+       "state": "partial",
+       "how": "measured",
+       "note": "The temperatures can be read and answer to load. No fan was seen starting, and there is no sensor for its speed.",
+       "evidence": "104 temperature sensors. The hottest went from 42 to 73 °C in 120 s with every core and the GPU busy, drawing up to 33 W from the battery, and back to 53 °C after. The processor was slowed to 42% of its speed as it got hot. No fan speed sensor",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T06:58:04.145Z",
+       "run": "RUN-6YTGARPS2A",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ]
+    },
+    "webgpu": {
+     "machines": 2,
+     "states": {
+      "partial": 1,
+      "broken": 1
+     },
+     "how": {
+      "agent": 1,
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "partial",
+       "how": "agent",
+       "note": "Local profiles passed with a feature override. It was removed from normal browsing because this Turnip build predates Mesa fixes discussed in omacom/omarchy#21438. See the correction on NOTE-X3NPG27FK4. WebGL 2 still passed with the original settings.",
+       "evidence": "Chrome and Chromium 159 on Wayland returned no adapter with the original flags. With ForceEnableWebGpuInterop, both used Qualcomm adreno-8xx, rendered RGBA 0,255,255,255 and computed 123 x 17 = 2091.",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T10:51:20.381Z",
+       "run": "RUN-XQK6NJPN72",
+       "setup": {
+        "modules": [
+         "thunderbolt_qcom"
+        ],
+        "options": [
+         "firmware_class.path",
+         "thunderbolt_qcom.dyndbg",
+         "qcom_usb4_host_mux_set",
+         "qcom_usb4_host_send_command",
+         "thunderbolt.dyndbg",
+         "tb_wait_for_port",
+         "tb_switch_link_init",
+         "tb_switch_set_link_width",
+         "tb_handle_hotplug"
+        ],
+        "testTree": true
+       },
+       "needs": {
+        "text": "Chrome on Wayland needed ForceEnableWebGpuInterop in the existing feature list. No unsafe WebGPU flag was added.",
+        "how": "agent",
+        "proved": true,
+        "created": "2026-12-15T10:08:22.090Z"
+       }
+      },
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": null,
+       "evidence": "Chrome offers no WebGPU, also with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU (no adapter)",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T06:58:04.145Z",
+       "run": "RUN-6YTGARPS2A",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ],
+     "changed": 1,
+     "regressed": {
+      "machines": 1,
+      "from": "7.3.6-47-omarchy",
+      "to": "7.3.6-47-omarchy",
+      "since": "2026-12-15T10:51:20.381Z"
+     }
+    },
+    "cdsp": {
+     "machines": 2,
+     "states": {
+      "works": 1,
+      "broken": 1
+     },
+     "how": {
+      "agent": 1,
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "agent",
+       "note": "CDSP started on the installed system. With local FastRPC setup and the matching ASUS user libraries, a two-layer integer network ran on Hexagon v81 as an ordinary user. The separate HAP DMA sample failed with 0x4e. HMX and QNN were not tested.",
+       "evidence": "CDSP.HT.3.3-00304-GLYMUR-1 running. Each scalar, HVX and HVX shared-buffer run matched 4096 CPU reference scores for 1024 inputs. The calculator and multithreading tests passed.",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T10:22:04.232Z",
+       "run": "RUN-ERDG59WXRR",
+       "setup": {
+        "modules": [
+         "thunderbolt_qcom"
+        ],
+        "options": [
+         "firmware_class.path",
+         "thunderbolt_qcom.dyndbg",
+         "qcom_usb4_host_mux_set",
+         "qcom_usb4_host_send_command",
+         "thunderbolt.dyndbg",
+         "tb_wait_for_port",
+         "tb_switch_link_init",
+         "tb_switch_set_link_width",
+         "tb_handle_hotplug"
+        ],
+        "testTree": true
+       }
+      },
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": null,
+       "evidence": "cdsp offline (wants qcom/glymur/ASUSTeK/S3607NA/qccdsp8480.mbn)",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T06:58:04.145Z",
+       "run": "RUN-6YTGARPS2A",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ]
+    },
+    "disk-unlock": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "the screen came up at 0.3 s, and the encrypted disk opened at 25.5 s",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T10:08:30.478Z",
+       "run": "RUN-M3EQQY8GWT",
+       "setup": {
+        "modules": [
+         "thunderbolt_qcom"
+        ],
+        "options": [
+         "firmware_class.path",
+         "thunderbolt_qcom.dyndbg",
+         "qcom_usb4_host_mux_set",
+         "qcom_usb4_host_send_command",
+         "thunderbolt.dyndbg",
+         "tb_wait_for_port",
+         "tb_switch_link_init",
+         "tb_switch_set_link_width",
+         "tb_handle_hotplug"
+        ],
+        "testTree": true
+       }
+      }
+     ]
+    },
+    "adsp": {
+     "machines": 2,
+     "states": {
+      "works": 1,
+      "broken": 1
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "adsp running (qcom/glymur/ASUSTeK/S3607NA/qcadsp8480.mbn)",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T10:08:30.478Z",
+       "run": "RUN-M3EQQY8GWT",
+       "setup": {
+        "modules": [
+         "thunderbolt_qcom"
+        ],
+        "options": [
+         "firmware_class.path",
+         "thunderbolt_qcom.dyndbg",
+         "qcom_usb4_host_mux_set",
+         "qcom_usb4_host_send_command",
+         "thunderbolt.dyndbg",
+         "tb_wait_for_port",
+         "tb_switch_link_init",
+         "tb_switch_set_link_width",
+         "tb_handle_hotplug"
+        ],
+        "testTree": true
+       }
+      },
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": null,
+       "evidence": "adsp offline (wants qcom/glymur/ASUSTeK/S3607NA/qcadsp8480.mbn)",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T06:58:04.145Z",
+       "run": "RUN-6YTGARPS2A",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ]
+    },
+    "gpu": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "Vulkan draws on Adreno (TM) X2-90 (turnip Mesa driver)",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T10:08:30.478Z",
+       "run": "RUN-M3EQQY8GWT",
+       "setup": {
+        "modules": [
+         "thunderbolt_qcom"
+        ],
+        "options": [
+         "firmware_class.path",
+         "thunderbolt_qcom.dyndbg",
+         "qcom_usb4_host_mux_set",
+         "qcom_usb4_host_send_command",
+         "thunderbolt.dyndbg",
+         "tb_wait_for_port",
+         "tb_switch_link_init",
+         "tb_switch_set_link_width",
+         "tb_handle_hotplug"
+        ],
+        "testTree": true
+       }
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "adreno bound to 3d00000.gpu, render node from msm_dpu",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T06:58:04.145Z",
+       "run": "RUN-6YTGARPS2A",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ]
+    },
+    "webgl": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "Chrome on ANGLE (angleisbroken, Adreno (TM) X2-90, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T10:08:30.478Z",
+       "run": "RUN-M3EQQY8GWT",
+       "setup": {
+        "modules": [
+         "thunderbolt_qcom"
+        ],
+        "options": [
+         "firmware_class.path",
+         "thunderbolt_qcom.dyndbg",
+         "qcom_usb4_host_mux_set",
+         "qcom_usb4_host_send_command",
+         "thunderbolt.dyndbg",
+         "tb_wait_for_port",
+         "tb_switch_link_init",
+         "tb_switch_set_link_width",
+         "tb_handle_hotplug"
+        ],
+        "testTree": true
+       }
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "Chrome on ANGLE (angleisbroken, Adreno (TM) X2-90, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T06:58:04.145Z",
+       "run": "RUN-6YTGARPS2A",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ]
+    },
+    "installer": {
+     "machines": 1,
+     "states": {
+      "partial": 1
+     },
+     "how": {
+      "agent": 1
+     },
+     "latest": [
+      {
+       "state": "partial",
+       "how": "agent",
+       "note": "The USB installer booted and installation completed after correcting the live clock. See NOTE-NPMYDJM3PR. A fresh install with the proposed ISO clock fix has not been tested.",
+       "evidence": "The live clock showed December 2, before the signing key was created on December 3. Correcting UTC allowed keyring setup to finish with signature verification enabled.",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T10:08:25.344Z",
+       "run": "RUN-R5BKHEMQ4W",
+       "setup": {
+        "modules": [
+         "thunderbolt_qcom"
+        ],
+        "options": [
+         "firmware_class.path",
+         "thunderbolt_qcom.dyndbg",
+         "qcom_usb4_host_mux_set",
+         "qcom_usb4_host_send_command",
+         "thunderbolt.dyndbg",
+         "tb_wait_for_port",
+         "tb_switch_link_init",
+         "tb_switch_set_link_width",
+         "tb_handle_hotplug"
+        ],
+        "testTree": true
+       },
+       "needs": {
+        "text": "The live system needed a valid UTC time before keyring setup.",
+        "how": "agent",
+        "created": "2026-12-15T10:08:26.050Z"
+       }
+      }
+     ],
+     "changed": 1
+    },
+    "suspend": {
+     "machines": 2,
+     "states": {
+      "partial": 1,
+      "broken": 1
+     },
+     "how": {
+      "agent": 1,
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "partial",
+       "how": "agent",
+       "note": "BIOS 313 rejected deep suspend. The kernel subsequently completed two short suspend-to-idle cycles. Repeated lid wake to the lock screen, dock resume and overnight drain remain unverified.",
+       "evidence": "Previous boot journal recorded two PM suspend entry (s2idle) and suspend exit pairs. The local systemd sleep policy selects freeze.",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T10:08:23.919Z",
+       "run": "RUN-GCMYDPP3DK",
+       "setup": {
+        "modules": [
+         "thunderbolt_qcom"
+        ],
+        "options": [
+         "firmware_class.path",
+         "thunderbolt_qcom.dyndbg",
+         "qcom_usb4_host_mux_set",
+         "qcom_usb4_host_send_command",
+         "thunderbolt.dyndbg",
+         "tb_wait_for_port",
+         "tb_switch_link_init",
+         "tb_switch_set_link_width",
+         "tb_handle_hotplug"
+        ],
+        "testTree": true
+       },
+       "needs": {
+        "text": "Selecting suspend-to-idle with SuspendState=freeze avoids the failing deep sleep mode.",
+        "how": "agent",
+        "created": "2026-12-15T10:08:24.768Z"
+       }
+      },
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": null,
+       "evidence": "closing the lid started a sleep that failed (the kernel's count of failed sleeps went from 1 to 2)",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T06:58:04.145Z",
+       "run": "RUN-6YTGARPS2A",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ],
+     "changed": 1
+    },
+    "headphones": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": "The owner heard the left and right channels in order through the 3.5 mm headphones. Jack detection and automatic output switching worked. A headset microphone was not available.",
+       "evidence": "WCD9378 SoundWire routes and the four-stream UX3407NA topology enabled the headphone output on the S3607NA.",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T10:08:22.682Z",
+       "run": "RUN-V3CHT6322W",
+       "setup": {
+        "modules": [
+         "thunderbolt_qcom"
+        ],
+        "options": [
+         "firmware_class.path",
+         "thunderbolt_qcom.dyndbg",
+         "qcom_usb4_host_mux_set",
+         "qcom_usb4_host_send_command",
+         "thunderbolt.dyndbg",
+         "tb_wait_for_port",
+         "tb_switch_link_init",
+         "tb_switch_set_link_width",
+         "tb_handle_hotplug"
+        ],
+        "testTree": true
+       },
+       "needs": {
+        "text": "The jack needs the WCD9378 board routes, a matching ALSA UCM profile and the four-stream UX3407NA audio topology.",
+        "how": "agent",
+        "created": "2026-12-15T10:08:23.361Z"
+       }
+      }
+     ],
+     "changed": 1
+    },
+    "external-display": {
+     "machines": 2,
+     "states": {
+      "works": 1,
+      "broken": 1
+     },
+     "how": {
+      "owner": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": "DisplayPort through the TS4 worked on both USB-C ports alongside HDMI and the internal display. The owner confirmed the picture and pointer on each port after enabling a software cursor for the external panel.",
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T09:53:57.259Z",
+       "run": "RUN-XQD43W37VZ",
+       "setup": {
+        "modules": [
+         "thunderbolt_qcom"
+        ],
+        "options": [
+         "firmware_class.path",
+         "thunderbolt_qcom.dyndbg",
+         "qcom_usb4_host_mux_set",
+         "qcom_usb4_host_send_command",
+         "thunderbolt.dyndbg",
+         "tb_wait_for_port",
+         "tb_switch_link_init",
+         "tb_switch_set_link_width",
+         "tb_handle_hotplug"
+        ],
+        "testTree": true
+       },
+       "needs": {
+        "text": "The dock display uses the local USB4 changes and the pointer on the tested panel needed a Hyprland software cursor.",
+        "how": "agent",
+        "created": "2026-12-15T09:53:57.940Z"
+       }
+      },
+      {
+       "state": "broken",
+       "how": "owner",
+       "note": "A screen was plugged in through USB-C or DisplayPort and the computer didn't see it.",
+       "evidence": "no screen detected on any DisplayPort or USB-C connector",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T06:58:04.145Z",
+       "run": "RUN-6YTGARPS2A",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ],
+     "changed": 1
+    },
+    "hdmi": {
+     "machines": 2,
+     "states": {
+      "works": 1,
+      "broken": 1
+     },
+     "how": {
+      "owner": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": "With the S3607NA HDMI device tree fix applied, the built-in HDMI port showed a picture, switched modes and recovered after the owner unplugged and reconnected the cable. Tested up to 2560x1440 at 120 Hz and 3840x2160 at 60 Hz.",
+       "evidence": "HDMI-A-1 connected and enabled. DRM measured 119.998 Hz at 2560x1440 and 60.000 Hz at 3840x2160. The owner confirmed a picture and successful cable reconnection.",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T08:07:39.855Z",
+       "run": "RUN-S53XBACERY",
+       "setup": {
+        "testTree": true
+       },
+       "needs": {
+        "text": "A board-specific device tree change removes the unavailable com_aux clock from the HDMI bridge PHY so the display link can initialize.",
+        "how": "agent",
+        "proved": true,
+        "created": "2026-12-15T08:08:02.233Z"
+       }
+      },
+      {
+       "state": "broken",
+       "how": "owner",
+       "note": "A screen was plugged into the HDMI port and the computer didn't see it.",
+       "evidence": "no screen detected on any HDMI connector",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T06:58:04.145Z",
+       "run": "RUN-6YTGARPS2A",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ],
+     "changed": 1
+    },
+    "speakers": {
+     "machines": 2,
+     "states": {
+      "works": 1,
+      "broken": 1
+     },
+     "how": {
+      "agent": 1,
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "agent",
+       "note": "Dummy Output until a per-user UCM match selected the Zenbook A14 UX3407NA profile. Both speaker channels then played.",
+       "evidence": "At 40% playback volume, both built-in mic channels detected 760 Hz from the left channel and 1120 Hz from the right in sequence.",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T07:39:03.360Z",
+       "run": "RUN-7MKMDWP5FA",
+       "needs": {
+        "text": "A per-user WirePlumber override maps the Vivobook S16 S3607NA ALSA card to the Glymur Zenbook A14 UX3407NA UCM profile for two speakers and two digital microphones.",
+        "how": "agent",
+        "created": "2026-12-15T07:39:03.691Z"
+       }
+      },
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": null,
+       "evidence": "no built-in sound card",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T06:58:04.145Z",
+       "run": "RUN-6YTGARPS2A",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ],
+     "changed": 1
+    },
+    "microphones": {
+     "machines": 2,
+     "states": {
+      "works": 1,
+      "broken": 1
+     },
+     "how": {
+      "agent": 1,
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "agent",
+       "note": "No input source until the same Zenbook A14 UX3407NA UCM match enabled Internal microphones.",
+       "evidence": "Stereo capture at 48 kHz, S16_LE. Both channels detected both test tones. Absolute peaks were 1477 and 1408 out of 32768, with zero clipped samples.",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T07:39:03.360Z",
+       "run": "RUN-7MKMDWP5FA",
+       "needs": {
+        "text": "A per-user WirePlumber override maps the Vivobook S16 S3607NA ALSA card to the Glymur Zenbook A14 UX3407NA UCM profile for two speakers and two digital microphones.",
+        "how": "agent",
+        "created": "2026-12-15T07:39:04.062Z"
+       }
+      },
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": null,
+       "evidence": "no built-in sound card",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T06:58:04.145Z",
+       "run": "RUN-6YTGARPS2A",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ],
+     "changed": 1
+    },
+    "display": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "eDP-1 connected, 1920x1200",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T06:58:04.145Z",
+       "run": "RUN-6YTGARPS2A",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ]
+    },
+    "wifi": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "connected at 5745 MHz, signal -28 dBm, sending at 1200.9 Mb/s",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T06:58:04.145Z",
+       "run": "RUN-6YTGARPS2A",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ]
+    },
+    "wifi-address": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "wlP4p1s0 (ath12k_wifi7_pci) has an address set by the system (not from the card)",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T06:58:04.145Z",
+       "run": "RUN-6YTGARPS2A",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ]
+    },
+    "bluetooth": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "heard 15 Bluetooth devices nearby in 8 s",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T06:58:04.145Z",
+       "run": "RUN-6YTGARPS2A",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ]
+    },
+    "battery": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "qcom-battmgr-bat at 88%, Discharging",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T06:58:04.145Z",
+       "run": "RUN-6YTGARPS2A",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ]
+    },
+    "tpm": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "tpm0 (tpm_qcom_ftpm), TPM 2.0, tpmrm0 ready, PCR read answered",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T06:58:04.145Z",
+       "run": "RUN-6YTGARPS2A",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ]
+    },
+    "keyboard": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "48 keys registered, every letter, number and arrow among them",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T06:58:04.145Z",
+       "run": "RUN-6YTGARPS2A",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ]
+    },
+    "backlight": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "both brightness keys work, the backlight moved between 20 and 716",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T06:58:04.145Z",
+       "run": "RUN-6YTGARPS2A",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ]
+    },
+    "touchpad": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "hid-over-i2c 093A:3017 Touchpad, moving the pointer, clicking and two-finger scrolling both ways registered",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T06:58:04.145Z",
+       "run": "RUN-6YTGARPS2A",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ]
+    },
+    "usb": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "4 plug-ins detected, on 1-1 at 480 Mb/s, 2-2 at 5 Gb/s, 4-1 at 5 Gb/s, 4-1 at 5 Gb/s",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T06:58:04.145Z",
+       "run": "RUN-6YTGARPS2A",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ]
+    },
+    "lid": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "the lid switch reported closed and then open again, and the computer slept 6 s while it was down",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T06:58:04.145Z",
+       "run": "RUN-6YTGARPS2A",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ]
+    },
+    "charging": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T06:58:04.145Z",
+       "run": "RUN-6YTGARPS2A",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ]
     }
    }
   },
@@ -14045,6 +15752,59 @@
   "lenovo-thinkpad-t14s-gen-6-snapdragon": {
    "machines": 3,
    "checks": {
+    "suspend": {
+     "machines": 3,
+     "states": {
+      "partial": 1,
+      "works": 2
+     },
+     "how": {
+      "agent": 1,
+      "owner": 2
+     },
+     "latest": [
+      {
+       "state": "partial",
+       "how": "agent",
+       "note": "Lid-closed sleep works only with two changes: s2idle instead of deep (deep wakes itself after 3-4 s, even with the lid open), and the lid switch (gpio-keys, TLMM 92) not armed as a wake source. With the lid wake armed, every lid-closed suspend hung (5 times, deep and s2idle, with and without fprintd) and nothing woke it. Opening the lid no longer wakes it; the power button does.",
+       "evidence": "lid closed 19:11:03, PM: suspend entry (s2idle) 19:11:04, power key 19:12:17, PM: suspend exit 19:12:18; with the lid switch's wakeup disabled",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-15T00:14:23.752Z",
+       "run": "RUN-M2D8E99YXN",
+       "needs": {
+        "text": "Sleep in s2idle instead of deep, and the lid switch not armed as a wake source; without them a lid-closed suspend hangs.",
+        "how": "agent",
+        "proved": true,
+        "created": "2026-12-15T00:14:25.048Z"
+       }
+      },
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": "slept and woke in s2idle [deep], Wi-Fi was back 25 s after waking, the audio processor is running",
+       "depth": "test",
+       "kernel": "7.3.0-11-generic",
+       "os": "Ubuntu 26.10",
+       "created": "2026-12-12T15:40:28.880Z",
+       "run": "RUN-HW5CYEMY24"
+      },
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": "slept and woke in s2idle [deep], Wi-Fi was back 17 s after waking, the audio processor is running",
+       "depth": "test",
+       "kernel": "7.3.6-34-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-06T08:46:04.140Z",
+       "run": "RUN-JWTDJPYYM8"
+      }
+     ],
+     "changed": 1
+    },
     "bluetooth": {
      "machines": 3,
      "states": {
@@ -15177,39 +16937,6 @@
        "how": "measured",
        "note": null,
        "evidence": "60 frames of 720p H.264 decoded on the hardware decoder in 0.2 s",
-       "depth": "test",
-       "kernel": "7.3.6-34-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-06T08:46:04.140Z",
-       "run": "RUN-JWTDJPYYM8"
-      }
-     ]
-    },
-    "suspend": {
-     "machines": 2,
-     "states": {
-      "works": 2
-     },
-     "how": {
-      "owner": 2
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "owner",
-       "note": null,
-       "evidence": "slept and woke in s2idle [deep], Wi-Fi was back 25 s after waking, the audio processor is running",
-       "depth": "test",
-       "kernel": "7.3.0-11-generic",
-       "os": "Ubuntu 26.10",
-       "created": "2026-12-12T15:40:28.880Z",
-       "run": "RUN-HW5CYEMY24"
-      },
-      {
-       "state": "works",
-       "how": "owner",
-       "note": null,
-       "evidence": "slept and woke in s2idle [deep], Wi-Fi was back 17 s after waking, the audio processor is running",
        "depth": "test",
        "kernel": "7.3.6-34-omarchy",
        "os": "Omarchy",
