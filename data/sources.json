@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-15T05:33:39.331Z",
+  "collected": "2026-12-16T05:30:12.754Z",
   "kernelReleases": [
     "v5.10",
     "v5.11",
@@ -44,7 +44,7 @@
     "v261",
     "v262"
   ],
-  "linuxNext": "20261214",
+  "linuxNext": "20261215",
   "deviceTrees": [
     {
       "file": "glymur-asus-ascent-qn10.dts",
@@ -4421,6 +4421,16 @@
       ]
     },
     {
+      "file": "x1e80100-asus-zenbook-a14-oled.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/132",
+      "name": "ASUSTeK COMPUTER INC. ASUS Zenbook A14",
+      "compatible": "asus,zenbook-a14-ux3407qa-oled",
+      "hwids": [
+        "f84ba711-7075-5c1b-a03c-57d2521a1ac2"
+      ]
+    },
+    {
       "file": "mahua-microsoft-surface-pro-12th-edition-lcd.json",
       "state": "open",
       "url": "https://github.com/ubuntu/stubble/pull/130",
@@ -6381,6 +6391,30 @@
     {
       "folder": "hardware-reports/unknown/unknown/94bdf4be",
       "url": "https://github.com/turbineBMW/omarchy-hardware-reports/tree/main/reports/unknown/unknown/94bdf4be"
+    },
+    {
+      "folder": "hardware-reports/microsoft-corporation/surface-pro-for-business-13in-12th-ed-snapdragon",
+      "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/87",
+      "repo": "turbineBMW/omarchy-hardware-reports",
+      "ref": "b137ebe2d7606cc8fc29c2ad5b05229035783deb",
+      "dir": "reports/microsoft-corporation/surface-pro-for-business-13in-12th-ed-snapdragon/191a6471",
+      "pull": {
+        "number": 87,
+        "state": "open",
+        "by": "github-actions[bot]"
+      }
+    },
+    {
+      "folder": "hardware-reports/asus/vivobook-s16-s3607na",
+      "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/85",
+      "repo": "turbineBMW/omarchy-hardware-reports",
+      "ref": "d176287ac945bb600896af1a1747d4eda06bc5db",
+      "dir": "reports/asus/vivobook-s16-s3607na/0bbe273e",
+      "pull": {
+        "number": 85,
+        "state": "open",
+        "by": "github-actions[bot]"
+      }
     },
     {
       "folder": "hardware-reports/dell-inc/inspiron-14-5441",
@@ -9148,7 +9182,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.8-14",
+        "kernel": "7.3.8-15",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -13047,16 +13081,35 @@
       }
     ],
     "image": {
-      "version": "2026.12.14.541",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.14.541/omarchy-edge-2026.12.14.541-snapdragon.iso",
+      "version": "2026.12.15.542",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.15.542/omarchy-edge-2026.12.15.542-snapdragon.iso",
       "kernel": "7.3.8-14-omarchy"
     },
     "armImage": {
-      "version": "2026.12.14.541",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.14.541/omarchy-edge-2026.12.14.541-aarch64.iso",
+      "version": "2026.12.15.542",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.15.542/omarchy-edge-2026.12.15.542-aarch64.iso",
       "kernel": "7.3.8-14-omarchy"
     },
     "pulls": [
+      {
+        "number": 5756,
+        "title": "Enable HDMI, wired audio and both USB4 ports on the ASUS Vivobook S16 S3607NA",
+        "url": "https://github.com/omacom/omarchy-pkgs/pull/5756",
+        "draft": false,
+        "deviceTrees": [],
+        "ids": [],
+        "firmware": [
+          "qcom/glymur/ASUSTeK/S3607NA/adsp_dtbs.elf",
+          "qcom/glymur/ASUSTeK/S3607NA/adspr.jsn",
+          "qcom/glymur/ASUSTeK/S3607NA/adsps.jsn",
+          "qcom/glymur/ASUSTeK/S3607NA/adspua.jsn",
+          "qcom/glymur/ASUSTeK/S3607NA/cdsp_dtbs.elf",
+          "qcom/glymur/ASUSTeK/S3607NA/qcadsp8480.mbn",
+          "qcom/glymur/ASUSTeK/S3607NA/qccdsp8480.mbn",
+          "qcom/glymur/ASUSTeK/S3607NA/usb4-router-legacy.bin",
+          "qcom/glymur/ASUSTeK/S3607NA/usb4-router-v2.bin"
+        ]
+      },
       {
         "number": 5591,
         "title": "hp-omnibook-x16-firmware (20261102-3), linux-omarchy-dtbs (7.3-170): HP OmniBook X 14-kr1xxx Iris video codec",

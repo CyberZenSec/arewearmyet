@@ -1,22 +1,22 @@
 {
-  "collected": "2026-12-15T05:33:39.331Z",
+  "collected": "2026-12-16T05:30:12.754Z",
   "stale": [],
-  "linuxNext": "20261214",
+  "linuxNext": "20261215",
   "firmwareRelease": "20261124",
   "omarchy": {
     "channel": "edge",
-    "kernel": "7.3.8-14",
+    "kernel": "7.3.8-15",
     "systemd": "262.2-1",
     "kernelBase": "v7.3",
     "systemdRelease": "v262",
     "image": {
-      "version": "2026.12.14.541",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.14.541/omarchy-edge-2026.12.14.541-snapdragon.iso",
+      "version": "2026.12.15.542",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.15.542/omarchy-edge-2026.12.15.542-snapdragon.iso",
       "kernel": "7.3.8-14-omarchy"
     },
     "armImage": {
-      "version": "2026.12.14.541",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.14.541/omarchy-edge-2026.12.14.541-aarch64.iso",
+      "version": "2026.12.15.542",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.15.542/omarchy-edge-2026.12.15.542-aarch64.iso",
       "kernel": "7.3.8-14-omarchy"
     },
     "channels": [
@@ -2559,7 +2559,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.8-14",
+        "kernel": "7.3.8-15",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -3844,9 +3844,9 @@
     "nvidia": 22,
     "nvidiaWorks": 7,
     "nvidiaExpected": 15,
-    "works": 32,
-    "should": 41,
-    "workaround": 6,
+    "works": 33,
+    "should": 39,
+    "workaround": 7,
     "problems": 2,
     "notYet": 7,
     "deviceTree": 84,
@@ -3858,8 +3858,8 @@
     "acpiWanted": 4,
     "machine": {
       "team": 8,
-      "omarchy": 35,
-      "linux": 39,
+      "omarchy": 37,
+      "linux": 37,
       "nobody": 6
     },
     "byPiece": {
@@ -8307,6 +8307,11 @@
               "file": "x1e80100-asus-zenbook-a14-oled.json",
               "state": "merged",
               "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/x1e80100-asus-zenbook-a14-oled.json"
+            },
+            {
+              "file": "x1e80100-asus-zenbook-a14-oled.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/132"
             }
           ],
           "outcome": "works",
@@ -8401,10 +8406,17 @@
         "https://videocardz.com/newz/asus-launches-first-snapdragon-x2-elite-mini-pc-ascent-qn10-costs-1350"
       ],
       "notes": "Its device tree is Bjorn Andersson's, as posted to linux-arm-msm, and its hardware ID comes from the manufacturer and product name in an owner's boot log. ASUS publishes only a BIOS for it and Windows Update has no driver bundle, so its DSP firmware comes from its own Windows at install. Nobody has booted Omarchy on it yet.",
-      "outcome": "should",
+      "outcome": "works",
       "bootable": "stable",
-      "reports": [],
-      "machine": "linux",
+      "reports": [
+        {
+          "state": "works",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+          "checked": "2026-12",
+          "from": "hw-test"
+        }
+      ],
+      "machine": "omarchy",
       "omarchy": {
         "deviceTree": "stable",
         "deviceTreePull": null,
@@ -8491,8 +8503,15 @@
               "url": "https://github.com/ubuntu/stubble/pull/116"
             }
           ],
-          "outcome": "should",
-          "reports": []
+          "outcome": "works",
+          "reports": [
+            {
+              "state": "works",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+              "checked": "2026-12",
+              "from": "hw-test"
+            }
+          ]
         }
       ],
       "boot": "uefi",
@@ -8636,10 +8655,17 @@
         "https://www.qualcomm.com/snapdragon/laptops-and-tablets/laptop-device-finder/asus-vivobook-s16"
       ],
       "notes": null,
-      "outcome": "should",
-      "bootable": "stable",
-      "reports": [],
-      "machine": "linux",
+      "outcome": "workaround",
+      "bootable": "workaround",
+      "reports": [
+        {
+          "state": "workaround",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick partly works, and the disk password prompt works.",
+          "checked": "2026-12",
+          "from": "hw-test"
+        }
+      ],
+      "machine": "omarchy",
       "omarchy": {
         "deviceTree": "stable",
         "deviceTreePull": null,
@@ -8703,8 +8729,15 @@
           ],
           "ids": [],
           "stubble": [],
-          "outcome": "should",
-          "reports": []
+          "outcome": "workaround",
+          "reports": [
+            {
+              "state": "workaround",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick partly works, and the disk password prompt works.",
+              "checked": "2026-12",
+              "from": "hw-test"
+            }
+          ]
         }
       ],
       "boot": "uefi",
@@ -21272,6 +21305,8 @@
       "lenovo-thinkcentre-neo-50q-qc",
       "samsung-galaxy-book4-edge-16-np960xmb",
       "samsung-galaxy-book6-edge-16",
+      "hardware-reports/microsoft-corporation/surface-pro-for-business-13in-12th-ed-snapdragon",
+      "hardware-reports/asus/vivobook-s16-s3607na",
       "hardware-reports/samsung-electronics-co-ltd/galaxy-book-go-lte",
       "hardware-reports/lenovo/21n1001qus",
       "hardware-reports/lenovo/83ed",
