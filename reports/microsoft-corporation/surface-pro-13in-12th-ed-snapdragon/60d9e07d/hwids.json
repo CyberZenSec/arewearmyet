@@ -1,0 +1,21 @@
+{
+  "type": "devicetree",
+  "name": "Microsoft Corporation Surface Pro 13in 12th Ed Snapdragon",
+  "compatible": "",
+  "hwids": [
+    "77f6ebdb-c6af-5c8f-af31-d248b96d80bf",
+    "623f23c0-cf83-5ad5-8982-101182d7dc64",
+    "d864dd0f-2c01-59f0-b6cf-f9813c2d8499",
+    "7dc9bd4f-05c7-5c14-a19a-fcf39e147fe0",
+    "d2c74220-dd0f-5bee-9eb6-17b7e4db6e13",
+    "9855103c-9033-551c-886c-fbc691b8eb1b",
+    "acabf3bf-2cbf-538e-bf59-d7082bcc27f8",
+    "977ddc72-2f26-5cd5-9b99-bb0cade87846",
+    "043210a4-af8a-5636-89eb-841d4831dc44",
+    "2cb60605-dd88-5cd1-be39-ffe0403fed02",
+    "05c381ee-b46b-5d22-866e-9f0865133a8c",
+    "7e4b0c3e-7ba2-57f5-995d-bd351db8372c",
+    "03f909f8-45ca-5e17-8277-e99b266fd5da",
+    "9e7167ca-ea66-5e5a-aa04-1391a36a066e"
+  ]
+}

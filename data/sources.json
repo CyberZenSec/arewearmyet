@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-16T01:20:16.615Z",
+  "collected": "2026-12-16T16:05:53.418Z",
   "kernelReleases": [
     "v5.10",
     "v5.11",
@@ -44,7 +44,7 @@
     "v261",
     "v262"
   ],
-  "linuxNext": "20261215",
+  "linuxNext": "20261216",
   "deviceTrees": [
     {
       "file": "glymur-asus-ascent-qn10.dts",
@@ -4421,6 +4421,16 @@
       ]
     },
     {
+      "file": "x1e80100-asus-zenbook-a14-oled.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/132",
+      "name": "ASUSTeK COMPUTER INC. ASUS Zenbook A14",
+      "compatible": "asus,zenbook-a14-ux3407qa-oled",
+      "hwids": [
+        "f84ba711-7075-5c1b-a03c-57d2521a1ac2"
+      ]
+    },
+    {
       "file": "mahua-microsoft-surface-pro-12th-edition-lcd.json",
       "state": "open",
       "url": "https://github.com/ubuntu/stubble/pull/130",
@@ -6381,6 +6391,18 @@
     {
       "folder": "hardware-reports/unknown/unknown/94bdf4be",
       "url": "https://github.com/turbineBMW/omarchy-hardware-reports/tree/main/reports/unknown/unknown/94bdf4be"
+    },
+    {
+      "folder": "hardware-reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon",
+      "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/89",
+      "repo": "turbineBMW/omarchy-hardware-reports",
+      "ref": "d73f428013471583b43f02c3a1e1d6fd93d572d2",
+      "dir": "reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon/60d9e07d",
+      "pull": {
+        "number": 89,
+        "state": "open",
+        "by": "github-actions[bot]"
+      }
     },
     {
       "folder": "hardware-reports/microsoft-corporation/surface-pro-for-business-13in-12th-ed-snapdragon",
@@ -13071,14 +13093,14 @@
       }
     ],
     "image": {
-      "version": "2026.12.15.542",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.15.542/omarchy-edge-2026.12.15.542-snapdragon.iso",
-      "kernel": "7.3.8-14-omarchy"
+      "version": "2026.12.16.543",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.16.543/omarchy-edge-2026.12.16.543-snapdragon.iso",
+      "kernel": "7.3.8-15-omarchy"
     },
     "armImage": {
-      "version": "2026.12.15.542",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.15.542/omarchy-edge-2026.12.15.542-aarch64.iso",
-      "kernel": "7.3.8-14-omarchy"
+      "version": "2026.12.16.543",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.16.543/omarchy-edge-2026.12.16.543-aarch64.iso",
+      "kernel": "7.3.8-15-omarchy"
     },
     "pulls": [
       {
