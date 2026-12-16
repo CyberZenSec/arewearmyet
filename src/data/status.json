@@ -11004,9 +11004,8 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
-          "checked": "2026-12",
-          "from": "hw-test"
+          "note": "Installation, disk unlock and the desktop worked on the 14-he0 (RUN-A7KQ49E6T8, RUN-G6H3DNTAW9). The owner confirmed the virtual keyboard had skewed the earlier unlock timing. Hardware video decode passed on 7.3.6-40 and the TPM answered on 7.3.6-47. Stereo playback, headphone output, webcam and overnight drain were reported with a test device tree.",
+          "checked": "2026-12"
         }
       ],
       "machine": "omarchy",
@@ -11087,9 +11086,8 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
-              "checked": "2026-12",
-              "from": "hw-test"
+              "note": "Installation, disk unlock and the desktop worked on the 14-he0 (RUN-A7KQ49E6T8, RUN-G6H3DNTAW9). The owner confirmed the virtual keyboard had skewed the earlier unlock timing. Hardware video decode passed on 7.3.6-40 and the TPM answered on 7.3.6-47. Stereo playback, headphone output, webcam and overnight drain were reported with a test device tree.",
+              "checked": "2026-12"
             }
           ]
         }
