@@ -1,0 +1,6239 @@
+[
+  {
+    "folder": "a96t356_grip.inf_arm64_44fbd29d5993ecf0",
+    "inf": "oem26.inf",
+    "provider": "Samsung Electronics Co., Ltd.",
+    "version": "0.9.1.4",
+    "date": "2021-05-26",
+    "extension": false,
+    "devices": [
+      "A96T356 Proximity"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_SAMM%26DEV_0209",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "A96T356_GRIP.cat",
+        "size": 11073,
+        "sha256": "bdf7500e530a080eac6c44249ff0190a518c8e3f408a89c73fbb344d5ca0212c"
+      },
+      {
+        "name": "A96T356_GRIP.dll",
+        "size": 108016,
+        "sha256": "32c7960cacadb982315a7020320353221f318051a5c3d5deaf0b1d4dbfc2bfe3"
+      },
+      {
+        "name": "a96t356_grip.inf",
+        "size": 3280,
+        "sha256": "a5ffb1ce1e1376c8eda58a60f79f81760b4f02cb96a93c237aeb501ea75c3d7a"
+      },
+      {
+        "name": "GripResetService.exe",
+        "size": 136688,
+        "sha256": "822dcaf17b018b0558dd3c94d59b746c45f00a371f3d56a7a027dc1fe87d15e8"
+      }
+    ],
+    "infs": [
+      "drivers/a96t356_grip.inf_arm64_44fbd29d5993ecf0/a96t356_grip.inf"
+    ]
+  },
+  {
+    "folder": "acpi.inf_arm64_9a549fbd811cc64d",
+    "inf": "acpi.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.9818",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Microsoft ACPI-Compliant System"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI_HAL%5CPNP0C08",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "acpi.inf",
+        "size": 4390,
+        "sha256": "596671355759cda2f9782e96665aeb42fc1f4f8cc60ee54655653c92ee99d0fb"
+      },
+      {
+        "name": "acpi.sys",
+        "size": 806776,
+        "sha256": "ca86f561f9d0e83b9e75b276cdd770ee4bebdc6bd21a7a1ac0abcbb2daea35e9"
+      }
+    ],
+    "infs": [
+      "drivers/acpi.inf_arm64_9a549fbd811cc64d/acpi.inf"
+    ]
+  },
+  {
+    "folder": "acpipagr.inf_arm64_4b9a81d5a41306d2",
+    "inf": "acpipagr.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.1",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "ACPI Processor Aggregator"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_ACPI%26DEV_000C",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "acpipagr.inf",
+        "size": 2468,
+        "sha256": "6dd2e55a1569f394076f0e9f587340798808a288429d026d2448476c635aff15"
+      },
+      {
+        "name": "acpipagr.sys",
+        "size": 17408,
+        "sha256": "5987c64a3b4c3a0b3b735f9b74c4b579fc1829c267399a576c5818ea2fa49f3c"
+      }
+    ],
+    "infs": [
+      "drivers/acpipagr.inf_arm64_4b9a81d5a41306d2/acpipagr.inf"
+    ]
+  },
+  {
+    "folder": "acpitime.inf_arm64_616a9f7c1c9bdcaa",
+    "inf": "acpitime.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.1",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "ACPI Wake Alarm"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_ACPI%26DEV_000E",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "acpitime.inf",
+        "size": 2596,
+        "sha256": "922139998052f680728f69a4488b1b29f1e52b6b3d42b717111425c858adc990"
+      },
+      {
+        "name": "acpitime.sys",
+        "size": 24576,
+        "sha256": "73b004dbe1e3c5acf59e22ebafa81fd4c54ff66e3384f65e24c8e81df1d162aa"
+      }
+    ],
+    "infs": [
+      "drivers/acpitime.inf_arm64_616a9f7c1c9bdcaa/acpitime.inf"
+    ]
+  },
+  {
+    "folder": "appnodeenum.inf_arm64_6975da2f5f2cdc5c",
+    "inf": "oem40.inf",
+    "provider": "Samsung Electronics Co., Ltd.",
+    "version": "1.1.0.6",
+    "date": "2021-06-11",
+    "extension": false,
+    "devices": [
+      "AppNodeEnum Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_SAM%26DEV_0603%26SUBSYS_C199144D",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "AppNodeEnum.cat",
+        "size": 13235,
+        "sha256": "826ec4d1101cd92f2401ba5b93090c487ebe5298236db1e41574d329e387137e"
+      },
+      {
+        "name": "appnodeenum.inf",
+        "size": 3125,
+        "sha256": "1cfbfaaea09fd44104dfdbc16c3788b776b8325dda263b23537cdbfe62f00dc6"
+      },
+      {
+        "name": "AppNodeEnum.sys",
+        "size": 20496,
+        "sha256": "f71e4a50799ff537c9be030d1e4386a9d501647f037050ecb455917561479ba7"
+      },
+      {
+        "name": "NativeRuntime.dll",
+        "size": 138256,
+        "sha256": "b44e64bf0e177d6cc346074d82793e6402499654527e23628eda1adbab36af26"
+      },
+      {
+        "name": "SamsungSystemHelper.exe",
+        "size": 125968,
+        "sha256": "12e2c30b8e154cdb17b0c5deb999d23320c4472006f0eaa64f946c8b3e837281"
+      },
+      {
+        "name": "SamsungSystemServiceARM64.exe",
+        "size": 137744,
+        "sha256": "8061a1e016e5879d100ffbc7ef9d6486e30b2bec142e113660548b38f50a82de"
+      },
+      {
+        "name": "SecRilProxy.dll",
+        "size": 72720,
+        "sha256": "9f59fc0e919cc533d31ddd50b6655647ab1fef05b5b22667104062ca707eec63"
+      },
+      {
+        "name": "vcruntime140.dll",
+        "size": 93024,
+        "sha256": "a048fefe48c1195a3dd94fe7e1167ce9e5f07853e4676cbfca088008fa9504c2"
+      }
+    ],
+    "infs": [
+      "drivers/appnodeenum.inf_arm64_6975da2f5f2cdc5c/appnodeenum.inf"
+    ]
+  },
+  {
+    "folder": "audioendpoint.inf_arm64_0b7900feba5cbbd7",
+    "inf": "audioendpoint.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.1",
+    "date": "2024-03-31",
+    "extension": false,
+    "devices": [
+      "Headphones (2- WH-CH720N)",
+      "Headset (2- WH-CH720N)",
+      "Headset (WH-CH720N Hands-Free)",
+      "Internal Microphone (Qualcomm(R) Aqstic(TM) Audio Adapter Device)",
+      "Speakers (Qualcomm(R) Aqstic(TM) Audio Adapter Device)"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=MMDEVAPI%5CAudioEndpoints",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "audioendpoint.inf",
+        "size": 2268,
+        "sha256": "ff04eae7730566b2884dedc6fab08c3b3f93a965aa18ef4c0e76d67b95c279ca"
+      }
+    ],
+    "infs": [
+      "drivers/audioendpoint.inf_arm64_0b7900feba5cbbd7/audioendpoint.inf"
+    ]
+  },
+  {
+    "folder": "basicdisplay.inf_arm64_e3f67eefcc34d1db",
+    "inf": "basicdisplay.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.8521",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Microsoft Basic Display Driver"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ROOT%5CBasicDisplay",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "basicdisplay.inf",
+        "size": 4552,
+        "sha256": "500b5adb19d1ea08b0311530f799c3e66c8c72b52a34f1086cb115bb8e7fac7d"
+      },
+      {
+        "name": "BasicDisplay.sys",
+        "size": 67072,
+        "sha256": "a2d8973e6d3ce24aeb049b6cfdd606df731b3c37ee4794832c2410690c511e56"
+      }
+    ],
+    "infs": [
+      "drivers/basicdisplay.inf_arm64_e3f67eefcc34d1db/basicdisplay.inf"
+    ]
+  },
+  {
+    "folder": "basicrender.inf_arm64_835e24ff6cfea7c0",
+    "inf": "basicrender.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.9818",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Microsoft Basic Render Driver"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ROOT%5CBasicRender",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "basicrender.inf",
+        "size": 3554,
+        "sha256": "62a6e2f7e97995a7c7fa906902bdc27504f2a58381bfd51eaf230097bfd7f28f"
+      },
+      {
+        "name": "BasicRender.sys",
+        "size": 53760,
+        "sha256": "6b7677cc9b651e9822d7c829bbd0168e2c7ae154dae6d8a0419048ecd6f242ca"
+      }
+    ],
+    "infs": [
+      "drivers/basicrender.inf_arm64_835e24ff6cfea7c0/basicrender.inf"
+    ]
+  },
+  {
+    "folder": "bth.inf_arm64_88e315c202a28e0d",
+    "inf": "bth.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.10068",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "JBL Wave Beam 2",
+      "Kelvin\u0027s S24 Ultra",
+      "Microsoft Bluetooth Enumerator",
+      "Object Push Service",
+      "Personal Area Network NAP Service",
+      "Personal Area Network Service",
+      "Phonebook Access Pse Service",
+      "Sim Access Service",
+      "WH-CH720N"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=BTHENUM%5C%7B00001105-0000-1000-8000-00805f9b34fb%7D_VID%2600010075_PID%260100",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "bth.inf",
+        "size": 100354,
+        "sha256": "db163660f30f188bb174ddeea7824a61849e7c22a23428655ed5213c853e6e3b"
+      },
+      {
+        "name": "bthenum.sys",
+        "size": 128000,
+        "sha256": "eb228e379d78f6be3b939ca6aef1a8e53e00bf3e84f653278525fee4b1d6a004"
+      },
+      {
+        "name": "BthMini.SYS",
+        "size": 66048,
+        "sha256": "2d59ad9cea7bde4795df7603e903d209a9ced1013d02f74f3690743bc9e4cbfc"
+      },
+      {
+        "name": "bthport.sys",
+        "size": 2221056,
+        "sha256": "10548f5d8f73665deaa41b35e7e691bd0685d049d39d785173de7e5909925f7d"
+      },
+      {
+        "name": "BTHUSB.SYS",
+        "size": 111104,
+        "sha256": "c38135a6d7a6810fdaa2dbede8dd39b8d4a8681923765eb3e0f7b011686ae372"
+      }
+    ],
+    "infs": [
+      "drivers/bth.inf_arm64_88e315c202a28e0d/bth.inf"
+    ]
+  },
+  {
+    "folder": "bthleenum.inf_arm64_f37b27879deb4ee5",
+    "inf": "bthleenum.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.9818",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Bluetooth LE Generic Attribute Service",
+      "Device Information Service",
+      "Generic Access Profile",
+      "Generic Attribute Profile",
+      "Kelvin\u0027s S24 Ultra",
+      "M720 Triathlon",
+      "Microsoft Bluetooth LE Enumerator"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=BTHLEDevice%5C%7B594a34fc-31db-11ea-978f-2e728ce88125%7D_LOCALMFG%26001d",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "bthleenum.inf",
+        "size": 8686,
+        "sha256": "b05f917677bf2ea17bc25ce5c94fe280f09f738b22b71a8c48976c95ac371875"
+      },
+      {
+        "name": "Microsoft.Bluetooth.Legacy.LEEnumerator.sys",
+        "size": 128512,
+        "sha256": "05dda819b26e99a56d8ec5784f19aa79f9021211d60f8376774a7cbbc5a04a5b"
+      }
+    ],
+    "infs": [
+      "drivers/bthleenum.inf_arm64_f37b27879deb4ee5/bthleenum.inf"
+    ]
+  },
+  {
+    "folder": "bthpan.inf_arm64_87aaa61c50a03934",
+    "inf": "bthpan.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.9974",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Bluetooth Device (Personal Area Network) #2"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=BTH%5CMS_BTHPAN",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "bthpan.inf",
+        "size": 5698,
+        "sha256": "8a8554297a173709c7aeab8833b635e49a458fc2659bfccb9b65c01dad215ae8"
+      },
+      {
+        "name": "bthpan.sys",
+        "size": 150016,
+        "sha256": "76c825f3682e708f25d0f7103463b2e665317cb764babfd403f6f0d9d1330cf2"
+      }
+    ],
+    "infs": [
+      "drivers/bthpan.inf_arm64_87aaa61c50a03934/bthpan.inf"
+    ]
+  },
+  {
+    "folder": "bthspp.inf_arm64_02929277be78c5ba",
+    "inf": "bthspp.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.2161",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Standard Serial over Bluetooth link (COM5)",
+      "Standard Serial over Bluetooth link (COM7)"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=BTHENUM%5C%7B00001101-0000-1000-8000-00805f9b34fb%7D_LOCALMFG%260000",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "bthspp.inf",
+        "size": 1684,
+        "sha256": "5f435becbd89ca353c680ad0b25560cc9a0cc42fe2cf17f3dbbcfd7b086afdde"
+      },
+      {
+        "name": "bthspp.PNF",
+        "size": 5268,
+        "sha256": "9c91d58129a31bbf438261fd81427b2bcf80ac10a828abd5be2cb644088e44a5"
+      }
+    ],
+    "infs": [
+      "drivers/bthspp.inf_arm64_02929277be78c5ba/bthspp.inf"
+    ]
+  },
+  {
+    "folder": "buttonconverter.inf_arm64_125ce90e68e407da",
+    "inf": "buttonconverter.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.4484",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Converted Portable Device Control device",
+      "Portable Device Control device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=HID%5CVEN_ACPI%26DEV_0011%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "buttonconverter.inf",
+        "size": 3506,
+        "sha256": "1bbb9e04db8972ff59da939cb58d2615d953350ebf20d5bca70df14f56f1ea2d"
+      },
+      {
+        "name": "buttonconverter.sys",
+        "size": 63488,
+        "sha256": "ef16b248ae3a809b7abb316951c9229323a4ba70a120243f42e04c7f400f8671"
+      }
+    ],
+    "infs": [
+      "drivers/buttonconverter.inf_arm64_125ce90e68e407da/buttonconverter.inf"
+    ]
+  },
+  {
+    "folder": "chargearbitration.inf_arm64_62d2bd737065584b",
+    "inf": "ChargeArbitration.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.9818",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Charge Arbitration Driver"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ROOT%5CCAD",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "CAD.sys",
+        "size": 87392,
+        "sha256": "a2fb3f008cc4d40af3479242f3719422f472db590985f90b3f1552d373e8af9a"
+      },
+      {
+        "name": "ChargeArbitration.inf",
+        "size": 3340,
+        "sha256": "4d442616fb88a7f07cc2e25649f2829f1fdad86f148942928ef5f02e09560c3a"
+      }
+    ],
+    "infs": [
+      "drivers/chargearbitration.inf_arm64_62d2bd737065584b/ChargeArbitration.inf"
+    ]
+  },
+  {
+    "folder": "compdev.inf_arm64_a2d4babcaa42ee03",
+    "inf": "compdev.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.1",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "SAMSUNG ELECTRONICS CO., LTD. Galaxy Book Go (LTE)"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=COMPUTER%5C%7B6E4AF798-15C9-5946-BA23-8DBF4061D598%7D",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "compdev.inf",
+        "size": 1238,
+        "sha256": "1c033e580867d9af6feffb4351b087cf06cef6bcbd24a36b8477c7406d23fd57"
+      }
+    ],
+    "infs": [
+      "drivers/compdev.inf_arm64_a2d4babcaa42ee03/compdev.inf"
+    ]
+  },
+  {
+    "folder": "compositebus.inf_arm64_b6e4429758fd362c",
+    "inf": "compositebus.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.1",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Composite Bus Enumerator"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ROOT%5CCompositeBus",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "compositebus.inf",
+        "size": 4276,
+        "sha256": "c6daead666e81eaf33e2af3feaf1eceac8e12262ec479ad50a6780c072c8026f"
+      },
+      {
+        "name": "CompositeBus.sys",
+        "size": 48128,
+        "sha256": "f1e1ddb1ad027d72c46a555e0a787dc3c25473047e08c18ab1d4aede0e5a2dfc"
+      }
+    ],
+    "infs": [
+      "drivers/compositebus.inf_arm64_b6e4429758fd362c/compositebus.inf"
+    ]
+  },
+  {
+    "folder": "cpu.inf_arm64_3a511a6081b14793",
+    "inf": "cpu.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.9818",
+    "date": "2009-04-21",
+    "extension": false,
+    "devices": [
+      "Snapdragon (TM) 7c Gen 2 @ 2.55 GHz"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_ACPI%26DEV_0007",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "cpu.inf",
+        "size": 3412,
+        "sha256": "8204c51c643383b28498fcf861ddef29ee64728bda37cafe2a4e55b2b90eda18"
+      },
+      {
+        "name": "fxppm.sys",
+        "size": 200704,
+        "sha256": "214c973014cdc6e9aa752fce695eb2b916b0a1dab814d84d59cff4bbe9727b81"
+      }
+    ],
+    "infs": [
+      "drivers/cpu.inf_arm64_3a511a6081b14793/cpu.inf"
+    ]
+  },
+  {
+    "folder": "c_swcomponent.inf_arm64_f9ca1537a48d9b84",
+    "inf": "c_swcomponent.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.1",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Generic software component"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=SWC%5CVEN_QCOM%26DEV_083A%26SWC_QDCM7180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "c_swcomponent.inf",
+        "size": 2924,
+        "sha256": "5235e2e3c132d2caf533b829b75d73174b5a18537b2ee3678353d23d37a45289"
+      }
+    ],
+    "infs": [
+      "drivers/c_swcomponent.inf_arm64_f9ca1537a48d9b84/c_swcomponent.inf"
+    ]
+  },
+  {
+    "folder": "c_swdevice.inf_arm64_48e2537252733bf7",
+    "inf": "c_swdevice.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.1",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Bluetooth",
+      "Microsoft Device Association Root Enumerator",
+      "Microsoft GS Wavetable Synth",
+      "Microsoft Passport Container Enumeration Bus",
+      "Microsoft RRAS Root Enumerator",
+      "Microsoft Radio Device Enumeration Bus",
+      "Microsoft UICC ISO Reader 5a418a44 0",
+      "Mobile",
+      "Mobile Broadband Firmware Device",
+      "Smart Card Device Enumeration Bus",
+      "WiFi",
+      "Windows.Devices.Sms.SmsDevice",
+      "Windows.Devices.Sms.SmsDevice2",
+      "Windows.Networking.NetworkOperators.MobileBroadbandAccount"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ScDeviceInformationNode%5Cnode",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "c_swdevice.inf",
+        "size": 2702,
+        "sha256": "8c48c4347eb453f73c04633779130689eb54367ae96304d986106a456aa82d47"
+      }
+    ],
+    "infs": [
+      "drivers/c_swdevice.inf_arm64_48e2537252733bf7/c_swdevice.inf"
+    ]
+  },
+  {
+    "folder": "dax3_ext_qc.inf_arm64_548c99a6e71e6827",
+    "inf": "oem12.inf",
+    "provider": null,
+    "version": "6.312.739.42",
+    "date": "2021-03-11",
+    "extension": true,
+    "devices": [
+      "Qualcomm(R) Aqstic(TM) Audio Adapter Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=AUDD%5CVEN_SAMM%26DEV_0811%26SUBSYS_C199144D",
+    "files": [
+      {
+        "name": "AUDD_DEV_0801_SUBSYS_C17C144D_ADCM_SUBSYS_C17C144D.xml",
+        "size": 69726,
+        "sha256": "5971753acd8bb92787731fcf4bf7bf3d3bdcc2ca7efb67d7b733ed8a1ff1a82e"
+      },
+      {
+        "name": "AUDD_DEV_0811_SUBSYS_C199144D_ADCM_SUBSYS_C199144D.xml",
+        "size": 83535,
+        "sha256": "3d2ceddaa7b5e371155f0484dcb2cf19b13cffc2980b695f63de7cb63b80cfdf"
+      },
+      {
+        "name": "AUDD_DEV_0821_SUBSYS_C1A1144D_ADCM_SUBSYS_C1A1144D.xml",
+        "size": 83535,
+        "sha256": "25fd607cfb4bc8f6f9e9778137ed4176048ede13fafd8a48d8e19161ae7f22b6"
+      },
+      {
+        "name": "Headphone_Default_Generic_Default_Atmos3.4.xml",
+        "size": 82126,
+        "sha256": "136cf383522fa74e8290409ad7bd9a5c211cfffff429b2e408d70e861e122229"
+      },
+      {
+        "name": "Headphone_Default_Generic_Large_Atmos3.4.xml",
+        "size": 82124,
+        "sha256": "8d8473e4e09d7c51752a11d21252efbb491a6cda24a44943d3e96307bdf3afc1"
+      },
+      {
+        "name": "Headphone_Default_Generic_Medium_Atmos3.4.xml",
+        "size": 82053,
+        "sha256": "34f6478d318cc7e2a41ba4c7f66cbf37e4c7a64a67f7f910b3a11a7fd936e85d"
+      },
+      {
+        "name": "Headphone_Default_Generic_Small_Atmos3.4.xml",
+        "size": 83852,
+        "sha256": "151f1dd4b36da4e05161f13f3326bb3182aade06357b19ccd7f9643c1a241cff"
+      },
+      {
+        "name": "Headphone_Samsung_Samsung_EO-IG995_Atmos3.4.xml",
+        "size": 85567,
+        "sha256": "269274d5e4315fa2e7926a0b6a795c7ee36bc68bfcf97178f20544f6123640db"
+      },
+      {
+        "name": "Headphone_Samsung_Samsung_Generic_Atmos3.4.xml",
+        "size": 85614,
+        "sha256": "af9d4e82748eeb97d54235af9e6ae37433e71ccc9fb4d8377eaf636198534b4b"
+      },
+      {
+        "name": "operator_settings.xml",
+        "size": 4959,
+        "sha256": "3cb147109f561e30f0bf462a7a536ad40afdc168065c6f93d74f81f65d65c004"
+      }
+    ],
+    "otherFiles": [
+      {
+        "name": "dax3_ext_qc.cat",
+        "size": 15910,
+        "sha256": "02d3202b38aa7896104945eba39502e96d07250aee7c174e3b55727d76aa8da1"
+      },
+      {
+        "name": "dax3_ext_qc.inf",
+        "size": 28419,
+        "sha256": "5b9b1c4e8791d988c8cb3b2bba92c6dd1651848f57d09fd0aed496384534ca5c"
+      }
+    ],
+    "infs": [
+      "drivers/dax3_ext_qc.inf_arm64_548c99a6e71e6827/dax3_ext_qc.inf"
+    ]
+  },
+  {
+    "folder": "dax3_swc_aposvc_arm64.inf_arm64_8f17bbcbe49969c5",
+    "inf": "oem37.inf",
+    "provider": "Dolby",
+    "version": "3.30001.51.0",
+    "date": "2021-05-28",
+    "extension": false,
+    "devices": [
+      "DolbyAPO SWC Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=SWC%5CVEN_DOLBY%26PID_DAX3APOSVC",
+    "files": [
+      {
+        "name": "Default_settings.xml",
+        "size": 4958,
+        "sha256": "06ead38b27f22adcfaa0d0c2531245ce2a8fcec56c58342522e3e2bdcdc7096f"
+      }
+    ],
+    "otherFiles": [
+      {
+        "name": "CaptureStreamMonitor.dll",
+        "size": 681624,
+        "sha256": "efbf387e1d667129c0c3290be6a5df85f0d3d47829956050514a0445e58545b8"
+      },
+      {
+        "name": "DAX3API.exe",
+        "size": 2375304,
+        "sha256": "250d01591edf0b18de33e7f7b739b249d37d60a7aa717b51ebb3ba5acac95ae6"
+      },
+      {
+        "name": "Dax3DapControl.dll",
+        "size": 569480,
+        "sha256": "9bacd750d2ec309670664ead33ffa17c2818fcaa5b98dec14d2f77068cce3747"
+      },
+      {
+        "name": "Dax3Ref.dll",
+        "size": 733720,
+        "sha256": "b8dbfa9c54e94525fd545db741d32ec56e20c0a7f3b30371afac15689d859f20"
+      },
+      {
+        "name": "dax3_swc_aposvc_arm64.cat",
+        "size": 145269,
+        "sha256": "c330ea3a12c81268c3343d6241e88cd1a8d2dffb0d9c560037a96ca9c425aa98"
+      },
+      {
+        "name": "dax3_swc_aposvc_arm64.inf",
+        "size": 52864,
+        "sha256": "72a0379731a39d3bb87c418605d5ed238b9e2278027d5275c5a64fe576caf447"
+      },
+      {
+        "name": "DAXSSID.dll",
+        "size": 294552,
+        "sha256": "8ac436a86bb377cad1e85dac8267f4d4f7940d958076b3a1e998ad9b270c8a09"
+      },
+      {
+        "name": "DolbyAPOv2100.dll",
+        "size": 2558496,
+        "sha256": "f569ece3357e473bb332d0734053101f3505de0a43b4a659c3db7fa86f3b1628"
+      },
+      {
+        "name": "DolbyAPOv251.dll",
+        "size": 2226912,
+        "sha256": "7a41aeafe35b5922b88a00f61f29798d184108928b24674db5051e09b4cff87e"
+      },
+      {
+        "name": "DolbyAPOvlldp.dll",
+        "size": 1812736,
+        "sha256": "58f6cd8d7553df4d74dc314d8034a5230e4aac8fedd121976a3a9645a4f941d3"
+      },
+      {
+        "name": "DolbyAPOvlldp120.dll",
+        "size": 1885560,
+        "sha256": "3dd0f48dad32483059716b2ad7aee1ccdfeb322f44af62bdcfda3e5d9c9272a4"
+      },
+      {
+        "name": "DolbyAPOvlldp130.dll",
+        "size": 2188768,
+        "sha256": "4a40092ad75604710b6f6d0760d4472273f83c0b3cc03b8124b4deb34b5afc4c"
+      },
+      {
+        "name": "DolbyAPOvlldp140.dll",
+        "size": 2212504,
+        "sha256": "be6610e0884d8ce58bb8bea42803ba7eb7694b965f1f432d678dbf8536242651"
+      },
+      {
+        "name": "DolbyDax3Apo.dll",
+        "size": 1016696,
+        "sha256": "bebf7738ed0cab3b3b8c6b76cb820e3db3bba32e201e7ad3d92c8c23fca3cf83"
+      }
+    ],
+    "infs": [
+      "drivers/dax3_swc_aposvc_arm64.inf_arm64_8f17bbcbe49969c5/dax3_swc_aposvc_arm64.inf"
+    ]
+  },
+  {
+    "folder": "dax3_swc_hsa_arm64.inf_arm64_bf1e8e1772aa1712",
+    "inf": "oem66.inf",
+    "provider": "Dolby",
+    "version": "3.30000.4.0",
+    "date": "2021-04-23",
+    "extension": false,
+    "devices": [
+      "DolbyAPO Software Device (HSA)"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=SWC%5CVEN_DOLBY%26PID_DAX3HSA_DolbyAccess",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "dax3_swc_hsa_arm64.cat",
+        "size": 10891,
+        "sha256": "8a4a567bc43cef6548462a1c051e607948c036b2cdd8fc59326a772864567bf8"
+      },
+      {
+        "name": "dax3_swc_hsa_arm64.inf",
+        "size": 11556,
+        "sha256": "323465c7611dca50a79b5725c92ea8b3f7fa94fc30300c77ee88746d27cc6485"
+      }
+    ],
+    "infs": [
+      "drivers/dax3_swc_hsa_arm64.inf_arm64_bf1e8e1772aa1712/dax3_swc_hsa_arm64.inf"
+    ]
+  },
+  {
+    "folder": "disk.inf_arm64_a57ac6294c0fd640",
+    "inf": "disk.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.9974",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Generic SD32G SD Card",
+      "SAMSUNG KM5V8001DM-B622"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=SCSI%5CDisk_SAMSUNG_KM5V8001DM-B6220003",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "disk.inf",
+        "size": 13122,
+        "sha256": "93c4584ce621803e73538c0a0541633827e0e27b0411bca553229ee188dc10d5"
+      },
+      {
+        "name": "disk.sys",
+        "size": 122736,
+        "sha256": "12f2807211e898f8c70fc2b8ae26c8c5182777630c0abbf5ecd143eff4bf4d86"
+      }
+    ],
+    "infs": [
+      "drivers/disk.inf_arm64_a57ac6294c0fd640/disk.inf"
+    ]
+  },
+  {
+    "folder": "ec2.inf_arm64_5d895d280ce62499",
+    "inf": "oem96.inf",
+    "provider": "Samsung Electronics Co.,Ltd.",
+    "version": "1.0.2.14",
+    "date": "2021-10-09",
+    "extension": false,
+    "devices": [
+      "Samsung EC2 Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_SAM%26DEV_060B%26SUBSYS_C199144D",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "EC2.cat",
+        "size": 10866,
+        "sha256": "985c14d05ef5cfc306e250eaafdefef765c9100d73471172e87fc2462995c9e5"
+      },
+      {
+        "name": "ec2.inf",
+        "size": 2152,
+        "sha256": "6195918d220d07585b51afd30b3ecbd2e18c666f2230de26edf3d555809d6782"
+      },
+      {
+        "name": "EC2.sys",
+        "size": 40952,
+        "sha256": "b9bbbc4928af33bea75bbf53226be49e34fccc692883f29cd219c44d8c2da5c5"
+      }
+    ],
+    "infs": [
+      "drivers/ec2.inf_arm64_5d895d280ce62499/ec2.inf"
+    ]
+  },
+  {
+    "folder": "emuec.inf_arm64_b2c2615cdf2a8df7",
+    "inf": "oem103.inf",
+    "provider": "Samsung Electronics Co,.Ltd.",
+    "version": "18.33.10.208",
+    "date": "2021-08-10",
+    "extension": false,
+    "devices": [
+      "Samsung EmuEC Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_SAM%26DEV_0604%26SUBSYS_C199144D",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "EmuEC.cat",
+        "size": 10586,
+        "sha256": "437dcbf63d2887b9ebc12bf57913961853b6b8b633aa5f1f3ab149c29321c703"
+      },
+      {
+        "name": "emuec.inf",
+        "size": 2224,
+        "sha256": "c3caa373825efbbd3fa531e7182f7bb27ced43df1efd87f6682bce01fcddff64"
+      },
+      {
+        "name": "EmuEC.sys",
+        "size": 305872,
+        "sha256": "f21a21fdb5b6c95db77928ef638c36c1ef7391c33237f459480a85b7b609d0af"
+      }
+    ],
+    "infs": [
+      "drivers/emuec.inf_arm64_b2c2615cdf2a8df7/emuec.inf"
+    ]
+  },
+  {
+    "folder": "galaxybookdriver_hermes.inf_arm64_7a8cb703ae339ff7",
+    "inf": "oem86.inf",
+    "provider": "Samsung Electronics Co., Ltd.",
+    "version": "1.0.0.2",
+    "date": "2021-09-03",
+    "extension": false,
+    "devices": [
+      "GalaxyBookDriver Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=%7BCA5129FB-B5CA-44BE-8D12-637B5C6C04BA%7D%5CGalaxyBook",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "GalaxyBookDriver_Hermes.cat",
+        "size": 11240,
+        "sha256": "2399908f6218711a3a794fd0bd6da5a501389d0560c4e4d33b1cf9f90ea85b2f"
+      },
+      {
+        "name": "GalaxyBookDriver_Hermes.dll",
+        "size": 32608,
+        "sha256": "a4c479898f71019fe7321a7a9e3f8acf7c16a66a0a49bd0fc0475aa341d89440"
+      },
+      {
+        "name": "galaxybookdriver_hermes.inf",
+        "size": 4504,
+        "sha256": "1a585ae3f313614102c448e1bb48ab97f4e521a4d4af92ad0bf288bcae47c3c3"
+      },
+      {
+        "name": "GalaxyBookServiceARM64.exe",
+        "size": 1221112,
+        "sha256": "80118716dba63046e704f7187d445dc4878a545e157cfc734ec2f9419f15df46"
+      }
+    ],
+    "infs": [
+      "drivers/galaxybookdriver_hermes.inf_arm64_7a8cb703ae339ff7/galaxybookdriver_hermes.inf"
+    ]
+  },
+  {
+    "folder": "gbexperiencecompdrv.inf_arm64_e8090131f329b437",
+    "inf": "oem100.inf",
+    "provider": "Samsung Electronics Co., Ltd.",
+    "version": "1.0.6.7",
+    "date": "2021-07-08",
+    "extension": false,
+    "devices": [
+      "GalaxyBookExperience"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=SWC%5CSAM0426%26S01_GBEP",
+    "files": [
+      {
+        "name": "cryptinfo.dat",
+        "size": 1312,
+        "sha256": "b1e071c9cc8aac955aa53ac8ed27283bf68c23f6fcdad0226d1e804123f7ef5a"
+      }
+    ],
+    "otherFiles": [
+      {
+        "name": "AppChecker2.exe",
+        "size": 586040,
+        "sha256": "0772fea1609a2758352dd268eea19e6a68f07105cab34200b71c983ac25e8592"
+      },
+      {
+        "name": "GBExperience.exe",
+        "size": 1176888,
+        "sha256": "9890885f50a70670758222265275070c9452367d14a45f2ba03079590eb0371d"
+      },
+      {
+        "name": "GBExperienceCompDrv.cat",
+        "size": 11513,
+        "sha256": "251a76d1f32fc9abd336b1dae78013b917f18b967fd87e5a3f531773e663e8d3"
+      },
+      {
+        "name": "gbexperiencecompdrv.inf",
+        "size": 1769,
+        "sha256": "f7599aa60d5d422d8e2190320cec1adeb3588c8148b12281c4fd660b8eca1dd8"
+      }
+    ],
+    "infs": [
+      "drivers/gbexperiencecompdrv.inf_arm64_e8090131f329b437/gbexperiencecompdrv.inf"
+    ]
+  },
+  {
+    "folder": "gbexperienceextdrv.inf_arm64_8284144ede567cc7",
+    "inf": "oem1.inf",
+    "provider": null,
+    "version": "1.0.1.2",
+    "date": "2021-04-29",
+    "extension": true,
+    "devices": [
+      "Samsung System Event Controller"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CSAM0426",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "GBExperienceExtDrv.cat",
+        "size": 10172,
+        "sha256": "646dd7011e7bd4fbe1af99a4dce4e25a5436a9808c52d7997d7deed80287441c"
+      },
+      {
+        "name": "gbexperienceextdrv.inf",
+        "size": 803,
+        "sha256": "461306be6fdeacb214e172d16a35ad686134bba8756981b2d6fcc0808102356f"
+      }
+    ],
+    "infs": [
+      "drivers/gbexperienceextdrv.inf_arm64_8284144ede567cc7/gbexperienceextdrv.inf"
+    ]
+  },
+  {
+    "folder": "hal.inf_arm64_3c8a9ae803851b6f",
+    "inf": "hal.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.1",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "ACPI ARM64-based PC"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPIARM64",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "hal.inf",
+        "size": 1802,
+        "sha256": "97b4329f9a076812cb26e051de4505b8ee65832c48f8fae0a27d6a11d0a86430"
+      }
+    ],
+    "infs": [
+      "drivers/hal.inf_arm64_3c8a9ae803851b6f/hal.inf"
+    ]
+  },
+  {
+    "folder": "hermes_pajs.inf_arm64_a93218a2b55abeaa",
+    "inf": "oem17.inf",
+    "provider": "Samsung Electronics Co., Ltd.",
+    "version": "1.0.0.44",
+    "date": "2025-11-11",
+    "extension": false,
+    "devices": [
+      "SAMSUNG ELECTRONICS System Firmware"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=UEFI%5CRES_%7B87813139-efbc-406c-9729-74f3b31ba860%7D%26REV_2C",
+    "files": [
+      {
+        "name": "HERMES_PAJS.cap",
+        "size": 19258273,
+        "sha256": "d2ff7f8b6ee247134d061acf01d880c9148bf792152a1ae0aafbc88f1d4e5b45"
+      }
+    ],
+    "otherFiles": [
+      {
+        "name": "HERMES_PAJS.cat",
+        "size": 11379,
+        "sha256": "ea637273faa9c1f5ad00545e4c534a9b58e6c09fbd317a33e609a3d88e5c0d63"
+      },
+      {
+        "name": "hermes_pajs.inf",
+        "size": 1477,
+        "sha256": "d1443589168024110e83e25068c9023b983805e9238417535c44bee3925940c7"
+      }
+    ],
+    "infs": [
+      "drivers/hermes_pajs.inf_arm64_a93218a2b55abeaa/hermes_pajs.inf"
+    ]
+  },
+  {
+    "folder": "hidbthle.inf_arm64_c2118a43df3ed890",
+    "inf": "hidbthle.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.9818",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Bluetooth Low Energy GATT compliant HID device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=BTHLEDevice%5C%7B00001812-0000-1000-8000-00805f9b34fb%7D_Dev_VID%2602046d_PID%26b015_REV%260013",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "hidbthle.inf",
+        "size": 9796,
+        "sha256": "619fb8c32a3631307df733ec41de69becfcbcf2debd976b87fb74c5d25f4de7c"
+      },
+      {
+        "name": "Microsoft.Bluetooth.Profiles.HidOverGatt.dll",
+        "size": 297984,
+        "sha256": "6effac31febb413050ffbaa90a8966c9c9e2bd1a9e99d08cf6d79f2388b40589"
+      }
+    ],
+    "infs": [
+      "drivers/hidbthle.inf_arm64_c2118a43df3ed890/hidbthle.inf"
+    ]
+  },
+  {
+    "folder": "hidi2c.inf_arm64_62d9f529adb323dd",
+    "inf": "hidi2c.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.9818",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "I2C HID Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_SSTP%26DEV_0001",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "hidi2c.inf",
+        "size": 5486,
+        "sha256": "0303c75edd88966532c974ba2c90bd7d3a18de5bf1a63b06baca4e2932da4467"
+      },
+      {
+        "name": "hidi2c.sys",
+        "size": 97280,
+        "sha256": "a0ad37a0685bbe992d20b283fb0fde4d3d233fe1958e404a550a111b43fd156e"
+      }
+    ],
+    "infs": [
+      "drivers/hidi2c.inf_arm64_62d9f529adb323dd/hidi2c.inf"
+    ]
+  },
+  {
+    "folder": "hidinterrupt.inf_arm64_eadc8e55ce0c03d5",
+    "inf": "hidinterrupt.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.1",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "HID Button over Interrupt Driver"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_ACPI%26DEV_0011%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "hidinterrupt.inf",
+        "size": 4078,
+        "sha256": "c40301e709f43f794a734b4cc7bf54882bc70692a650350d84c56f90a195f44f"
+      },
+      {
+        "name": "hidinterrupt.sys",
+        "size": 63904,
+        "sha256": "3853aa0293832581643592685ed788d5dcf8a8a6ba7b6df975e16d18e42fdd1f"
+      }
+    ],
+    "infs": [
+      "drivers/hidinterrupt.inf_arm64_eadc8e55ce0c03d5/hidinterrupt.inf"
+    ]
+  },
+  {
+    "folder": "hidserv.inf_arm64_eddef6807795f259",
+    "inf": "hidserv.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.1",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "HID-compliant consumer control device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=HID%5CHID_DEVICE_SYSTEM_VHF",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "hidserv.inf",
+        "size": 9560,
+        "sha256": "f03fa7474c94ebe0ab49fa5908933150cc309cc557265d7664ec8bbe074aa9f8"
+      }
+    ],
+    "infs": [
+      "drivers/hidserv.inf_arm64_eddef6807795f259/hidserv.inf"
+    ]
+  },
+  {
+    "folder": "hidvhf.inf_arm64_889cec0e35bd5403",
+    "inf": "hidvhf.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.9818",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Virtual HID Framework (VHF) HID device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=HID_DEVICE_SYSTEM_VHF",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "hidvhf.inf",
+        "size": 4464,
+        "sha256": "6c7752b9589e655d85eddd91636b734c183dfbc51e1b14fa0176929e391646fc"
+      },
+      {
+        "name": "vhf.sys",
+        "size": 66048,
+        "sha256": "ff64ea3bccd26f29ea9fcea4d0fabc5a0cbaa62f21fde50dc460d7316fbfb3d7"
+      }
+    ],
+    "infs": [
+      "drivers/hidvhf.inf_arm64_889cec0e35bd5403/hidvhf.inf"
+    ]
+  },
+  {
+    "folder": "hvservice.inf_arm64_1c73eca2b3d1115f",
+    "inf": "hvservice.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.9818",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Microsoft Hypervisor Service"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ROOT%5Chvservice",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "hvservice.inf",
+        "size": 3798,
+        "sha256": "460566f1e9981889aa038ac1080b03644d58f0fb9c95bcd3695932b51bb52c06"
+      },
+      {
+        "name": "hvservice.sys",
+        "size": 81224,
+        "sha256": "a05781ad47775f189aa62b291d5b7e6e8e99de9d694f95836dfe8811095a7977"
+      }
+    ],
+    "infs": [
+      "drivers/hvservice.inf_arm64_1c73eca2b3d1115f/hvservice.inf"
+    ]
+  },
+  {
+    "folder": "input.inf_arm64_4fb20d2b2881e7d9",
+    "inf": "input.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.10068",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "HID-compliant system controller",
+      "HID-compliant vendor-defined device",
+      "HID-compliant wireless radio controls"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=HID%5CVEN_SSEC%26DEV_0001%26Col05",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "hidclass.sys",
+        "size": 271872,
+        "sha256": "118c5e0df29caf93e9e6b6d5d9037f4ecffeefbd848ca5441286f99bb0a4f011"
+      },
+      {
+        "name": "hidparse.sys",
+        "size": 67072,
+        "sha256": "653a6bbf522e2163063f7697480b760713617a10f86737fc7d62852b9d375f35"
+      },
+      {
+        "name": "hidusb.sys",
+        "size": 57344,
+        "sha256": "740c6cead3a258a8d76a325615ac05673fcc44f8240255a39678fff661b1c53a"
+      },
+      {
+        "name": "input.inf",
+        "size": 76470,
+        "sha256": "7c66d091235f8697f8be433999851f6b4ddc3a4f8916060c1d657987cdd1f924"
+      }
+    ],
+    "infs": [
+      "drivers/input.inf_arm64_4fb20d2b2881e7d9/input.inf"
+    ]
+  },
+  {
+    "folder": "kbdhelper.inf_arm64_4565cb1b8919470e",
+    "inf": "oem25.inf",
+    "provider": "Samsung Electronics Co.,Ltd.",
+    "version": "1.0.0.5",
+    "date": "2021-05-26",
+    "extension": false,
+    "devices": [
+      "Samsung KBD Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=HID%5CVEN_SSEC%26DEV_0001%26Col01",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "kbdHelper.cat",
+        "size": 10711,
+        "sha256": "6f95a75fd6f7694bb8c71c33a78ad6d5570c130eb520ae539d722c938ab3a798"
+      },
+      {
+        "name": "kbdhelper.inf",
+        "size": 2665,
+        "sha256": "a5382c6466a6a53d93074e3595cf160e9a52d02e6d0c6690e4c82d604043285a"
+      },
+      {
+        "name": "kbdHelper.sys",
+        "size": 32776,
+        "sha256": "447f6f33f3598844dfebc5b9b2a7f4d143d94ce6ac26486cdedc850382b8cb49"
+      }
+    ],
+    "infs": [
+      "drivers/kbdhelper.inf_arm64_4565cb1b8919470e/kbdhelper.inf"
+    ]
+  },
+  {
+    "folder": "kdnic.inf_arm64_8ca65c397727ba94",
+    "inf": "kdnic.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.8521",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Microsoft Kernel Debug Network Adapter"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=root%5Ckdnic",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "kdnic.inf",
+        "size": 6550,
+        "sha256": "2c947a7687ea0db50f9f426cd10daa18a28515e4fadaadb1bcd374ae89775a76"
+      },
+      {
+        "name": "kdnic.sys",
+        "size": 48600,
+        "sha256": "6c69036af5acfebf1ce0796e6cd2a7037af0122ba1efc8f480e6acf7d8a65fff"
+      },
+      {
+        "name": "kdnicctrl.exe",
+        "size": 16384,
+        "sha256": "ba90fc7527e68e8727f7410897154b6b70e13b0ec14d72eafd1df81d7683529e"
+      }
+    ],
+    "infs": [
+      "drivers/kdnic.inf_arm64_8ca65c397727ba94/kdnic.inf"
+    ]
+  },
+  {
+    "folder": "keyboard.inf_arm64_a22223084485ad8b",
+    "inf": "keyboard.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.10068",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "HID Keyboard Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=HID%5C%7B00001812-0000-1000-8000-00805f9b34fb%7D_Dev_VID%2602046d_PID%26b015_REV%260013%26Col01",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "kbdclass.sys",
+        "size": 87392,
+        "sha256": "336565283ab8c4019c39a50931611e65ce43d16417f6b606bb96ea32fbf04a5d"
+      },
+      {
+        "name": "kbdhid.sys",
+        "size": 55808,
+        "sha256": "faf8656a202dd316670d4451b1ca35c713221030ecde431989bc6c9b409d6b22"
+      },
+      {
+        "name": "keyboard.inf",
+        "size": 54608,
+        "sha256": "a5d6b44774d9e77c51e21cf6a71242c02c7a92157d5a969a8bb36b1f5571e70c"
+      }
+    ],
+    "infs": [
+      "drivers/keyboard.inf_arm64_a22223084485ad8b/keyboard.inf"
+    ]
+  },
+  {
+    "folder": "ksfilter.inf_arm64_7201f4d07b414020",
+    "inf": "ksfilter.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.1",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Microsoft Streaming Service Proxy"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=SW%5C%7B96E080C7-143C-11D1-B40F-00A0C9223196%7D",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "ksfilter.inf",
+        "size": 10076,
+        "sha256": "334133204fc261e105f267ad61af0e0e0a27794243ec6e3f1fecf45cf11f5eaf"
+      }
+    ],
+    "infs": [
+      "drivers/ksfilter.inf_arm64_7201f4d07b414020/ksfilter.inf"
+    ]
+  },
+  {
+    "folder": "machine.inf_arm64_087081db115ade2c",
+    "inf": "machine.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.9818",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "ACPI Lid",
+      "ACPI Processor Container Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_ACPI%26DEV_0010",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "machine.inf",
+        "size": 120008,
+        "sha256": "2ea3f2ca6fb89fdf51f60468a0446c48e9ad27e3c80b2f2223d779431ddfae8c"
+      }
+    ],
+    "infs": [
+      "drivers/machine.inf_arm64_087081db115ade2c/machine.inf"
+    ]
+  },
+  {
+    "folder": "mcfg_subsys_ext7180.inf_arm64_a8a9ea7f046189ba",
+    "inf": "oem85.inf",
+    "provider": null,
+    "version": "4.16.53.0",
+    "date": "2022-09-29",
+    "extension": true,
+    "devices": [
+      "Snapdragon (TM) X15 LTE Modem"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CQCOM081E",
+    "files": [
+      {
+        "name": "MCFG/mbn_hw.dig.1",
+        "size": 32,
+        "sha256": "708642b2fcae18f380912ef8908f38c0800a704dfff13e8655435004d2a0ef2a"
+      },
+      {
+        "name": "MCFG/mbn_hw.txt.2",
+        "size": 48,
+        "sha256": "abb63e5427ca0758f0752a4c970973e3f4ab642f79de0ba41125a7a17cfed396"
+      },
+      {
+        "name": "MCFG/mbn_sw.dig.4",
+        "size": 32,
+        "sha256": "82354438a9f8edf6d03633df1a43ee290f9b12b812704af458989f6897875cb4"
+      },
+      {
+        "name": "MCFG/mbn_sw.txt.5",
+        "size": 190,
+        "sha256": "68c97752aa442dbaab0bf72ea6125c97515797ad9664aedc5d552a609063734e"
+      },
+      {
+        "name": "MCFG/mcfg_hw.mbn.7",
+        "size": 44768,
+        "sha256": "f4d16b30b822b15f63aa26f5ac3503bcc727f72a2a735b312a729323a111988d"
+      },
+      {
+        "name": "MCFG/mcfg_sw.mbn.10",
+        "size": 15536,
+        "sha256": "fdb97c19207c2a1658227e87cabeabd12736447bc30c90a89418fca0d5c26199"
+      },
+      {
+        "name": "MCFG/mcfg_sw.mbn.11",
+        "size": 13732,
+        "sha256": "e6cb96af6a80d0e98be661c69f04a641646a937e7379744bfddeede35917b585"
+      },
+      {
+        "name": "MCFG/mcfg_sw.mbn.8",
+        "size": 15508,
+        "sha256": "c12c6017b223a4f83b1dff16436643ec0e110e78c599f60773c544f41198cce7"
+      },
+      {
+        "name": "MCFG/mcfg_sw.mbn.9",
+        "size": 40960,
+        "sha256": "23052842bf155494ffaa2d18361232db62c3f2be993ff53199a799419bfb9e0b"
+      },
+      {
+        "name": "MCFG/oem_hw_win.txt.3",
+        "size": 48,
+        "sha256": "3a44acb6bca20c287c1ddb62336a1df8e069b4379a5007797aef714a823ced6d"
+      },
+      {
+        "name": "MCFG/oem_sw_win.txt.6",
+        "size": 187,
+        "sha256": "5487f72eeae223e67fdb48b0d853e63da959cbf61cc2e3b1e2f08cd89d6f0210"
+      },
+      {
+        "name": "qdsp6m.qdb",
+        "size": 5392215,
+        "sha256": "a8ba206958622dd0ca3422d897b3c8fe2ba4347b90f5d7086e75e4b6ff0b18e5"
+      }
+    ],
+    "otherFiles": [
+      {
+        "name": "mcfg_subsys_ext7180.cat",
+        "size": 16408,
+        "sha256": "4f2e52b4b5cd019dcfbaf67af1a6478bae6746c037d3575a2037e13b36d306bb"
+      },
+      {
+        "name": "mcfg_subsys_ext7180.inf",
+        "size": 14796,
+        "sha256": "d1767777b0dd34967525d8c6a2ec92d0a6e149f2cdf9f2a9151da4da7bfdbb1f"
+      }
+    ],
+    "infs": [
+      "drivers/mcfg_subsys_ext7180.inf_arm64_a8a9ea7f046189ba/mcfg_subsys_ext7180.inf"
+    ]
+  },
+  {
+    "folder": "microsoft_bluetooth_a2dp_snk.inf_arm64_adda747ecef4cb77",
+    "inf": "microsoft_bluetooth_a2dp_snk.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.1",
+    "date": "2024-03-31",
+    "extension": false,
+    "devices": [
+      "Kelvin\u0027s S24 Ultra A2DP SNK"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=BTHENUM%5C%7B0000110a-0000-1000-8000-00805f9b34fb%7D_VID%2600010075_PID%260100",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "microsoft_bluetooth_a2dp_snk.inf",
+        "size": 1888,
+        "sha256": "594f5809bb40c525bca25dad6628b4b925807dbe4c1a303e5df1f10bea0f69ee"
+      }
+    ],
+    "infs": [
+      "drivers/microsoft_bluetooth_a2dp_snk.inf_arm64_adda747ecef4cb77/microsoft_bluetooth_a2dp_snk.inf"
+    ]
+  },
+  {
+    "folder": "microsoft_bluetooth_a2dp_src.inf_arm64_97682017eec5fa50",
+    "inf": "microsoft_bluetooth_a2dp_src.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.1",
+    "date": "2024-03-31",
+    "extension": false,
+    "devices": [
+      "JBL Wave Beam 2",
+      "WH-CH720N"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=BTHENUM%5C%7B0000110b-0000-1000-8000-00805f9b34fb%7D_VID%260002054c_PID%260eaf",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "microsoft_bluetooth_a2dp_src.inf",
+        "size": 1902,
+        "sha256": "1586990ea6a159758da44506755c4d5a201b22f3ab1735728e6fe33b327894f4"
+      }
+    ],
+    "infs": [
+      "drivers/microsoft_bluetooth_a2dp_src.inf_arm64_97682017eec5fa50/microsoft_bluetooth_a2dp_src.inf"
+    ]
+  },
+  {
+    "folder": "microsoft_bluetooth_avrcptransport.inf_arm64_054c2b7bfe581ed3",
+    "inf": "microsoft_bluetooth_avrcptransport.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.10068",
+    "date": "2026-11-10",
+    "extension": false,
+    "devices": [
+      "JBL Wave Beam 2 Avrcp Transport",
+      "Kelvin\u0027s S24 Ultra Avrcp Transport",
+      "WH-CH720N Avrcp Transport"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=BTHENUM%5C%7B0000110c-0000-1000-8000-00805f9b34fb%7D_VID%2600010075_PID%260100",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "Microsoft.Bluetooth.AvrcpTransport.sys",
+        "size": 87040,
+        "sha256": "97055458d79bc9d0ad3062776271e6d04dcb1933b1d5955f44debc276ca252d9"
+      },
+      {
+        "name": "microsoft_bluetooth_avrcptransport.inf",
+        "size": 3696,
+        "sha256": "df3b7a1f93c2ca71760d3070c7e717a94dc9b9c049111343875d730e6b094322"
+      }
+    ],
+    "infs": [
+      "drivers/microsoft_bluetooth_avrcptransport.inf_arm64_054c2b7bfe581ed3/microsoft_bluetooth_avrcptransport.inf"
+    ]
+  },
+  {
+    "folder": "microsoft_bluetooth_hfp_ag.inf_arm64_1b59ffaeafac485c",
+    "inf": "microsoft_bluetooth_hfp_ag.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.1",
+    "date": "2024-03-31",
+    "extension": false,
+    "devices": [
+      "JBL Wave Beam 2 Hands-Free AG",
+      "WH-CH720N Hands-Free AG"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=BTHENUM%5C%7B0000111e-0000-1000-8000-00805f9b34fb%7D_HCIBYPASS_VID%260002054c_PID%260eaf",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "microsoft_bluetooth_hfp_ag.inf",
+        "size": 2586,
+        "sha256": "47fa1cf88955267e482a2203c295f1a95083e71e4fdf848497f870afdd40c70c"
+      }
+    ],
+    "infs": [
+      "drivers/microsoft_bluetooth_hfp_ag.inf_arm64_1b59ffaeafac485c/microsoft_bluetooth_hfp_ag.inf"
+    ]
+  },
+  {
+    "folder": "microsoft_bluetooth_hfp_hf.inf_arm64_5f418387ae1c5297",
+    "inf": "microsoft_bluetooth_hfp_hf.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.1",
+    "date": "2024-03-31",
+    "extension": false,
+    "devices": [
+      "Kelvin\u0027s S24 Ultra Hands-Free HF"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=BTHENUM%5C%7B0000111f-0000-1000-8000-00805f9b34fb%7D_HCIBYPASS_VID%2600010075_PID%260100",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "microsoft_bluetooth_hfp_hf.inf",
+        "size": 2576,
+        "sha256": "b0dd612415a34c2e5a71c38a6733920cbebddc17c9b48ac5c42fd11885c027e2"
+      }
+    ],
+    "infs": [
+      "drivers/microsoft_bluetooth_hfp_hf.inf_arm64_5f418387ae1c5297/microsoft_bluetooth_hfp_hf.inf"
+    ]
+  },
+  {
+    "folder": "modemctrl.arm64.inf_arm64_ed7a79ab604ed8cd",
+    "inf": "oem48.inf",
+    "provider": "Samsung Electronics Co., Ltd.",
+    "version": "19.41.19.442",
+    "date": "2023-09-18",
+    "extension": false,
+    "devices": [
+      "ModemCtrl Device",
+      "SAR Device",
+      "SRil10 Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=MDMCTRL%5CSAR02",
+    "files": [
+      {
+        "name": "customizations.bin",
+        "size": 574447,
+        "sha256": "8fcc09ca15f3d44140c6568972bd782469a2dd049161c840ab8c76b42cb225b5"
+      },
+      {
+        "name": "customizations5g.bin",
+        "size": 574035,
+        "sha256": "0f9a6c2492ad1ed5025c1ef31ec6cbe12bf8527445bacd8855eebf32accae742"
+      },
+      {
+        "name": "customizationsvzw.bin",
+        "size": 15144,
+        "sha256": "55a20515fbc6deeb8975f210720109aaee8eb34d639a139185c5d50c3bc0de29"
+      },
+      {
+        "name": "prov.db",
+        "size": 688128,
+        "sha256": "e685aa99655bf5a86d77f9963822b169f95cb27fe14d811203399f96f75fd2c2"
+      },
+      {
+        "name": "ToastResource_cpp_20210427.zip",
+        "size": 76979,
+        "sha256": "22290b0ce7c54afcd8b2a70294fd35d4b32b34fa2bd97aa32785916f03450e21"
+      }
+    ],
+    "otherFiles": [
+      {
+        "name": "MdmLdrSvc.exe",
+        "size": 245128,
+        "sha256": "81143d368ae3b57df757098935331fc37c380e57a64406dadc753f09b8bfab48"
+      },
+      {
+        "name": "modemctrl.arm64.inf",
+        "size": 14749,
+        "sha256": "e3c1f3c74d10d7e5b1196c07b9023042ae38c7b70b77a46cd75a4e25fee348bb"
+      },
+      {
+        "name": "ModemCtrl.cat",
+        "size": 17640,
+        "sha256": "cb1ccf8573ad5321a7c2c99ef7ff620036c4b4c2f4cecab27b4648a1ce2a0e5a"
+      },
+      {
+        "name": "ModemCtrl.sys",
+        "size": 71568,
+        "sha256": "01cc49a0a74bae9b38dbf3b63d6f8c16afcfcb8fd2f829cc117d9e9ebd285aef"
+      },
+      {
+        "name": "RCDService.exe",
+        "size": 2048912,
+        "sha256": "c3f49b28c94af9e964e6868667ae5005e2688142d2d86500d7957fd7f4d8f146"
+      },
+      {
+        "name": "SAR.dll",
+        "size": 247688,
+        "sha256": "fb4fd6c994fd0a663f1150151777baedff02b7b0837914c65c98efac16e66da4"
+      },
+      {
+        "name": "SecRilProxy.dll",
+        "size": 182776,
+        "sha256": "e3f1d990c09199f822f84adacba532d72544ba648fcaff7aa4ce73c2124709ae"
+      },
+      {
+        "name": "SecUTSSvc.exe",
+        "size": 768400,
+        "sha256": "110f1a5f61d692052d527d0f439bafe7df9cbe294bcbb4ec652655c87736fdd6"
+      },
+      {
+        "name": "Sril10.dll",
+        "size": 1718264,
+        "sha256": "f9bd0bdb392a91f3b9df7a754d925594d1f8a82bd63bd821435ac1d5075004cb"
+      },
+      {
+        "name": "ToastGenerator.exe",
+        "size": 364536,
+        "sha256": "1ca6862afa04b9a15b477f3a2bb68eeb214b4cf4e96b40c7344ac0e07b8152d7"
+      }
+    ],
+    "infs": [
+      "drivers/modemctrl.arm64.inf_arm64_ed7a79ab604ed8cd/modemctrl.arm64.inf"
+    ]
+  },
+  {
+    "folder": "monitor_hermes.inf_arm64_03495c85c2ab0f08",
+    "inf": "oem104.inf",
+    "provider": "Samsung Electronics Co., Ltd.",
+    "version": "1.0.0.1",
+    "date": "2021-01-25",
+    "extension": false,
+    "devices": [
+      "Samsung Monitor Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=MONITOR%5CAUO203D",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "Monitor_Hermes.cat",
+        "size": 10346,
+        "sha256": "0c2cb666d26fcd6d9e712d789c9821d021b6c5ea745301804279477aa73f4dfd"
+      },
+      {
+        "name": "monitor_hermes.inf",
+        "size": 1014,
+        "sha256": "d13e48d1ccc3d6c6a6a5b75a2a6b355cbb4260377635934bbc3eeb5e850b4951"
+      }
+    ],
+    "infs": [
+      "drivers/monitor_hermes.inf_arm64_03495c85c2ab0f08/monitor_hermes.inf"
+    ]
+  },
+  {
+    "folder": "msgpiowin32.inf_arm64_de50e17c41e74b9a",
+    "inf": "msgpiowin32.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.1",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "GPIO Buttons Driver",
+      "Sideband GPIO Buttons Injection Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=%7B30ebfbf8-df5f-4d4d-9fc5-a26c7fd1df4a%7D%5CGPIO_Buttons",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "msgpiowin32.inf",
+        "size": 6388,
+        "sha256": "811a608acc53b0934abadc9024185bd1de39c99d3d7a14d2b60a95eadcd7f227"
+      },
+      {
+        "name": "msgpiowin32.sys",
+        "size": 71984,
+        "sha256": "c7f03b7874599ca613b45e8111da6112324358f96b4a2c09dd6aee6b3853de27"
+      }
+    ],
+    "infs": [
+      "drivers/msgpiowin32.inf_arm64_de50e17c41e74b9a/msgpiowin32.inf"
+    ]
+  },
+  {
+    "folder": "msmouse.inf_arm64_75474d32507466b2",
+    "inf": "msmouse.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.10068",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "HID-compliant mouse"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=HID%5CHID_DEVICE_SYSTEM_VHF",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "mouclass.sys",
+        "size": 83832,
+        "sha256": "b21805f56661cee182236829581aa8ca2a97f144dc00885cbd0d39acc75bba06"
+      },
+      {
+        "name": "mouhid.sys",
+        "size": 50688,
+        "sha256": "7a0d616d76033643b6bef7aae910d4aa809e742d9a918f971014cf2146f6431a"
+      },
+      {
+        "name": "msmouse.inf",
+        "size": 40956,
+        "sha256": "d1557d2e76ac4991f4c07a32f94cb94dab2a82f5e9ea79e7ba79cae445ff202c"
+      }
+    ],
+    "infs": [
+      "drivers/msmouse.inf_arm64_75474d32507466b2/msmouse.inf"
+    ]
+  },
+  {
+    "folder": "mssmbios.inf_arm64_7fb97dbb5821c996",
+    "inf": "mssmbios.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.1",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Microsoft System Management BIOS Driver"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ROOT%5Cmssmbios",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "mssmbios.inf",
+        "size": 3490,
+        "sha256": "339594317107fa640c9eaca2b4b6d36078b5df9b129e01fdaece2acc0f9db867"
+      },
+      {
+        "name": "mssmbios.sys",
+        "size": 47408,
+        "sha256": "bc2028b2c044b4795ec294332479ebde99bd2a8e5ce44098c7e0518f76e73de8"
+      }
+    ],
+    "infs": [
+      "drivers/mssmbios.inf_arm64_7fb97dbb5821c996/mssmbios.inf"
+    ]
+  },
+  {
+    "folder": "mtconfig.inf_arm64_746a009a794453e3",
+    "inf": "mtconfig.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.1",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Microsoft Input Configuration Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=HID%5CVEN_SSTP%26DEV_0001%26Col02",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "mtconfig.inf",
+        "size": 3758,
+        "sha256": "a021d64c3d56009da3ae05c5d0c270dfa3d58d4f98985be8e04f146d0b3503c4"
+      },
+      {
+        "name": "MTConfig.sys",
+        "size": 26624,
+        "sha256": "6c0a6dd30e4d0cc5dce8b190d493c8fdf7afdedcd89c3c9a0877888fdee3ba5c"
+      }
+    ],
+    "infs": [
+      "drivers/mtconfig.inf_arm64_746a009a794453e3/mtconfig.inf"
+    ]
+  },
+  {
+    "folder": "ndisvirtualbus.inf_arm64_8e7a646573feaf1f",
+    "inf": "ndisvirtualbus.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.1",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "NDIS Virtual Network Adapter Enumerator"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ROOT%5CNdisVirtualBus",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "ndisvirtualbus.inf",
+        "size": 2742,
+        "sha256": "e234290f8507b80ae3d0dee42c7c6e2db416a5d3f1b9d893ce6018e3f01faea4"
+      }
+    ],
+    "infs": [
+      "drivers/ndisvirtualbus.inf_arm64_8e7a646573feaf1f/ndisvirtualbus.inf"
+    ]
+  },
+  {
+    "folder": "netavpna.inf_arm64_6b087b4564780295",
+    "inf": "netavpna.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.1",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "WAN Miniport (IKEv2)"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ms_agilevpnminiport",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "netavpna.inf",
+        "size": 5306,
+        "sha256": "9ae44652bc2b6ad67a66e1aefd80d6f61f74caaef018f6b858507a20481a240d"
+      }
+    ],
+    "infs": [
+      "drivers/netavpna.inf_arm64_6b087b4564780295/netavpna.inf"
+    ]
+  },
+  {
+    "folder": "netrasa.inf_arm64_f0f11a946cde1eb3",
+    "inf": "netrasa.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.1",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "WAN Miniport (IP)",
+      "WAN Miniport (IPv6)",
+      "WAN Miniport (L2TP)",
+      "WAN Miniport (Network Monitor)",
+      "WAN Miniport (PPPOE)",
+      "WAN Miniport (PPTP)"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ms_pppoeminiport",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "netrasa.inf",
+        "size": 24190,
+        "sha256": "7f5d59eedd2b3622b3e83b33c3600d0315109f5cc226d2ae77327d545e735764"
+      }
+    ],
+    "infs": [
+      "drivers/netrasa.inf_arm64_f0f11a946cde1eb3/netrasa.inf"
+    ]
+  },
+  {
+    "folder": "netsstpa.inf_arm64_ed398bf397b75084",
+    "inf": "netsstpa.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.1",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "WAN Miniport (SSTP)"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ms_sstpminiport",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "netsstpa.inf",
+        "size": 5170,
+        "sha256": "2b2bde998fa1c8c1eece42733fd274de4323b3ef5ef97399d158d413229c860a"
+      }
+    ],
+    "infs": [
+      "drivers/netsstpa.inf_arm64_ed398bf397b75084/netsstpa.inf"
+    ]
+  },
+  {
+    "folder": "netvwifimp.inf_arm64_dfe3ba94fbf898ff",
+    "inf": "netvwifimp.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.9818",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Microsoft Wi-Fi Direct Virtual Adapter #3",
+      "Microsoft Wi-Fi Direct Virtual Adapter #4"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=%7B5d624f94-8850-40c3-a3fa-a4fd2080baf3%7D%5Cvwifimp_wfd",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "netvwifimp.inf",
+        "size": 8640,
+        "sha256": "69c83f63dd3ec1ecfdb6ccda877ced3a864a8cc8df31b5bdd1472396fa18d860"
+      },
+      {
+        "name": "vwifimp.sys",
+        "size": 59904,
+        "sha256": "0f121100bf7f853affe1ff148406fe806fe13601497b7e6569fd79578590163a"
+      }
+    ],
+    "infs": [
+      "drivers/netvwifimp.inf_arm64_dfe3ba94fbf898ff/netvwifimp.inf"
+    ]
+  },
+  {
+    "folder": "paneldriver.inf_arm64_1c934ee27abe2717",
+    "inf": "oem113.inf",
+    "provider": "Samsung Electronics Co., Ltd.",
+    "version": "0.2.0.1",
+    "date": "2021-07-26",
+    "extension": false,
+    "devices": [
+      "Samsung PanelDriver Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_SAM%26DEV_0101%26SUBSYS_C199144D",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "ConsultingMode.exe",
+        "size": 451088,
+        "sha256": "db0d66ce058dbb862a3952c74fdf25e439c7b915e32f07ea9bff01525481b310"
+      },
+      {
+        "name": "mfc140u.dll",
+        "size": 6372104,
+        "sha256": "320de18b6916204f1eed22ca5bf23f0d4fe9c28d628af2f07a720adfc70fdd0e"
+      },
+      {
+        "name": "msvcp140.dll",
+        "size": 666912,
+        "sha256": "f3bbd92bc8dfe67fba39354f7694aa97d88abb89e35d6099744104b242a35133"
+      },
+      {
+        "name": "PanelDriver.cat",
+        "size": 13355,
+        "sha256": "00f32cb0e1bb8480b82992a8ed3d03daeda1d69035d27d364040d012fee9da63"
+      },
+      {
+        "name": "paneldriver.inf",
+        "size": 2249,
+        "sha256": "742dcf0c4055fca0ffac04899283057c4e5d39f62e84b45f454bb584950622f5"
+      },
+      {
+        "name": "PanelDriver.sys",
+        "size": 202504,
+        "sha256": "733305ad4ec5ccdab6fe6a9c39defd90781908f6ec97624338fcdbc176ceec41"
+      },
+      {
+        "name": "PanelManagerSvc.exe",
+        "size": 209920,
+        "sha256": "059ff45f93597282b174722e0055da7dd80fa2883a8a0cadc07cd983b442ad15"
+      },
+      {
+        "name": "PTPCtrl.exe",
+        "size": 2482176,
+        "sha256": "a083ed313477cf4d41c3d0e9436d843e4f4f58b652b877be4b33e626ace20c1a"
+      },
+      {
+        "name": "vcruntime140.dll",
+        "size": 104752,
+        "sha256": "4ad61f3339cda5a9a32acfc509d1becf6e7258db81e707a4b9885607439686f8"
+      }
+    ],
+    "infs": [
+      "drivers/paneldriver.inf_arm64_1c934ee27abe2717/paneldriver.inf"
+    ]
+  },
+  {
+    "folder": "plutonqc.inf_arm64_f4b6fdb8c93f74bd",
+    "inf": "PlutonQc.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.10068",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Microsoft Pluton security processor"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=Root%5CPlutonQc",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "PlutonQc.inf",
+        "size": 3354,
+        "sha256": "e48b2e25d971a28a0aa2160c31b08241efcbea2fedf9a73cee5000c01f761b17"
+      },
+      {
+        "name": "PlutonQc.sys",
+        "size": 80248,
+        "sha256": "df352e597f1904a98ae9b7f2f9f3d1c860decbb5aceaf145b113f87d964444c2"
+      }
+    ],
+    "infs": [
+      "drivers/plutonqc.inf_arm64_f4b6fdb8c93f74bd/PlutonQc.inf"
+    ]
+  },
+  {
+    "folder": "printqueue.inf_arm64_a8a25d3e60bf9274",
+    "inf": "printqueue.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.1",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Microsoft Print to PDF",
+      "Microsoft XPS Document Writer",
+      "OneNote (Desktop) - Protected",
+      "Root Print Queue"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=PRINTENUM%5CLocalPrintQueue",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "printqueue.inf",
+        "size": 3186,
+        "sha256": "a28df4f831662a00bb999482d002de7ceabf0fe9428685b0b446c10aeb09caea"
+      }
+    ],
+    "infs": [
+      "drivers/printqueue.inf_arm64_a8a25d3e60bf9274/printqueue.inf"
+    ]
+  },
+  {
+    "folder": "qcabd.inf_arm64_eb0c7c5c4fee4bc2",
+    "inf": "oem23.inf",
+    "provider": "Qualcomm Technologies Inc.",
+    "version": "1.0.780.0",
+    "date": "2021-06-13",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) ACPI Bridge Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_0427%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcabd.cat",
+        "size": 10062,
+        "sha256": "2e3c15b63e67a00cde2512d5b9e405c76687dd743f166ae727d0a6b8a82d5c6a"
+      },
+      {
+        "name": "qcabd.inf",
+        "size": 3658,
+        "sha256": "3e52f81b990404f69df43cbd5a8faa5806e1e2553161dc03548c7563e8fe6575"
+      },
+      {
+        "name": "qcabd.sys",
+        "size": 54032,
+        "sha256": "99803e1de139c837864dea2506141077ce224d94b9db518ba42cfff77aadd132"
+      }
+    ],
+    "infs": [
+      "drivers/qcabd.inf_arm64_eb0c7c5c4fee4bc2/qcabd.inf"
+    ]
+  },
+  {
+    "folder": "qcacsp_ss7180.inf_arm64_e28a849cada68533",
+    "inf": "oem54.inf",
+    "provider": null,
+    "version": "1.0.660.4",
+    "date": "2021-05-06",
+    "extension": true,
+    "devices": [
+      "Qualcomm(R) Aqstic(TM) Audio DSP and Calibration Manager"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ADSP%5CVEN_QCOM%26DEV_0824%26SUBSYS_C199144D",
+    "files": [
+      {
+        "name": "Bluetooth_cal.acdb",
+        "size": 115667,
+        "sha256": "b3b9e68ae2a2e36961144f5c225e6b3167c1c9c35319a6586dea0000440a9d07"
+      },
+      {
+        "name": "Codec_cal.acdb",
+        "size": 3979,
+        "sha256": "ae596cb307ae1dc041c9655b45c7a74a3b9781d97b865f27cb13c267a543a3b2"
+      },
+      {
+        "name": "General_cal.acdb",
+        "size": 22205,
+        "sha256": "ff638e38f42739db91de7a4138ccd92bc182ed39c36b5465a6107c29200f2703"
+      },
+      {
+        "name": "Global_cal.acdb",
+        "size": 20321,
+        "sha256": "fdd4672866b5a4b4e570c081f2e8da821f179e8d7e6e35774023bd7bac5d586f"
+      },
+      {
+        "name": "Handset_cal.acdb",
+        "size": 59215,
+        "sha256": "0e7f5f417cf5c2fd603e5f1d05146539d42126966934ccfa977dedf9143ea18a"
+      },
+      {
+        "name": "Hdmi_cal.acdb",
+        "size": 10759,
+        "sha256": "ea4f638d9cd53e79c26a04bdc5d55343e61ae056bd8439b9f05cf947836fb5bf"
+      },
+      {
+        "name": "Headset_cal.acdb",
+        "size": 200847,
+        "sha256": "89a065682aa22c644de4bc48a2863f9e6793d78694ed21c17fbab16c53ff5bc6"
+      },
+      {
+        "name": "Speaker_cal.acdb",
+        "size": 508455,
+        "sha256": "e0aaaf204e0752b568d9a462b80f0d1abfec0dc53f719b4c6d0f6c5d9a81345c"
+      },
+      {
+        "name": "workspaceFile.qwsp",
+        "size": 340640,
+        "sha256": "f5aa617268912d4b4cfa65ccfc9ae5a3d6b906b7c6dee0549742ba8f10ec8c5f"
+      }
+    ],
+    "otherFiles": [
+      {
+        "name": "qcacsp_ss7180.cat",
+        "size": 14148,
+        "sha256": "08f6c7b249a0d159f00c262049c4234414f9b88b0a9b66e7ae15a22551eb7ca0"
+      },
+      {
+        "name": "qcacsp_ss7180.inf",
+        "size": 5830,
+        "sha256": "e8c59845f7f44f77586c2e1db28e843e57ede881ce03d715846d322894668b08"
+      }
+    ],
+    "infs": [
+      "drivers/qcacsp_ss7180.inf_arm64_e28a849cada68533/qcacsp_ss7180.inf"
+    ]
+  },
+  {
+    "folder": "qcadc7180.inf_arm64_6001006d5fbc40af",
+    "inf": "oem10.inf",
+    "provider": "Qualcomm Technologies, Inc.",
+    "version": "1.0.780.0",
+    "date": "2021-06-13",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) Analog-to-Digital Converter Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_0812%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcadc7180.cat",
+        "size": 10106,
+        "sha256": "51e644cbe231faca3d2effe5b39b8cb10d468c4e9fec10fca94a852c1eb61204"
+      },
+      {
+        "name": "qcadc7180.inf",
+        "size": 4202,
+        "sha256": "fc1fef72515878704b6dbf6c7d81a9353d1f21a0186e85921d265bb860da0ca3"
+      },
+      {
+        "name": "qcadc7180.sys",
+        "size": 84936,
+        "sha256": "4a7579218ca391697582b689f8d2596a18167ffc5e609351e666bf97ac0993de"
+      }
+    ],
+    "infs": [
+      "drivers/qcadc7180.inf_arm64_6001006d5fbc40af/qcadc7180.inf"
+    ]
+  },
+  {
+    "folder": "qcadcm7180.inf_arm64_b6633143660f5ca3",
+    "inf": "oem3.inf",
+    "provider": "Qualcomm Technologies, Inc.",
+    "version": "1.0.780.0",
+    "date": "2021-06-13",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) Aqstic(TM) Audio DSP and Calibration Manager"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ADSP%5CVEN_QCOM%26DEV_0824%26SUBSYS_C199144D",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcadcm7180.cat",
+        "size": 10114,
+        "sha256": "1105e7fccfc5af0bdbd357c995ab4d1b8f8d7d1689718c88c9239597e62020c5"
+      },
+      {
+        "name": "qcadcm7180.inf",
+        "size": 9632,
+        "sha256": "7cbb5cebc432f210902bd7938cd6625341193ec59abb298c33803fe0f9e2c825"
+      },
+      {
+        "name": "qcadcm7180.sys",
+        "size": 616416,
+        "sha256": "695202ce532839ce19087e9fcd3fa7430bfd83b196c479640e09b6ed7d4ab0fa"
+      }
+    ],
+    "infs": [
+      "drivers/qcadcm7180.inf_arm64_b6633143660f5ca3/qcadcm7180.inf"
+    ]
+  },
+  {
+    "folder": "qcadsprpc7180.inf_arm64_834fc9d7c4f9a0d0",
+    "inf": "oem31.inf",
+    "provider": "Qualcomm Technologies, Inc.",
+    "version": "1.0.800.0",
+    "date": "2021-07-07",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) FastRPC Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_0860%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "libadsprpc.dll",
+        "size": 138984,
+        "sha256": "c3d53e434f555f8cb7616433f70468fcff80c074cc3fd5e3f8598cd82a5397f5"
+      },
+      {
+        "name": "libadsprpcarm32.dll",
+        "size": 104488,
+        "sha256": "ca4f7a10aff34717949c6225123647de3ef88e562e08c9b4b16e3d20b6759761"
+      },
+      {
+        "name": "libcdsprpc.dll",
+        "size": 138984,
+        "sha256": "f728cef541f4af5d1caa95311a5e40e9ad8f08032ee7746fb2c301fcc1b5cbb4"
+      },
+      {
+        "name": "libcdsprpcarm32.dll",
+        "size": 104488,
+        "sha256": "ff93aadc17d3af60209a66136fd6e6eccf946b01377a4b4f2332cbd229f8baab"
+      },
+      {
+        "name": "libsdsprpc.dll",
+        "size": 138984,
+        "sha256": "7b8b75f29f0ddd28c80e9ce7f4549687c94d54932ed105f9abde22c9764931ca"
+      },
+      {
+        "name": "libsdsprpcarm32.dll",
+        "size": 104488,
+        "sha256": "915677c1fc106bc4ac1dd14a0c5808d92071a4f1818ecce8a211c1704b95c5cc"
+      },
+      {
+        "name": "qcadsprpc7180.cat",
+        "size": 12838,
+        "sha256": "e7f5e67814b843d3e6ee0057b1bc0b1ca553718b5f5551e7e4bfafbb29736be7"
+      },
+      {
+        "name": "qcadsprpc7180.inf",
+        "size": 11290,
+        "sha256": "587c7481fec1fa94c54312a7f4b179bc329c5a3a675abd77b8747150e187bff3"
+      },
+      {
+        "name": "qcadsprpc7180.sys",
+        "size": 131792,
+        "sha256": "0c02fe5b67d7dbcb4882d6e892e8c56b3016b07f389c81a3c95a9f44c62efe59"
+      }
+    ],
+    "infs": [
+      "drivers/qcadsprpc7180.inf_arm64_834fc9d7c4f9a0d0/qcadsprpc7180.inf"
+    ]
+  },
+  {
+    "folder": "qcadsprpcd7180.inf_arm64_8ebcca9a198c3a37",
+    "inf": "oem83.inf",
+    "provider": "Qualcomm Technologies, Inc.",
+    "version": "1.0.800.0",
+    "date": "2021-07-07",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) Audio RPC Daemon Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_088A%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcadsprpcd7180.cat",
+        "size": 10160,
+        "sha256": "3e82aab2441c728d346b06408813d8ed7c0203da86ed165e4355d0f899adccd9"
+      },
+      {
+        "name": "qcadsprpcd7180.inf",
+        "size": 6698,
+        "sha256": "eb88fbacfec6d91174d724d8b2e14fc2295eda734949600f512733a422731b1c"
+      },
+      {
+        "name": "qcadsprpcd7180.sys",
+        "size": 83952,
+        "sha256": "3284445816f845f9f35bec8fbeabda3c7ddc4b26c4aeed88b0924bade3ad0d61"
+      }
+    ],
+    "infs": [
+      "drivers/qcadsprpcd7180.inf_arm64_8ebcca9a198c3a37/qcadsprpcd7180.inf"
+    ]
+  },
+  {
+    "folder": "qcauddev_sec7180.inf_arm64_ed361b5ae11b0931",
+    "inf": "oem14.inf",
+    "provider": "Qualcomm",
+    "version": "1.0.760.1",
+    "date": "2021-05-28",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) Aqstic(TM) Audio Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=AUDD%5CVEN_SAMM%26DEV_0813%26SUBSYS_C199144D",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcauddev7180.cat",
+        "size": 10930,
+        "sha256": "ed1e87bdc6e0db1e6d78d772f4973462685aac8f1909f67debef0180abe05c82"
+      },
+      {
+        "name": "qcauddev7180.sys",
+        "size": 529016,
+        "sha256": "255a2dfdd51be433cf9e60a6d34fd37496033144f240b601edc44dbeedbb7098"
+      },
+      {
+        "name": "qcauddev_sec7180.inf",
+        "size": 17172,
+        "sha256": "6a89175c967ff6899b90b2e424b785afa2938f8a9e9ef973427fe125ac788a83"
+      }
+    ],
+    "infs": [
+      "drivers/qcauddev_sec7180.inf_arm64_ed361b5ae11b0931/qcauddev_sec7180.inf"
+    ]
+  },
+  {
+    "folder": "qcaudminiport_sec7180.inf_arm64_a7744c704b4c3481",
+    "inf": "oem46.inf",
+    "provider": "Qualcomm Technologies, Inc.",
+    "version": "1.0.760.1",
+    "date": "2021-05-31",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) Aqstic(TM) Audio Adapter Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=AUDD%5CVEN_SAMM%26DEV_0811%26SUBSYS_C199144D",
+    "files": [
+      {
+        "name": "AudioResourceConstraints_7180.xml",
+        "size": 40176,
+        "sha256": "ab02318cc16bc4b7f46df23aabb6a5ef33485511afc275d00ecb30a0ea5134fb"
+      }
+    ],
+    "otherFiles": [
+      {
+        "name": "ProxyAPO.dll",
+        "size": 284616,
+        "sha256": "c53fb9a00835a6a05407bf0cf1a5ead29aa79c743e31cb5e5ea907e72c7b3343"
+      },
+      {
+        "name": "qcaudminiport7180.cat",
+        "size": 20970,
+        "sha256": "1965035dcd896ecc8c440c16e7c07bd2b82b44af621d1243e26d978a26c9dd1a"
+      },
+      {
+        "name": "qcaudminiport7180.sys",
+        "size": 718984,
+        "sha256": "0bbabd39bdd986d615e7cc0206e0f90a2ba08880bcb1287c70e10b112ecbcf46"
+      },
+      {
+        "name": "qcaudminiport_sec7180.inf",
+        "size": 307118,
+        "sha256": "48c7945932ff17798a3defb5056a17cd91bda68bba43531117e1eeea7256eeb8"
+      }
+    ],
+    "infs": [
+      "drivers/qcaudminiport_sec7180.inf_arm64_a7744c704b4c3481/qcaudminiport_sec7180.inf"
+    ]
+  },
+  {
+    "folder": "qcbattminiclass850.inf_arm64_e4faeead58dc45ab",
+    "inf": "oem55.inf",
+    "provider": "Qualcomm Incorporated",
+    "version": "1.0.9260.0",
+    "date": "2018-09-17",
+    "extension": false,
+    "devices": [
+      "Qualcomm PMIC Battery Miniclass Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_0263",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcbattminiclass850.cat",
+        "size": 10304,
+        "sha256": "275850104aaed871808942e4a24b193e57e9b37821edb744de44d011f07addb3"
+      },
+      {
+        "name": "qcbattminiclass850.inf",
+        "size": 4188,
+        "sha256": "c6445e6b8c1bf57a51691935e387fffc67680da91d9dc3bb73a4c42f210deff7"
+      },
+      {
+        "name": "qcbattminiclass850.sys",
+        "size": 62104,
+        "sha256": "0b6a1082aaa17622327c749a9fbc8ccc17b09c510e9c9864eb93e0f659c3f949"
+      }
+    ],
+    "infs": [
+      "drivers/qcbattminiclass850.inf_arm64_e4faeead58dc45ab/qcbattminiclass850.inf"
+    ]
+  },
+  {
+    "folder": "qcbtaddvscregistry7180.inf_arm64_dc0e92bd0556b6d6",
+    "inf": "oem5.inf",
+    "provider": "Qualcomm Incorporated",
+    "version": "1.0.750.0",
+    "date": "2021-04-26",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) Bluetooth Radio Driver"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=QCA_SHB%5CUART_H4",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcbtaddvscregistry7180.cat",
+        "size": 9755,
+        "sha256": "bc33a894642f470531a289e1185e553b7bd09b8080c21beb9e00d676999196f7"
+      },
+      {
+        "name": "qcbtaddvscregistry7180.inf",
+        "size": 2674,
+        "sha256": "5b93f482e6e027934364f1a8273cbf8ab7fccf02c841902d15d009fb6c766db2"
+      }
+    ],
+    "infs": [
+      "drivers/qcbtaddvscregistry7180.inf_arm64_dc0e92bd0556b6d6/qcbtaddvscregistry7180.inf"
+    ]
+  },
+  {
+    "folder": "qcbtfmuart7180.inf_arm64_22ba447725ef9bc1",
+    "inf": "oem65.inf",
+    "provider": "Qualcomm Atheros Communications Inc.",
+    "version": "1.0.750.0",
+    "date": "2021-04-26",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) Bluetooth UART Transport Driver"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_0871%26SUBSYS_CLS07180",
+    "files": [
+      {
+        "name": "crbtfw32.tlv",
+        "size": 123784,
+        "sha256": "07ddc40f8ee3c16b9607f4c598edf12cb988678cd2eda3e48e1b0d43769503ea"
+      },
+      {
+        "name": "crnv32.bin",
+        "size": 5415,
+        "sha256": "81c3731d485ad05d670df80c9f9390ffa3e805319e08a1fdf98b2365ada72e08"
+      },
+      {
+        "name": "crnv32u.bin",
+        "size": 5423,
+        "sha256": "654f7d7b0d7aa620b089c322ec692fd25d1fbb32de2713bda4bac6574109c1b5"
+      }
+    ],
+    "otherFiles": [
+      {
+        "name": "qcbtfmuart7180.cat",
+        "size": 13070,
+        "sha256": "d2760cc44cac4e78af2f8d40037bfcb8b37588dd694348de73d00c878b4b152d"
+      },
+      {
+        "name": "qcbtfmuart7180.inf",
+        "size": 9222,
+        "sha256": "ed94eee75f238034527ebb4862ac7bd4c8bbdc48a9bffbde8a0f66a9ec34225e"
+      },
+      {
+        "name": "qcbtfmuart7180.sys",
+        "size": 434512,
+        "sha256": "b26fac2f0e80cb5e75149d260e9782297daf8947b651cec583a435e50bc5a5c3"
+      }
+    ],
+    "infs": [
+      "drivers/qcbtfmuart7180.inf_arm64_22ba447725ef9bc1/qcbtfmuart7180.inf"
+    ]
+  },
+  {
+    "folder": "qcbtfmuart_ext7180.inf_arm64_0898d9fdf1f60581",
+    "inf": "oem105.inf",
+    "provider": null,
+    "version": "1.0.750.0",
+    "date": "2021-04-26",
+    "extension": true,
+    "devices": [
+      "Qualcomm(R) Bluetooth UART Transport Driver"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_0871%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcbtfmuart_ext7180.cat",
+        "size": 10780,
+        "sha256": "8388ea02d886c8480659ac26c771eb7608abe0b3682f7d1d0afa77587d06bdf3"
+      },
+      {
+        "name": "qcbtfmuart_ext7180.inf",
+        "size": 6308,
+        "sha256": "bc29badf49576f8b27a4b56c8226cf5865c339d9d84f728073f60115f1f3b39d"
+      }
+    ],
+    "infs": [
+      "drivers/qcbtfmuart_ext7180.inf_arm64_0898d9fdf1f60581/qcbtfmuart_ext7180.inf"
+    ]
+  },
+  {
+    "folder": "qcbtfmuart_ext_swiftpairenable7180.inf_arm64_d03f062e8e5a83e7",
+    "inf": "oem30.inf",
+    "provider": null,
+    "version": "1.0.750.0",
+    "date": "2021-04-26",
+    "extension": true,
+    "devices": [
+      "Qualcomm(R) Bluetooth UART Transport Driver"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_0871%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcbtfmuart_ext_SwiftPairEnable7180.cat",
+        "size": 10845,
+        "sha256": "3f77b0dc72f406bfa56cd10b84675faa409608c899f1c53db76f3e1cdc9d10fd"
+      },
+      {
+        "name": "qcbtfmuart_ext_swiftpairenable7180.inf",
+        "size": 5784,
+        "sha256": "89a621ffddd187e2200cf1548b4c8ed28014fe1ad4fdbe3f60c41be11a2abb66"
+      }
+    ],
+    "infs": [
+      "drivers/qcbtfmuart_ext_swiftpairenable7180.inf_arm64_d03f062e8e5a83e7/qcbtfmuart_ext_swiftpairenable7180.inf"
+    ]
+  },
+  {
+    "folder": "qccdi7180.inf_arm64_0650f712327aabe1",
+    "inf": "oem94.inf",
+    "provider": "Qualcomm Incorporated",
+    "version": "1.0.700.0",
+    "date": "2021-03-11",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) Device Crash Dump Injector Service"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_0832%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qccdi7180.cat",
+        "size": 10563,
+        "sha256": "af6df18a6db062aae7222ea36d031926aabdc6fbfdd419377c1a75eafb99ae83"
+      },
+      {
+        "name": "qccdi7180.inf",
+        "size": 12930,
+        "sha256": "a4477c6bbd47ed6b9ea099c1cefcb2c3e250032065b6394f1c53df1bf0e82612"
+      },
+      {
+        "name": "qccdi7180.sys",
+        "size": 327952,
+        "sha256": "cddf582573555d2ac90050f6f524c8d73c022f092edde83e1b6f95e38bf0138e"
+      }
+    ],
+    "infs": [
+      "drivers/qccdi7180.inf_arm64_0650f712327aabe1/qccdi7180.inf"
+    ]
+  },
+  {
+    "folder": "qcdiagbridge.inf_arm64_40d27ebddbec304f",
+    "inf": "oem78.inf",
+    "provider": "Qualcomm Incorporated",
+    "version": "1.0.780.1",
+    "date": "2021-07-23",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) Diag Bridge Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_0461%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "QCDiagBridge.cat",
+        "size": 11417,
+        "sha256": "0aab91e685ccdea9fb874d64db7502266c8d3e70f6d734af6796b0fb4087af64"
+      },
+      {
+        "name": "qcdiagbridge.inf",
+        "size": 7260,
+        "sha256": "be476d51bcc1c268022706f5bdcf72c9c39004f228b90defa3cdf2611161b64f"
+      },
+      {
+        "name": "QCDiagBridge.sys",
+        "size": 322912,
+        "sha256": "f9ae956f9ca4cffbe12a26bdbc3e3abbc317639ba041f4acc932cc79fbb66980"
+      }
+    ],
+    "infs": [
+      "drivers/qcdiagbridge.inf_arm64_40d27ebddbec304f/qcdiagbridge.inf"
+    ]
+  },
+  {
+    "folder": "qcdiagcsi7180.inf_arm64_7a5d1096233bf734",
+    "inf": "oem21.inf",
+    "provider": "Qualcomm Incorporated",
+    "version": "1.0.780.0",
+    "date": "2021-06-13",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) Diagnostic Consumer Interface Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_0813%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "QCDIAGCSI7180.cat",
+        "size": 10126,
+        "sha256": "d44ede497ef6466fa1f650ea62f34dbc47b86eb02922d666a650335179b0e67a"
+      },
+      {
+        "name": "qcdiagcsi7180.inf",
+        "size": 4084,
+        "sha256": "da226d277895b2135d7efca4b09212ddfdfd853a5f89f197075d75b04d133b82"
+      },
+      {
+        "name": "QCDIAGCSI7180.sys",
+        "size": 83384,
+        "sha256": "1bb50879b5a8fc4e6d39662bbff75f2ed98ed6be34800d87930cb53798759c71"
+      }
+    ],
+    "infs": [
+      "drivers/qcdiagcsi7180.inf_arm64_7a5d1096233bf734/qcdiagcsi7180.inf"
+    ]
+  },
+  {
+    "folder": "qcdiagrouter7180.inf_arm64_f92eb576c3be8e13",
+    "inf": "oem74.inf",
+    "provider": "Qualcomm Incorporated",
+    "version": "1.0.920.0",
+    "date": "2022-05-10",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) System Manager DiagRouter Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_0814%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcdiagkernellogging.sys",
+        "size": 43712,
+        "sha256": "99f14fd83f7c79698577a1c4a16133ac1d36c75513b1d2c2d19546feb9f03d31"
+      },
+      {
+        "name": "qcdiaglogging.dll",
+        "size": 132296,
+        "sha256": "51913ac2b9600823b61171518fcf7e9f3471c79667bff6569763293720ed4396"
+      },
+      {
+        "name": "QCDIAGROUTER7180.cat",
+        "size": 12129,
+        "sha256": "da945274efe911b2e8ad0bbee1bca5a1b4b138386d5dd9f33a6d0d63179f7034"
+      },
+      {
+        "name": "qcdiagrouter7180.inf",
+        "size": 5258,
+        "sha256": "c0d0b257d0d8a0f4fa91d2f92f8759f2ed267321d3f70b5bb8cd101df5606f2e"
+      },
+      {
+        "name": "QCDIAGROUTER7180.sys",
+        "size": 224960,
+        "sha256": "1cb0dc25e26af33677f1013571bd8a3eb6b4262bb74be8612205984b3a8c4d9a"
+      }
+    ],
+    "infs": [
+      "drivers/qcdiagrouter7180.inf_arm64_f92eb576c3be8e13/qcdiagrouter7180.inf"
+    ]
+  },
+  {
+    "folder": "qcdx7180.inf_arm64_49745b7d6ae686e6",
+    "inf": "oem2.inf",
+    "provider": "Qualcomm Incorporated",
+    "version": "27.20.910.0",
+    "date": "2022-04-05",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) Adreno(TM) 618 GPU"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_083A%26SUBSYS_C199144D%26REV_007C",
+    "files": [
+      {
+        "name": "qcdxkmsuc7180.mbn",
+        "size": 14256,
+        "sha256": "ab040159aee7ab7e2631acc3d2873be3bf72eafe066521a9fd5d906759deefe6"
+      },
+      {
+        "name": "qcvss7180.mbn",
+        "size": 919212,
+        "sha256": "280ed4a092017770634e1f9e75538043100e42bc922c209eff160daf8c91b3e0"
+      }
+    ],
+    "otherFiles": [
+      {
+        "name": "qcdx11arm32um7180.dll",
+        "size": 2001184,
+        "sha256": "8f8477d0d26e21c5cb53c97732b1daee1022e5b3808e41f0d682aea24157f8c1"
+      },
+      {
+        "name": "qcdx11arm64xum7180.dll",
+        "size": 6595584,
+        "sha256": "c34e395dd13e21e08c8c7da5c68726020935f6cab9d05e7c8607a5ea4ffe5430"
+      },
+      {
+        "name": "qcdx11chpeum7180.dll",
+        "size": 3647536,
+        "sha256": "43afd33e5e0775d44420b902a3b63572b3cda5beecd1216f89b662e78ff9cb7f"
+      },
+      {
+        "name": "qcdx11x86um7180.dll",
+        "size": 2757376,
+        "sha256": "13fed4f8ee79b9c676d98b2058cb25e7d9ad0edafe8d419f42ba067e561c4ddd"
+      },
+      {
+        "name": "qcdx12arm32um7180.dll",
+        "size": 2809480,
+        "sha256": "ef0f527612eca1a407b3f5bf4850c6981fae44fef288c83afea79156223f0889"
+      },
+      {
+        "name": "qcdx12arm64xum7180.dll",
+        "size": 8470960,
+        "sha256": "ad9748a8b7d8d55bcbed0548b3ab218207688773e4df6cd1382a76163904eeb2"
+      },
+      {
+        "name": "qcdx12chpeum7180.dll",
+        "size": 4530720,
+        "sha256": "bed13cb98727a057f1335c719f303b59c203f51504a8e4c577eab70c86946d3c"
+      },
+      {
+        "name": "qcdx12x86um7180.dll",
+        "size": 3701984,
+        "sha256": "1f8952e798cb568ea2e0b3018076c569662c98b2ec671125b70b0231eb5689b0"
+      },
+      {
+        "name": "qcdx7180.cat",
+        "size": 894850,
+        "sha256": "898489e4db463522398c1b094fe7458614fa21dd1f7a18719dbb71109042ddfb"
+      },
+      {
+        "name": "qcdx7180.inf",
+        "size": 67766,
+        "sha256": "2f2cb2d3114dad247857703d6586663ab46cbf356122745f74be24d721f2ccbd"
+      },
+      {
+        "name": "qcdxarm32compiler7180.DLL",
+        "size": 8120680,
+        "sha256": "283aa062f208dc0e0ef0bab53f428c0816830dc49554e3844ffff4866c0f9617"
+      },
+      {
+        "name": "qcdxarm64xcompiler7180.DLL",
+        "size": 23040384,
+        "sha256": "5c5494880e7c455f49bd0142e4eae08192857fe8cbed3332374652fc6cd188c2"
+      },
+      {
+        "name": "qcdxchpecompiler7180.dll",
+        "size": 13516336,
+        "sha256": "c36c13aa0e5094c5600f1dd58c50950f67e158a0f9862befe4e85d62ab977ce0"
+      },
+      {
+        "name": "qcdxkm7180.sys",
+        "size": 2869456,
+        "sha256": "f94260e4021cfdaf6f8a07ab192cc28e66665b59c12a2a6805cae7292b4f0a2c"
+      },
+      {
+        "name": "qcdxsdarm32.dll",
+        "size": 910872,
+        "sha256": "db17db4fcd787ceefb9fa6f0eab242b9013278daebbac456b9049bd283f11bbe"
+      },
+      {
+        "name": "qcdxsdarm64x.dll",
+        "size": 5015040,
+        "sha256": "23054ca7baccc355f398e72088250f6501593f7bb5048f020feddb0179ba5175"
+      },
+      {
+        "name": "qcdxsdchpe.dll",
+        "size": 2918656,
+        "sha256": "1c8f66d4c5b36facd27cd06b00e7612c0edfcc8fd26fd781eb345c20ef1a0111"
+      },
+      {
+        "name": "qcdxsdx86.dll",
+        "size": 1277048,
+        "sha256": "64115e58968cffe1dd8ddaa0ae8f38469f183eeec01cef78d14747b352392945"
+      },
+      {
+        "name": "qcdxx86compiler7180.DLL",
+        "size": 10082320,
+        "sha256": "ed5d8cd96c0f5929d244902b41087bffdfd499d87d62a16aeb923ee7698efe52"
+      },
+      {
+        "name": "qchdcpumd7180.dll",
+        "size": 71384,
+        "sha256": "a415d6c4a2eb00282fffd23f43c23c7ec5a21ec95ca1e58f6a189fe87746c27d"
+      },
+      {
+        "name": "qcvidencarm64xmfth2647180.DLL",
+        "size": 1017040,
+        "sha256": "006f044492323f6b0f6501c1526a671eee98d83279268febd6acdf01fa129524"
+      },
+      {
+        "name": "qcvidencarm64xmfthevc7180.DLL",
+        "size": 1017040,
+        "sha256": "d495737d8ba4f6ced31738efca12e16fec8e810531061878995b0a141db7483a"
+      },
+      {
+        "name": "qcvidencarm64xum7180.DLL",
+        "size": 200920,
+        "sha256": "0df9ca73951a8b8a18c95024d8d212c6a4fc7b77ea80bbd534e892af11a50e42"
+      },
+      {
+        "name": "qcvidencmfth2647180.DLL",
+        "size": 403152,
+        "sha256": "5a08ea3867d2e5924e8ef73646d9ddf55e1f734fd636622d56b4ada389c4ff78"
+      },
+      {
+        "name": "qcvidencmfthevc7180.DLL",
+        "size": 403152,
+        "sha256": "5fba9b699ac87b1b17589eb2de13c17c34929becf00b6b1a28eba048ff9cc172"
+      },
+      {
+        "name": "qcvidencum7180.DLL",
+        "size": 88264,
+        "sha256": "cb3ccaa018e067324901fe4b61f0fe52ba77e9b42945cc979f5f6c8c2d8334ee"
+      },
+      {
+        "name": "qcvidencx86mfth2647180.DLL",
+        "size": 448192,
+        "sha256": "1ca1a3ab209ba78adfd87bd980d91d8a0466b5e01f839c794f45d84caa44c187"
+      },
+      {
+        "name": "qcvidencx86mfthevc7180.DLL",
+        "size": 448192,
+        "sha256": "319b41baf4a0183b414c7dc8f1ef2672e82946275c929ae821c683f6261f4864"
+      },
+      {
+        "name": "qcvidencx86um7180.DLL",
+        "size": 96448,
+        "sha256": "b6a2c5dbd70d114fc698b92f3951c4cf7653556627bdb79dc1116164c9bd1674"
+      }
+    ],
+    "infs": [
+      "drivers/qcdx7180.inf_arm64_49745b7d6ae686e6/qcdx7180.inf"
+    ]
+  },
+  {
+    "folder": "qcglink7180.inf_arm64_29176d4584caeb04",
+    "inf": "oem63.inf",
+    "provider": "Qualcomm Inc.",
+    "version": "1.0.780.0",
+    "date": "2021-06-13",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) Shared Memory Port Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_088D%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcglink7180.cat",
+        "size": 10123,
+        "sha256": "aac50db7732accbe124258cd46d55ca9901e6082f8a3f049e9458131199c20a7"
+      },
+      {
+        "name": "qcglink7180.inf",
+        "size": 12040,
+        "sha256": "a5d7838d595252946686716bccbd9669fe1971e18b7971979460c8ae4f52ca10"
+      },
+      {
+        "name": "qcglink7180.sys",
+        "size": 182256,
+        "sha256": "9a46399c507b25640dc81b8fb9c62a65d477245691a85d11d41d3cc9182aec76"
+      }
+    ],
+    "infs": [
+      "drivers/qcglink7180.inf_arm64_29176d4584caeb04/qcglink7180.inf"
+    ]
+  },
+  {
+    "folder": "qcgnss7180.inf_arm64_9b770f3ef2f69289",
+    "inf": "oem112.inf",
+    "provider": "Qualcomm",
+    "version": "1.0.780.0",
+    "date": "2021-06-13",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) Location"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_0872%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcgnss.cat",
+        "size": 10099,
+        "sha256": "3f8e06ac5b91c8dca6acab53728a884cd74b41e6f0ae6213f2a85072a9b201dd"
+      },
+      {
+        "name": "qcgnss.dll",
+        "size": 559736,
+        "sha256": "6836b31220a5e23fe9e6010b68f69973748530520c40a0aea23342bba3647250"
+      },
+      {
+        "name": "qcgnss7180.inf",
+        "size": 18686,
+        "sha256": "7edbbb99e36fce882a04692da7d848fa2cb0ff4fa878657448440af866e60389"
+      }
+    ],
+    "infs": [
+      "drivers/qcgnss7180.inf_arm64_9b770f3ef2f69289/qcgnss7180.inf"
+    ]
+  },
+  {
+    "folder": "qcgpi7180.inf_arm64_e9ab834b54154a9d",
+    "inf": "oem70.inf",
+    "provider": "Qualcomm Technologies, Inc.",
+    "version": "1.0.780.0",
+    "date": "2021-06-13",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) GPI Bus Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_0893%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcgpi7180.cat",
+        "size": 10122,
+        "sha256": "eecea1685e2cc3708a0f5546599b9035963a6fe325afa8e19c53ce5252ac9f58"
+      },
+      {
+        "name": "qcgpi7180.inf",
+        "size": 6178,
+        "sha256": "b3577ee8ea0533d957a381e805e128e25a0f95f1985baff58353a33ba874dda1"
+      },
+      {
+        "name": "qcgpi7180.sys",
+        "size": 64888,
+        "sha256": "7ee609aa464c17534076309be332cb55cfb1ef25fc17fb21c96d77700a0155da"
+      }
+    ],
+    "infs": [
+      "drivers/qcgpi7180.inf_arm64_e9ab834b54154a9d/qcgpi7180.inf"
+    ]
+  },
+  {
+    "folder": "qcgpio7180.inf_arm64_555685db7b4d675c",
+    "inf": "oem44.inf",
+    "provider": "Qualcomm Inc.",
+    "version": "1.0.780.0",
+    "date": "2021-06-13",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) System Manager GPIO Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_080D%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcgpio.cat",
+        "size": 10109,
+        "sha256": "f6aa6e06cf04cd01f66d6758d6750356a2ad3f38b1d9669ea3fd12a85adcb868"
+      },
+      {
+        "name": "qcgpio.sys",
+        "size": 52504,
+        "sha256": "296987a8af87c83dd882c3dc9c98bb285e0f4b55f101b38f708bd25484fe82f2"
+      },
+      {
+        "name": "qcgpio7180.inf",
+        "size": 3890,
+        "sha256": "92a2913ad3aff489816d4fd3bda5c1f5321f4872f565ee6a426bff71009f3019"
+      }
+    ],
+    "infs": [
+      "drivers/qcgpio7180.inf_arm64_555685db7b4d675c/qcgpio7180.inf"
+    ]
+  },
+  {
+    "folder": "qcgsi7180.inf_arm64_d224cc415fe52737",
+    "inf": "oem49.inf",
+    "provider": "Qualcomm Inc.",
+    "version": "1.0.780.0",
+    "date": "2021-06-13",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) GSI Bus Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_0883%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcgsi7180.cat",
+        "size": 10095,
+        "sha256": "84fbacff974da04fbc4ed9caa0ffdc46627eb6978c5a85185286a2efe5b72b1c"
+      },
+      {
+        "name": "qcgsi7180.inf",
+        "size": 5290,
+        "sha256": "f50dad366e9e7ef115973637174e731644daf9ecc156376e586e99b246fbc935"
+      },
+      {
+        "name": "qcgsi7180.sys",
+        "size": 98864,
+        "sha256": "efc9cf60c885f8be7ad575f03024a580d68da69fbbaac2242f0eaa8f2616b233"
+      }
+    ],
+    "infs": [
+      "drivers/qcgsi7180.inf_arm64_d224cc415fe52737/qcgsi7180.inf"
+    ]
+  },
+  {
+    "folder": "qchwnled7180.inf_arm64_ef2dec2d54b00263",
+    "inf": "oem68.inf",
+    "provider": "Samsung Electronics Co., Ltd.",
+    "version": "0.9.0.5",
+    "date": "2021-05-26",
+    "extension": false,
+    "devices": [
+      "Samsung System Manager HWNLED Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_SAMM%26DEV_0611%26SUBSYS_C199144D",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qchwnled7180.cat",
+        "size": 10630,
+        "sha256": "9e9c2eb4c9616d3f72cca89fbced19741dfdae79e0d4bfc2d2ed49b356158009"
+      },
+      {
+        "name": "qchwnled7180.inf",
+        "size": 3688,
+        "sha256": "10ef20ec1a76cc5e29c473ba8f6c8cbadc0b08086b4335d97c6c5b6638d6f6a6"
+      },
+      {
+        "name": "qchwnled7180.sys",
+        "size": 53752,
+        "sha256": "895d9e67e13e694d5e7b6af7f4dea9271a7ec81362ab07e2a6fabb4d5f98fdc2"
+      }
+    ],
+    "infs": [
+      "drivers/qchwnled7180.inf_arm64_ef2dec2d54b00263/qchwnled7180.inf"
+    ]
+  },
+  {
+    "folder": "qci2c7180.inf_arm64_2c63c49b2547af75",
+    "inf": "oem67.inf",
+    "provider": "Qualcomm Inc.",
+    "version": "1.0.780.0",
+    "date": "2021-06-13",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) I2C Bus Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_0811%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qci2c7180.cat",
+        "size": 10108,
+        "sha256": "d3b5f06ae2a1b4d77a40cccc6a56e9979ab0c0fb3f03f6deaa30adda560539fc"
+      },
+      {
+        "name": "qci2c7180.inf",
+        "size": 6600,
+        "sha256": "1bb8f0292ddbc341b942fc3aaca75cf73a704616d110851c1a51a2d06a454880"
+      },
+      {
+        "name": "qci2c7180.sys",
+        "size": 77232,
+        "sha256": "394e1e9a8e3a42848d5fafecd08f430f746d13b424c741e61299b4f01cd5c76b"
+      }
+    ],
+    "infs": [
+      "drivers/qci2c7180.inf_arm64_2c63c49b2547af75/qci2c7180.inf"
+    ]
+  },
+  {
+    "folder": "qciommu7180.inf_arm64_11e087361b683114",
+    "inf": "oem69.inf",
+    "provider": "Qualcomm Inc.",
+    "version": "1.0.800.0",
+    "date": "2021-07-07",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) IOMMU Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_089B%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qciommu7180.cat",
+        "size": 10111,
+        "sha256": "1a7798f43e19a849c0228fe265bdd6b12d81d7b160dfdd5b372c44bf5931da4d"
+      },
+      {
+        "name": "qciommu7180.inf",
+        "size": 16328,
+        "sha256": "5597a9bd575b73814f990b70507c6de595082ff58b610a2dac717926a61814fb"
+      },
+      {
+        "name": "qciommu7180.sys",
+        "size": 229648,
+        "sha256": "3d7efe2e058c8b4d949e7d80b9ad4f92550c175d6620c1b1fe1309bb704786c5"
+      }
+    ],
+    "infs": [
+      "drivers/qciommu7180.inf_arm64_11e087361b683114/qciommu7180.inf"
+    ]
+  },
+  {
+    "folder": "qcipa7180.inf_arm64_4e30d1a39a31f418",
+    "inf": "oem88.inf",
+    "provider": "Qualcomm Inc.",
+    "version": "1.0.600.1111",
+    "date": "2021-03-30",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) IPA Bus Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_0870%26SUBSYS_CLS07180",
+    "files": [
+      {
+        "name": "ipa_fws.elf",
+        "size": 28992,
+        "sha256": "00236529f94006e2c07aaf6e6c1051a9864ed695c4e29ec1196c4ccbc4c9d1bd"
+      }
+    ],
+    "otherFiles": [
+      {
+        "name": "qcipa7180.cat",
+        "size": 11035,
+        "sha256": "dc198408533f28766c5cc1c5dc296963fda8e29eafe618ced889b027ce1311f5"
+      },
+      {
+        "name": "qcipa7180.inf",
+        "size": 9180,
+        "sha256": "09e3dbbfc0f356baa59b6b9f80b43651456c9eb2082cc0640d46263ecca23307"
+      },
+      {
+        "name": "qcipa7180.sys",
+        "size": 380016,
+        "sha256": "1ed6e31f18edc0f85cb9201dd8ebfaab383e3bbc21d091b03b46867de2aa2788"
+      }
+    ],
+    "infs": [
+      "drivers/qcipa7180.inf_arm64_4e30d1a39a31f418/qcipa7180.inf"
+    ]
+  },
+  {
+    "folder": "qcipcrouter7180.inf_arm64_73ae693555a09235",
+    "inf": "oem24.inf",
+    "provider": "Qualcomm Incorporated",
+    "version": "1.0.780.0",
+    "date": "2021-06-13",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) Data IPC Router Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_080E%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcipcrouter7180.cat",
+        "size": 10622,
+        "sha256": "40af2fd01ba92756d51cffae5944c897bcd542b7d62135862edc792181a41bfd"
+      },
+      {
+        "name": "qcipcrouter7180.inf",
+        "size": 16760,
+        "sha256": "08508ce29941db620ffc2b64ce2f964b1aea2e7bff536cb76f11c8f9fea49755"
+      },
+      {
+        "name": "qcipcrouter7180.sys",
+        "size": 98872,
+        "sha256": "399b630f241426418997f785d45e6e16275a274f8278d1b61af5587560befcde"
+      },
+      {
+        "name": "qsocketipcrum.dll",
+        "size": 120984,
+        "sha256": "5b80212be1b89fbe4428e1c0939ddbaecdf0b8441a89cc3cb9139ded2e7f7d9e"
+      }
+    ],
+    "infs": [
+      "drivers/qcipcrouter7180.inf_arm64_73ae693555a09235/qcipcrouter7180.inf"
+    ]
+  },
+  {
+    "folder": "qckmbam7180.inf_arm64_25eac991f87b2648",
+    "inf": "oem20.inf",
+    "provider": "Qualcomm Inc.",
+    "version": "1.0.780.0",
+    "date": "2021-06-13",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) BAM Bus Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_080A%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qckmBam7180.cat",
+        "size": 10123,
+        "sha256": "6fbd63864e1a60a7ca8d90d76b4ae52d0c5d4ec96a3443483cbbb46ff0a23796"
+      },
+      {
+        "name": "qckmbam7180.inf",
+        "size": 5096,
+        "sha256": "0d4a50c3ea70b11a9cbe0a0b103d516744c648f90a7eb9f3cf17236567fc1774"
+      },
+      {
+        "name": "qckmbam7180.sys",
+        "size": 48392,
+        "sha256": "126ddf2d0735309d9f95d42a86e5998f63a867317a0c4d4b370b534421216e37"
+      }
+    ],
+    "infs": [
+      "drivers/qckmbam7180.inf_arm64_25eac991f87b2648/qckmbam7180.inf"
+    ]
+  },
+  {
+    "folder": "qcltecoexmgr7180.inf_arm64_349da9d705318009",
+    "inf": "oem72.inf",
+    "provider": "Qualcomm, Inc.",
+    "version": "1.0.780.0",
+    "date": "2021-06-13",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) Data LTE Coex Manager Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_085F%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "QcLteCoexMgr7180.cat",
+        "size": 10163,
+        "sha256": "b78ac74824cae0a011d24105523150ef7614b6744da7146313b04133643f7c02"
+      },
+      {
+        "name": "qcltecoexmgr7180.inf",
+        "size": 3460,
+        "sha256": "9dd23cf17e815dc6707355f80df7616d35725851cd64ea1ff983cffbfcdc863b"
+      },
+      {
+        "name": "QcLteCoexMgr7180.sys",
+        "size": 48392,
+        "sha256": "46b536d278fde2e5dc770b7ddf31d13e4e1aafa84aeb88eacf0ff2bc2a06c3af"
+      }
+    ],
+    "infs": [
+      "drivers/qcltecoexmgr7180.inf_arm64_349da9d705318009/qcltecoexmgr7180.inf"
+    ]
+  },
+  {
+    "folder": "qcmbb7180.inf_arm64_b46cea7d5479b660",
+    "inf": "oem80.inf",
+    "provider": "Qualcomm Inc.",
+    "version": "3883.457.0.0",
+    "date": "2022-08-10",
+    "extension": false,
+    "devices": [
+      "Snapdragon (TM) X15 LTE Modem Mobile Broadband Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=QCMS%5CVEN_QCOM%26DEV_0889%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcmbb7180.cat",
+        "size": 12617,
+        "sha256": "cb8a6320b0efb12c29d6682e017ed53dbcbd5cc2c363ff88ba8bbf3cf67d08eb"
+      },
+      {
+        "name": "qcmbb7180.inf",
+        "size": 10706,
+        "sha256": "cfa7202cec9319c22158432b4f39518b257922a826ff908f6934ba0454253d9b"
+      },
+      {
+        "name": "qcmbb7180.sys",
+        "size": 1191456,
+        "sha256": "09929564c54247d97dc60acf8f194d1557c2a2bb9d9157ccb957a0350c5e57c6"
+      }
+    ],
+    "infs": [
+      "drivers/qcmbb7180.inf_arm64_b46cea7d5479b660/qcmbb7180.inf"
+    ]
+  },
+  {
+    "folder": "qcpdsr.inf_arm64_022415de842ce503",
+    "inf": "oem102.inf",
+    "provider": "Qualcomm Incorporated",
+    "version": "1.0.780.0",
+    "date": "2021-06-13",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) Protection Domain Service Registry Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_04DC%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcpdsr.cat",
+        "size": 10070,
+        "sha256": "bb17dfd198ff72356fb35a5acc7f2187d8bdf12cb63a01b3df5bb6cd4652d986"
+      },
+      {
+        "name": "qcpdsr.inf",
+        "size": 4478,
+        "sha256": "6e29de01ae17503c22596981770d6c2545c76e3a4c7b1af662cbef601e7ad888"
+      },
+      {
+        "name": "qcpdsr.sys",
+        "size": 254864,
+        "sha256": "80cb5c9884306f9dc1032f804b2f39d753347a8e4a90d3a1279b32fed254623e"
+      }
+    ],
+    "infs": [
+      "drivers/qcpdsr.inf_arm64_022415de842ce503/qcpdsr.inf"
+    ]
+  },
+  {
+    "folder": "qcpep.wd7180.inf_arm64_8c2bf704ae20b939",
+    "inf": "oem107.inf",
+    "provider": "Qualcomm Inc.",
+    "version": "1.0.800.0",
+    "date": "2021-07-07",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) System Manager Device",
+      "Qualcomm(R) System Manager Power Engine Plug-in Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_0862",
+    "files": [
+      {
+        "name": "PPMSettings-7180Profiles.wd.ppkg",
+        "size": 5994,
+        "sha256": "1baf1e23c8219f5adcc15cb56f750aeba0177dab21cbb6e87a2e295bd707fb79"
+      }
+    ],
+    "otherFiles": [
+      {
+        "name": "qcpep.wd7180.inf",
+        "size": 169498,
+        "sha256": "29ddee7ca8be018ef24fc9a0b7163d011338aa3813aceb8235b4d6684bc9e02b"
+      },
+      {
+        "name": "qcpep7180.cat",
+        "size": 13440,
+        "sha256": "7ab238800535f4d1778ef0bca624ac433bf4d08a8aca399c36d29ba485c928e0"
+      },
+      {
+        "name": "qcpep7180.sys",
+        "size": 2152160,
+        "sha256": "07220733d43d37f6c8adfb7961d9ee6bdbd09e78bea38133051aa2d9f6b9cfe0"
+      }
+    ],
+    "infs": [
+      "drivers/qcpep.wd7180.inf_arm64_8c2bf704ae20b939/qcpep.wd7180.inf"
+    ]
+  },
+  {
+    "folder": "qcpil.inf_arm64_94320bf40ab8693a",
+    "inf": "oem95.inf",
+    "provider": "Qualcomm Incorporated",
+    "version": "1.0.800.0",
+    "date": "2021-07-07",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) Peripheral Image Loader Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_04DF%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcpil.cat",
+        "size": 10087,
+        "sha256": "4dba0854ffa4cf5553eba1f1c97783e41869d91bf799de548c98cd752b452595"
+      },
+      {
+        "name": "qcpil.inf",
+        "size": 7822,
+        "sha256": "2789c59a693aa50af35d951d54d9c2e90f2aed93e85b6845a3f8496e43d1eece"
+      },
+      {
+        "name": "qcpil.sys",
+        "size": 360472,
+        "sha256": "0d813dffd93060dc45da01072f6d82a331f72cec14ce557e279fae82982c166e"
+      }
+    ],
+    "infs": [
+      "drivers/qcpil.inf_arm64_94320bf40ab8693a/qcpil.inf"
+    ]
+  },
+  {
+    "folder": "qcpilext7180.inf_arm64_4ad1df1fdaca9c0f",
+    "inf": "oem8.inf",
+    "provider": null,
+    "version": "1.0.800.0",
+    "date": "2021-07-07",
+    "extension": true,
+    "devices": [
+      "Qualcomm(R) Peripheral Image Loader Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_04DF%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcpilext7180.cat",
+        "size": 10415,
+        "sha256": "b98ae95f4497e071613c56ff418bcc0e0d6363b33bd51593ad89ac133b4be5f4"
+      },
+      {
+        "name": "qcpilext7180.inf",
+        "size": 4352,
+        "sha256": "3929fc85df1dfedafb98a5af9e6663bf421988623e999b56bd6d7249f56dc7e7"
+      }
+    ],
+    "infs": [
+      "drivers/qcpilext7180.inf_arm64_4ad1df1fdaca9c0f/qcpilext7180.inf"
+    ]
+  },
+  {
+    "folder": "qcpmic7180.inf_arm64_ab07463b3509bf1a",
+    "inf": "oem71.inf",
+    "provider": "Qualcomm Inc.",
+    "version": "1.0.800.0",
+    "date": "2021-07-07",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) Power Management PMIC Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_082E%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcpmic7180.cat",
+        "size": 10189,
+        "sha256": "2fec8d46bfaa2d2bdb8a48b72ddec2fe0630d56f24d4617726f58ca067d2c614"
+      },
+      {
+        "name": "qcpmic7180.inf",
+        "size": 4208,
+        "sha256": "89ab3d41b72405645bc08108cd7afbc12168972593ae9f3b0fd9658c3e717f0a"
+      },
+      {
+        "name": "qcpmic7180.sys",
+        "size": 164792,
+        "sha256": "bc6697fdc92e72d58fe2942e6f93484bef0cff3be939c44828e99c84ac73f11f"
+      }
+    ],
+    "infs": [
+      "drivers/qcpmic7180.inf_arm64_ab07463b3509bf1a/qcpmic7180.inf"
+    ]
+  },
+  {
+    "folder": "qcpmicapps7180.inf_arm64_97c78fb09c9abe3c",
+    "inf": "oem89.inf",
+    "provider": "Qualcomm Inc.",
+    "version": "1.0.800.0",
+    "date": "2021-07-07",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) Power Management"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_082F%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcpmicapps7180.cat",
+        "size": 10244,
+        "sha256": "ec5bf9bb87a3d60b3f66d2081f76ef3adfb9696f6a669ce11256b600f436461a"
+      },
+      {
+        "name": "qcpmicapps7180.inf",
+        "size": 5798,
+        "sha256": "d386d41bc36e150eb2746f46cacc235bd815c112a75309449259a98219babe2f"
+      },
+      {
+        "name": "qcpmicapps7180.sys",
+        "size": 58680,
+        "sha256": "fa814a6fe19ef95867436923180325b93cf28e3cab67e377f5be3d2cd843f933"
+      }
+    ],
+    "infs": [
+      "drivers/qcpmicapps7180.inf_arm64_97c78fb09c9abe3c/qcpmicapps7180.inf"
+    ]
+  },
+  {
+    "folder": "qcpmicgpio7180.inf_arm64_63fc9cff076ea2c3",
+    "inf": "oem75.inf",
+    "provider": "Qualcomm Inc.",
+    "version": "1.0.800.0",
+    "date": "2021-07-07",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) System Manager PMIC GPIO Framework Extention Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_0830%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcpmicgpio7180.cat",
+        "size": 10147,
+        "sha256": "315ac26a9614624e0ef69f2da4ec8424f828cc42da76d7cf025b3b032036a76e"
+      },
+      {
+        "name": "qcpmicgpio7180.inf",
+        "size": 4016,
+        "sha256": "7c89ded74e90f43a7bb17e150ad22a38acb871d2869e9d6a785096fabcbd7f9c"
+      },
+      {
+        "name": "qcpmicgpio7180.sys",
+        "size": 107096,
+        "sha256": "278a60e892816d63b7ae5ee40869eebbbc2e54c5eb3db4b5ca46b728b256e400"
+      }
+    ],
+    "infs": [
+      "drivers/qcpmicgpio7180.inf_arm64_63fc9cff076ea2c3/qcpmicgpio7180.inf"
+    ]
+  },
+  {
+    "folder": "qcqdss7180.inf_arm64_c363e5a1fb78c9d6",
+    "inf": "oem114.inf",
+    "provider": "Qualcomm Inc.",
+    "version": "1.0.600.0",
+    "date": "2020-11-27",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) QDSS Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_085A%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcqdss7180.cat",
+        "size": 10578,
+        "sha256": "68612dd949df79d95170fb738b0db311aea9aace9781a08403de387a4ea0053a"
+      },
+      {
+        "name": "qcqdss7180.inf",
+        "size": 1670640,
+        "sha256": "56578b66ae702f1878ad2b7e370344b3bf4f3f9cdd659a7103dbdf5115dcdf7b"
+      },
+      {
+        "name": "qcqdss7180.sys",
+        "size": 541384,
+        "sha256": "311f088e6f905c87075d860d4b41a5a5cd5d457a6f7249be6e795382d9ffb416"
+      }
+    ],
+    "infs": [
+      "drivers/qcqdss7180.inf_arm64_c363e5a1fb78c9d6/qcqdss7180.inf"
+    ]
+  },
+  {
+    "folder": "qcremotefs7180.inf_arm64_aa8bbb54a722067d",
+    "inf": "oem38.inf",
+    "provider": "Qualcomm Inc.",
+    "version": "1.0.780.0",
+    "date": "2021-06-13",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) Remote FileSystem Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_0817%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcremotefs7180.cat",
+        "size": 10162,
+        "sha256": "f9cc3691f74f268615d4852d8b970a343a50d1d82aec8f8e5bca43c7b622be67"
+      },
+      {
+        "name": "qcremotefs7180.inf",
+        "size": 3886,
+        "sha256": "5babeb6ae5b7c4b32ec979b5c6a90f00d516294ffc311ca3e6b5f2ebe4c1589f"
+      },
+      {
+        "name": "qcremotefs7180.sys",
+        "size": 274976,
+        "sha256": "957edd8f6d314da9f42b230510ab78c200a33dc4a2ca3dd432bee4eb9e2e2de0"
+      }
+    ],
+    "infs": [
+      "drivers/qcremotefs7180.inf_arm64_aa8bbb54a722067d/qcremotefs7180.inf"
+    ]
+  },
+  {
+    "folder": "qcrevrmnet7180.inf_arm64_f0d7445c5f182123",
+    "inf": "oem9.inf",
+    "provider": "Qualcomm Inc.",
+    "version": "1.0.780.0",
+    "date": "2021-06-13",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) Data Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_08A8%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcrevrmnet.sys",
+        "size": 250232,
+        "sha256": "f9f0c654ca834dcf729a9f67c00095c62b6c2e1a1e5f1bc38f43885a40c93e7b"
+      },
+      {
+        "name": "qcrevrmnet7180.inf",
+        "size": 11040,
+        "sha256": "88514144a2695c9ede4c6b9b28a524c4056d4b5087e7b9b50268cda88588a09a"
+      },
+      {
+        "name": "qcrevrmnet7180.PNF",
+        "size": 12348,
+        "sha256": "d4f0328ba6ca04f2ac84ec1da1def7c377b9f593bad7dc76553978197c9c793a"
+      },
+      {
+        "name": "revrmnet7180.cat",
+        "size": 10598,
+        "sha256": "6f6046350d9715d3fdf27d029ec4d7b2539c12174a693052f399119318186a3f"
+      },
+      {
+        "name": "wifinotifiersrvc7180.exe",
+        "size": 139992,
+        "sha256": "6aa4f5a5f3354da2cf1be67e8523892e5769a068fc15b44b14965dc6d3f9b946"
+      }
+    ],
+    "infs": [
+      "drivers/qcrevrmnet7180.inf_arm64_f0d7445c5f182123/qcrevrmnet7180.inf"
+    ]
+  },
+  {
+    "folder": "qcrpen.inf_arm64_d49acd03b6d1c883",
+    "inf": "oem101.inf",
+    "provider": "Qualcomm Incorporated",
+    "version": "1.0.780.0",
+    "date": "2021-06-13",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) Reset Power Error Notifier Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_04E0%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcrpen.cat",
+        "size": 10094,
+        "sha256": "a4e198dae256993fc2e1638ffa9283a79f4a609b4c6e1f0e9ae2640f9305500d"
+      },
+      {
+        "name": "qcrpen.inf",
+        "size": 4512,
+        "sha256": "9454e2570d4e4e36706b7366d9caa5764083b6b5d9857a8231cae9e4262e0931"
+      },
+      {
+        "name": "qcrpen.sys",
+        "size": 257448,
+        "sha256": "8f9216323029971a222aa73a8ffdf735f5ebb586d41303cfb78402d83385a0fe"
+      }
+    ],
+    "infs": [
+      "drivers/qcrpen.inf_arm64_d49acd03b6d1c883/qcrpen.inf"
+    ]
+  },
+  {
+    "folder": "qcscm7180.inf_arm64_c15e0d2e13cf9827",
+    "inf": "oem97.inf",
+    "provider": "Qualcomm Inc.",
+    "version": "1.0.800.0",
+    "date": "2021-07-07",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) System Manager SCM Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_080B%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcscm7180.cat",
+        "size": 10092,
+        "sha256": "da9ef72c5f677ae47af57a8078f235ce5344d171422c97d0d3a24e7380653750"
+      },
+      {
+        "name": "qcscm7180.inf",
+        "size": 5084,
+        "sha256": "4483f51c5a483f385cff87a16c506c8d449694466fa2515f37a8f3748ef05728"
+      },
+      {
+        "name": "qcscm7180.sys",
+        "size": 300232,
+        "sha256": "62aedef5e4ee933b66166d5315ac6bc69844f968fa588a7026b5b7e42dc89f26"
+      }
+    ],
+    "infs": [
+      "drivers/qcscm7180.inf_arm64_c15e0d2e13cf9827/qcscm7180.inf"
+    ]
+  },
+  {
+    "folder": "qcshutdownsvc.inf_arm64_fcc0c8993878c6a4",
+    "inf": "oem32.inf",
+    "provider": "Qualcomm Technologies, Incorporated",
+    "version": "1.0.800.0",
+    "date": "2021-07-07",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) Shutdown Service"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_0491%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcshutdownSvc.cat",
+        "size": 10601,
+        "sha256": "2174845125417dbc42bb03a5c16d3483301b20d546c8a32af6392977803cdfa5"
+      },
+      {
+        "name": "qcshutdownsvc.dll",
+        "size": 110232,
+        "sha256": "1738ce799cb034281ca095b1ce26aaec9dc3e97c85b31f7bccc34d70d62b1cf4"
+      },
+      {
+        "name": "qcshutdownsvc.inf",
+        "size": 7548,
+        "sha256": "5035a592305085b7c9c21995a60f68738445ba0a78e89ecbba4c5a13ef847ccb"
+      }
+    ],
+    "infs": [
+      "drivers/qcshutdownsvc.inf_arm64_fcc0c8993878c6a4/qcshutdownsvc.inf"
+    ]
+  },
+  {
+    "folder": "qcskext7180.inf_arm64_297d34d6045ed79c",
+    "inf": "oem22.inf",
+    "provider": "Qualcomm Incorporated",
+    "version": "1.0.780.0",
+    "date": "2021-06-13",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) Secure Kernel Extension"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_08B3%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "QcSkExt7180.cat",
+        "size": 10136,
+        "sha256": "bd01528ba86f00051c5d7efcf88646bceaccb4ef69e23850675ba854e79e83c9"
+      },
+      {
+        "name": "QcSkExt7180.exe",
+        "size": 140912,
+        "sha256": "0e2181a93207f272bb78875b12c6787e6c892c3753e680000821e492f437a905"
+      },
+      {
+        "name": "qcskext7180.inf",
+        "size": 5102,
+        "sha256": "2190256258942a0b3790aaaa6a49427dd13251a1143515b1afc3c8891fea1b42"
+      }
+    ],
+    "infs": [
+      "drivers/qcskext7180.inf_arm64_297d34d6045ed79c/qcskext7180.inf"
+    ]
+  },
+  {
+    "folder": "qcslimbus7180.inf_arm64_dfc868bc2139a370",
+    "inf": "oem56.inf",
+    "provider": "Qualcomm Inc.",
+    "version": "1.0.780.0",
+    "date": "2021-06-13",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) Slimbus Bus Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ADSP%5CVEN_QCOM%26DEV_0810%26SUBSYS_C199144D",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcslimbus7180.cat",
+        "size": 10139,
+        "sha256": "f5ce6626cb3a68217fddbb970f6fa7e8de825644256aa7cc9f0176b14fc2ac26"
+      },
+      {
+        "name": "qcslimbus7180.inf",
+        "size": 5926,
+        "sha256": "982514a39e7f6026db5c704c8380938cce79b922e005dd40c5594bf24d6a0b27"
+      },
+      {
+        "name": "qcslimbus7180.sys",
+        "size": 185888,
+        "sha256": "21f545925b91ee10918b69cb07a006c1c44ac4770ab7054f4ca47cab1b9ddcc2"
+      }
+    ],
+    "infs": [
+      "drivers/qcslimbus7180.inf_arm64_dfc868bc2139a370/qcslimbus7180.inf"
+    ]
+  },
+  {
+    "folder": "qcsmmu7180.inf_arm64_fb45a758baf0c0f3",
+    "inf": "oem0.inf",
+    "provider": "Qualcomm Inc.",
+    "version": "1.0.800.0",
+    "date": "2021-07-07",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) System MMU Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_0809%26SUBSYS_CLS07180%26REV_0001",
+    "files": [
+      {
+        "name": "SMMC.bin",
+        "size": 618,
+        "sha256": "b5bf1ef5c81d69135842d420b61bc6d52ee38df35d5513ca0b201e34c3f90bbf"
+      }
+    ],
+    "otherFiles": [
+      {
+        "name": "qcsmmu7180.cat",
+        "size": 10506,
+        "sha256": "fbbc679aeb74c7393909368ceea38c1c6df1ff14a3333c4ef3c084efa5796b0d"
+      },
+      {
+        "name": "qcsmmu7180.inf",
+        "size": 52818,
+        "sha256": "668ae07dedfe8202ee371e2c745432a3c394c17525c06377073a8ca216f54bf2"
+      },
+      {
+        "name": "qcsmmu7180.sys",
+        "size": 492832,
+        "sha256": "69e2420e44d619993500e260df5c4ac13eb07f81c263b48a94a79b1314395b7c"
+      }
+    ],
+    "infs": [
+      "drivers/qcsmmu7180.inf_arm64_fb45a758baf0c0f3/qcsmmu7180.inf"
+    ]
+  },
+  {
+    "folder": "qcsocpartition.inf_arm64_445781a86be36229",
+    "inf": "oem4.inf",
+    "provider": "Qualcomm Technologies Inc.",
+    "version": "1.0.800.0",
+    "date": "2021-07-07",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) SOC Partition Interface Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_04AA%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "QcSOCPartition.cat",
+        "size": 10157,
+        "sha256": "4358c95d9a3e5077f1f044541e2bdee63d56f4098303e3853b5d203ca7f12cae"
+      },
+      {
+        "name": "qcsocpartition.inf",
+        "size": 4126,
+        "sha256": "fb3b3056888c3c4af4797256cd418aa6578ec3f8abd56a25459d016fccd641a4"
+      },
+      {
+        "name": "QcSOCPartition.sys",
+        "size": 299712,
+        "sha256": "812bdafc68c833c6947d4fef1825894b75a1d756413e4a30b8ab45d6a6fe4d11"
+      }
+    ],
+    "infs": [
+      "drivers/qcsocpartition.inf_arm64_445781a86be36229/qcsocpartition.inf"
+    ]
+  },
+  {
+    "folder": "qcspmi7180.inf_arm64_757ebdaf4b2db7ed",
+    "inf": "oem50.inf",
+    "provider": "Qualcomm Inc.",
+    "version": "1.0.780.0",
+    "date": "2021-06-13",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) SPMI Bus Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_080C%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcspmi7180.cat",
+        "size": 10128,
+        "sha256": "ad52ee91e969375666087a97359cdc72d1e8a217da8adefd6046edb29e878d35"
+      },
+      {
+        "name": "qcspmi7180.inf",
+        "size": 6374,
+        "sha256": "bc3ff32c17cc48e45205297aaa4f5e37f185ed247b98d0fbc5ce20805725f0bf"
+      },
+      {
+        "name": "qcspmi7180.sys",
+        "size": 55608,
+        "sha256": "0c4281f3cec0e0841ad6c0db4dc7675f679a3aca2b975eca4f5918d3d2047cb4"
+      }
+    ],
+    "infs": [
+      "drivers/qcspmi7180.inf_arm64_757ebdaf4b2db7ed/qcspmi7180.inf"
+    ]
+  },
+  {
+    "folder": "qcsubsys7180.inf_arm64_b59d7270506887d4",
+    "inf": "oem6.inf",
+    "provider": "Qualcomm Technologies, Incorporated",
+    "version": "1.0.800.0",
+    "date": "2021-07-07",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) Aqstic(TM)",
+      "Qualcomm(R) Hexagon(TM) 692 DSP",
+      "Qualcomm(R) Modem Limiting Thermal Device",
+      "Qualcomm(R) Service Manager Device",
+      "Qualcomm(R) Subsystem Dependency Device",
+      "Snapdragon (TM) X15 LTE Modem"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_08AF%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcsubsys7180.cat",
+        "size": 11498,
+        "sha256": "dfc8ccf496d78d1e562f42fb1302b630d8211e7f3e9210c3fa34b865c7132f59"
+      },
+      {
+        "name": "qcsubsys7180.inf",
+        "size": 23932,
+        "sha256": "5369ae04492eb3373d9bee662093eb16cd25ae98e312a50fafa380a341abe61a"
+      },
+      {
+        "name": "qcsubsys7180.sys",
+        "size": 784792,
+        "sha256": "13d02a2fcb627995421dddb23662e64da614d1f362491dcfbfc804f8e4d0d6a2"
+      }
+    ],
+    "infs": [
+      "drivers/qcsubsys7180.inf_arm64_b59d7270506887d4/qcsubsys7180.inf"
+    ]
+  },
+  {
+    "folder": "qcsubsys_ext_adsp7180.inf_arm64_aa5edc10eae1a672",
+    "inf": "oem92.inf",
+    "provider": null,
+    "version": "1.0.750.3",
+    "date": "2023-03-13",
+    "extension": true,
+    "devices": [
+      "Qualcomm(R) Aqstic(TM)",
+      "Qualcomm(R) Peripheral Image Loader Device",
+      "Qualcomm(R) Protection Domain Service Registry Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_04DF%26SUBSYS_CLS07180",
+    "files": [
+      {
+        "name": "adspr.jsn",
+        "size": 586,
+        "sha256": "2886c96e03e61c05dfed0de59451854a2aa0bc353c2a4a468ec339af70e3e8f0"
+      },
+      {
+        "name": "adspua.jsn",
+        "size": 581,
+        "sha256": "c75d16fc0805e5a0f51c6d0e0fcc315c09d5d2174d655fa038e9d9eb4217df2b"
+      },
+      {
+        "name": "ADSP/AlacDecoderModule.so.1",
+        "size": 25864,
+        "sha256": "6aba12744c51fc0d569903cf42d0b7bfee8fa6808f01b008fc428f09b6420a10"
+      },
+      {
+        "name": "ADSP/ApeDecoderModule.so.1",
+        "size": 42288,
+        "sha256": "8b7b8ee53aea599e14f80c13c962716cf5f59a3b40db7cfafd9f8feb04154c94"
+      },
+      {
+        "name": "ADSP/AudioContextDetection.so.1",
+        "size": 31112,
+        "sha256": "a36e9458b7514f18394866255278df6e9812e49d9dbebf2243623e361a6f8981"
+      },
+      {
+        "name": "ADSP/AudioSphereModule.so.1",
+        "size": 71376,
+        "sha256": "c3bb959b8fb72e7c2d2cb922b880ed69acb5f66ea2063bbacbe9051958f64dae"
+      },
+      {
+        "name": "ADSP/cellinfo_tools.so",
+        "size": 16808,
+        "sha256": "21164ea1ce6dd1890646cf804d4357f02aa53ff5b51716b1b3ddf7ad2e06cad6"
+      },
+      {
+        "name": "ADSP/CFCMModule.so.1",
+        "size": 25672,
+        "sha256": "fd2e6e5b61b134f5283e68a83000a3bf71753d2496c1ef8f215bf8d1d0ff7a47"
+      },
+      {
+        "name": "ADSP/chre_app_oem.so",
+        "size": 20488,
+        "sha256": "14ae5e58403b0b7c2adf26df46f0d7a51a45a893f3beca0904860cf9b09678e6"
+      },
+      {
+        "name": "ADSP/chre_app_sensor_cfg.so",
+        "size": 24440,
+        "sha256": "cace285ee0020435bf45302157fed3be94657b4408b8757347c8a214d29a4860"
+      },
+      {
+        "name": "ADSP/chre_drv_loc.so",
+        "size": 591928,
+        "sha256": "61b26fcdce41e3525b591194ebc93410bb77cae7b2f2ada0b6a249cc1cdceda9"
+      },
+      {
+        "name": "ADSP/chre_drv_modem.so",
+        "size": 229992,
+        "sha256": "141040ef418115428c0cabcb218e8f8a7f4eed622f446fef014ca519a2bbfc6a"
+      },
+      {
+        "name": "ADSP/chre_drv_wifi.so",
+        "size": 172392,
+        "sha256": "3993990c76a1844518f6af3bc6d1798ad6f8e7fd87765d7df159d44d9936e5e7"
+      },
+      {
+        "name": "ADSP/chre_pal.so",
+        "size": 8840,
+        "sha256": "19a0cf469142d2ab2e0ef696103eb5ccad7247966e161bbe375102b8ff521485"
+      },
+      {
+        "name": "ADSP/EtsiAmrWbPlusDecModule.so.1",
+        "size": 192120,
+        "sha256": "8f4c629a26dd99f9aec4d2e3a112594efca5decdb596200aac83ea944c96778f"
+      },
+      {
+        "name": "ADSP/EtsiEaacPlusEncAndCmnModule.so.1",
+        "size": 197712,
+        "sha256": "6a797a8b007cf0c16da6afc3f0c6d6c3aec57ffed48e5c8226adcc405c90efac"
+      },
+      {
+        "name": "ADSP/fastrpc_shell_0",
+        "size": 929004,
+        "sha256": "6621749f1815d67b7abc155d492320b22ab5c9eb6ece015525d0fa3bb72e8a9b"
+      },
+      {
+        "name": "ADSP/ffv_module.so.1",
+        "size": 152848,
+        "sha256": "48506ecf5d64fa3a2393206db3263d868274c7dd0525fd61df30caca5add800c"
+      },
+      {
+        "name": "ADSP/ffv_module_fv9.so.1",
+        "size": 339888,
+        "sha256": "021ad54b55db375974f1ad7666fc127fcbe50056d49d93a5d1ea6b4da3b290ba"
+      },
+      {
+        "name": "ADSP/FlacDecoderModule.so.1",
+        "size": 36208,
+        "sha256": "cdb0ca24ee55a7e108dfdbfd4c134430ec36457fabfcfe73e8f45c9ee2dd8822"
+      },
+      {
+        "name": "ADSP/fluence_bs_module.so.1",
+        "size": 335760,
+        "sha256": "b801e4d26a2a0a265a36adfe48d8b379cd782491aed1ec0ff6954e1830de6701"
+      },
+      {
+        "name": "ADSP/fluence_bs_module_fv9.so.1",
+        "size": 362192,
+        "sha256": "93ce90180ffb4b63610f7bafb28ebeac89274ef26a81baeb1e083176c3d4ee4b"
+      },
+      {
+        "name": "ADSP/fluence_ef_module.so.1",
+        "size": 398424,
+        "sha256": "7c3e39020665e1bb75bb6522322974bea23d8ffafe5626143109ab84facf8fd7"
+      },
+      {
+        "name": "ADSP/fluence_ef_module_fv9.so.1",
+        "size": 439064,
+        "sha256": "bcee689cd75d35b277f7596deeca07b9d9afc65608db1e58d6cc13871229f81a"
+      },
+      {
+        "name": "ADSP/fluence_pro_vc_module.so.1",
+        "size": 391824,
+        "sha256": "66c488fe33ed3d7db503b513097cd00f2dcf6cde666fedc728542d3f300fd95b"
+      },
+      {
+        "name": "ADSP/fluence_pro_vc_module_fv9.so.1",
+        "size": 422232,
+        "sha256": "6d230e455547b525e17d2bfe7c3e8ba60735daaf5909037ad06d5a8fbcc18797"
+      },
+      {
+        "name": "ADSP/fluence_pro_vr_module.so.1",
+        "size": 370416,
+        "sha256": "3ad838948db7a9742baa2f336682b641fad0a68e0ab6a32f46fc852350ddf6a3"
+      },
+      {
+        "name": "ADSP/fluence_pro_vr_module_fv9.so.1",
+        "size": 396784,
+        "sha256": "584cc8eb9baaf9e60df956762e439f24e862d584be176a0546b3999e1c64e7d9"
+      },
+      {
+        "name": "ADSP/fluence_sm_module.so.1",
+        "size": 251408,
+        "sha256": "c3e96c70cb6fdf8613940f63c8ca70bb4b3f47bb959bfebcfd7a8b52d23f546b"
+      },
+      {
+        "name": "ADSP/fluence_sm_module_fv9.so.1",
+        "size": 283896,
+        "sha256": "79064084affb49abf027add3a127c55ea2a1ce30e5317b4cb2d74d1c88f660d8"
+      },
+      {
+        "name": "ADSP/fluence_voiceplus_module.so.1",
+        "size": 145936,
+        "sha256": "9ebf2dbaf8b69a7a1525cc937f1314056b959c8f1ad17e6b3a712c7333ae13e5"
+      },
+      {
+        "name": "ADSP/HeaacDecoderModule.so.1",
+        "size": 290640,
+        "sha256": "1d3e95c8c3f2b5fe31956e9b12601f65530e558094216d440b1f7901b117a924"
+      },
+      {
+        "name": "ADSP/LdacModule.so.1",
+        "size": 61432,
+        "sha256": "74615004d54e7b17f7e5f4dde5dca5a109ab73246e94c36e77405581377b709a"
+      },
+      {
+        "name": "ADSP/libchre_slpi_skel.so",
+        "size": 2619704,
+        "sha256": "9d10805ef67f37702e88bcf07d0fa000d5ecc7c014c3a57922bae6ee60b74d04"
+      },
+      {
+        "name": "ADSP/libstabilitydomain_skel.so",
+        "size": 85488,
+        "sha256": "ac9f06f67ba0d04cd8646193950a28fface267f4d22898f32f88ce8d05f9df5a"
+      },
+      {
+        "name": "ADSP/libsysmondomain_skel.so",
+        "size": 215600,
+        "sha256": "4d8c92528d9f8671a9fb4719998a1e2be78433da5010e38eb5c45b9907a7f73d"
+      },
+      {
+        "name": "ADSP/libsysmonquery_skel.so",
+        "size": 37896,
+        "sha256": "d26bcc3d3c20372eb4e21233cdbfcc68fbce16113a661fa536aa93db2f6c3762"
+      },
+      {
+        "name": "ADSP/libsysmon_skel.so",
+        "size": 154256,
+        "sha256": "fd3ef828346e51e1abf455800ae933311601f2836d1bdf22d479b077e3d4027c"
+      },
+      {
+        "name": "ADSP/lowi_client.so",
+        "size": 429976,
+        "sha256": "3eaea01dd1f8241c9f328b6beee026bc0740afb969445b6d53fdd9da5cdb498c"
+      },
+      {
+        "name": "ADSP/map_AVS_SHARED_LIBS_1000.adsp.prodQ.txt",
+        "size": 2295,
+        "sha256": "13e705175b32fb4b5c133a556450e1f75b07b6f87d3af2b28847bf8ad048aaba"
+      },
+      {
+        "name": "ADSP/map_AVS_SHARED_LIBS_845.adsp.prodQ.txt",
+        "size": 1703,
+        "sha256": "2c949c7cc3c3d73daac98958061765055013892ab254023a4d47b4ed860c6299"
+      },
+      {
+        "name": "ADSP/map_AVS_SHARED_LIBS_rennell.adsp.prodQ.txt",
+        "size": 2683,
+        "sha256": "7430127792e18d729f688f63154fe72818061058f49c4eb6844ddc07ae079bbf"
+      },
+      {
+        "name": "ADSP/map_CHRE_SHARED_LIBS_rennell.adsp.prodQ.txt",
+        "size": 727,
+        "sha256": "586dec97b76f2d0165c196f0cc26dbbff148ff38109baea6376176659ff591dd"
+      },
+      {
+        "name": "ADSP/map_SENSOR_IMG_rennell.adsp.prodQ_SHARED_LIBS.txt",
+        "size": 95,
+        "sha256": "1a2fe1bbb60a2c073196e4b7dd6b366ca079e34c6efb6b614d009c641a2f3310"
+      },
+      {
+        "name": "ADSP/map_SHARED_LIBS_1000.adsp.prodQ.txt",
+        "size": 437,
+        "sha256": "a737af4f2858ac5ee8b2fbb6589a24a195a9fc2a42f4159a29d51532490a1a21"
+      },
+      {
+        "name": "ADSP/map_SHARED_LIBS_845.adsp.prodQ.txt",
+        "size": 340,
+        "sha256": "465ffcf79637d30405f55285f1dd3c927486782d5ec4fe54fe9938a6366d6f35"
+      },
+      {
+        "name": "ADSP/map_SHARED_LIBS_rennell.adsp.prodQ.txt",
+        "size": 452,
+        "sha256": "9adbd4d5f945279530e4ad77e20b357c6a3f487ff709b802b785628cb8e2ff37"
+      },
+      {
+        "name": "ADSP/MIC2AMBModule.so.1",
+        "size": 43752,
+        "sha256": "dadcd4e1590153805ba03091199839054210af1b38702a010e3f59472aef4169"
+      },
+      {
+        "name": "ADSP/mmecns_module.so.1",
+        "size": 560760,
+        "sha256": "336a612ecbd7f5bf73ba25957617caf6a3c7cf25d50b3490c63d9af31dc1bf75"
+      },
+      {
+        "name": "ADSP/mm_fluence_sb_module.so.1",
+        "size": 466936,
+        "sha256": "886dc07e36141e07f75d0e7925e32701cacde5d77f4c501711091a7057fd5a49"
+      },
+      {
+        "name": "ADSP/SAPlusCmnModule.so.1",
+        "size": 137200,
+        "sha256": "5e70693accfd3c925d5d1d6072bf1bf9c70f6f143f8f87823b7f78b1b46b2be0"
+      },
+      {
+        "name": "ADSP/smecns_v2_module.so.1",
+        "size": 247184,
+        "sha256": "c11d85334539cc26fede44b413d8d37702054e8f5f0c040fefab36f714616742"
+      },
+      {
+        "name": "ADSP/smecns_v2_module_fv9.so.1",
+        "size": 283864,
+        "sha256": "018d39930080d1bf227af3ad308348e190d3726c26b9de46522c2045928dc364"
+      },
+      {
+        "name": "ADSP/sm_fluence_sb_module.so.1",
+        "size": 303064,
+        "sha256": "497f26490b23bbf62dec754323fc244d10460725d68a29452b724d60417074e2"
+      },
+      {
+        "name": "ADSP/sns_bring_to_ear.so",
+        "size": 136200,
+        "sha256": "e6f4065fb0a659a6569bd56c394a6f255c07b379e9ce0e7bb02efe5509ed8ef1"
+      },
+      {
+        "name": "ADSP/SVACmnModule.so.1",
+        "size": 24776,
+        "sha256": "ef1b0c09250b6679975a772462385d13d8527eb6889a76998ecd331f1126b57c"
+      },
+      {
+        "name": "ADSP/VoiceWakeup_V2_Module.so.1",
+        "size": 70120,
+        "sha256": "cddfd16c09ffe5afff8a98a8e6514f57441578100114358ec1bc8d7df3cd1423"
+      },
+      {
+        "name": "ADSP/VorbisDecoderModule.so.1",
+        "size": 83736,
+        "sha256": "c0908b621888038aad8f905f188656f4655727e873664e3c6b8b7bf32f37bf7f"
+      },
+      {
+        "name": "ADSP/WmaProDecoderModule.so.1",
+        "size": 372472,
+        "sha256": "1f9d78eba40ec628d27a8d359d8d064bcc99ce7971a86622cb7f818756bfc388"
+      },
+      {
+        "name": "ADSP/WmaStdDecoderModule.so.1",
+        "size": 128152,
+        "sha256": "e5d3f8a64376a584710a17f3aaa3b283b078a531f4bb4adfdd4698006b551316"
+      },
+      {
+        "name": "qcadsp7180.mbn",
+        "size": 13746308,
+        "sha256": "d795ab4f25f3e47768b1b6ac6058a8ea031332c1077100afd73e4f9d8d80b847"
+      }
+    ],
+    "otherFiles": [
+      {
+        "name": "qcsubsys_ext_adsp7180.cat",
+        "size": 42373,
+        "sha256": "eb8a4239073e18ec409ede382b4155d3ba81534d41022b8dcfec2f9c5b24880f"
+      },
+      {
+        "name": "qcsubsys_ext_adsp7180.inf",
+        "size": 72778,
+        "sha256": "782a1deb90fa21e972958559fb353310a96b82740e00e55d401d76847b3e62fa"
+      }
+    ],
+    "infs": [
+      "drivers/qcsubsys_ext_adsp7180.inf_arm64_aa5edc10eae1a672/qcsubsys_ext_adsp7180.inf"
+    ]
+  },
+  {
+    "folder": "qcsubsys_ext_cdsp7180.inf_arm64_7fba1bb995973b00",
+    "inf": "oem27.inf",
+    "provider": null,
+    "version": "1.0.800.0",
+    "date": "2021-07-07",
+    "extension": true,
+    "devices": [
+      "Qualcomm(R) Hexagon(TM) 692 DSP",
+      "Qualcomm(R) Peripheral Image Loader Device",
+      "Qualcomm(R) Protection Domain Service Registry Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_04DF%26SUBSYS_CLS07180",
+    "files": [
+      {
+        "name": "cdspr.jsn",
+        "size": 423,
+        "sha256": "b18c6733b27b559efad1d4de2b55db71fdb7c9b42a3486adef7d62660754c0a8"
+      },
+      {
+        "name": "CDSP/fastrpc_shell_3",
+        "size": 941576,
+        "sha256": "4dfff72ee62ad632f597b9907da071e533f80de5de812c00955dc309643e2905"
+      },
+      {
+        "name": "CDSP/fastrpc_shell_unsigned_3",
+        "size": 937196,
+        "sha256": "e353cb696452bc08b91842c20c718dd999d0951e397b05e7545a52363a22dda2"
+      },
+      {
+        "name": "CDSP/libbenchmark_skel.so",
+        "size": 286088,
+        "sha256": "246869b40cd560aa86bcf740bf30597cbcea7cb6911236fa1eaeff6dec462e90"
+      },
+      {
+        "name": "CDSP/libc\u002B\u002B.so.1",
+        "size": 3124704,
+        "sha256": "1fc1384555cfad5dd23df8b2e07ffb10a22d6b4bce83a1eb7d0c5e71470188d7"
+      },
+      {
+        "name": "CDSP/libc\u002B\u002Babi.so.1",
+        "size": 1435816,
+        "sha256": "766a3ec60719b6a4b33dd5612ff92ba2c72fe6da16a2b8a97e7ef9d274030cb9"
+      },
+      {
+        "name": "CDSP/libdsp_streamer_add_constant.so",
+        "size": 21144,
+        "sha256": "bd2b4a4cb17eef0ac613981c8e968c43b99e0e8432367e9aba71a495a48e5af5"
+      },
+      {
+        "name": "CDSP/libdsp_streamer_binning.so",
+        "size": 20856,
+        "sha256": "428e615877389dc3b18bbe5d51986daeae5c34ea60c0e9a2fac7d56db31a69a6"
+      },
+      {
+        "name": "CDSP/libdsp_streamer_skel.so",
+        "size": 236776,
+        "sha256": "aa55b7badabbeaa319a5655e2c216d6945b1587f615346af6392920295b7476d"
+      },
+      {
+        "name": "CDSP/libdsp_streamer_vpt.so",
+        "size": 112896,
+        "sha256": "73b87cfb33bae737d09cc8a8475ccee6989689f4934fe5208da27c0b0fd93f9a"
+      },
+      {
+        "name": "CDSP/libdsp_streamer_workloop.so",
+        "size": 73816,
+        "sha256": "a36bccc1106454948e94469aa3d1040aa566d970f2b231bdfbb9dc381dec0acc"
+      },
+      {
+        "name": "CDSP/libhcp_rpc_skel.so",
+        "size": 110112,
+        "sha256": "7205befc18988ddb0b3ccd7735f08524dff43aafd46c6588dcf59e7e68cccd14"
+      },
+      {
+        "name": "CDSP/libhta_dsp_skel.so",
+        "size": 237424,
+        "sha256": "cd52fe2b5f2b6f86cdfff3b59710ebf1862d55a685c23141b58cdf1051f1b265"
+      },
+      {
+        "name": "CDSP/libnn_preproc.so",
+        "size": 252424,
+        "sha256": "d642a24109dd5bacc8dee5eadf388442807ab97fcbe3e0a8023974c1c899be7a"
+      },
+      {
+        "name": "CDSP/libnn_preproc_postproc.so",
+        "size": 457792,
+        "sha256": "43c16b0ae40ffd85a5ec3a7bc3783c206d865bdac589acd808562dfc664f38b1"
+      },
+      {
+        "name": "CDSP/libstabilitydomain_skel.so",
+        "size": 85360,
+        "sha256": "afc3d113bbf3ad6cca7f0b101449607695489909f3ccfeaed76b938624d676d3"
+      },
+      {
+        "name": "CDSP/libsysmondomain_skel.so",
+        "size": 293648,
+        "sha256": "003411eefab3ecf9236c7da67ca82bc0dd6ca3af4c5aa10d19ed9ef23f3b8acc"
+      },
+      {
+        "name": "CDSP/libsysmonhvxthrottle_skel.so",
+        "size": 29512,
+        "sha256": "7ac9db670d6b7298f0a12d9b8f11b7ed12a9ab8d4344c24cadda6e50b24c1531"
+      },
+      {
+        "name": "CDSP/libsysmonquery_skel.so",
+        "size": 37768,
+        "sha256": "afeb6e62dd305f3ec02fd3219f6e0c20717c9a77e8a7050e9172d954e6f0538c"
+      },
+      {
+        "name": "CDSP/libsysmon_skel.so",
+        "size": 232400,
+        "sha256": "d741c0ec7dd80fac7ef9697746816dd4a37898f2e67dfbb781f7f727fcfe8372"
+      },
+      {
+        "name": "CDSP/libvpp_aie.so",
+        "size": 221456,
+        "sha256": "9d61a6731b7c93a8a35e825f99c96ef0ad6b7279424a8772b1b824aca3760885"
+      },
+      {
+        "name": "CDSP/libvpp_diagtools.so",
+        "size": 478080,
+        "sha256": "611125df3014f0a34c2b4c4e3b790a6c286ca5afa7a87181f21529b0c155a8f0"
+      },
+      {
+        "name": "CDSP/libvpp_frc.so",
+        "size": 1653792,
+        "sha256": "2b208a694e890bfd691c2dd71a4667bf4dcbf3d2c7bc048fe53cca7f143c23d3"
+      },
+      {
+        "name": "CDSP/libvpp_mvp.so",
+        "size": 6672,
+        "sha256": "888ddd61be4c25b01bef61432e83c969059fe44d09cabd6baccb9636a25f5d50"
+      },
+      {
+        "name": "CDSP/libvpp_nr.so",
+        "size": 6672,
+        "sha256": "5ee22e8432389a23be85ef906fdcbd189e933dacf9ecb632bcc7089a0153ec61"
+      },
+      {
+        "name": "CDSP/libvpp_qbr.so",
+        "size": 6672,
+        "sha256": "ac06f173e44643bd3567c90507b404998fa03130a63f2f60252cc088509a8bb6"
+      },
+      {
+        "name": "CDSP/libvpp_svc_skel.so",
+        "size": 275696,
+        "sha256": "153bd28172b8a44c8e4ecd27561b651344998783a72c8deb097a5c9083ee7358"
+      },
+      {
+        "name": "CDSP/map_SHARED_LIBS_1000.cdsp.prodQ.txt",
+        "size": 961,
+        "sha256": "c6ad0aac4f942ce550ddd34fb0affad3165d08786e4f31a0977afd03fcf8cb3f"
+      },
+      {
+        "name": "CDSP/map_SHARED_LIBS_845.cdsp.prodQ.txt",
+        "size": 1223,
+        "sha256": "57248b9d26c74dae2b6321be15828b56419f09e8fd3e5fd378ffed007a767a9a"
+      },
+      {
+        "name": "CDSP/map_SHARED_LIBS_rennell.cdsp.prodQ.txt",
+        "size": 2377,
+        "sha256": "d07d6f3b311c83a2cf3496063db483785fb4c4d8996a512c1456691b73d5c8e7"
+      },
+      {
+        "name": "CDSP/ubwcdma_dynlib.so",
+        "size": 150120,
+        "sha256": "1aa94860067999fdd4404095e95a194cc55abb454f5e111a6b897f046627168b"
+      },
+      {
+        "name": "qccdsp7180.mbn",
+        "size": 3180052,
+        "sha256": "89c21b4ec4437a9ea457376876db300b0e0607f8ac99e0169b274484388a3272"
+      },
+      {
+        "name": "RCDS.bin",
+        "size": 1172,
+        "sha256": "9f589fab741ed90a0d42ae92ff6d2d7ee7b7ea2e124a915af248010c3b2396e7"
+      }
+    ],
+    "otherFiles": [
+      {
+        "name": "qcsubsys_ext_cdsp7180.cat",
+        "size": 26696,
+        "sha256": "f8884449989c942a2f7e54772c67e6382362b925e64788bd64f6f956ba3ce7b0"
+      },
+      {
+        "name": "qcsubsys_ext_cdsp7180.inf",
+        "size": 39868,
+        "sha256": "129ab893f8143ba8bb0557d8071095d730ff6bb4f45e05a86aae7a52b0e406d9"
+      }
+    ],
+    "infs": [
+      "drivers/qcsubsys_ext_cdsp7180.inf_arm64_7fba1bb995973b00/qcsubsys_ext_cdsp7180.inf"
+    ]
+  },
+  {
+    "folder": "qcsubsys_ext_mpss7180.inf_arm64_e782b05b88d201c7",
+    "inf": "oem45.inf",
+    "provider": null,
+    "version": "1.0.800.8",
+    "date": "2022-09-29",
+    "extension": true,
+    "devices": [
+      "Qualcomm(R) Peripheral Image Loader Device",
+      "Qualcomm(R) Protection Domain Service Registry Device",
+      "Snapdragon (TM) X15 LTE Modem"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_081E%26SUBSYS_CLS07180",
+    "files": [
+      {
+        "name": "modemr.jsn",
+        "size": 751,
+        "sha256": "68d946cbc26fecd262e042d03dca02fd42a3d10110327621ea7c17c73b53aed8"
+      },
+      {
+        "name": "modemuw.jsn",
+        "size": 745,
+        "sha256": "b7e32e64c7f323dddbe8c687861c1f9d312191d306fbfee49ce404f80ce46807"
+      },
+      {
+        "name": "qcmpss7180_BTU.mbn",
+        "size": 64441948,
+        "sha256": "0840005441bd8dbe6b554994a8decad2a4038a2b19edc69c04208288fc0f3e93"
+      },
+      {
+        "name": "qcmpss7180_nm.mbn",
+        "size": 5062656,
+        "sha256": "a4016412a5071a95934b0e9db343d51dd8b1cda1252f3b6baae09b34356f02f2"
+      },
+      {
+        "name": "qdsp6m_BTU.qdb",
+        "size": 5392215,
+        "sha256": "a8ba206958622dd0ca3422d897b3c8fe2ba4347b90f5d7086e75e4b6ff0b18e5"
+      },
+      {
+        "name": "RAMS.bin",
+        "size": 884,
+        "sha256": "93ba7eb7a4fb4e4bd586ecd9a8682a319d7015aeec72ddd5e116a89d02ae306a"
+      }
+    ],
+    "otherFiles": [
+      {
+        "name": "qcsubsys_ext_mpss7180.cat",
+        "size": 16091,
+        "sha256": "fab9b84963c18ae1790f0098c03039f12ad3bc2beab93f49ba611c7eb035c82d"
+      },
+      {
+        "name": "qcsubsys_ext_mpss7180.inf",
+        "size": 17542,
+        "sha256": "27c83facedc3edc8212268f8f937b9038cc901bb59ab23352de952d28f24a679"
+      }
+    ],
+    "infs": [
+      "drivers/qcsubsys_ext_mpss7180.inf_arm64_e782b05b88d201c7/qcsubsys_ext_mpss7180.inf"
+    ]
+  },
+  {
+    "folder": "qcsyscache7180.inf_arm64_eeea693b953eaf11",
+    "inf": "oem57.inf",
+    "provider": "Qualcomm Inc.",
+    "version": "1.0.780.0",
+    "date": "2021-06-13",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) System Cache Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_088C%26SUBSYS_CLS07180%26REV_0001",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcsyscache7180.cat",
+        "size": 10147,
+        "sha256": "dfc681501461b67672cf347416ea45ae7e98d98e427f708493bf881e678c92f7"
+      },
+      {
+        "name": "qcsyscache7180.inf",
+        "size": 17094,
+        "sha256": "d9a4cb46b1847fc55f65fde951bf71dc620427f2ff5fdf569b7125863d183038"
+      },
+      {
+        "name": "qcsyscache7180.sys",
+        "size": 202856,
+        "sha256": "ff1b4ae2dcd44deb2031fe6cab433de9cb2b024e3971acdd0a944b74cc937c06"
+      }
+    ],
+    "infs": [
+      "drivers/qcsyscache7180.inf_arm64_eeea693b953eaf11/qcsyscache7180.inf"
+    ]
+  },
+  {
+    "folder": "qctftpkmdf.inf_arm64_172f522a75639665",
+    "inf": "oem64.inf",
+    "provider": "Qualcomm Technologies, Incorporated",
+    "version": "1.0.780.0",
+    "date": "2021-06-13",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) TFTP Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_048B%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "QcTftpKmdf.cat",
+        "size": 10100,
+        "sha256": "124c782e5e9bdbf8b37cc50cc0fb2f364df407f5e277e17b91c3cccef963ca5f"
+      },
+      {
+        "name": "qctftpkmdf.inf",
+        "size": 3468,
+        "sha256": "38814ba5bb6d61844c93dfb0633c096eb8afb345ee921c20c744579d93645981"
+      },
+      {
+        "name": "QcTftpKmdf.sys",
+        "size": 229632,
+        "sha256": "eff5259e19e2c60cf3d03adb69ef5e3a317e5968686db10767a6044a06d52cd2"
+      }
+    ],
+    "infs": [
+      "drivers/qctftpkmdf.inf_arm64_172f522a75639665/qctftpkmdf.inf"
+    ]
+  },
+  {
+    "folder": "qctree7180.inf_arm64_db00fc648a445bca",
+    "inf": "oem52.inf",
+    "provider": "Qualcomm Inc.",
+    "version": "1.0.750.2",
+    "date": "2023-06-28",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) System Manager TrEE Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_0876%26SUBSYS_CLS07180",
+    "files": [
+      {
+        "name": "hdcp1.mbn",
+        "size": 43783,
+        "sha256": "66677e73093f6e0abd760305cec7c42ae0575fbe4ffaa750e73ae90a30340c19"
+      },
+      {
+        "name": "hdcp2p2.mbn",
+        "size": 115079,
+        "sha256": "755c58d136480aebb4fb7403354c308a9f0086eaf5a4b2269b0acadde1272d13"
+      },
+      {
+        "name": "hdcpsrm.mbn",
+        "size": 38753,
+        "sha256": "ed16180470c0cdef152a4897c442255ba252181ae00383829b97178f1f7bdf24"
+      },
+      {
+        "name": "pr_3_wp.mbn",
+        "size": 475946,
+        "sha256": "1b45ebf638cf2dd70a122d06c90fa815d20081cc348053d0b459ba537208a540"
+      },
+      {
+        "name": "sshdcpapp.mbn",
+        "size": 92052,
+        "sha256": "caeb80d1c31d3cd23f6c78de73b8d2783b2e0480dae28c85a63e6165f7679282"
+      }
+    ],
+    "otherFiles": [
+      {
+        "name": "oemhdcp.dll",
+        "size": 132976,
+        "sha256": "b99429df4229a4fc135024396fea554522d156e109d952934652e6a7d944c5f8"
+      },
+      {
+        "name": "QcTrEE7180.cat",
+        "size": 14269,
+        "sha256": "c87a27da13f0d87f1d4ee59b3f7eadc18f84f9447dc320cacd3cd0eab3b8af6f"
+      },
+      {
+        "name": "qctree7180.inf",
+        "size": 21878,
+        "sha256": "3a547357bbd9969eafe041a8e778450af618c0b3c2365d47331b9864bad96ba8"
+      },
+      {
+        "name": "QcTrEE7180.sys",
+        "size": 200600,
+        "sha256": "07cc9379be516db7123aa3b2ac1029ff3ab1834c1354ac75aa6a481eefb2c216"
+      }
+    ],
+    "infs": [
+      "drivers/qctree7180.inf_arm64_db00fc648a445bca/qctree7180.inf"
+    ]
+  },
+  {
+    "folder": "qcuart7180.inf_arm64_d7c1d5e1efdd2139",
+    "inf": "oem84.inf",
+    "provider": "Qualcomm Technologies, Inc.",
+    "version": "1.0.780.0",
+    "date": "2021-06-13",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) UART Bus Device (COM1)",
+      "Qualcomm(R) UART Bus Device (COM2)"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_0818%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcuart7180.cat",
+        "size": 10103,
+        "sha256": "9f6a091aa3e92f769d1fc563224969d96773ef70c3702bacf5a524f90d1880fc"
+      },
+      {
+        "name": "qcuart7180.inf",
+        "size": 3816,
+        "sha256": "9d5335a41fa17d5b22ad38025e58a9595bdeae86a243a3d372d433796b20f034"
+      },
+      {
+        "name": "qcuart7180.PNF",
+        "size": 8444,
+        "sha256": "9387218e01002447e118e124abc0668b4473acf960a40752c4724463834f3b39"
+      },
+      {
+        "name": "qcuart7180.sys",
+        "size": 107600,
+        "sha256": "56ec347a7a37ba4a7dbb5111b8478884afdac6c45ecfa285f9fb785b8ab8ba8b"
+      }
+    ],
+    "infs": [
+      "drivers/qcuart7180.inf_arm64_d7c1d5e1efdd2139/qcuart7180.inf"
+    ]
+  },
+  {
+    "folder": "qcusbcucsi7180.inf_arm64_d2ae44ab02b37b6e",
+    "inf": "oem77.inf",
+    "provider": "Qualcomm Technologies, Inc.",
+    "version": "3641.212.0.0",
+    "date": "2021-12-13",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) USB Type-C Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_08A9",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcusbcucsi7180.cat",
+        "size": 10652,
+        "sha256": "8081aafd88eea7f0c3b577f80165d699e2bda8036e500f34cd8297b6fc75307a"
+      },
+      {
+        "name": "qcusbcucsi7180.inf",
+        "size": 4682,
+        "sha256": "df6cf74cd7c763b517d1d28648856b07482aadc36ed39ee19c42a3d75ed05aa1"
+      },
+      {
+        "name": "qcusbcucsi7180.sys",
+        "size": 45896,
+        "sha256": "fdcd9f7eb0479e37f44ac4f4f17a2ec3797641c12085eb91063a3380b7581fc8"
+      }
+    ],
+    "infs": [
+      "drivers/qcusbcucsi7180.inf_arm64_d2ae44ab02b37b6e/qcusbcucsi7180.inf"
+    ]
+  },
+  {
+    "folder": "qcwlan7180.inf_arm64_c95a2a1e36575e8e",
+    "inf": "oem19.inf",
+    "provider": "Qualcomm Inc",
+    "version": "1.0.970.0",
+    "date": "2023-03-17",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) Wi-Fi B/G/N/AC (2x2) Svc"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=QCMS%5CVEN_QCOM%26DEV_082B%26SUBSYS_CLS07180",
+    "files": [
+      {
+        "name": "bdwlan.b36",
+        "size": 26328,
+        "sha256": "12c738f0393672ccfa2acf0d5ee5d80f4d7e868cb1238f003fd563362e009e6e"
+      },
+      {
+        "name": "bdwlan.b37",
+        "size": 26328,
+        "sha256": "93c6e9f50ec6d3dd3acc88921911dbc68a80aa7a581df28062cba59ca3afb6a2"
+      },
+      {
+        "name": "bdwlan.b46",
+        "size": 26328,
+        "sha256": "e10ef5e66070bd21f005d309a81afe5aee2a6affd11b33c97ab264c02d7119f2"
+      },
+      {
+        "name": "bdwlan.b47",
+        "size": 26328,
+        "sha256": "58725816a65596dbdf20d1fecdf5b62cfc7ab51c35999daa337c62afa72dfbc3"
+      },
+      {
+        "name": "bdwlan.b48",
+        "size": 26328,
+        "sha256": "cef488c8ecf2da501299ef150128aa4d8d208e5faa76bea2c7f82e14c251c128"
+      },
+      {
+        "name": "bdwlan.b59",
+        "size": 26328,
+        "sha256": "8da568415c32b4946f123a2dc2cda75dc077218516353ca452cd109bca3fd586"
+      },
+      {
+        "name": "bdwlan.b5b",
+        "size": 26328,
+        "sha256": "c3f0406864e479752072253c9562c88d780eaebcb61573c110d7c9c44acac1ed"
+      },
+      {
+        "name": "bdwlan.b67",
+        "size": 26328,
+        "sha256": "da2e615dea087b66889d09ab627e091710a35ce05167b0bd95cf4926196a62e1"
+      },
+      {
+        "name": "bdwlan.b71",
+        "size": 26328,
+        "sha256": "cd3ffca25b10d79c154830b2037e5b144da73472d42b0375ef8ff1e4e598e1df"
+      },
+      {
+        "name": "bdwlan.bin",
+        "size": 26328,
+        "sha256": "e937bf4779ea30d588c3c9dab82913cd9e7fd31faaa45bde76b9fca876c0ad3c"
+      },
+      {
+        "name": "bdwlanu.b59",
+        "size": 26328,
+        "sha256": "c7ceb9dbf330587755aeb3116d3757399b2d75aadf1ed6d38d00c85c7b6f505a"
+      },
+      {
+        "name": "bdwlanu.b5b",
+        "size": 26328,
+        "sha256": "7c54c92b39d34c26d53c783d79ab0d81dedbf785e08ed600adae610d8e3814e9"
+      },
+      {
+        "name": "bdwlanu.b67",
+        "size": 26328,
+        "sha256": "da2e615dea087b66889d09ab627e091710a35ce05167b0bd95cf4926196a62e1"
+      },
+      {
+        "name": "bdwlanu.bin",
+        "size": 26328,
+        "sha256": "e937bf4779ea30d588c3c9dab82913cd9e7fd31faaa45bde76b9fca876c0ad3c"
+      },
+      {
+        "name": "data.msc",
+        "size": 636029,
+        "sha256": "83f7539f55dc87cd681955fe26bdf8ce7071083f3ebe3ea9360738aa65d44013"
+      },
+      {
+        "name": "wlanmdsp.mbn",
+        "size": 3832348,
+        "sha256": "7688eea1c13715289f58c8d379b9f73b81d072415ac141b10b4732d5059f7f4b"
+      }
+    ],
+    "otherFiles": [
+      {
+        "name": "qcwlan7180.cat",
+        "size": 19295,
+        "sha256": "17be9609c96e72033fc3b75666b5165d61ebde90ed53ca8777195f8ee39296cc"
+      },
+      {
+        "name": "qcwlan7180.inf",
+        "size": 15911,
+        "sha256": "40d58d80c67bed0c79b0b01ce1af0d8c145a9b4bff296f2997496dd3ad09c7b4"
+      },
+      {
+        "name": "qcwlan7180.sys",
+        "size": 2607296,
+        "sha256": "f466a7dc1bf99eae949a9ddc9b9daf14fd53db97b8a7d6b46e9fd1092637425d"
+      }
+    ],
+    "infs": [
+      "drivers/qcwlan7180.inf_arm64_c95a2a1e36575e8e/qcwlan7180.inf"
+    ]
+  },
+  {
+    "folder": "qcwlan7180_ext.inf_arm64_d11f35d48524fd85",
+    "inf": "oem99.inf",
+    "provider": null,
+    "version": "1.0.600.0",
+    "date": "2020-11-27",
+    "extension": true,
+    "devices": [
+      "Qualcomm(R) Wi-Fi B/G/N/AC (2x2) Svc"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=QCMS%5CVEN_QCOM%26DEV_082B",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "qcwlan7180_ext.cat",
+        "size": 10172,
+        "sha256": "36690417231c3634d9f2babdb8af3992f1f15c83e7091b1f314bea315c0bcf07"
+      },
+      {
+        "name": "qcwlan7180_ext.inf",
+        "size": 4174,
+        "sha256": "077fa9fd23f293dfb06f4a1f698f488078cb790cae6b2a68a6fb48d365a5f525"
+      }
+    ],
+    "infs": [
+      "drivers/qcwlan7180_ext.inf_arm64_d11f35d48524fd85/qcwlan7180_ext.inf"
+    ]
+  },
+  {
+    "folder": "qcxhcifilter7180.inf_arm64_39faba6210deaa83",
+    "inf": "oem81.inf",
+    "provider": "Qualcomm Technologies, Inc.",
+    "version": "1.0.780.0",
+    "date": "2021-06-13",
+    "extension": false,
+    "devices": [
+      "Qualcomm(R) XHCI Filter Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_0826%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "QcXhciFilter7180.cat",
+        "size": 10250,
+        "sha256": "f8bd8da061cd604912a4512663e659251bf93bc49e0472d56333658380af01fd"
+      },
+      {
+        "name": "qcxhcifilter7180.inf",
+        "size": 5468,
+        "sha256": "71922755075c4b52893e71533d7f272c03fe908b7d04c465d14fe31c1602330e"
+      },
+      {
+        "name": "QcXhciFilter7180.sys",
+        "size": 97280,
+        "sha256": "714e6993e7108d428a274a81b378959407ac15e48f9b13ca2bcfb7b3fa2200f4"
+      }
+    ],
+    "infs": [
+      "drivers/qcxhcifilter7180.inf_arm64_39faba6210deaa83/qcxhcifilter7180.inf"
+    ]
+  },
+  {
+    "folder": "rdpbus.inf_arm64_e9e176720ad81f71",
+    "inf": "rdpbus.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.9818",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Remote Desktop Device Redirector Bus"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ROOT%5CRDPBUS",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "rdpbus.inf",
+        "size": 3056,
+        "sha256": "b1b105b1bdc501b3a59fff2b9cedd51e6a6f3157ecf6161435aef78fa7182eec"
+      },
+      {
+        "name": "rdpbus.sys",
+        "size": 44544,
+        "sha256": "3eebc64eda3b2660b561997dc94a2aea9b1aebffe93ebbb155a1d40e47009976"
+      }
+    ],
+    "infs": [
+      "drivers/rdpbus.inf_arm64_e9e176720ad81f71/rdpbus.inf"
+    ]
+  },
+  {
+    "folder": "rtqcisac.inf_arm64_55f93d994f3390d0",
+    "inf": "oem16.inf",
+    "provider": "REALTEK",
+    "version": "10.0.17763.25",
+    "date": "2021-03-29",
+    "extension": false,
+    "devices": [
+      "Realtek HW Audio Codec"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_10EC%26DEV_5682%26SUBSYS_C199144D",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "RTQCISAC.cat",
+        "size": 10905,
+        "sha256": "9fb5b6ba0ba353b9797ef1917b09f5f465caa8c1352944caedc73352c7a18577"
+      },
+      {
+        "name": "rtqcisac.inf",
+        "size": 4688,
+        "sha256": "e5ab71a6f899c9a7c592781e4ecd6dcba151fd1675cd681921d79c290ed3aba8"
+      },
+      {
+        "name": "RTQCISAC.sys",
+        "size": 83296,
+        "sha256": "1ff7597b56278065f0a2fe54cd99bfc807f6c9943e01cb5a03792ce369694f82"
+      }
+    ],
+    "infs": [
+      "drivers/rtqcisac.inf_arm64_55f93d994f3390d0/rtqcisac.inf"
+    ]
+  },
+  {
+    "folder": "safidrv.inf_arm64_1ee0b6ef810cc152",
+    "inf": "oem90.inf",
+    "provider": "Samsung Electronics Co., Ltd.",
+    "version": "10.55.41.638",
+    "date": "2022-02-07",
+    "extension": false,
+    "devices": [
+      "Samsung Firmware Interface Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_SAM%26DEV_0701%26SUBSYS_C199144D",
+    "files": [
+      {
+        "name": "Resources.ar-SA.resources",
+        "size": 2474,
+        "sha256": "82952cb19c72c7ceddc9795df22c28c4723ed2edc32e2017812a86f87041a095"
+      },
+      {
+        "name": "Resources.az-Latn-AZ.resources",
+        "size": 2187,
+        "sha256": "8fb710de29aacf8cbb7ebfa866a94bc5087c545bb8ed1536ecca1ebffb1fe3e9"
+      },
+      {
+        "name": "Resources.da-DK.resources",
+        "size": 2087,
+        "sha256": "95db6f0ba824286b84756a10939269ecddc0339d6092ff70fdf6f27e9bc46ed5"
+      },
+      {
+        "name": "Resources.de-DE.resources",
+        "size": 2194,
+        "sha256": "9864b63416fa72b32323de2283c401acbe6fbf9efe1f0770ff0eb51acedad107"
+      },
+      {
+        "name": "Resources.en-GB.resources",
+        "size": 1681,
+        "sha256": "1b233b15ca463ba773b4ebd5c313e07d272fe141d597c44b7cff1242c9cf3166"
+      },
+      {
+        "name": "Resources.es-ES.resources",
+        "size": 2202,
+        "sha256": "54e65c89f57376173722caefd0c6140c84d23638622d4483a8084b39c71c9023"
+      },
+      {
+        "name": "Resources.es-MX.resources",
+        "size": 2199,
+        "sha256": "a436e3d7dc9e7442af4b52b604f38c9016bf14c75dd52cad1430f1f4841cda99"
+      },
+      {
+        "name": "Resources.fa-IR.resources",
+        "size": 2502,
+        "sha256": "733f956de19bfdd8fe48520c8677f3e4c7d037d256d0870685a4f11cb3e169c2"
+      },
+      {
+        "name": "Resources.fi-FI.resources",
+        "size": 2088,
+        "sha256": "a44691299d2f926897dbb17b1b91dc3a8d4d528c5b05d2861bad32e5529408e9"
+      },
+      {
+        "name": "Resources.fr-CA.resources",
+        "size": 2252,
+        "sha256": "6efef486781a3fa2e90e0e49b087958c21ca7b2982a6e7352f736fe780a5ee6a"
+      },
+      {
+        "name": "Resources.fr-FR.resources",
+        "size": 2264,
+        "sha256": "64d9196dcb118818f5a29024e76cb9590fd56b70dbc6db2571030a8f5e15e03e"
+      },
+      {
+        "name": "Resources.he-IL.resources",
+        "size": 2353,
+        "sha256": "a718b783abb5170bfb0d617eff2ac75d3eedfb9e6ad82c0597dccb503a44c408"
+      },
+      {
+        "name": "Resources.hi-IN.resources",
+        "size": 583,
+        "sha256": "329b066831452ab397e985a0c1b4e2d6fa0937de8cd0088a77cb8d696c3d3ef5"
+      },
+      {
+        "name": "Resources.id-ID.resources",
+        "size": 2065,
+        "sha256": "6107d9cc033b95d68413d932b2d480616e07da61226c700c64b7d1dee002c35c"
+      },
+      {
+        "name": "Resources.it-IT.resources",
+        "size": 2238,
+        "sha256": "84e93c1ddca096e87f861048c2777c765a0e43b6347ce75feec7ab903ec31725"
+      },
+      {
+        "name": "Resources.ja-JP.resources",
+        "size": 2477,
+        "sha256": "512744ca1f8d3ea5479a6345d04fbce9f3d987e4168a96f16c69ff42172be675"
+      },
+      {
+        "name": "Resources.kk-KZ.resources",
+        "size": 2842,
+        "sha256": "adbed244b60f9641dadab402582ab4862353e4c1291c7bd5882a99de48a1f2c5"
+      },
+      {
+        "name": "Resources.ko-KR.resources",
+        "size": 3235,
+        "sha256": "2e878a6c2a62528e8c63b29cf935842d177b640f986def429ae965231e802c6f"
+      },
+      {
+        "name": "Resources.ms-MY.resources",
+        "size": 2064,
+        "sha256": "17d6439a048cac5b169288f6c6ad27b82a0f1365637bad874cdb02da7ef167cc"
+      },
+      {
+        "name": "Resources.nb-NO.resources",
+        "size": 2027,
+        "sha256": "2b3763076e3e0654a620c7edbc3564e2117f1e3f6b8743512e364c61669893a4"
+      },
+      {
+        "name": "Resources.nl-NL.resources",
+        "size": 2146,
+        "sha256": "55ec04749ca036e2068b12759721f3de6fc6294f7324582286cd953cd6e780da"
+      },
+      {
+        "name": "Resources.pl-PL.resources",
+        "size": 2236,
+        "sha256": "2ba8b43dc9c335bbf744bc7d1ed893daf04e0f09902802f9c6b9b7bb3fae9602"
+      },
+      {
+        "name": "Resources.pt-BR.resources",
+        "size": 2171,
+        "sha256": "ec3c26ddcbd039aa8adf09c6ef606ea065235afe36adbdfaceaf13270ce42265"
+      },
+      {
+        "name": "Resources.pt-PT.resources",
+        "size": 2248,
+        "sha256": "501f1422737bf7023a016d98b5637d2976966b176bc514c5a774758930e1ecba"
+      },
+      {
+        "name": "Resources.resources",
+        "size": 2853,
+        "sha256": "cb34ccc1ec89d8311d1da943f8a5303e11c6d2cfb121e7b453ddbbac57edb8db"
+      },
+      {
+        "name": "Resources.ru-RU.resources",
+        "size": 2943,
+        "sha256": "24cca15e18b0f40a8b421a6ca09b4245b5fa8c54b48968e3596447c2629ba19c"
+      },
+      {
+        "name": "Resources.sv-SE.resources",
+        "size": 2080,
+        "sha256": "4ca9f4fbc6b3094b38eca204dbbd2e5c70ddc94cbe49deea930bbb3c7bce58f2"
+      },
+      {
+        "name": "Resources.tr-TR.resources",
+        "size": 2103,
+        "sha256": "09ce086d682508fdd7b38b8899d8603a22c1d629145aaa1e301d534d78b84b4c"
+      },
+      {
+        "name": "Resources.uk-UA.resources",
+        "size": 2751,
+        "sha256": "fd07ccfc97ba68b8b75f33c86fb71d5d0e12dd4937d5d8d50da9e9ec0bf5467c"
+      },
+      {
+        "name": "Resources.uz-Latn-UZ.resources",
+        "size": 2218,
+        "sha256": "218d732aa37e1f743b5dd89c001dea907bcf80abf596f1f51c233e026538f407"
+      },
+      {
+        "name": "Resources.vi-VN.resources",
+        "size": 444,
+        "sha256": "b686fd6fe1677074044085cd81a43d16f778fc74b8fa56e9b01274e59ab48d45"
+      },
+      {
+        "name": "Resources.zh-CN.resources",
+        "size": 1934,
+        "sha256": "0ddbeb92fca5b497a6ad33b336c23650ba7d45fc090b054d9dacc195796d75cc"
+      },
+      {
+        "name": "Resources.zh-HK.resources",
+        "size": 1951,
+        "sha256": "09e0c59df44ff125fec77a0e537710c596014e2d25b5392defdcf04ed9bbe9e9"
+      },
+      {
+        "name": "Resources.zh-TW.resources",
+        "size": 1979,
+        "sha256": "7df877941faf5e070cd4d30ac7309f140df41b6bd96c39555d3b8d137db20e49"
+      },
+      {
+        "name": "WarningUseOtherDPPort.png",
+        "size": 2944,
+        "sha256": "20430b2ca1f5b7ff0abd9586e92f3a40c7020ff276ade0e99a6247baac1f5a0e"
+      }
+    ],
+    "otherFiles": [
+      {
+        "name": "msvcp140.dll",
+        "size": 459592,
+        "sha256": "aee65fba6fec71145135e2ac3751f4b02ae3dc35d40976f7b144d9e31ff0e12e"
+      },
+      {
+        "name": "SafiAgent.exe",
+        "size": 51224,
+        "sha256": "622c1a239f8400637810a44e5c1978093f49052ee01796ddf61a28614868f683"
+      },
+      {
+        "name": "SafiDrv.cat",
+        "size": 31406,
+        "sha256": "cda36d7c9b206c6812b5e49130cc42c3516f2b1f96d934036c879ee6cebf0a3d"
+      },
+      {
+        "name": "safidrv.inf",
+        "size": 5286,
+        "sha256": "e6f4f0caafdd2862ed4a7d069b6bb781c092e94a40d270b7d170d2b428d3a3c2"
+      },
+      {
+        "name": "SafiDrv.sys",
+        "size": 57368,
+        "sha256": "8ff1f34ed655d109121cd6f7cb452410cb429baa25348b8e1a79de7d14da9a54"
+      },
+      {
+        "name": "SafiIPCLib.dll",
+        "size": 33296,
+        "sha256": "c7ef2af794568b425f69cf786eb11fb295742095a6295c83e329a2ace1e0287e"
+      },
+      {
+        "name": "SafiService.exe",
+        "size": 90144,
+        "sha256": "9d76d9224f0e3a8cf962c656f98c165564f802546ad36e58738b978a324885d3"
+      },
+      {
+        "name": "Samsung.Firmware.dll",
+        "size": 212496,
+        "sha256": "5beb45e6f339bd9c7158538e83ca1cf6d9ec1e86706b11b4642f8c801f014770"
+      },
+      {
+        "name": "vcruntime140.dll",
+        "size": 103280,
+        "sha256": "d2e07ff5e5a3c123eeb9097f959c9925455f91a3d432ec4a4041ea203c0b09f7"
+      },
+      {
+        "name": "wmof.dll",
+        "size": 27576,
+        "sha256": "ebac76f566f6651dcced98d92f6887f0c8aa7d19394dfdd85a5fb3de3ef16b5a"
+      }
+    ],
+    "infs": [
+      "drivers/safidrv.inf_arm64_1ee0b6ef810cc152/safidrv.inf"
+    ]
+  },
+  {
+    "folder": "samsungeventcontroller.inf_arm64_176d499e99d8e474",
+    "inf": "oem51.inf",
+    "provider": "Samsung Electronics Co,.Ltd.",
+    "version": "1.0.0.5",
+    "date": "2021-05-31",
+    "extension": false,
+    "devices": [
+      "Samsung System Event Controller"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_SAM%26DEV_0426",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "SamsungEventController.cat",
+        "size": 10839,
+        "sha256": "117c7eaec296d0cbc6a665730d5076a630eec50b3b7324a198f9cca54aeb8a7b"
+      },
+      {
+        "name": "samsungeventcontroller.inf",
+        "size": 2190,
+        "sha256": "9a484d4c340f893926bf12fed67a41d87b273a7368ead47d1125096abb04207b"
+      },
+      {
+        "name": "SamsungEventController.sys",
+        "size": 31144,
+        "sha256": "44f44d86505448065a7b81cc123820a58c531304d8c920fda7e80b199c323884"
+      }
+    ],
+    "infs": [
+      "drivers/samsungeventcontroller.inf_arm64_176d499e99d8e474/samsungeventcontroller.inf"
+    ]
+  },
+  {
+    "folder": "samsungosdservice.inf_arm64_ff2c17bb32116e08",
+    "inf": "oem42.inf",
+    "provider": "Samsung Electronics Co.,Ltd.",
+    "version": "1.0.0.8",
+    "date": "2021-03-27",
+    "extension": false,
+    "devices": [
+      "SamsungOSDService Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=SWC%5CVEN_SAMS%26PID_0906",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "SamsungOSD.exe",
+        "size": 104976,
+        "sha256": "1528809150b5b86586c5a67606cba2af5d4b4be20d0ded7c5c3b1e2fc9c5a0ca"
+      },
+      {
+        "name": "SamsungOsdService.cat",
+        "size": 11621,
+        "sha256": "0aecc7634624813b79b821e45ee39660f8ab6ab67c233174dc9d0a0f0f517c9c"
+      },
+      {
+        "name": "SamsungOSDService.exe",
+        "size": 58336,
+        "sha256": "37f58e7a304bea21c79209637558f766982671765dd1a53f9e0f5fd354a3c74e"
+      },
+      {
+        "name": "samsungosdservice.inf",
+        "size": 1507,
+        "sha256": "5faf7c256b438330912be4577bae7158dc34534b6831b6a6e3407b4ed2bae712"
+      },
+      {
+        "name": "vcruntime140.dll",
+        "size": 119784,
+        "sha256": "ac84207820eb446efe8d1b32eb5e399ea1e48e05434039d22bcbc3c40ca0c0bd"
+      }
+    ],
+    "infs": [
+      "drivers/samsungosdservice.inf_arm64_ff2c17bb32116e08/samsungosdservice.inf"
+    ]
+  },
+  {
+    "folder": "sdbus.inf_arm64_386f7fe9c9aeb07c",
+    "inf": "sdbus.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.9974",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Qualcomm SoC Secure Digital host controller"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_2466%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "dumpsd.sys",
+        "size": 220024,
+        "sha256": "5917eedbc8cb9ea0ac9c9fb35dc141fb6ccdf79773027e0bfc693f042881b801"
+      },
+      {
+        "name": "sdbus.inf",
+        "size": 43210,
+        "sha256": "f242496788062876ee92e9250237b1df5c9d7636628b90a449e5f8e0859ae7ae"
+      },
+      {
+        "name": "sdbus.sys",
+        "size": 320368,
+        "sha256": "54f0a1b4ff1fc8e307cb93f529d722850ed340d09e390d2a37234a62d35b3ee5"
+      }
+    ],
+    "infs": [
+      "drivers/sdbus.inf_arm64_386f7fe9c9aeb07c/sdbus.inf"
+    ]
+  },
+  {
+    "folder": "sdstor.inf_arm64_3c49966e32eda877",
+    "inf": "sdstor.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.9818",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "SD Storage Class Controller"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=SD%5CVID_03%26OID_5344%26PID_SD32G%26REV_8.5",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "sdstor.inf",
+        "size": 4728,
+        "sha256": "6f9391ded79b10c28458661feb474e5cef27292bf066ef637191a21730afece7"
+      },
+      {
+        "name": "sdstor.sys",
+        "size": 128864,
+        "sha256": "10fbb96c8f72c5d5baf395c4c13da3ff72b8720e979ee50c7b64d50375f06525"
+      }
+    ],
+    "infs": [
+      "drivers/sdstor.inf_arm64_3c49966e32eda877/sdstor.inf"
+    ]
+  },
+  {
+    "folder": "secpmic3p.inf_arm64_201875b1619b0375",
+    "inf": "oem60.inf",
+    "provider": "Samsung Electronics Co,.Ltd.",
+    "version": "15.50.34.485",
+    "date": "2020-10-19",
+    "extension": false,
+    "devices": [
+      "Samsung PMIC 3rd Party Driver"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_SAM%26DEV_0606%26SUBSYS_C199144D",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "SecPmic3p.cat",
+        "size": 10847,
+        "sha256": "2b05877c8af3f0d923a0ac2abcac13547bd3c21be5cd853a15f7709a0de2545d"
+      },
+      {
+        "name": "secpmic3p.inf",
+        "size": 4240,
+        "sha256": "a6e94bcb5a7428ecf736e7053d374cb4ef0c158ace6598b6e726339ea66c941b"
+      },
+      {
+        "name": "SecPmic3p.sys",
+        "size": 57952,
+        "sha256": "7b982a1d0d7c41b9d95f327b780fff12c28f9c708a88f5d95cc14223564aa612"
+      }
+    ],
+    "infs": [
+      "drivers/secpmic3p.inf_arm64_201875b1619b0375/secpmic3p.inf"
+    ]
+  },
+  {
+    "folder": "spaceport.inf_arm64_753c8bcb58f74c97",
+    "inf": "spaceport.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.9974",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Microsoft Storage Spaces Controller"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=Root%5CSpaceport",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "spacedump.sys",
+        "size": 296264,
+        "sha256": "2a54aaa68c2b0742471fa5acaea5c363734082967bb737883c28332d60ebcc90"
+      },
+      {
+        "name": "spaceport.inf",
+        "size": 2904,
+        "sha256": "3a985752e8216df18159f30656ba5884c17e79ae985c1d674056f2f4f2b3b043"
+      },
+      {
+        "name": "spaceport.sys",
+        "size": 925512,
+        "sha256": "e5856a809a76117bc00383633b9221120995311af56ab0a07f9b83895da7d852"
+      }
+    ],
+    "infs": [
+      "drivers/spaceport.inf_arm64_753c8bcb58f74c97/spaceport.inf"
+    ]
+  },
+  {
+    "folder": "storufs.inf_arm64_d474f9758043d9a0",
+    "inf": "storufs.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.10068",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Qualcomm Universal Flash Storage (UFS) Host Controller"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_QCOM%26DEV_24A5%26SUBSYS_CLS07180",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "storufs.inf",
+        "size": 27954,
+        "sha256": "f085198e8adcf3ea93c9cf166163edbe0b2f2625b0eca93537652a0a040403b9"
+      },
+      {
+        "name": "storufs.sys",
+        "size": 135008,
+        "sha256": "917a6e2425a22b247ccadfd78faef7f9ed4d38d669943f9bc0d71ce2c28effce"
+      }
+    ],
+    "infs": [
+      "drivers/storufs.inf_arm64_d474f9758043d9a0/storufs.inf"
+    ]
+  },
+  {
+    "folder": "swenum.inf_arm64_cf62048d32ed5d73",
+    "inf": "swenum.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.4202",
+    "date": "2025-05-23",
+    "extension": false,
+    "devices": [
+      "Plug and Play Software Device Enumerator"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ROOT%5CSWENUM",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "swenum.inf",
+        "size": 3252,
+        "sha256": "7342a62f4455d923063510938d3b58b17f0a7eef36063044b84f069dbbc3130b"
+      },
+      {
+        "name": "swenum.sys",
+        "size": 20400,
+        "sha256": "6258049e5c4788aa0d13c114a8b468387bf8f5da821b064440b1cad6875e21b8"
+      }
+    ],
+    "infs": [
+      "drivers/swenum.inf_arm64_cf62048d32ed5d73/swenum.inf"
+    ]
+  },
+  {
+    "folder": "tdibth.inf_arm64_988f11f99dd442ba",
+    "inf": "tdibth.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.9818",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Bluetooth Device (RFCOMM Protocol TDI)"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=BTH%5CMS_RFCOMM",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "rfcomm.sys",
+        "size": 224256,
+        "sha256": "c1be828f44d2774fb724ff7b3bc3a025079a1a755212c62ebd2373349538d9b0"
+      },
+      {
+        "name": "tdibth.inf",
+        "size": 6536,
+        "sha256": "5a9d2248eb5600822a7f0c6686758561a7a017b9bb109b7ca5c929a2921f69e5"
+      }
+    ],
+    "infs": [
+      "drivers/tdibth.inf_arm64_988f11f99dd442ba/tdibth.inf"
+    ]
+  },
+  {
+    "folder": "tpadhelper.inf_arm64_f60442f501c7abd8",
+    "inf": "oem11.inf",
+    "provider": "Samsung Electronics Co.,Ltd.",
+    "version": "1.0.0.8",
+    "date": "2021-05-26",
+    "extension": false,
+    "devices": [
+      "Samsung TPD Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=HID%5CVEN_SSTP%26DEV_0001%26Col03",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "TPadHelper.cat",
+        "size": 10634,
+        "sha256": "323e4a886b49dcf9418d8d3f0b2b8b8cc496b209a9159ce3c7b7425e2de7213a"
+      },
+      {
+        "name": "tpadhelper.inf",
+        "size": 2444,
+        "sha256": "22c00c9fce7fb38bd2b0faf57f7a783469f86b86f2cbe4a8579766085ae6c805"
+      },
+      {
+        "name": "TPadHelper.sys",
+        "size": 45520,
+        "sha256": "741a6975448b123ca4bfb416c213ac3ad7c758e6b4c83a2ca23a42ee6f727bf2"
+      }
+    ],
+    "infs": [
+      "drivers/tpadhelper.inf_arm64_f60442f501c7abd8/tpadhelper.inf"
+    ]
+  },
+  {
+    "folder": "tpm.inf_arm64_616d7f97750ed1ff",
+    "inf": "tpm.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.10068",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Trusted Platform Module 2.0"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=%7B36DEAA79-C5DD-447C-95E6-B3859589291A%7D%5CTrEETPM",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "tpm.inf",
+        "size": 11620,
+        "sha256": "9c941097ceb8846a2d084118a78c351c593b943a8114c6166a211427303abf57"
+      },
+      {
+        "name": "tpm.sys",
+        "size": 364896,
+        "sha256": "bdf05f6f4122833cbc024b32388ddf69c45fbb3c7c249facdad1224d6534194d"
+      }
+    ],
+    "infs": [
+      "drivers/tpm.inf_arm64_616d7f97750ed1ff/tpm.inf"
+    ]
+  },
+  {
+    "folder": "uefi.inf_arm64_e18c3213d350d652",
+    "inf": "uefi.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.9818",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Microsoft UEFI-Compliant System"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI_HAL%5CUEFI",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "uefi.inf",
+        "size": 2722,
+        "sha256": "2595f7c2e2eb852d5d93972b123f73b689a601e51bdc836d1a41fed8b2f32919"
+      },
+      {
+        "name": "uefi.sys",
+        "size": 67912,
+        "sha256": "79ba53c34bf2e90b464b76293119441bc45c0ef493d19ec2d791110a267d4da7"
+      }
+    ],
+    "infs": [
+      "drivers/uefi.inf_arm64_e18c3213d350d652/uefi.inf"
+    ]
+  },
+  {
+    "folder": "uicciso.inf_arm64_58e673567ac2b656",
+    "inf": "uicciso.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.9818",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Uicc Iso Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=Root%5CUiccIso",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "uicciso.dll",
+        "size": 93696,
+        "sha256": "4972699416c3f1407bcd1515fa2bc796b9b97a3910d0a0fdd1d2c10fd375ccfa"
+      },
+      {
+        "name": "uicciso.inf",
+        "size": 2584,
+        "sha256": "756b043f1f1c9eb6deca0e94b8ce53d139fbdc3fc3688b4a73b99d4e9532ec3b"
+      }
+    ],
+    "infs": [
+      "drivers/uicciso.inf_arm64_58e673567ac2b656/uicciso.inf"
+    ]
+  },
+  {
+    "folder": "umbus.inf_arm64_7bdfa8fc482939f2",
+    "inf": "umbus.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.1",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "UMBus Root Bus Enumerator"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=root%5Cumbus",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "umbus.inf",
+        "size": 8176,
+        "sha256": "1854bccfffd8f7c2a7001d3b571a0d3f97c282370b2dc46de675f682f0584164"
+      },
+      {
+        "name": "umbus.sys",
+        "size": 57856,
+        "sha256": "223e38b491fe7da63113ba69ca68042e77e0441f751c2716d3d82f2d8e7803c1"
+      }
+    ],
+    "infs": [
+      "drivers/umbus.inf_arm64_7bdfa8fc482939f2/umbus.inf"
+    ]
+  },
+  {
+    "folder": "usb.inf_arm64_7a5556260c7b0f62",
+    "inf": "usb.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.10068",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "USB Composite Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=USB%5CVID_04F2%26PID_B72F%26REV_9298",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "usb.inf",
+        "size": 41434,
+        "sha256": "931ad0d243ff7f3db6afae1e7acf0ad90c30145abafa5f3dbd9d359481757530"
+      },
+      {
+        "name": "usbccgp.sys",
+        "size": 187232,
+        "sha256": "a0139486bf749d9779140edb119f8e65aa3bad6ab0f1bed3a93474efa4cb9bb8"
+      }
+    ],
+    "infs": [
+      "drivers/usb.inf_arm64_7a5556260c7b0f62/usb.inf"
+    ]
+  },
+  {
+    "folder": "usbhub3.inf_arm64_b5f4eae19b3c928b",
+    "inf": "usbhub3.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.10068",
+    "date": "2026-11-10",
+    "extension": false,
+    "devices": [
+      "Generic USB Hub",
+      "USB Root Hub (USB 3.0)"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=USB%5CVID_0424%26PID_2514%26REV_0%3B%3B3",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "usbhub3.inf",
+        "size": 11298,
+        "sha256": "ee5c27e4a769f834babff8742a9af984dc3897c32edfdc441892b9a5db0e6ac0"
+      },
+      {
+        "name": "USBHUB3.SYS",
+        "size": 704320,
+        "sha256": "6a54a6c724b2705a4229412e241b719e3275f8e713ab0a9ae6da2f9edc93d51b"
+      }
+    ],
+    "infs": [
+      "drivers/usbhub3.inf_arm64_b5f4eae19b3c928b/usbhub3.inf"
+    ]
+  },
+  {
+    "folder": "usbvideo.inf_arm64_f8113f82614b66ee",
+    "inf": "usbvideo.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.10068",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "720p HD Camera"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=USB%5CVID_04F2%26PID_B72F%26REV_9298%26MI_00",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "SecureUSBVideo.dll",
+        "size": 67872,
+        "sha256": "f0d164369175b477d320b4b079f354a0f834f35353336f276cb169e064e47c36"
+      },
+      {
+        "name": "usbvideo.inf",
+        "size": 25452,
+        "sha256": "80de5a47864621338c3679eee53fc7d3cbc039c31eaf6ba0f606e5c2eaa83af7"
+      },
+      {
+        "name": "usbvideo.sys",
+        "size": 394080,
+        "sha256": "d4c36dfa023040c5f98865074a65f9360814770b6ace9ee7c00143035013bed0"
+      }
+    ],
+    "infs": [
+      "drivers/usbvideo.inf_arm64_f8113f82614b66ee/usbvideo.inf"
+    ]
+  },
+  {
+    "folder": "vdrvroot.inf_arm64_d577507d6a8421a3",
+    "inf": "vdrvroot.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.1591",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Microsoft Virtual Drive Enumerator"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ROOT%5Cvdrvroot",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "vdrvroot.inf",
+        "size": 3756,
+        "sha256": "e99a792f67568846803a13f3191d0cba6133efdc1aa47c7fc85221a61526c18b"
+      },
+      {
+        "name": "vdrvroot.sys",
+        "size": 99632,
+        "sha256": "47e2490623dd0e576921fd7568b659fc949c74e95616fdd89506439bf1d51dd3"
+      }
+    ],
+    "infs": [
+      "drivers/vdrvroot.inf_arm64_d577507d6a8421a3/vdrvroot.inf"
+    ]
+  },
+  {
+    "folder": "vhidevent.inf_arm64_ad77cd790ee66818",
+    "inf": "oem28.inf",
+    "provider": "Samsung Electronics Co.,Ltd.",
+    "version": "1.0.0.1",
+    "date": "2019-03-15",
+    "extension": false,
+    "devices": [
+      "Samsung VHIDEvent Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_SAMM%26DEV_0901%26SUBSYS_C199144D",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "VHIDEvent.cat",
+        "size": 10733,
+        "sha256": "b274bf0fbb56f969aaf4760af2263d034f87985059810870a85e72a2480f8e4b"
+      },
+      {
+        "name": "vhidevent.inf",
+        "size": 2003,
+        "sha256": "57d2bf9459749641dbd432dd3507bf075af550ce5832293df37d58a209777af2"
+      },
+      {
+        "name": "VHIDEvent.sys",
+        "size": 64936,
+        "sha256": "be2db601674ef7d4504dab6176644b507459e3fcba459da1c4c2d1f1352cdd33"
+      }
+    ],
+    "infs": [
+      "drivers/vhidevent.inf_arm64_ad77cd790ee66818/vhidevent.inf"
+    ]
+  },
+  {
+    "folder": "vocaeffectpack-extension.inf_arm64_d90c31bf98fa7b35",
+    "inf": "VocaEffectPack-Extension.inf",
+    "provider": null,
+    "version": "10.0.26100.8524",
+    "date": "2006-06-21",
+    "extension": true,
+    "devices": [
+      "SAMSUNG ELECTRONICS CO., LTD. Galaxy Book Go (LTE)"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=COMPUTER%5CGeneric",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "VocaEffectPack-Extension.inf",
+        "size": 1442,
+        "sha256": "cb33dcce4799a4331c510903dd52635fd6f429215fedd1d8d93c06217c389fa4"
+      }
+    ],
+    "infs": [
+      "drivers/vocaeffectpack-extension.inf_arm64_d90c31bf98fa7b35/VocaEffectPack-Extension.inf"
+    ]
+  },
+  {
+    "folder": "voiceclarityep_audio_component.inf_arm64_0b85da3861b1fb64",
+    "inf": "oem117.inf",
+    "provider": "Microsoft Corporation",
+    "version": "1.0.4.55794",
+    "date": "2026-10-16",
+    "extension": false,
+    "devices": [
+      "Voice Clarity"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=SWC%5CVEN_MSFT%26AUDIO_EFFECTPACK_VOICECLARITY",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "voiceclaritycpuapo.dll",
+        "size": 13085352,
+        "sha256": "1ae3ab2ff4d02a8109e3f4274977035ae3298527bc260c908548e2de4336585a"
+      },
+      {
+        "name": "voiceclarityep_audio_component.cat",
+        "size": 126023,
+        "sha256": "0767e452d8e9f37ea4022a27ed30615c3b7e5c1435ae1472a6b267c3bf0de56a"
+      },
+      {
+        "name": "voiceclarityep_audio_component.inf",
+        "size": 11469,
+        "sha256": "20f45642a787f3c5b0ae60d473da1f7a9fdaedae997f7698d099aaa3a40c1feb"
+      }
+    ],
+    "infs": [
+      "drivers/voiceclarityep_audio_component.inf_arm64_0b85da3861b1fb64/voiceclarityep_audio_component.inf"
+    ]
+  },
+  {
+    "folder": "volmgr.inf_arm64_44eccd04a03e5e5a",
+    "inf": "volmgr.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.9818",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Volume Manager"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ROOT%5CVOLMGR",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "volmgr.inf",
+        "size": 4068,
+        "sha256": "31efc314d3343f061ae0e9220b13f333a70974525fd4c96438d76098f7b7f1c5"
+      },
+      {
+        "name": "volmgr.sys",
+        "size": 117112,
+        "sha256": "0ff0bf10d8625da1ba1210fb1223e8f3a2db533ae5c8691b103b6ee665920b5f"
+      }
+    ],
+    "infs": [
+      "drivers/volmgr.inf_arm64_44eccd04a03e5e5a/volmgr.inf"
+    ]
+  },
+  {
+    "folder": "volume.inf_arm64_aea3209d62636d68",
+    "inf": "volume.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.5074",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Volume"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=STORAGE%5CVolume",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "volume.inf",
+        "size": 2408,
+        "sha256": "38a13ba30b7ce5fa87d6d54735c671201ba0682ce3c9e0bd0c1c095cbfbae145"
+      },
+      {
+        "name": "volume.sys",
+        "size": 17824,
+        "sha256": "c33c84d9028ee28ccce8dee2c33b713be8247bf034fa212da79e157c946d8de1"
+      }
+    ],
+    "infs": [
+      "drivers/volume.inf_arm64_aea3209d62636d68/volume.inf"
+    ]
+  },
+  {
+    "folder": "windowstrustedrtproxy.inf_arm64_d666cc9961fdddc3",
+    "inf": "windowstrustedrtproxy.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.4484",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Microsoft Windows Trusted Runtime Secure Service"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=%7B4E815EE1-20F8-41EF-8CFF-3C283F02D722%7D%5C%7Bd08cbe90-96ea-4031-9ebd-da11fc8a8319%7D",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "windowstrustedrtproxy.inf",
+        "size": 4266,
+        "sha256": "d2c09d58815a9e0a1150d50bb9b3439296c026e718930fa29d40d0ee2f589367"
+      },
+      {
+        "name": "WindowsTrustedRTProxy.sys",
+        "size": 25464,
+        "sha256": "d0f892d1d3f627d72136064e7de9fd04110690f3c569dbdb4ef789fc63014be3"
+      }
+    ],
+    "infs": [
+      "drivers/windowstrustedrtproxy.inf_arm64_d666cc9961fdddc3/windowstrustedrtproxy.inf"
+    ]
+  },
+  {
+    "folder": "wlsar.inf_arm64_f0ad7ff4ab5b7477",
+    "inf": "oem15.inf",
+    "provider": "Samsung Electronics Co., Ltd.",
+    "version": "14.5.48.419",
+    "date": "2022-11-02",
+    "extension": false,
+    "devices": [
+      "Samsung WlSar Device"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_SAM%26DEV_0609%26SUBSYS_C199144D",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "WlSar.cat",
+        "size": 11644,
+        "sha256": "88f0ecf761e45bcd1d9066c0d0b2ee5ffefae6461b6b2a4386f49ffd00d9e31b"
+      },
+      {
+        "name": "WlSar.dll",
+        "size": 55904,
+        "sha256": "f84844b2b39acca90251f35ef61a02f3900568a64e6b5e21b9256e78e3e311ea"
+      },
+      {
+        "name": "wlsar.inf",
+        "size": 3306,
+        "sha256": "a81fb13212465ff8a2d24bd26e407e89004a9b2bc29d74642673153ec0a53523"
+      }
+    ],
+    "infs": [
+      "drivers/wlsar.inf_arm64_f0ad7ff4ab5b7477/wlsar.inf"
+    ]
+  },
+  {
+    "folder": "wmiacpi.inf_arm64_0c3beb111d529687",
+    "inf": "wmiacpi.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.1",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Microsoft Windows Management Interface for ACPI"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ACPI%5CVEN_PNP%26DEV_0C14",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "wmiacpi.inf",
+        "size": 3182,
+        "sha256": "579af2d8d337a2ed023e507bb21452f9b8d7b97e633e1917771018d66fb4b064"
+      },
+      {
+        "name": "wmiacpi.sys",
+        "size": 27648,
+        "sha256": "1b5be2ee06b8eb82a14e640f59ccd454e8b09a2900227bb78ffb41bdef6ac993"
+      }
+    ],
+    "infs": [
+      "drivers/wmiacpi.inf_arm64_0c3beb111d529687/wmiacpi.inf"
+    ]
+  },
+  {
+    "folder": "wpdfs.inf_arm64_16477415fda37406",
+    "inf": "wpdfs.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.9818",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "SDCARD"
+    ],
+    "catalogSearch": null,
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "WpdFs.dll",
+        "size": 319488,
+        "sha256": "b8e60fc0cb870943761851bd358afcdbef64415ceab37667511683ce879c8b04"
+      },
+      {
+        "name": "wpdfs.inf",
+        "size": 4680,
+        "sha256": "962b139d910be6f17625bd9e02d0462ce0abc6b76f37114a1a75a180b0ef9c95"
+      },
+      {
+        "name": "wpdfs.PNF",
+        "size": 9492,
+        "sha256": "8f047a820062287eb7777cfc05034fedca8a5a93e33776f390e6158648cf8aee"
+      }
+    ],
+    "infs": [
+      "drivers/wpdfs.inf_arm64_16477415fda37406/wpdfs.inf"
+    ]
+  },
+  {
+    "folder": "wstorvsp.inf_arm64_929af0c4929156aa",
+    "inf": "wstorvsp.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.10068",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Microsoft Hyper-V Virtual Disk Server"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=root%5Cstorvsp",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "storvsp.sys",
+        "size": 280416,
+        "sha256": "2b054a20e4cc68c452bfc67aa282391f208bd4bd9c084b1ffea2c225d6a5aa14"
+      },
+      {
+        "name": "wstorvsp.inf",
+        "size": 3764,
+        "sha256": "5b97af60f7e6500910052f09ec523e1b43868db166d834af9d68e54411c902dc"
+      }
+    ],
+    "infs": [
+      "drivers/wstorvsp.inf_arm64_929af0c4929156aa/wstorvsp.inf"
+    ]
+  },
+  {
+    "folder": "wvid.inf_arm64_ba4d47d547a773d7",
+    "inf": "wvid.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.10068",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Microsoft Hyper-V Virtualization Infrastructure Driver"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=ROOT%5CVID",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "Vid.sys",
+        "size": 784248,
+        "sha256": "cd633c9ef6f26f343f4dd8011919aaf8817c9a849f1608a85fd06ce7e0e16c5d"
+      },
+      {
+        "name": "wvid.inf",
+        "size": 6494,
+        "sha256": "e11bbe67c6e7da230e8a6fd3dff27593fd043ce4f1db6e56d7424c238313f82f"
+      }
+    ],
+    "infs": [
+      "drivers/wvid.inf_arm64_ba4d47d547a773d7/wvid.inf"
+    ]
+  },
+  {
+    "folder": "wvmbusr.inf_arm64_4c9da96d73033e98",
+    "inf": "wvmbusr.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.10068",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Microsoft Hyper-V Virtual Machine Bus Provider"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=root%5CVMBus",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "vmbuspiper.dll",
+        "size": 69440,
+        "sha256": "f9134b504937591ac83cf344d1eaa874532197bb12bc340986cc4f59aca09154"
+      },
+      {
+        "name": "vmbusr.sys",
+        "size": 297816,
+        "sha256": "f3e3f3f509eb3bc50041115962f7a1dd4f9693cae7942375f61c230aa3a272d4"
+      },
+      {
+        "name": "wvmbusr.inf",
+        "size": 4998,
+        "sha256": "2f4a77e9e79e131fc777f0b636bdfb94ddfd7eb9abf9f9512ab812fde560ecfe"
+      }
+    ],
+    "infs": [
+      "drivers/wvmbusr.inf_arm64_4c9da96d73033e98/wvmbusr.inf"
+    ]
+  },
+  {
+    "folder": "wvpcivsp.inf_arm64_42fb22c09d21739a",
+    "inf": "wvpcivsp.inf",
+    "provider": "Microsoft",
+    "version": "10.0.26100.9818",
+    "date": "2006-06-21",
+    "extension": false,
+    "devices": [
+      "Microsoft Hyper-V PCI Server"
+    ],
+    "catalogSearch": "https://www.catalog.update.microsoft.com/Search.aspx?q=root%5CVpcivsp",
+    "files": [],
+    "otherFiles": [
+      {
+        "name": "vpcivsp.sys",
+        "size": 226656,
+        "sha256": "ba9c14a716c19c2090f8eb04ace7c506d55883dc0e76fc352cfb0de4347c5e54"
+      },
+      {
+        "name": "wvpcivsp.inf",
+        "size": 5114,
+        "sha256": "43add13675e31afbaa576b979d2d4534f1c2564ee6673e32fbf72e5e86e869c2"
+      }
+    ],
+    "infs": [
+      "drivers/wvpcivsp.inf_arm64_42fb22c09d21739a/wvpcivsp.inf"
+    ]
+  }
+]

@@ -948,7 +948,7 @@ models:
       - "https://raw.githubusercontent.com/jglathe/linux_ms_dev_kit/35e73a004cbe4eaa238b10e43ddd611ebb660868/arch/arm64/boot/dts/qcom/x1p42100-hp-omnibook-5.dts"
     ids_collected: "https://github.com/aarch64-laptops/build/blob/master/misc/hp-omnibook-5-14-he0xxx/HWiNFO-ARM64.LOG"
     reports:
-      - { state: "works", note: "Installs cleanly from USB and boots to the desktop on stock Omarchy with disk unlock, OLED display, Adreno X1-45 GPU, Iris hardware video decode, WCN6855 Wi-Fi and Bluetooth, speakers, microphones, DisplayPort audio, deep sleep (0.57%/hr), and SPSS TPM 2.0 working on 7.3.6-47-omarchy (RUN-A7KQ49E6T8, RUN-JKWQWCAYHH).", checked: "2026-12" }
+      - { state: "works", note: "Installation, disk unlock and the desktop worked on the 14-he0 (RUN-A7KQ49E6T8, RUN-G6H3DNTAW9). The owner confirmed the virtual keyboard had skewed the earlier unlock timing. Hardware video decode passed on 7.3.6-40 and the TPM answered on 7.3.6-47. Stereo playback, headphone output, webcam and overnight drain were reported with a test device tree.", checked: "2026-12" }
     sources:
       - https://www.energystar.gov/productfinder/product/certified-computers/details/4021617
       - https://www.qualcomm.com/snapdragon/laptops-and-tablets/laptop-device-finder/hp-omnibook-5
@@ -1780,7 +1780,9 @@ models:
     devicetree_files:
       - "https://raw.githubusercontent.com/omacom/omarchy-pkgs/100e338e/pkgbuilds/linux-omarchy-dtbs/0020-arm64-dts-qcom-Add-the-Microsoft-Surface-Pro-.patch#mahua-microsoft-surface-pro-12th-edition.dts"
     model_numbers: ["2076", "2140", "2085", "2141"]
-    acpi: ["firmware/microsoft-surface-pro-12th-edition"]
+    acpi: ["hardware-reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon", "firmware/microsoft-surface-pro-12th-edition"]
+    reports:
+      - { state: "works", note: "Installs cleanly from USB and boots to the desktop with Secure Boot enabled on stock Omarchy 7.3.6-50-omarchy, linux-omarchy-dtbs 7.3-145, linux-omarchy-efi-signed 7.3-18, and microsoft-surface-pro-12th-edition-support 1-6: LCD display, Adreno X2-45 GPU, Iris hardware video decode, WCN7850 Wi-Fi 7 and Bluetooth, Dolby-protected WSA8845 speakers and microphones, front IMX681 C-PHY and rear OV13858 cameras with privacy LEDs, Surface Pro Keyboard, touchpad, touchscreen/pen, deep sleep, and SPSS TPM 2.0 all work (RUN-P567SGWQTY, RUN-8ZA2SGVYQY, RUN-FMM6RKKGXE, RUN-BN8JSNBWKK).", checked: "2026-12" }
     sources:
       - https://www.notebookcheck.net/Microsoft-Surface-Pro-13-OLED-Reviews-and-Specs.1403321.0.html
       - https://learn.microsoft.com/en-us/surface/surface-system-sku-reference

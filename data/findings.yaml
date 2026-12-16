@@ -9201,6 +9201,10 @@ models:
         quote: 2 USB Type-A 5Gbps signaling rate; 1 HDMI-out 1.4b; 1 headphone/microphone combo; 2 USB Type-C® 10Gbps signaling rate
   hp-omnibook-5-14-he0:
     links:
+      - title: Disk unlock timing corrected after identifying a virtual keyboard
+        url: https://arewearmyet.com/api/runs/RUN-G6H3DNTAW9
+      - title: Owner run with working speaker playback on a test device tree
+        url: https://arewearmyet.com/api/runs/RUN-HKHTMTAG4D
       - title: "HP-signed Purwa Iris video firmware (omarchy-pkgs#4543)"
         url: https://github.com/omacom/omarchy-pkgs/pull/4543
       - title: "Iris hardware video decoding DT node (omarchy-pkgs#4544)"
@@ -9216,14 +9220,14 @@ models:
       - title: "SPSS TPM 2.0 storage DT node (omarchy-pkgs#5090)"
         url: https://github.com/omacom/omarchy-pkgs/pull/5090
     checks:
-      installer: { state: works, note: "Installs cleanly from USB with keyboard and touchpad working (RUN-A7KQ49E6T8).", version: "7.3.6-28", checked: 2026-12 }
-      disk-unlock: { state: works, note: "Disk password prompt appears on the built-in screen (~0.3 s) with the built-in keyboard ready (~1.4 s) out of the box (RUN-A7KQ49E6T8).", version: "7.3.6-28", checked: 2026-12 }
+      installer: { state: works, note: "The owner confirmed installation on 7.3.6-28 (RUN-A7KQ49E6T8).", version: "7.3.6-28", checked: 2026-12 }
+      disk-unlock: { state: works, note: "The owner confirmed the built-in keyboard was ready at 1.5 s before unlock at 7.0 s (RUN-G6H3DNTAW9). The later 8.7 s event in RUN-JKWQWCAYHH was a virtual keyboard.", version: "7.3.6-47", checked: 2026-12 }
       display: { state: works, note: "1920x1200 Samsung OLED panel (eDP-1) works at native resolution (RUN-A7KQ49E6T8, RUN-JKWQWCAYHH).", version: "7.3.6-47", checked: 2026-12 }
-      backlight: { state: works, note: "eDP brightness control and brightness keys work across the full range (RUN-A7KQ49E6T8).", version: "7.3.6-28", checked: 2026-12 }
+      backlight: { state: works, note: "Both brightness keys changed the backlight level (RUN-A7KQ49E6T8).", version: "7.3.6-28", checked: 2026-12 }
       gpu: { state: works, note: "Adreno X1-45 hardware acceleration (msm + Mesa/Turnip) works out of the box (RUN-A7KQ49E6T8, RUN-JKWQWCAYHH).", version: "7.3.6-47", checked: 2026-12 }
-      webgl: { state: works, note: "WebGL 2.0 runs on Adreno X1-45 via ANGLE/GLES 3.2 in Chrome (RUN-SPXTCN9MP3).", version: "7.3.6-28", checked: 2026-12 }
-      webgpu: { state: partial, note: "Works in Chromium/Chrome on Adreno X1-45 when Vulkan is enabled, but remains off by default on Wayland pending Mesa Turnip GL/Vulkan interop fixes (omacom/omarchy#21438).", version: "7.3.6-42", checked: 2026-12 }
-      keyboard: { state: works, note: "Built-in I2C-HID keyboard (0416:C300) and function keys work (RUN-ZYMMEVHABZ); HP BIOS F.07 requires the UEFI boot entry to be named Windows Boot Manager for top-row hotkeys and keyboard backlight (omacom/omarchy#21403).", version: "7.3.6-28", checked: 2026-12 }
+      webgl: { state: works, note: "Chrome ran WebGL 2 on the Adreno X1-45 (RUN-A7KQ49E6T8).", version: "7.3.6-28", checked: 2026-12 }
+      webgpu: { state: partial, note: "Chrome required command-line overrides for WebGPU (RUN-A7KQ49E6T8).", version: "7.3.6-28", checked: 2026-12 }
+      keyboard: { state: works, note: "The owner confirmed the built-in keyboard at unlock (RUN-G6H3DNTAW9). Function keys were tested separately with a test device tree (RUN-ZYMMEVHABZ).", version: "7.3.6-47", checked: 2026-12 }
       touchpad: { state: works, note: "Built-in I2C-HID touchpad (04F3:32ED) pointer, click, and two-finger scrolling work (RUN-A7KQ49E6T8).", version: "7.3.6-28", checked: 2026-12 }
       touchscreen:
         state: untested
@@ -9234,21 +9238,21 @@ models:
         where: HP Maintenance and Service Guide, HP OmniBook 5 14 inch Laptop Next Gen AI PC, model numbers 14-he0xxx, 14-he1xxx, second edition 2026-05
         quote: For models equipped with touchscreen displays Q02684-001
       wifi: { state: works, note: "WCN6855 (ath11k_pci) connects on 5 GHz (960.7 Mb/s) and reconnects cleanly after sleep (RUN-A7KQ49E6T8).", version: "7.3.6-28", checked: 2026-12 }
-      wifi-address: { state: works, note: "System sets a stable MAC address on wlo1 (RUN-JKWQWCAYHH).", version: "7.3.6-47", checked: 2026-12 }
-      bluetooth: { state: works, note: "WCN6855 Bluetooth scans and connects cleanly (RUN-A7KQ49E6T8, RUN-JKWQWCAYHH).", version: "7.3.6-47", checked: 2026-12 }
-      ethernet: { state: absent, note: "No built-in Ethernet port on this model (RUN-MHJF5MXV47).", checked: 2026-12 }
-      modem: { state: absent, note: "No cellular/WWAN modem on this model (RUN-3VSJSB9K4A).", checked: 2026-12 }
+      wifi-address: { state: works, note: "The system assigned the wireless address (RUN-JKWQWCAYHH). Persistence across reboots was not measured.", version: "7.3.6-47", checked: 2026-12 }
+      bluetooth: { state: works, note: "Bluetooth powered up and a scan saw 17 nearby devices (RUN-JKWQWCAYHH, RUN-A7KQ49E6T8). Pairing was not tested by the scan.", version: "7.3.6-47", checked: 2026-12 }
+      ethernet: { state: absent, note: "No built-in Ethernet port on the tested unit (owner report with a test device tree, RUN-MHJF5MXV47).", checked: 2026-12 }
+      modem: { state: absent, note: "No cellular/WWAN modem on the tested unit (owner report with a test device tree, RUN-3VSJSB9K4A).", checked: 2026-12 }
       adsp: { state: works, note: "ADSP runs cleanly with hp-omnibook-5-firmware (RUN-JKWQWCAYHH).", version: "7.3.6-47", checked: 2026-12 }
-      speakers: { state: works, note: "Stereo WSA8845 speakers play cleanly and evenly on both channels (RUN-HKHTMTAG4D).", version: "7.3.6-28", checked: 2026-12 }
-      microphones: { state: works, note: "Internal digital microphones record cleanly (RUN-HKHTMTAG4D).", version: "7.3.6-28", checked: 2026-12 }
-      headphones: { state: works, note: "3.5 mm headphone playback and jack detection work via WCD9385 (RUN-DTAYWYXJ93).", version: "7.3.6-28", checked: 2026-12 }
+      speakers: { state: untested, note: "Both channels played with a test device tree (RUN-HKHTMTAG4D). RUN-A7KQ49E6T8 picked up a test tone but has no separate speaker verdict. A stock stereo retest is needed.", version: "7.3.6-28", checked: 2026-12 }
+      microphones: { state: works, note: "The built-in microphone picked up the 300 Hz test tone (RUN-A7KQ49E6T8). The wider tone test used a test device tree (RUN-HKHTMTAG4D).", version: "7.3.6-28", checked: 2026-12 }
+      headphones: { state: untested, note: "The owner confirmed wired playback and jack detection with a test device tree (RUN-DTAYWYXJ93). A separate stock headphone test is still needed.", version: "7.3.6-28", checked: 2026-12 }
       headset: { state: partial, note: "4-ring TRRS playback and inline microphone work cleanly on stock alsa-ucm-conf (omarchy-pkgs#4538, RUN-MEDZE9SQV4), but WirePlumber does not auto-switch from HiFi (HDMI0, ...) to HiFi (Headphones, ...) on hotplug when DisplayPort audio is active (omacom/omarchy#22274).", version: "7.3.6-42", checked: 2026-12 }
-      battery: { state: works, note: "Battery percentage, charging state, and charge limit reporting work via qcom-battmgr (RUN-JKWQWCAYHH).", version: "7.3.6-47", checked: 2026-12 }
-      charging: { state: works, note: "USB-C Power Delivery charging works cleanly on both Type-C ports (RUN-JKWQWCAYHH).", version: "7.3.6-47", checked: 2026-12 }
-      lid: { state: works, note: "Lid switch reports close and open events cleanly without spurious rising-edge sleep wakes since linux-omarchy-dtbs 7.3-125 (omarchy-pkgs#4689, RUN-A7KQ49E6T8).", version: "7.3.6-42", checked: 2026-12 }
-      suspend: { state: works, note: "Deep sleep (s2idle [deep]) suspends and wakes cleanly with Wi-Fi, Bluetooth, audio, webcam, keyboard, and touchpad intact via omarchy-pkgs#4689 and omarchy#21582.", version: "7.3.6-42", checked: 2026-12 }
-      suspend-drain: { state: works, note: "Overnight closed-lid deep sleep (8h 43m) drained 5% (0.57%/hr, ~0.35 W average) with zero spurious wakes (RUN-JB2RCASFBM).", version: "7.3.6-29", checked: 2026-12 }
-      usb: { state: works, note: "USB-A and both USB-C 10 Gbps ports detect USB 2.0 and 5 Gbps SuperSpeed devices (RUN-A7KQ49E6T8).", version: "7.3.6-28", checked: 2026-12 }
+      battery: { state: works, note: "The battery manager reported 63% and charging (RUN-JKWQWCAYHH).", version: "7.3.6-47", checked: 2026-12 }
+      charging: { state: works, note: "USB-C Power Delivery reported 3000 mA on one connector (RUN-JKWQWCAYHH).", version: "7.3.6-47", checked: 2026-12 }
+      lid: { state: works, note: "The lid switch reported closing and opening (RUN-A7KQ49E6T8).", version: "7.3.6-28", checked: 2026-12 }
+      suspend: { state: works, note: "The machine resumed from deep sleep and Wi-Fi returned in six seconds (RUN-A7KQ49E6T8).", version: "7.3.6-28", checked: 2026-12 }
+      suspend-drain: { state: untested, note: "The owner measured 5% drain in 8 h 43 min on a test device tree (RUN-JB2RCASFBM). Stock drain remains unmeasured.", version: "7.3.6-29", checked: 2026-12 }
+      usb: { state: works, note: "Three connections registered, one at 480 Mb/s and two at 5 Gb/s (RUN-A7KQ49E6T8).", version: "7.3.6-28", checked: 2026-12 }
       usb4:
         state: absent
         note: It has no USB4 or Thunderbolt port.
@@ -9258,13 +9262,13 @@ models:
         where: HP Maintenance and Service Guide, HP OmniBook 5 14 inch Laptop Next Gen AI PC, model numbers 14-he0xxx, 14-he1xxx, second edition 2026-05
         quote: USB Type-C® 10 Gbps port Connects a USB device, provides high-speed data transfer,
       hdmi: { state: absent, note: "No physical HDMI port on HP OmniBook 5 14-he0xxx (RUN-77Y7AXE5PC).", checked: 2026-12 }
-      external-display: { state: works, note: "USB-C DisplayPort Alt Mode drives 3440x1440 at 144 Hz with hotplug recovery (RUN-A7KQ49E6T8), DisplayPort audio via omarchy-pkgs#4538, and DDC/CI brightness writes via omarchy-pkgs#5026.", version: "7.3.6-42", checked: 2026-12 }
-      camera: { state: works, note: "1080p RGB UVC webcam (30c9:00d9, HP True Vision FHD Camera) works cleanly (RUN-5RCRCDYPRA).", version: "7.3.6-28", checked: 2026-12 }
+      external-display: { state: works, note: "USB-C DisplayPort drove 3440×1440 at 144 Hz and recovered after replugging (RUN-A7KQ49E6T8).", version: "7.3.6-28", checked: 2026-12 }
+      camera: { state: untested, note: "The owner reported a working 1080p webcam with a test device tree (RUN-5RCRCDYPRA). The stock camera path needs confirmation.", version: "7.3.6-28", checked: 2026-12 }
       video-decode: { state: works, note: "Qualcomm Iris hardware video decoding works out of the box with hp-omnibook-5-firmware 20261102-3 (omarchy-pkgs#4543) and linux-omarchy-dtbs 7.3-124 (omarchy-pkgs#4544), decoding 60 frames of 720p H.264 in 0.3 s (RUN-WZ2TV5G8T5).", version: "7.3.6-40", checked: 2026-12 }
       cdsp: { state: works, note: "CDSP (Hexagon NPU) runs cleanly with hp-omnibook-5-firmware (RUN-JKWQWCAYHH).", version: "7.3.6-47", checked: 2026-12 }
-      fans: { state: works, note: "43 thermal sensors respond to load and the fan ramps up and cools cleanly under sustained load, with no RPM sensor exposed (RUN-A7KQ49E6T8).", version: "7.3.6-28", checked: 2026-12 }
-      fingerprint: { state: absent, note: "No fingerprint reader on this model (RUN-TXEJMAJNJZ).", checked: 2026-12 }
-      tpm: { state: works, note: "Qualcomm SPSS TPM 2.0 (/dev/tpm0 and /dev/tpmrm0 via tpm_qcom_spss, MSFT Pluton.TPM.Q) works out of the box since linux-omarchy-dtbs 7.3-134 (omarchy-pkgs#5090), confirmed on stock 7.3.6-47-omarchy (RUN-JKWQWCAYHH).", version: "7.3.6-47", checked: 2026-12 }
+      fans: { state: works, note: "The owner heard the fan speed up under load. The test saw 43 temperature sensors and no fan speed sensor (RUN-A7KQ49E6T8).", version: "7.3.6-28", checked: 2026-12 }
+      fingerprint: { state: absent, note: "No fingerprint reader on the tested unit (owner report with a test device tree, RUN-TXEJMAJNJZ).", checked: 2026-12 }
+      tpm: { state: works, note: "The Qualcomm SPSS TPM answered a PCR read on 7.3.6-47 (RUN-JKWQWCAYHH).", version: "7.3.6-47", checked: 2026-12 }
   hp-omnibook-5-14-he1:
     checks:
       touchscreen:
@@ -9372,15 +9376,36 @@ models:
         where: Microsoft Learn tech specs, Surface Pro for Business, 12-inch, 2nd Edition, Snapdragon, updated 2026-10
         quote: 2 × USB-C® / USB 3.2 ports with support for charging, data transfer, and DisplayPort 1.4a Support for up to two 4K monitors at 60 Hz Surface Thunderbolt™ 4 Dock and accessory support Fast charging with a minimum 45W USB-C® PD charger Surface Pro 12-inch Keyboard connector
   microsoft-surface-pro-12th-edition:
+    details: |
+      Verified on a Microsoft Surface Pro 13-inch 12th Edition LCD (model 2076, Snapdragon X2 Plus X2P-64-100, Mahua, panel LGD07cf) running stock Omarchy with Secure Boot enabled (`linux-omarchy 7.3.6-50`, `linux-omarchy-dtbs 7.3-145`, `linux-omarchy-efi-signed 7.3-18`, `microsoft-surface-pro-12th-edition-support 1-6`, and `microsoft-surface-pro-12th-edition-firmware`). Display, Adreno X2-45 GPU, Iris hardware video decoding, WCN7850 Wi-Fi 7 and Bluetooth, Dolby-protected WSA8845 speakers and dual microphones, front IMX681 (1-trio C-PHY via `phy-qcom-mipi-csi2`), rear OV13858, and front IR VD55G0 (hidden from desktop pickers) with privacy LEDs, keyboard, touchpad, touchscreen/pen (`iptsd`), s2idle sleep, USB-C DisplayPort, and SPSS TPM 2.0 all work out of the box.
+    links:
+      - title: "SPSS TPM 2.0 probe ordering and LCD EDID hardware IDs (omarchy-pkgs#5120)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/5120
+      - title: "Iris hardware video decoding firmware (omarchy-pkgs#5166)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/5166
+      - title: "WSA8845 2S/4-ohm speaker profile and Windows Dolby PipeWire tuning (omarchy-pkgs#5179)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/5179
+      - title: "Post-limiter speaker volume control (omarchy-pkgs#5182)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/5182
+      - title: "Front IMX681 C-PHY, rear OV13858, IR VD55G0 cameras and privacy LEDs (omarchy-pkgs#5188)"
+        url: https://github.com/omacom/omarchy-pkgs/pull/5188
     checks:
-      touchscreen:
-        state: untested
-        note: It has a touchscreen. A pen is supported.
-        checked: 2026-11
-        source: https://learn.microsoft.com/en-us/surface/tech-specs/surface-pro-13inch-12thedition-snapdragon
-        basis: maker-spec
-        where: Microsoft Learn tech specs, Surface Pro for Business, 13-inch, 12th Edition, Snapdragon, updated 2026-10
-        quote: "OLED: 13-inch PixelSense™ Flow touchscreen display"
+      installer: { state: works, note: "Installs cleanly from the Omarchy ARM USB installer with screen, keyboard, and touchpad working (RUN-TPZRW8WXBK).", version: "7.3.6-47", checked: 2026-12 }
+      disk-unlock: { state: works, note: "Disk password prompt appears on the built-in screen (~0.2 s) with the attached keyboard ready (~1.0 s), and TPM2+PIN LUKS2 auto-unlock works under Secure Boot (RUN-P567SGWQTY).", version: "7.3.6-50", checked: 2026-12 }
+      display: { state: works, note: "2880x1920 built-in panel (eDP-1, LGD07cf on LCD SKU) works at native resolution (RUN-P567SGWQTY).", version: "7.3.6-50", checked: 2026-12 }
+      backlight: { state: works, note: "Backlight brightness control and brightness keys work cleanly across the range (RUN-HXWCXNZT44).", version: "7.3.6-47", checked: 2026-12 }
+      gpu: { state: works, note: "Adreno X2-45 GPU binds (msm + Mesa Turnip Vulkan) and renders cleanly (RUN-P36WAHKF2C, RUN-P567SGWQTY).", version: "7.3.6-50", checked: 2026-12 }
+      webgl: { state: works, note: "WebGL 2.0 runs on Adreno X2-45 via ANGLE/GLES 3.2 in Chrome (RUN-P36WAHKF2C).", version: "7.3.6-47", checked: 2026-12 }
+      webgpu: { state: partial, note: "WebGPU works on Adreno X2-45 in Chrome when started with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU, but is not exposed by default (RUN-P36WAHKF2C).", version: "7.3.6-47", checked: 2026-12 }
+      keyboard: { state: works, note: "Attached Surface Pro Keyboard registers all keys cleanly (RUN-VKA92E8XQ2).", version: "7.3.6-47", checked: 2026-12 }
+      touchpad: { state: works, note: "Microsoft Surface 045E:09AF Touchpad pointer, clicking, and two-finger scrolling work (RUN-W4VHNYZZQS).", version: "7.3.6-47", checked: 2026-12 }
+      touchscreen: { state: works, note: "Touchscreen (hid-over-i2c 04F3:44F5) and pen work cleanly via iptsd, with a sleep hook restarting iptsd across suspend (RUN-H3S6KZJT5P).", version: "7.3.6-47", checked: 2026-12 }
+      wifi: { state: works, note: "Qualcomm WCN7850 Wi-Fi 7 connects cleanly (5180 MHz, 2882.3 Mb/s) with the board record and PCIe ASPM L1 workaround in microsoft-surface-pro-12th-edition-support (RUN-P36WAHKF2C, RUN-P567SGWQTY).", version: "7.3.6-50", checked: 2026-12 }
+      wifi-address: { state: works, note: "Fixed Wi-Fi and Bluetooth addresses are provisioned by microsoft-surface-snapdragon-addresses (RUN-P567SGWQTY).", version: "7.3.6-50", checked: 2026-12 }
+      bluetooth: { state: works, note: "Bluetooth (hci0) powers on and discovers nearby devices cleanly (RUN-P36WAHKF2C, RUN-P567SGWQTY).", version: "7.3.6-50", checked: 2026-12 }
+      adsp: { state: works, note: "ADSP runs cleanly from microsoft-surface-pro-12th-edition-firmware (qcadsp8480.mbn, RUN-P567SGWQTY).", version: "7.3.6-50", checked: 2026-12 }
+      speakers: { state: works, note: "Both WSA8845 speakers play loud, clean, and balanced since linux-omarchy 7.3.6-48 and microsoft-surface-pro-12th-edition-support 1-5 (omarchy-pkgs#5179, #5182) with the 2S/4-ohm profile, 0 dB digital ceiling, Windows Dolby DAX3 EQ/multiband limiter filter chain, and clamped post-limiter volume (RUN-BN8JSNBWKK).", version: "7.3.6-50", checked: 2026-12 }
+      microphones: { state: works, note: "Built-in dual microphones record cleanly through AudioReach and PipeWire (RUN-CRBETPF82M).", version: "7.3.6-47", checked: 2026-12 }
       headphones:
         state: absent
         note: It has no headphone jack.
@@ -9389,6 +9414,21 @@ models:
         basis: maker-spec
         where: Microsoft Learn tech specs, Surface Pro for Business, 13-inch, 12th Edition, Snapdragon, updated 2026-10
         quote: 2 × USB-C® / USB4® ports with support for charging and data transfer DisplayPort 1.4a with support for up to three 4K monitors at 60 Hz Surface Thunderbolt™ 4 Dock and accessory support Fast charging with a minimum 65W Surface Power Supply or minimum 60W USB-C® PD charger Surface Pro 13-inch Keyboard port Surface Connect port
+      headset: { state: absent, note: "No 3.5 mm headset jack on this model (RUN-QQ6GJ8XG27).", checked: 2026-12 }
+      battery: { state: works, note: "Battery charge and status report cleanly through qcom-battmgr (RUN-P567SGWQTY).", version: "7.3.6-50", checked: 2026-12 }
+      charging: { state: works, note: "USB-C Power Delivery charging works on both USB-C ports (RUN-P567SGWQTY).", version: "7.3.6-50", checked: 2026-12 }
+      lid: { state: works, note: "Keyboard cover lid switch reports close and open events cleanly and sleeps while closed (RUN-ZTACPSVSPQ).", version: "7.3.6-47", checked: 2026-12 }
+      suspend: { state: works, note: "Suspends and resumes cleanly in s2idle with Wi-Fi, Bluetooth, ADSP, and touchscreen (iptsd) intact (RUN-HWKVXHNNS8).", version: "7.3.6-47", checked: 2026-12 }
+      usb: { state: works, note: "Both USB-C ports detect 5 Gb/s SuperSpeed USB devices cleanly (RUN-PGH94TWFEJ).", version: "7.3.6-47", checked: 2026-12 }
+      external-display: { state: works, note: "DisplayPort over USB-C drives 3840x2160 at 60 Hz and recovers cleanly after replug (RUN-ERNRJHZ6D5).", version: "7.3.6-47", checked: 2026-12 }
+      hdmi: { state: absent, note: "No built-in HDMI port; external displays connect via USB-C / USB4 (RUN-C54NJKDNE8).", checked: 2026-12 }
+      ethernet: { state: absent, note: "No built-in Ethernet port (RUN-GTYPKNESXP).", checked: 2026-12 }
+      camera: { state: works, note: "Front Sony IMX681 (1-trio C-PHY via phy-qcom-mipi-csi2), rear OmniVision OV13858, and front IR ST VD55G0 (hidden from desktop pickers by WirePlumber) with PM8010 PMIC and per-camera privacy LEDs all work since linux-omarchy 7.3.6-49, linux-omarchy-dtbs 7.3-143, and microsoft-surface-pro-12th-edition-support 1-6 (omarchy-pkgs#5188, RUN-8ZA2SGVYQY).", version: "7.3.6-50", checked: 2026-12 }
+      video-decode: { state: works, note: "Qualcomm Iris hardware video decoding works out of the box since microsoft-surface-pro-12th-edition-firmware 20261208-1 (omarchy-pkgs#5166), decoding 60 frames of 720p H.264 in 0.1 s (RUN-FMM6RKKGXE).", version: "7.3.6-47", checked: 2026-12 }
+      cdsp: { state: works, note: "CDSP (Hexagon NPU) runs cleanly from microsoft-surface-pro-12th-edition-firmware (qccdsp8480.mbn, RUN-P567SGWQTY).", version: "7.3.6-50", checked: 2026-12 }
+      fans: { state: works, note: "76 temperature sensors respond to load and surface_fan ramps cleanly from 0 to 1543 rpm under load (RUN-P36WAHKF2C, RUN-P567SGWQTY).", version: "7.3.6-50", checked: 2026-12 }
+      fingerprint: { state: absent, note: "No fingerprint reader on this model (RUN-GGW2KSC34T).", checked: 2026-12 }
+      tpm: { state: works, note: "Qualcomm SPSS TPM 2.0 (/dev/tpm0, MSFT Pluton.TPM.Q) works cleanly since linux-omarchy 7.3.6-47 and linux-omarchy-dtbs 7.3-140 (omarchy-pkgs#5120, RUN-P567SGWQTY).", version: "7.3.6-50", checked: 2026-12 }
   acer-swift-spin-14-ai-sfsp14-q51t:
     checks:
       touchscreen:

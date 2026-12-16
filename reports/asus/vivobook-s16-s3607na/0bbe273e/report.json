@@ -1,0 +1,286 @@
+{
+  "format": 2,
+  "tool": "1.4.0",
+  "id": "0bbe273e",
+  "created": "2026-12-15",
+  "os": "Windows 11 Professional 26H1 (build 28000.1, Arm64)",
+  "identity": {
+    "manufacturer": "ASUS",
+    "family": "Vivobook S16",
+    "productName": "Vivobook S16 S3607NA",
+    "sku": " ",
+    "version": "1.0       ",
+    "baseboardManufacturer": "ASUSTeK COMPUTER INC.",
+    "baseboardProduct": "S3607NA",
+    "biosVendor": "Insyde",
+    "biosVersion": "S3607NA.313",
+    "biosDate": "04/23/2026",
+    "biosMajor": 3,
+    "biosMinor": 19,
+    "enclosureType": 10
+  },
+  "processor": "Snapdragon(R) X2 Elite - X2E88100 - Qualcomm Oryon(TM) CPU",
+  "panel": "SDC4211",
+  "chids": [
+    {
+      "type": "1",
+      "fields": "MFP---BvRr--",
+      "value": "0f34b620-85fe-5ea1-a2cc-f335e0ffd3ef"
+    },
+    {
+      "type": "2",
+      "fields": "M-P---BvRr--",
+      "value": "e460f80f-e997-5355-842f-ccb5e5e1fc9b"
+    },
+    {
+      "type": "5",
+      "fields": "MFP---------",
+      "value": "2b1324fd-ae4f-58e2-b496-f0e16c699f43"
+    },
+    {
+      "type": "8",
+      "fields": "M-P-mp------",
+      "value": "be6c9db8-5407-551c-8a31-e6baf2be10fb"
+    },
+    {
+      "type": "9",
+      "fields": "M-P---------",
+      "value": "185f7553-ed73-5379-ab10-77cbe7f3a2f0"
+    },
+    {
+      "type": "10",
+      "fields": "MF--mp------",
+      "value": "846511b0-8cc9-502f-969c-4da75d718144"
+    },
+    {
+      "type": "11",
+      "fields": "MF----------",
+      "value": "389ee507-fbe8-523c-a485-bd667da17ee6"
+    },
+    {
+      "type": "12",
+      "fields": "M---------e-",
+      "value": "a29d04c1-686b-5861-9ff7-cadf33cbcb97"
+    },
+    {
+      "type": "13",
+      "fields": "M---mp------",
+      "value": "5bf0be2b-f4d0-5c41-8c56-894b9dc422a6"
+    },
+    {
+      "type": "14",
+      "fields": "M-----------",
+      "value": "c4e7b7b9-2520-5397-8040-8ac279f540d8"
+    },
+    {
+      "type": "ext0",
+      "fields": "MFP--------E",
+      "value": "9e9ea956-6b81-511f-a6d6-07adfbbdc7d8"
+    },
+    {
+      "type": "ext1",
+      "fields": "MF---------E",
+      "value": "235d00e3-01a6-551b-94ff-ce620f7d2cb2"
+    }
+  ],
+  "windowsChids": [
+    "0f34b620-85fe-5ea1-a2cc-f335e0ffd3ef",
+    "e460f80f-e997-5355-842f-ccb5e5e1fc9b",
+    "2b1324fd-ae4f-58e2-b496-f0e16c699f43",
+    "185f7553-ed73-5379-ab10-77cbe7f3a2f0",
+    "389ee507-fbe8-523c-a485-bd667da17ee6",
+    "a29d04c1-686b-5861-9ff7-cadf33cbcb97",
+    "c4e7b7b9-2520-5397-8040-8ac279f540d8"
+  ],
+  "smbiosVersion": "3.8",
+  "acpi": [
+    {
+      "signature": "FACP",
+      "file": "acpi/facp.dat",
+      "size": 276,
+      "revision": 6,
+      "oemId": "_ASUS_",
+      "oemTableId": "Notebook",
+      "oemRevision": 1
+    },
+    {
+      "signature": "DSDT",
+      "file": "acpi/dsdt.dat",
+      "size": 522796,
+      "revision": 2,
+      "oemId": "_ASUS_",
+      "oemTableId": "Notebook",
+      "oemRevision": 1
+    },
+    {
+      "signature": "APIC",
+      "file": "acpi/apic.dat",
+      "size": 1529,
+      "revision": 5,
+      "oemId": "_ASUS_",
+      "oemTableId": "Notebook",
+      "oemRevision": 1
+    },
+    {
+      "signature": "BERT",
+      "file": "acpi/bert.dat",
+      "size": 48,
+      "revision": 1,
+      "oemId": "_ASUS_",
+      "oemTableId": "Notebook",
+      "oemRevision": 1
+    },
+    {
+      "signature": "BGRT",
+      "file": "acpi/bgrt.dat",
+      "size": 56,
+      "revision": 1,
+      "oemId": "_ASUS_",
+      "oemTableId": "Notebook",
+      "oemRevision": 1
+    },
+    {
+      "signature": "CSRT",
+      "file": "acpi/csrt.dat",
+      "size": 50906,
+      "revision": 0,
+      "oemId": "_ASUS_",
+      "oemTableId": "Notebook",
+      "oemRevision": 1
+    },
+    {
+      "signature": "DBG2",
+      "file": "acpi/dbg2.dat",
+      "size": 1518,
+      "revision": 1,
+      "oemId": "_ASUS_",
+      "oemTableId": "Notebook",
+      "oemRevision": 1
+    },
+    {
+      "signature": "FACS",
+      "file": "acpi/facs.dat",
+      "size": 64,
+      "revision": 0,
+      "oemId": "",
+      "oemTableId": "",
+      "oemRevision": 0
+    },
+    {
+      "signature": "FPDT",
+      "file": "acpi/fpdt.dat",
+      "size": 52,
+      "revision": 1,
+      "oemId": "_ASUS_",
+      "oemTableId": "Notebook",
+      "oemRevision": 1
+    },
+    {
+      "signature": "GTDT",
+      "file": "acpi/gtdt.dat",
+      "size": 156,
+      "revision": 3,
+      "oemId": "_ASUS_",
+      "oemTableId": "Notebook",
+      "oemRevision": 1
+    },
+    {
+      "signature": "IORT",
+      "file": "acpi/iort.dat",
+      "size": 6074,
+      "revision": 0,
+      "oemId": "_ASUS_",
+      "oemTableId": "Notebook",
+      "oemRevision": 1
+    },
+    {
+      "signature": "MCFG",
+      "file": "acpi/mcfg.dat",
+      "size": 172,
+      "revision": 1,
+      "oemId": "_ASUS_",
+      "oemTableId": "Notebook",
+      "oemRevision": 1
+    },
+    {
+      "signature": "PPTT",
+      "file": "acpi/pptt.dat",
+      "size": 738,
+      "revision": 1,
+      "oemId": "_ASUS_",
+      "oemTableId": "Notebook",
+      "oemRevision": 1
+    },
+    {
+      "signature": "SDEV",
+      "file": "acpi/sdev.dat",
+      "size": 110,
+      "revision": 1,
+      "oemId": "_ASUS_",
+      "oemTableId": "Notebook",
+      "oemRevision": 1
+    },
+    {
+      "signature": "SPCR",
+      "file": "acpi/spcr.dat",
+      "size": 80,
+      "revision": 2,
+      "oemId": "_ASUS_",
+      "oemTableId": "Notebook",
+      "oemRevision": 1
+    },
+    {
+      "signature": "TPM2",
+      "file": "acpi/tpm2.dat",
+      "size": 84,
+      "revision": 3,
+      "oemId": "_ASUS_",
+      "oemTableId": "Notebook",
+      "oemRevision": 1
+    },
+    {
+      "signature": "UEFI",
+      "file": "acpi/uefi.dat",
+      "size": 438,
+      "revision": 1,
+      "oemId": "INSYDE",
+      "oemTableId": "H2O BIOS",
+      "oemRevision": 1
+    },
+    {
+      "signature": "XSDT",
+      "file": "acpi/xsdt.dat",
+      "size": 164,
+      "revision": 1,
+      "oemId": "_ASUS_",
+      "oemTableId": "Notebook",
+      "oemRevision": 1
+    }
+  ],
+  "displays": [
+    {
+      "file": "edid/0-SDC4211-internal.bin",
+      "panel": "SDC4211",
+      "internal": true
+    }
+  ],
+  "redactions": [
+    "System serial number",
+    "System UUID",
+    "Baseboard serial number",
+    "Baseboard asset tag",
+    "Chassis serial number",
+    "Chassis asset tag",
+    "Processor serial number",
+    "Battery serial number",
+    "SoC serial number in the ACPI tables (SOSN)",
+    "Display serial numbers in EDID",
+    "MSDM ACPI table (holds the Windows product key)",
+    "32 Bluetooth, printer, drive, network and audio-endpoint devices",
+    "The computer and user names, wherever they appear",
+    "USB serial numbers and MAC addresses in device IDs",
+    "Serial numbers and the system UUID, wherever else they appear",
+    "13 registry values and properties named as serial numbers, addresses or identifiers"
+  ],
+  "problems": []
+}

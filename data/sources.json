@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-07T05:30:40.953Z",
+  "collected": "2026-12-16T05:30:12.754Z",
   "kernelReleases": [
     "v5.10",
     "v5.11",
@@ -44,7 +44,7 @@
     "v261",
     "v262"
   ],
-  "linuxNext": "20261204",
+  "linuxNext": "20261215",
   "deviceTrees": [
     {
       "file": "glymur-asus-ascent-qn10.dts",
@@ -1200,6 +1200,25 @@
       ]
     },
     {
+      "file": "sc7280-samsung-galaxy-book2-go.dts",
+      "firstRelease": null,
+      "inNext": true,
+      "model": "Samsung Galaxy Book2 Go",
+      "compatible": [
+        "samsung,galaxy-book2-go",
+        "qcom,sc7280"
+      ],
+      "firmware": [
+        "qcom/sc7280/Samsung/galaxy-book2-go/qcdxkmsuc7280.mbn",
+        "qcom/sc7280/Samsung/galaxy-book2-go/ipa_fws.elf",
+        "qcom/sc7280/Samsung/galaxy-book2-go/qcadsp7280.mbn",
+        "qcom/sc7280/Samsung/galaxy-book2-go/qccdsp7280.mbn",
+        "qcom/sc7280/Samsung/galaxy-book2-go/qcmpss7280.mbn",
+        "qcom/sc7280/Samsung/galaxy-book2-go/wpss.mbn",
+        "qcom/sc7280/Samsung/galaxy-book2-go/qcvss7280.mbn"
+      ]
+    },
+    {
       "file": "sc8180x-lenovo-flex-5g.dts",
       "firstRelease": "v6.5",
       "inNext": true,
@@ -1362,6 +1381,25 @@
         "qcom/x1e80100/Thundercomm/DEVKIT/adsp_dtbs.elf",
         "qcom/x1e80100/Thundercomm/DEVKIT/qccdsp8380.mbn",
         "qcom/x1e80100/Thundercomm/DEVKIT/cdsp_dtbs.elf"
+      ]
+    },
+    {
+      "file": "x1e78100-acer-sfa14-11.dts",
+      "firstRelease": null,
+      "inNext": true,
+      "model": "Acer Swift Go Pro AI (SFA14-11)",
+      "compatible": [
+        "acer,swift-go-sfa14-11",
+        "qcom,x1e78100",
+        "qcom,x1e80100"
+      ],
+      "firmware": [
+        "qcom/x1e80100/ACER/SFA14-11/qcdxkmsuc8380.mbn",
+        "qcom/x1e80100/ACER/SFA14-11/qcvss8380.mbn",
+        "qcom/x1e80100/ACER/SFA14-11/qcadsp8380.mbn",
+        "qcom/x1e80100/ACER/SFA14-11/adsp_dtbs.elf",
+        "qcom/x1e80100/ACER/SFA14-11/qccdsp8380.mbn",
+        "qcom/x1e80100/ACER/SFA14-11/cdsp_dtbs.elf"
       ]
     },
     {
@@ -1658,6 +1696,23 @@
       "firmware": []
     },
     {
+      "file": "x1p42100-asus-vivobook-16-x1607qa.dts",
+      "firstRelease": null,
+      "inNext": true,
+      "model": "ASUS Vivobook 16 (X1607QA)",
+      "compatible": [
+        "asus,vivobook-16-x1607qa",
+        "qcom,x1p42100"
+      ],
+      "firmware": [
+        "qcom/x1p42100/ASUSTeK/vivobook-16-x1607qa/qcdxkmsucpurwa.mbn",
+        "qcom/x1p42100/ASUSTeK/vivobook-16-x1607qa/qcadsp8380.mbn",
+        "qcom/x1p42100/ASUSTeK/vivobook-16-x1607qa/adsp_dtbs.elf",
+        "qcom/x1p42100/ASUSTeK/vivobook-16-x1607qa/qccdsp8380.mbn",
+        "qcom/x1p42100/ASUSTeK/vivobook-16-x1607qa/cdsp_dtbs.elf"
+      ]
+    },
+    {
       "file": "x1p42100-asus-vivobook-s15.dts",
       "firstRelease": "v7.1",
       "inNext": true,
@@ -1737,6 +1792,44 @@
         "qcom/x1p42100/hp/omnibook-x14/adsp_dtbs.elf",
         "qcom/x1p42100/hp/omnibook-x14/qccdsp8380.mbn",
         "qcom/x1p42100/hp/omnibook-x14/cdsp_dtbs.elf"
+      ]
+    },
+    {
+      "file": "x1p42100-lenovo-ideapad-slim5x-lcd.dts",
+      "firstRelease": null,
+      "inNext": true,
+      "model": "Lenovo IdeaPad Slim 5x 14Q8X9 (LCD)",
+      "compatible": [
+        "lenovo,ideapad-slim5x-lcd",
+        "lenovo,ideapad-5",
+        "qcom,x1p42100"
+      ],
+      "firmware": [
+        "qcom/x1p42100/LENOVO/83HL/qcdxkmsucpurwa.mbn",
+        "qcom/x1p42100/LENOVO/83HL/qcvss8380_pa.mbn",
+        "qcom/x1p42100/LENOVO/83HL/qcadsp8380.mbn",
+        "qcom/x1p42100/LENOVO/83HL/adsp_dtbs.elf",
+        "qcom/x1p42100/LENOVO/83HL/qccdsp8380.mbn",
+        "qcom/x1p42100/LENOVO/83HL/cdsp_dtbs.elf"
+      ]
+    },
+    {
+      "file": "x1p42100-lenovo-ideapad-slim5x-oled.dts",
+      "firstRelease": null,
+      "inNext": true,
+      "model": "Lenovo IdeaPad Slim 5x 14Q8X9 (OLED)",
+      "compatible": [
+        "lenovo,ideapad-slim5x-oled",
+        "lenovo,ideapad-5",
+        "qcom,x1p42100"
+      ],
+      "firmware": [
+        "qcom/x1p42100/LENOVO/83HL/qcdxkmsucpurwa.mbn",
+        "qcom/x1p42100/LENOVO/83HL/qcvss8380_pa.mbn",
+        "qcom/x1p42100/LENOVO/83HL/qcadsp8380.mbn",
+        "qcom/x1p42100/LENOVO/83HL/adsp_dtbs.elf",
+        "qcom/x1p42100/LENOVO/83HL/qccdsp8380.mbn",
+        "qcom/x1p42100/LENOVO/83HL/cdsp_dtbs.elf"
       ]
     },
     {
@@ -4328,6 +4421,45 @@
       ]
     },
     {
+      "file": "x1e80100-asus-zenbook-a14-oled.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/132",
+      "name": "ASUSTeK COMPUTER INC. ASUS Zenbook A14",
+      "compatible": "asus,zenbook-a14-ux3407qa-oled",
+      "hwids": [
+        "f84ba711-7075-5c1b-a03c-57d2521a1ac2"
+      ]
+    },
+    {
+      "file": "mahua-microsoft-surface-pro-12th-edition-lcd.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/130",
+      "name": "Microsoft Surface Pro 12th Edition (LCD)",
+      "compatible": "microsoft,surface-pro-12th-edition-lcd",
+      "hwids": [
+        "9ef8ea13-6649-571e-9a8d-c4974e5815be",
+        "b0faeec2-9ba8-5a3a-8e5c-045ccdf40a6f",
+        "0b444246-e146-5126-be30-516ff54c6f7d"
+      ]
+    },
+    {
+      "file": "mahua-microsoft-surface-pro-12th-edition.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/130",
+      "name": "Microsoft Surface Pro 12th Edition",
+      "compatible": "microsoft,surface-pro-12th-edition",
+      "hwids": [
+        "7dc9bd4f-05c7-5c14-a19a-fcf39e147fe0",
+        "d2c74220-dd0f-5bee-9eb6-17b7e4db6e13",
+        "9855103c-9033-551c-886c-fbc691b8eb1b",
+        "acabf3bf-2cbf-538e-bf59-d7082bcc27f8",
+        "977ddc72-2f26-5cd5-9b99-bb0cade87846",
+        "043210a4-af8a-5636-89eb-841d4831dc44",
+        "2cb60605-dd88-5cd1-be39-ffe0403fed02",
+        "05c381ee-b46b-5d22-866e-9f0865133a8c"
+      ]
+    },
+    {
       "file": "glymur-asus-proart-pz14-ht7407na.json",
       "state": "open",
       "url": "https://github.com/ubuntu/stubble/pull/128",
@@ -5292,6 +5424,16 @@
       "files": [
         "X1E80100-LENOVO-IdeaCentre-Mini-tplg.bin"
       ]
+    },
+    {
+      "path": "qcom/x1e80100/Thundercomm/DEVKIT",
+      "files": [
+        "adsp_dtbs.elf",
+        "cdsp_dtbs.elf",
+        "qcadsp8380.mbn",
+        "qccdsp8380.mbn",
+        "qcdxkmsuc8380.mbn"
+      ]
     }
   ],
   "firmwareMain": [
@@ -5360,6 +5502,11 @@
     "qcom/x1e80100/LENOVO/83ED/qcdxkmsuc8380.mbn",
     "qcom/x1e80100/LENOVO/83ED/qcvss8380.mbn",
     "qcom/x1e80100/LENOVO/91B6/X1E80100-LENOVO-IdeaCentre-Mini-tplg.bin",
+    "qcom/x1e80100/Thundercomm/DEVKIT/adsp_dtbs.elf",
+    "qcom/x1e80100/Thundercomm/DEVKIT/cdsp_dtbs.elf",
+    "qcom/x1e80100/Thundercomm/DEVKIT/qcadsp8380.mbn",
+    "qcom/x1e80100/Thundercomm/DEVKIT/qccdsp8380.mbn",
+    "qcom/x1e80100/Thundercomm/DEVKIT/qcdxkmsuc8380.mbn",
     "qcom/x1e80100/X1E001DE-DEVKIT-tplg.bin",
     "qcom/x1e80100/X1E80100-ACER-SWIFT-14-tplg.bin",
     "qcom/x1e80100/X1E80100-ASUS-Vivobook-16-tplg.bin",
@@ -6246,6 +6393,114 @@
       "url": "https://github.com/turbineBMW/omarchy-hardware-reports/tree/main/reports/unknown/unknown/94bdf4be"
     },
     {
+      "folder": "hardware-reports/microsoft-corporation/surface-pro-for-business-13in-12th-ed-snapdragon",
+      "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/87",
+      "repo": "turbineBMW/omarchy-hardware-reports",
+      "ref": "b137ebe2d7606cc8fc29c2ad5b05229035783deb",
+      "dir": "reports/microsoft-corporation/surface-pro-for-business-13in-12th-ed-snapdragon/191a6471",
+      "pull": {
+        "number": 87,
+        "state": "open",
+        "by": "github-actions[bot]"
+      }
+    },
+    {
+      "folder": "hardware-reports/asus/vivobook-s16-s3607na",
+      "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/85",
+      "repo": "turbineBMW/omarchy-hardware-reports",
+      "ref": "d176287ac945bb600896af1a1747d4eda06bc5db",
+      "dir": "reports/asus/vivobook-s16-s3607na/0bbe273e",
+      "pull": {
+        "number": 85,
+        "state": "open",
+        "by": "github-actions[bot]"
+      }
+    },
+    {
+      "folder": "hardware-reports/dell-inc/inspiron-14-5441",
+      "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/83",
+      "repo": "turbineBMW/omarchy-hardware-reports",
+      "ref": "05e3e094396f4707f9e61c7df58390204abbb23c",
+      "dir": "reports/dell-inc/inspiron-14-5441/a1c78b83",
+      "pull": {
+        "number": 83,
+        "state": "open",
+        "by": "github-actions[bot]"
+      }
+    },
+    {
+      "folder": "hardware-reports/samsung-electronics-co-ltd/galaxy-book-go-lte",
+      "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/81",
+      "repo": "turbineBMW/omarchy-hardware-reports",
+      "ref": "f5fb8cb8d260859d1f94d7408d9387c35301c911",
+      "dir": "reports/samsung-electronics-co-ltd/galaxy-book-go-lte/4338fec4",
+      "pull": {
+        "number": 81,
+        "state": "open",
+        "by": "github-actions[bot]"
+      }
+    },
+    {
+      "folder": "hardware-reports/microsoft-corporation/microsoft-surface-pro-11th-edition",
+      "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/79",
+      "repo": "turbineBMW/omarchy-hardware-reports",
+      "ref": "b6e03e344070f4f8d75b53cc88bf948ec557d54d",
+      "dir": "reports/microsoft-corporation/microsoft-surface-pro-11th-edition/de0f362c",
+      "pull": {
+        "number": 79,
+        "state": "open",
+        "by": "github-actions[bot]"
+      }
+    },
+    {
+      "folder": "hardware-reports/lenovo/21n1001qus",
+      "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/77",
+      "repo": "turbineBMW/omarchy-hardware-reports",
+      "ref": "3ab46547deaaa84d4d9d304f8a4c22bd77a49559",
+      "dir": "reports/lenovo/21n1001qus/8698a18f",
+      "pull": {
+        "number": 77,
+        "state": "open",
+        "by": "github-actions[bot]"
+      }
+    },
+    {
+      "folder": "hardware-reports/lenovo/83ed",
+      "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/75",
+      "repo": "turbineBMW/omarchy-hardware-reports",
+      "ref": "e345eb55a0b04523fd3a04a394bc3a586ed65fc2",
+      "dir": "reports/lenovo/83ed/a6d8d41f",
+      "pull": {
+        "number": 75,
+        "state": "open",
+        "by": "github-actions[bot]"
+      }
+    },
+    {
+      "folder": "hardware-reports/fujitsu-client-computing-limited/fmvuh09001",
+      "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/73",
+      "repo": "turbineBMW/omarchy-hardware-reports",
+      "ref": "92f365b4e54b4b81cc119b25f160dbc79a745cf3",
+      "dir": "reports/fujitsu-client-computing-limited/fmvuh09001/5742c5b1",
+      "pull": {
+        "number": 73,
+        "state": "open",
+        "by": "github-actions[bot]"
+      }
+    },
+    {
+      "folder": "hardware-reports/lenovo/83hl",
+      "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/72",
+      "repo": "turbineBMW/omarchy-hardware-reports",
+      "ref": "0e2679de70036e19a160d59f76e2b782e771bfbf",
+      "dir": "reports/lenovo/83hl/f270f779",
+      "pull": {
+        "number": 72,
+        "state": "open",
+        "by": "github-actions[bot]"
+      }
+    },
+    {
       "folder": "hardware-reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon",
       "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/69",
       "repo": "turbineBMW/omarchy-hardware-reports",
@@ -6390,7 +6645,7 @@
     "channels": [
       {
         "name": "stable",
-        "kernel": "7.3.6-29",
+        "kernel": "7.3.6-47",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -6423,6 +6678,7 @@
           "mahua-hp-omnibook-x16.dts",
           "mahua-lenovo-thinkpad-t14s-gen7-lcd.dts",
           "mahua-microsoft-surface-pro-12th-edition.dts",
+          "mahua-microsoft-surface-pro-12th-edition-lcd.dts",
           "msm8998-asus-novago-tp370ql.dts",
           "msm8998-hp-envy-x2.dts",
           "msm8998-lenovo-miix-630.dts",
@@ -6492,6 +6748,7 @@
           "x1p42100-acer-swift-go14-01.dts",
           "x1p42100-asus-proart-pz13.dts",
           "x1p42100-asus-vivobook-s14.dts",
+          "x1p42100-asus-vivobook-s14-lcd.dts",
           "x1p42100-asus-vivobook-s15.dts",
           "x1p42100-asus-vivobook-s16.dts",
           "x1p42100-asus-vivobook-s16-lcd.dts",
@@ -6596,6 +6853,7 @@
           "mahua-hp-omnibook-5-bf1xxx.json",
           "mahua-hp-omnibook-x16.json",
           "mahua-lenovo-thinkpad-t14s-gen7-lcd.json",
+          "mahua-microsoft-surface-pro-12th-edition-lcd.json",
           "mahua-microsoft-surface-pro-12th-edition.json",
           "msm8998-asus-novago-tp370ql.json",
           "msm8998-hp-envy-x2.json",
@@ -6631,6 +6889,7 @@
           "x1p42100-acer-aspire-14-ai.json",
           "x1p42100-acer-aspire-16-ai.json",
           "x1p42100-asus-proart-pz13.json",
+          "x1p42100-asus-vivobook-s14-lcd.json",
           "x1p42100-asus-vivobook-s14.json",
           "x1p42100-asus-vivobook-s16-lcd.json",
           "x1p42100-asus-vivobook-s16.json",
@@ -7656,7 +7915,7 @@
       },
       {
         "name": "rc",
-        "kernel": "7.3.6-29",
+        "kernel": "7.3.6-47",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -7689,6 +7948,7 @@
           "mahua-hp-omnibook-x16.dts",
           "mahua-lenovo-thinkpad-t14s-gen7-lcd.dts",
           "mahua-microsoft-surface-pro-12th-edition.dts",
+          "mahua-microsoft-surface-pro-12th-edition-lcd.dts",
           "msm8998-asus-novago-tp370ql.dts",
           "msm8998-hp-envy-x2.dts",
           "msm8998-lenovo-miix-630.dts",
@@ -7758,6 +8018,7 @@
           "x1p42100-acer-swift-go14-01.dts",
           "x1p42100-asus-proart-pz13.dts",
           "x1p42100-asus-vivobook-s14.dts",
+          "x1p42100-asus-vivobook-s14-lcd.dts",
           "x1p42100-asus-vivobook-s15.dts",
           "x1p42100-asus-vivobook-s16.dts",
           "x1p42100-asus-vivobook-s16-lcd.dts",
@@ -7862,6 +8123,7 @@
           "mahua-hp-omnibook-5-bf1xxx.json",
           "mahua-hp-omnibook-x16.json",
           "mahua-lenovo-thinkpad-t14s-gen7-lcd.json",
+          "mahua-microsoft-surface-pro-12th-edition-lcd.json",
           "mahua-microsoft-surface-pro-12th-edition.json",
           "msm8998-asus-novago-tp370ql.json",
           "msm8998-hp-envy-x2.json",
@@ -7897,6 +8159,7 @@
           "x1p42100-acer-aspire-14-ai.json",
           "x1p42100-acer-aspire-16-ai.json",
           "x1p42100-asus-proart-pz13.json",
+          "x1p42100-asus-vivobook-s14-lcd.json",
           "x1p42100-asus-vivobook-s14.json",
           "x1p42100-asus-vivobook-s16-lcd.json",
           "x1p42100-asus-vivobook-s16.json",
@@ -8919,7 +9182,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.6-42",
+        "kernel": "7.3.8-15",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -9006,6 +9269,7 @@
           "x1e80100-dell-inspiron-14-plus-7441.dts",
           "x1e80100-dell-latitude-7455.dts",
           "x1e80100-dell-xps13-9345.dts",
+          "x1e80100-google-mica.dts",
           "x1e80100-honor-magicbook-art-14.dts",
           "x1e80100-hp-elitebook-ultra-g1q.dts",
           "x1e80100-hp-omnibook-x14.dts",
@@ -9177,6 +9441,7 @@
           "x1p42100-hp-omnibook-x14-kr0.json",
           "x1p42100-hp-omnibook-x16-cp0.json",
           "x1p42100-hp-probook-4-g1q.json",
+          "x1p42100-lenovo-ideapad-slim5x-lcd.json",
           "x1p42100-microsoft-surface-laptop-13.json",
           "x1p42100-microsoft-surface-pro-12in.json",
           "x1p42100-samsung-galaxy-book4-edge-15.json",
@@ -10032,7 +10297,8 @@
             "qcom/glymur/microsoft/mahua/adspua.jsn",
             "qcom/glymur/microsoft/mahua/cdsp_dtbs.elf",
             "qcom/glymur/microsoft/mahua/qcadsp8480.mbn",
-            "qcom/glymur/microsoft/mahua/qccdsp8480.mbn"
+            "qcom/glymur/microsoft/mahua/qccdsp8480.mbn",
+            "qcom/glymur/microsoft/mahua/qcvss8480-rel0048.mbn"
           ],
           "microsoft-surface-laptop-8-support": [
             "qcom/glymur/GLYMUR-Microsoft-Surface-Laptop-8-tplg.bin"
@@ -11639,6 +11905,19 @@
           "qcom/x1p42100/ASUSTeK/vivobook-s14/qccdsp8380.mbn",
           "qcom/x1p42100/ASUSTeK/vivobook-s14/cdsp_dtbs.elf"
         ]
+      },
+      {
+        "file": "x1e80100-google-mica.dts",
+        "model": "Dell XPS 13 9345 Googlebook",
+        "compatible": [
+          "google,mica",
+          "qcom,x1e80100"
+        ],
+        "patch": "linux-omarchy-dtbs/0136-arm64-dts-qcom-Add-the-Dell-XPS-13-9345-Googlebook.patch",
+        "firmware": [
+          "qcom/x1e80100/google/mica/adsp.mdt",
+          "qcom/x1e80100/google/mica/adsp_dtb.mdt"
+        ]
       }
     ],
     "kernelChangedFirmware": {
@@ -11973,11 +12252,11 @@
         "name": "Microsoft Surface Pro 12th Edition (Snapdragon, LCD)",
         "compatible": "microsoft,surface-pro-12th-edition-lcd",
         "hwids": [
-          "86fa2062-e805-5257-959b-db5d8ef9144e",
-          "99adb400-2fd9-5fe7-b82e-d8013c5414f5",
-          "58e8d5ab-b9ce-5696-80f0-d0983855f579",
-          "d2da6beb-0570-5cf9-993d-5a7376456d75",
-          "648fbdd0-69a6-5448-98e7-263629f61258"
+          "9ef8ea13-6649-571e-9a8d-c4974e5815be",
+          "0b444246-e146-5126-be30-516ff54c6f7d",
+          "1135ab4e-c4fc-5863-86dc-471bf3487e31",
+          "952fee75-0e78-53eb-be8e-dfa23ae11d71",
+          "fd553cbb-1d80-51c9-8a73-090417e14c09"
         ]
       },
       {
@@ -12579,7 +12858,19 @@
           "292909ae-0328-5ee8-b965-f8d64266ea1f",
           "f110a06d-0540-5b88-9dab-25f4f1f2073d",
           "11c02816-fd4f-554c-945d-06331bb5089a",
-          "402dea86-8a39-50fc-84b4-2e373e1bb25a"
+          "402dea86-8a39-50fc-84b4-2e373e1bb25a",
+          "0f0af504-ffe8-5467-8bb6-1f9264c0dd0f",
+          "3e6ea0af-af3b-5d85-b760-63adf6355e75",
+          "c4327e0d-24d9-5f4f-bda7-e6e0f946f34c",
+          "adff40e6-76ea-596b-b37f-d4cb9e273222",
+          "d99b548c-4145-5ef9-af27-3dff731f8512",
+          "8afa7d9f-3f01-582d-a186-7bd542298f91",
+          "8c278044-0423-535d-91fb-b9f737c3773a",
+          "0f494011-e802-510e-8134-d6770c153adf",
+          "d8bc7a2f-05f0-5983-abb2-b0ffcbe47bf4",
+          "f2d7abf1-668c-5adf-94f8-5231d3f92e0f",
+          "be47367f-a666-5bc3-aa35-ef681c846099",
+          "c97daef6-221d-5565-974a-9e14acc519bd"
         ]
       },
       {
@@ -12699,6 +12990,17 @@
         ]
       },
       {
+        "file": "x1p42100-lenovo-ideapad-slim5x-lcd.json",
+        "recipe": "pkgbuilds/linux-omarchy-dtbs",
+        "name": "LENOVO IdeaPad Slim 5 14Q8X9 (LCD)",
+        "compatible": "lenovo,ideapad-slim5x-lcd",
+        "hwids": [
+          "537915b2-cb53-538f-82db-6441dc40450c",
+          "2f8500c2-c620-538a-996e-af4c8b4ff5d4",
+          "f8f17491-7637-56d6-a368-2a3e1610fe8f"
+        ]
+      },
+      {
         "file": "x1p42100-microsoft-surface-laptop-13.json",
         "recipe": "pkgbuilds/linux-omarchy-dtbs",
         "name": "Microsoft Surface Laptop 13-inch (2095)",
@@ -12759,7 +13061,11 @@
           "5e6923e9-1305-5d37-b507-953cf63f106c",
           "3ab0bff8-9444-58e8-9130-eb9469bb0078",
           "7f89e5f5-d13c-5489-a568-af56ff6fdbed",
-          "60620447-0951-5151-8768-e9bca54efaff"
+          "60620447-0951-5151-8768-e9bca54efaff",
+          "a625fbe7-d5a7-5ccf-86cf-1e70c6f9d2aa",
+          "3528b670-da67-5665-8a08-a122a99dc3fa",
+          "771df721-9a0c-5909-b4f4-85f7242986cf",
+          "7223fb22-3965-51b6-ba75-5413c11e23d6"
         ]
       },
       {
@@ -12775,33 +13081,51 @@
       }
     ],
     "image": {
-      "version": "2026.12.06.533",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.06.533/omarchy-edge-2026.12.06.533-snapdragon.iso",
-      "kernel": "7.3.6-34-omarchy"
+      "version": "2026.12.15.542",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.15.542/omarchy-edge-2026.12.15.542-snapdragon.iso",
+      "kernel": "7.3.8-14-omarchy"
     },
     "armImage": {
-      "version": "2026.12.06.533",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.06.533/omarchy-edge-2026.12.06.533-aarch64.iso",
-      "kernel": "7.3.6-34-omarchy"
+      "version": "2026.12.15.542",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.15.542/omarchy-edge-2026.12.15.542-aarch64.iso",
+      "kernel": "7.3.8-14-omarchy"
     },
     "pulls": [
       {
-        "number": 3989,
-        "title": "Add the Dell XPS 13 9345 Googlebook (Snapdragon X1E80100, Chrome OS firmware)",
-        "url": "https://github.com/omacom/omarchy-pkgs/pull/3989",
-        "draft": true,
-        "deviceTrees": [
-          {
-            "file": "x1e80100-google-mica.dts",
-            "model": "Dell XPS 13 9345 Googlebook",
-            "compatible": [
-              "google,mica",
-              "qcom,x1e80100"
-            ]
-          }
-        ],
+        "number": 5756,
+        "title": "Enable HDMI, wired audio and both USB4 ports on the ASUS Vivobook S16 S3607NA",
+        "url": "https://github.com/omacom/omarchy-pkgs/pull/5756",
+        "draft": false,
+        "deviceTrees": [],
         "ids": [],
-        "firmware": []
+        "firmware": [
+          "qcom/glymur/ASUSTeK/S3607NA/adsp_dtbs.elf",
+          "qcom/glymur/ASUSTeK/S3607NA/adspr.jsn",
+          "qcom/glymur/ASUSTeK/S3607NA/adsps.jsn",
+          "qcom/glymur/ASUSTeK/S3607NA/adspua.jsn",
+          "qcom/glymur/ASUSTeK/S3607NA/cdsp_dtbs.elf",
+          "qcom/glymur/ASUSTeK/S3607NA/qcadsp8480.mbn",
+          "qcom/glymur/ASUSTeK/S3607NA/qccdsp8480.mbn",
+          "qcom/glymur/ASUSTeK/S3607NA/usb4-router-legacy.bin",
+          "qcom/glymur/ASUSTeK/S3607NA/usb4-router-v2.bin"
+        ]
+      },
+      {
+        "number": 5591,
+        "title": "hp-omnibook-x16-firmware (20261102-3), linux-omarchy-dtbs (7.3-170): HP OmniBook X 14-kr1xxx Iris video codec",
+        "url": "https://github.com/omacom/omarchy-pkgs/pull/5591",
+        "draft": false,
+        "deviceTrees": [],
+        "ids": [],
+        "firmware": [
+          "qcom/glymur/hp/omnibook-x16/adsp_dtbs.elf",
+          "qcom/glymur/hp/omnibook-x16/adspr.jsn",
+          "qcom/glymur/hp/omnibook-x16/adsps.jsn",
+          "qcom/glymur/hp/omnibook-x16/adspua.jsn",
+          "qcom/glymur/hp/omnibook-x16/cdsp_dtbs.elf",
+          "qcom/glymur/hp/omnibook-x16/qcadsp8480.mbn",
+          "qcom/glymur/hp/omnibook-x16/qccdsp8480.mbn"
+        ]
       }
     ]
   }

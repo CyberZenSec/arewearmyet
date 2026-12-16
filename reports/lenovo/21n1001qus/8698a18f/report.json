@@ -1,0 +1,308 @@
+{
+  "format": 2,
+  "tool": "1.4.0",
+  "id": "8698a18f",
+  "created": "2026-12-09",
+  "os": "Windows 11 Professional 24H2 (build 26100.4946, Arm64)",
+  "identity": {
+    "manufacturer": "LENOVO",
+    "family": "ThinkPad T14s Gen 6",
+    "productName": "21N1001QUS",
+    "sku": "LENOVO_MT_21N1_BU_Think_FM_ThinkPad T14s Gen 6",
+    "version": "ThinkPad T14s Gen 6",
+    "baseboardManufacturer": "LENOVO",
+    "baseboardProduct": "21N1001QUS",
+    "biosVendor": "LENOVO",
+    "biosVersion": "N42ET59W (1.33 )",
+    "biosDate": "09/12/2024",
+    "biosMajor": 1,
+    "biosMinor": 33,
+    "enclosureType": 10
+  },
+  "processor": "Snapdragon(R) X Elite - X1E78100 - Qualcomm(R) Oryon(TM) CPU",
+  "panel": "LEN403d",
+  "chids": [
+    {
+      "type": "0",
+      "fields": "MFPS--BvRr--",
+      "value": "8251bce8-9456-5a2d-8a71-89be000bdf92"
+    },
+    {
+      "type": "1",
+      "fields": "MFP---BvRr--",
+      "value": "ae06b968-2836-5f5e-a372-54a18a2e898f"
+    },
+    {
+      "type": "2",
+      "fields": "M-P---BvRr--",
+      "value": "24f88efa-e4fc-59e0-a862-b01754a42f8f"
+    },
+    {
+      "type": "3",
+      "fields": "MFPSmp------",
+      "value": "fd61f683-5188-5375-9cd6-08a11eceb217"
+    },
+    {
+      "type": "4",
+      "fields": "MFPS--------",
+      "value": "59f7c5d0-1f33-576e-a966-46343a91476b"
+    },
+    {
+      "type": "5",
+      "fields": "MFP---------",
+      "value": "7982487f-ca7c-5d8d-a3a3-e0e42d3de41f"
+    },
+    {
+      "type": "6",
+      "fields": "M--Smp------",
+      "value": "960344d7-6970-549b-b712-f612c098c33e"
+    },
+    {
+      "type": "7",
+      "fields": "M--S--------",
+      "value": "8c602147-5363-5374-859e-8b7fe2d4d3ce"
+    },
+    {
+      "type": "8",
+      "fields": "M-P-mp------",
+      "value": "6176031e-8020-5317-adc9-2d3fa1fa5b9e"
+    },
+    {
+      "type": "9",
+      "fields": "M-P---------",
+      "value": "be36390b-c323-58b9-8974-9d4d77a002cd"
+    },
+    {
+      "type": "10",
+      "fields": "MF--mp------",
+      "value": "82eaa601-b528-50e1-92e9-f07ddc4557e4"
+    },
+    {
+      "type": "11",
+      "fields": "MF----------",
+      "value": "431ff9e9-cd92-51c1-8917-46b0a0ef147c"
+    },
+    {
+      "type": "12",
+      "fields": "M---------e-",
+      "value": "e093d715-70f7-51f4-b6c8-b4a7e31def85"
+    },
+    {
+      "type": "13",
+      "fields": "M---mp------",
+      "value": "9d55ce09-af4f-5b29-86eb-0a18968ab0d1"
+    },
+    {
+      "type": "14",
+      "fields": "M-----------",
+      "value": "6de5d951-d755-576b-bd09-c5cf66b27234"
+    },
+    {
+      "type": "ext0",
+      "fields": "MFP--------E",
+      "value": "b245e204-2038-5319-bb70-44be30318952"
+    },
+    {
+      "type": "ext1",
+      "fields": "MF---------E",
+      "value": "cc02f348-941b-57ff-b1ca-22040e4a7e3b"
+    },
+    {
+      "type": "ext2",
+      "fields": "M--S-------E",
+      "value": "f7b68347-d42f-5070-9aab-22d5aa3514e8"
+    }
+  ],
+  "windowsChids": [
+    "8251bce8-9456-5a2d-8a71-89be000bdf92",
+    "ae06b968-2836-5f5e-a372-54a18a2e898f",
+    "24f88efa-e4fc-59e0-a862-b01754a42f8f",
+    "59f7c5d0-1f33-576e-a966-46343a91476b",
+    "7982487f-ca7c-5d8d-a3a3-e0e42d3de41f",
+    "8c602147-5363-5374-859e-8b7fe2d4d3ce",
+    "be36390b-c323-58b9-8974-9d4d77a002cd",
+    "431ff9e9-cd92-51c1-8917-46b0a0ef147c",
+    "e093d715-70f7-51f4-b6c8-b4a7e31def85",
+    "6de5d951-d755-576b-bd09-c5cf66b27234"
+  ],
+  "smbiosVersion": "3.3",
+  "acpi": [
+    {
+      "signature": "FACP",
+      "file": "acpi/facp.dat",
+      "size": 276,
+      "revision": 5,
+      "oemId": "LENOVO",
+      "oemTableId": "TP-N42",
+      "oemRevision": 4912
+    },
+    {
+      "signature": "DSDT",
+      "file": "acpi/dsdt.dat",
+      "size": 339714,
+      "revision": 2,
+      "oemId": "LENOVO",
+      "oemTableId": "SDM8380",
+      "oemRevision": 3
+    },
+    {
+      "signature": "SSDT",
+      "file": "acpi/ssdt.dat",
+      "size": 123,
+      "revision": 2,
+      "oemId": "LENOVO",
+      "oemTableId": "RamDisk",
+      "oemRevision": 4096
+    },
+    {
+      "signature": "APIC",
+      "file": "acpi/apic.dat",
+      "size": 1049,
+      "revision": 5,
+      "oemId": "LENOVO",
+      "oemTableId": "TP-N42",
+      "oemRevision": 4912
+    },
+    {
+      "signature": "BGRT",
+      "file": "acpi/bgrt.dat",
+      "size": 56,
+      "revision": 1,
+      "oemId": "LENOVO",
+      "oemTableId": "TP-N42",
+      "oemRevision": 4912
+    },
+    {
+      "signature": "CSRT",
+      "file": "acpi/csrt.dat",
+      "size": 47278,
+      "revision": 0,
+      "oemId": "LENOVO",
+      "oemTableId": "TP-N42",
+      "oemRevision": 4912
+    },
+    {
+      "signature": "DBG2",
+      "file": "acpi/dbg2.dat",
+      "size": 1518,
+      "revision": 1,
+      "oemId": "LENOVO",
+      "oemTableId": "TP-N42",
+      "oemRevision": 4912
+    },
+    {
+      "signature": "FACS",
+      "file": "acpi/facs.dat",
+      "size": 64,
+      "revision": 0,
+      "oemId": "",
+      "oemTableId": "",
+      "oemRevision": 0
+    },
+    {
+      "signature": "FPDT",
+      "file": "acpi/fpdt.dat",
+      "size": 52,
+      "revision": 1,
+      "oemId": "LENOVO",
+      "oemTableId": "TP-N42",
+      "oemRevision": 4912
+    },
+    {
+      "signature": "GTDT",
+      "file": "acpi/gtdt.dat",
+      "size": 156,
+      "revision": 2,
+      "oemId": "LENOVO",
+      "oemTableId": "TP-N42",
+      "oemRevision": 4912
+    },
+    {
+      "signature": "IORT",
+      "file": "acpi/iort.dat",
+      "size": 5285,
+      "revision": 0,
+      "oemId": "LENOVO",
+      "oemTableId": "TP-N42",
+      "oemRevision": 4912
+    },
+    {
+      "signature": "MCFG",
+      "file": "acpi/mcfg.dat",
+      "size": 172,
+      "revision": 1,
+      "oemId": "LENOVO",
+      "oemTableId": "TP-N42",
+      "oemRevision": 4912
+    },
+    {
+      "signature": "PPTT",
+      "file": "acpi/pptt.dat",
+      "size": 570,
+      "revision": 1,
+      "oemId": "Lenovo",
+      "oemTableId": "TP-N42",
+      "oemRevision": 576
+    },
+    {
+      "signature": "SDEV",
+      "file": "acpi/sdev.dat",
+      "size": 110,
+      "revision": 1,
+      "oemId": "LENOVO",
+      "oemTableId": "TP-N42",
+      "oemRevision": 4912
+    },
+    {
+      "signature": "SPCR",
+      "file": "acpi/spcr.dat",
+      "size": 80,
+      "revision": 2,
+      "oemId": "LENOVO",
+      "oemTableId": "TP-N42",
+      "oemRevision": 4912
+    },
+    {
+      "signature": "TPM2",
+      "file": "acpi/tpm2.dat",
+      "size": 84,
+      "revision": 3,
+      "oemId": "LENOVO",
+      "oemTableId": "TP-N42",
+      "oemRevision": 4912
+    },
+    {
+      "signature": "XSDT",
+      "file": "acpi/xsdt.dat",
+      "size": 172,
+      "revision": 1,
+      "oemId": "Lenovo",
+      "oemTableId": "TP-N42",
+      "oemRevision": 576
+    }
+  ],
+  "displays": [
+    {
+      "file": "edid/0-LEN403d-internal.bin",
+      "panel": "LEN403d",
+      "internal": true
+    }
+  ],
+  "redactions": [
+    "Processor serial number",
+    "System serial number",
+    "System UUID",
+    "Baseboard serial number",
+    "Baseboard asset tag",
+    "Chassis serial number",
+    "Chassis asset tag",
+    "SoC serial number in the ACPI tables (SOSN)",
+    "Display serial numbers in EDID",
+    "MSDM ACPI table (holds the Windows product key)",
+    "36 Bluetooth, printer, drive, network and audio-endpoint devices",
+    "USB serial numbers and MAC addresses in device IDs",
+    "Serial numbers and the system UUID, wherever else they appear",
+    "14 registry values and properties named as serial numbers, addresses or identifiers"
+  ],
+  "problems": []
+}

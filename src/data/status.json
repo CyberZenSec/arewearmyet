@@ -1,28 +1,28 @@
 {
-  "collected": "2026-12-07T05:30:40.953Z",
+  "collected": "2026-12-16T05:30:12.754Z",
   "stale": [],
-  "linuxNext": "20261204",
+  "linuxNext": "20261215",
   "firmwareRelease": "20261124",
   "omarchy": {
     "channel": "edge",
-    "kernel": "7.3.6-42",
+    "kernel": "7.3.8-15",
     "systemd": "262.2-1",
     "kernelBase": "v7.3",
     "systemdRelease": "v262",
     "image": {
-      "version": "2026.12.06.533",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.06.533/omarchy-edge-2026.12.06.533-snapdragon.iso",
-      "kernel": "7.3.6-34-omarchy"
+      "version": "2026.12.15.542",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.15.542/omarchy-edge-2026.12.15.542-snapdragon.iso",
+      "kernel": "7.3.8-14-omarchy"
     },
     "armImage": {
-      "version": "2026.12.06.533",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.06.533/omarchy-edge-2026.12.06.533-aarch64.iso",
-      "kernel": "7.3.6-34-omarchy"
+      "version": "2026.12.15.542",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.15.542/omarchy-edge-2026.12.15.542-aarch64.iso",
+      "kernel": "7.3.8-14-omarchy"
     },
     "channels": [
       {
         "name": "stable",
-        "kernel": "7.3.6-29",
+        "kernel": "7.3.6-47",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -55,6 +55,7 @@
           "mahua-hp-omnibook-x16.dts",
           "mahua-lenovo-thinkpad-t14s-gen7-lcd.dts",
           "mahua-microsoft-surface-pro-12th-edition.dts",
+          "mahua-microsoft-surface-pro-12th-edition-lcd.dts",
           "msm8998-asus-novago-tp370ql.dts",
           "msm8998-hp-envy-x2.dts",
           "msm8998-lenovo-miix-630.dts",
@@ -124,6 +125,7 @@
           "x1p42100-acer-swift-go14-01.dts",
           "x1p42100-asus-proart-pz13.dts",
           "x1p42100-asus-vivobook-s14.dts",
+          "x1p42100-asus-vivobook-s14-lcd.dts",
           "x1p42100-asus-vivobook-s15.dts",
           "x1p42100-asus-vivobook-s16.dts",
           "x1p42100-asus-vivobook-s16-lcd.dts",
@@ -228,6 +230,7 @@
           "mahua-hp-omnibook-5-bf1xxx.json",
           "mahua-hp-omnibook-x16.json",
           "mahua-lenovo-thinkpad-t14s-gen7-lcd.json",
+          "mahua-microsoft-surface-pro-12th-edition-lcd.json",
           "mahua-microsoft-surface-pro-12th-edition.json",
           "msm8998-asus-novago-tp370ql.json",
           "msm8998-hp-envy-x2.json",
@@ -263,6 +266,7 @@
           "x1p42100-acer-aspire-14-ai.json",
           "x1p42100-acer-aspire-16-ai.json",
           "x1p42100-asus-proart-pz13.json",
+          "x1p42100-asus-vivobook-s14-lcd.json",
           "x1p42100-asus-vivobook-s14.json",
           "x1p42100-asus-vivobook-s16-lcd.json",
           "x1p42100-asus-vivobook-s16.json",
@@ -1288,7 +1292,7 @@
       },
       {
         "name": "rc",
-        "kernel": "7.3.6-29",
+        "kernel": "7.3.6-47",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -1321,6 +1325,7 @@
           "mahua-hp-omnibook-x16.dts",
           "mahua-lenovo-thinkpad-t14s-gen7-lcd.dts",
           "mahua-microsoft-surface-pro-12th-edition.dts",
+          "mahua-microsoft-surface-pro-12th-edition-lcd.dts",
           "msm8998-asus-novago-tp370ql.dts",
           "msm8998-hp-envy-x2.dts",
           "msm8998-lenovo-miix-630.dts",
@@ -1390,6 +1395,7 @@
           "x1p42100-acer-swift-go14-01.dts",
           "x1p42100-asus-proart-pz13.dts",
           "x1p42100-asus-vivobook-s14.dts",
+          "x1p42100-asus-vivobook-s14-lcd.dts",
           "x1p42100-asus-vivobook-s15.dts",
           "x1p42100-asus-vivobook-s16.dts",
           "x1p42100-asus-vivobook-s16-lcd.dts",
@@ -1494,6 +1500,7 @@
           "mahua-hp-omnibook-5-bf1xxx.json",
           "mahua-hp-omnibook-x16.json",
           "mahua-lenovo-thinkpad-t14s-gen7-lcd.json",
+          "mahua-microsoft-surface-pro-12th-edition-lcd.json",
           "mahua-microsoft-surface-pro-12th-edition.json",
           "msm8998-asus-novago-tp370ql.json",
           "msm8998-hp-envy-x2.json",
@@ -1529,6 +1536,7 @@
           "x1p42100-acer-aspire-14-ai.json",
           "x1p42100-acer-aspire-16-ai.json",
           "x1p42100-asus-proart-pz13.json",
+          "x1p42100-asus-vivobook-s14-lcd.json",
           "x1p42100-asus-vivobook-s14.json",
           "x1p42100-asus-vivobook-s16-lcd.json",
           "x1p42100-asus-vivobook-s16.json",
@@ -2551,7 +2559,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.6-42",
+        "kernel": "7.3.8-15",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -2638,6 +2646,7 @@
           "x1e80100-dell-inspiron-14-plus-7441.dts",
           "x1e80100-dell-latitude-7455.dts",
           "x1e80100-dell-xps13-9345.dts",
+          "x1e80100-google-mica.dts",
           "x1e80100-honor-magicbook-art-14.dts",
           "x1e80100-hp-elitebook-ultra-g1q.dts",
           "x1e80100-hp-omnibook-x14.dts",
@@ -2809,6 +2818,7 @@
           "x1p42100-hp-omnibook-x14-kr0.json",
           "x1p42100-hp-omnibook-x16-cp0.json",
           "x1p42100-hp-probook-4-g1q.json",
+          "x1p42100-lenovo-ideapad-slim5x-lcd.json",
           "x1p42100-microsoft-surface-laptop-13.json",
           "x1p42100-microsoft-surface-pro-12in.json",
           "x1p42100-samsung-galaxy-book4-edge-15.json",
@@ -3664,7 +3674,8 @@
             "qcom/glymur/microsoft/mahua/adspua.jsn",
             "qcom/glymur/microsoft/mahua/cdsp_dtbs.elf",
             "qcom/glymur/microsoft/mahua/qcadsp8480.mbn",
-            "qcom/glymur/microsoft/mahua/qccdsp8480.mbn"
+            "qcom/glymur/microsoft/mahua/qccdsp8480.mbn",
+            "qcom/glymur/microsoft/mahua/qcvss8480-rel0048.mbn"
           ],
           "microsoft-surface-laptop-8-support": [
             "qcom/glymur/GLYMUR-Microsoft-Surface-Laptop-8-tplg.bin"
@@ -3833,9 +3844,9 @@
     "nvidia": 22,
     "nvidiaWorks": 7,
     "nvidiaExpected": 15,
-    "works": 31,
-    "should": 42,
-    "workaround": 6,
+    "works": 33,
+    "should": 39,
+    "workaround": 7,
     "problems": 2,
     "notYet": 7,
     "deviceTree": 84,
@@ -3843,12 +3854,12 @@
     "firmware": 72,
     "googlebooks": 2,
     "chromebooks": 10,
-    "acpi": 49,
+    "acpi": 50,
     "acpiWanted": 4,
     "machine": {
       "team": 8,
-      "omarchy": 35,
-      "linux": 39,
+      "omarchy": 37,
+      "linux": 37,
       "nobody": 6
     },
     "byPiece": {
@@ -4523,7 +4534,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.0-20.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -4604,7 +4615,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.0-20.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -6152,10 +6163,10 @@
         "firmware": "stable"
       },
       "upstream": {
-        "deviceTree": "posted",
+        "deviceTree": "next",
         "firstRelease": null,
         "devicetreePosted": "https://patchwork.kernel.org/project/linux-arm-msm/patch/20261030064149.14736-3-kaipeng94@gmail.com/",
-        "devicetreeOutOfTree": "https://github.com/omacom/omarchy-pkgs/blob/master/pkgbuilds/linux-omarchy-aarch64/2581-arm64-dts-qcom-Add-support-for-Acer-Swift-Go-Pro-AI-.patch",
+        "devicetreeOutOfTree": null,
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/acer-swift-go-pro-ai-sfa14-11",
         "ids": "listed",
         "idsCollected": null,
@@ -6197,9 +6208,9 @@
           "deviceTree": {
             "file": "x1e78100-acer-sfa14-11.dts",
             "firstRelease": null,
-            "inNext": false,
-            "upstream": false,
-            "patch": "linux-omarchy-aarch64/2581-arm64-dts-qcom-Add-support-for-Acer-Swift-Go-Pro-AI-.patch"
+            "inNext": true,
+            "upstream": true,
+            "patch": null
           },
           "firmwareNeeded": [
             "qcom/x1e80100/ACER/SFA14-11/qcdxkmsuc8380.mbn",
@@ -6884,7 +6895,7 @@
       "reports": [
         {
           "state": "workaround",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-29. There, the installer from a USB stick partly works, and the disk password prompt works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-42. There, the installer from a USB stick partly works, and the disk password prompt works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -6968,7 +6979,7 @@
           "reports": [
             {
               "state": "workaround",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-29. There, the installer from a USB stick partly works, and the disk password prompt works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-42. There, the installer from a USB stick partly works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -7318,8 +7329,8 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.0-72. There, the installer from a USB stick works.",
-          "checked": "2026-11",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-12. There, the installer from a USB stick works.",
+          "checked": "2026-12",
           "from": "hw-test"
         }
       ],
@@ -7394,8 +7405,8 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.0-72. There, the installer from a USB stick works.",
-              "checked": "2026-11",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-12. There, the installer from a USB stick works.",
+              "checked": "2026-12",
               "from": "hw-test"
             }
           ]
@@ -8155,8 +8166,8 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-2. There, the installer from a USB stick works, and the disk password prompt works.",
-          "checked": "2026-11",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+          "checked": "2026-12",
           "from": "hw-test"
         }
       ],
@@ -8252,8 +8263,8 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-2. There, the installer from a USB stick works, and the disk password prompt works.",
-              "checked": "2026-11",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+              "checked": "2026-12",
               "from": "hw-test"
             }
           ]
@@ -8296,14 +8307,19 @@
               "file": "x1e80100-asus-zenbook-a14-oled.json",
               "state": "merged",
               "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/x1e80100-asus-zenbook-a14-oled.json"
+            },
+            {
+              "file": "x1e80100-asus-zenbook-a14-oled.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/132"
             }
           ],
           "outcome": "works",
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-2. There, the installer from a USB stick works, and the disk password prompt works.",
-              "checked": "2026-11",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+              "checked": "2026-12",
               "from": "hw-test"
             }
           ]
@@ -8357,8 +8373,8 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-2. There, the installer from a USB stick works, and the disk password prompt works.",
-              "checked": "2026-11",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+              "checked": "2026-12",
               "from": "hw-test"
             }
           ]
@@ -8390,10 +8406,17 @@
         "https://videocardz.com/newz/asus-launches-first-snapdragon-x2-elite-mini-pc-ascent-qn10-costs-1350"
       ],
       "notes": "Its device tree is Bjorn Andersson's, as posted to linux-arm-msm, and its hardware ID comes from the manufacturer and product name in an owner's boot log. ASUS publishes only a BIOS for it and Windows Update has no driver bundle, so its DSP firmware comes from its own Windows at install. Nobody has booted Omarchy on it yet.",
-      "outcome": "should",
+      "outcome": "works",
       "bootable": "stable",
-      "reports": [],
-      "machine": "linux",
+      "reports": [
+        {
+          "state": "works",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+          "checked": "2026-12",
+          "from": "hw-test"
+        }
+      ],
+      "machine": "omarchy",
       "omarchy": {
         "deviceTree": "stable",
         "deviceTreePull": null,
@@ -8480,8 +8503,15 @@
               "url": "https://github.com/ubuntu/stubble/pull/116"
             }
           ],
-          "outcome": "should",
-          "reports": []
+          "outcome": "works",
+          "reports": [
+            {
+              "state": "works",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+              "checked": "2026-12",
+              "from": "hw-test"
+            }
+          ]
         }
       ],
       "boot": "uefi",
@@ -8625,10 +8655,17 @@
         "https://www.qualcomm.com/snapdragon/laptops-and-tablets/laptop-device-finder/asus-vivobook-s16"
       ],
       "notes": null,
-      "outcome": "should",
-      "bootable": "stable",
-      "reports": [],
-      "machine": "linux",
+      "outcome": "workaround",
+      "bootable": "workaround",
+      "reports": [
+        {
+          "state": "workaround",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick partly works, and the disk password prompt works.",
+          "checked": "2026-12",
+          "from": "hw-test"
+        }
+      ],
+      "machine": "omarchy",
       "omarchy": {
         "deviceTree": "stable",
         "deviceTreePull": null,
@@ -8692,8 +8729,15 @@
           ],
           "ids": [],
           "stubble": [],
-          "outcome": "should",
-          "reports": []
+          "outcome": "workaround",
+          "reports": [
+            {
+              "state": "workaround",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick partly works, and the disk password prompt works.",
+              "checked": "2026-12",
+              "from": "hw-test"
+            }
+          ]
         }
       ],
       "boot": "uefi",
@@ -8726,7 +8770,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-38. There, the installer from a USB stick works, and the disk password prompt works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-6. There, the installer from a USB stick works, and the disk password prompt works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -8822,7 +8866,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-38. There, the installer from a USB stick works, and the disk password prompt works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-6. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -8860,7 +8904,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-29. There, the installer from a USB stick works, and the disk password prompt works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -8955,7 +8999,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-29. There, the installer from a USB stick works, and the disk password prompt works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -9667,12 +9711,8 @@
       ],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": null,
-        "deviceTreePull": {
-          "url": "https://github.com/omacom/omarchy-pkgs/pull/3989",
-          "number": 3989,
-          "title": "Add the Dell XPS 13 9345 Googlebook (Snapdragon X1E80100, Chrome OS firmware)"
-        },
+        "deviceTree": "edge",
+        "deviceTreePull": null,
         "ids": null,
         "idsPull": null,
         "firmware": "windows",
@@ -9681,7 +9721,7 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "pr",
+        "deviceTree": "edge",
         "ids": "none",
         "firmware": "none"
       },
@@ -9712,18 +9752,23 @@
         {
           "chip": "X1E-80-100",
           "compatible": "google,mica",
-          "computed": "none",
-          "treeChannel": null,
+          "computed": "manual",
+          "treeChannel": "edge",
           "idsChannel": null,
           "bootChannel": null,
-          "treePull": {
-            "url": "https://github.com/omacom/omarchy-pkgs/pull/3989",
-            "number": 3989,
-            "title": "Add the Dell XPS 13 9345 Googlebook (Snapdragon X1E80100, Chrome OS firmware)"
-          },
+          "treePull": null,
           "idsPull": null,
-          "deviceTree": null,
-          "firmwareNeeded": [],
+          "deviceTree": {
+            "file": "x1e80100-google-mica.dts",
+            "firstRelease": null,
+            "inNext": false,
+            "upstream": false,
+            "patch": "linux-omarchy-dtbs/0136-arm64-dts-qcom-Add-the-Dell-XPS-13-9345-Googlebook.patch"
+          },
+          "firmwareNeeded": [
+            "qcom/x1e80100/google/mica/adsp.mdt",
+            "qcom/x1e80100/google/mica/adsp_dtb.mdt"
+          ],
           "ids": [],
           "stubble": [],
           "outcome": "works",
@@ -10613,9 +10658,9 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner has Omarchy running on it, going by the 11 checks written up from it. There, the installer from a USB stick works.",
-          "checked": "2026-11",
-          "from": "findings"
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+          "checked": "2026-12",
+          "from": "hw-test"
         }
       ],
       "machine": "omarchy",
@@ -10689,9 +10734,9 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner has Omarchy running on it, going by the 11 checks written up from it. There, the installer from a USB stick works.",
-              "checked": "2026-11",
-              "from": "findings"
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+              "checked": "2026-12",
+              "from": "hw-test"
             }
           ]
         },
@@ -10725,9 +10770,9 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner has Omarchy running on it, going by the 11 checks written up from it. There, the installer from a USB stick works.",
-              "checked": "2026-11",
-              "from": "findings"
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+              "checked": "2026-12",
+              "from": "hw-test"
             }
           ]
         }
@@ -10959,7 +11004,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-40. There, the installer from a USB stick works, and the disk password prompt works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -11042,7 +11087,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-40. There, the installer from a USB stick works, and the disk password prompt works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -12218,7 +12263,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-38. There, the installer from a USB stick works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-8. There, the installer from a USB stick works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -12298,7 +12343,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-38. There, the installer from a USB stick works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-8. There, the installer from a USB stick works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -13371,10 +13416,10 @@
         "firmware": "stable"
       },
       "upstream": {
-        "deviceTree": "posted",
+        "deviceTree": "next",
         "firstRelease": null,
         "devicetreePosted": "https://patchwork.kernel.org/project/linux-arm-msm/patch/20260906-x1-ideapad-slim5x-v1-3-7ccffbe6bc4a@oldschoolsolutions.biz/",
-        "devicetreeOutOfTree": "https://github.com/omacom/omarchy-pkgs/blob/master/pkgbuilds/linux-omarchy-aarch64/2602-arm64-dts-qcom-Add-Lenovo-IdeaPad-Slim-5x-14Q8X9.patch",
+        "devicetreeOutOfTree": null,
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/lenovo-ideapad-slim-5x-14q8x9",
         "ids": "listed",
         "idsCollected": null,
@@ -13407,9 +13452,9 @@
           "deviceTree": {
             "file": "x1p42100-lenovo-ideapad-slim5x-oled.dts",
             "firstRelease": null,
-            "inNext": false,
-            "upstream": false,
-            "patch": "linux-omarchy-aarch64/2602-arm64-dts-qcom-Add-Lenovo-IdeaPad-Slim-5x-14Q8X9.patch"
+            "inNext": true,
+            "upstream": true,
+            "patch": null
           },
           "firmwareNeeded": [
             "qcom/x1p42100/LENOVO/83HL/qcdxkmsucpurwa.mbn",
@@ -13449,18 +13494,18 @@
           "model": "LCD",
           "chip": "X1P-42-100",
           "compatible": "lenovo,ideapad-slim5x-lcd",
-          "computed": "manual",
+          "computed": "should",
           "treeChannel": "stable",
-          "idsChannel": null,
-          "bootChannel": null,
+          "idsChannel": "edge",
+          "bootChannel": "edge",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
             "file": "x1p42100-lenovo-ideapad-slim5x-lcd.dts",
             "firstRelease": null,
-            "inNext": false,
-            "upstream": false,
-            "patch": "linux-omarchy-aarch64/2602-arm64-dts-qcom-Add-Lenovo-IdeaPad-Slim-5x-14Q8X9.patch"
+            "inNext": true,
+            "upstream": true,
+            "patch": null
           },
           "firmwareNeeded": [
             "qcom/x1p42100/LENOVO/83HL/qcdxkmsucpurwa.mbn",
@@ -14029,7 +14074,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-34. There, the installer from a USB stick works, and the disk password prompt works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -14135,7 +14180,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-34. There, the installer from a USB stick works, and the disk password prompt works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -14186,7 +14231,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-34. There, the installer from a USB stick works, and the disk password prompt works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -16514,9 +16559,15 @@
         "https://www.cdw.com/product/microsoft-surface-pro-for-business-12th-edition-copilot-pc-13-qua/9186879"
       ],
       "notes": null,
-      "outcome": "should",
+      "outcome": "works",
       "bootable": "stable",
-      "reports": [],
+      "reports": [
+        {
+          "state": "works",
+          "note": "Installs cleanly from USB and boots to the desktop with Secure Boot enabled on stock Omarchy 7.3.6-50-omarchy, linux-omarchy-dtbs 7.3-145, linux-omarchy-efi-signed 7.3-18, and microsoft-surface-pro-12th-edition-support 1-6: LCD display, Adreno X2-45 GPU, Iris hardware video decode, WCN7850 Wi-Fi 7 and Bluetooth, Dolby-protected WSA8845 speakers and microphones, front IMX681 C-PHY and rear OV13858 cameras with privacy LEDs, Surface Pro Keyboard, touchpad, touchscreen/pen, deep sleep, and SPSS TPM 2.0 all work (RUN-P567SGWQTY, RUN-8ZA2SGVYQY, RUN-FMM6RKKGXE, RUN-BN8JSNBWKK).",
+          "checked": "2026-12"
+        }
+      ],
       "machine": "team",
       "omarchy": {
         "deviceTree": "stable",
@@ -16541,9 +16592,9 @@
         "devicetreePosted": null,
         "devicetreeOutOfTree": "https://github.com/omacom/omarchy-pkgs/pull/2774",
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/microsoft-surface-pro-12th-edition",
-        "ids": "collected",
+        "ids": "posted",
         "idsCollected": "https://github.com/turbineBMW/omarchy-hardware-reports/issues/68",
-        "idsStubble": null,
+        "idsStubble": "https://github.com/ubuntu/stubble/pull/130",
         "firmware": "download",
         "firmwareMissing": [],
         "firmwareAudioOnly": false,
@@ -16552,8 +16603,9 @@
         "firmwareUpstream": "missing",
         "firmwareUpstreamMissing": [],
         "firmwareFolders": [],
-        "acpi": "firmware",
+        "acpi": "collected",
         "acpiUrls": [
+          "https://github.com/turbineBMW/omarchy-hardware-reports/pull/69",
           "https://github.com/birkskyum/arewearmyet/tree/main/acpi/firmware/microsoft-surface-pro-12th-edition"
         ]
       },
@@ -16582,18 +16634,30 @@
             "qcom/glymur/microsoft/surface-pro-12th-edition/cdsp_dtbs.elf"
           ],
           "ids": [],
-          "stubble": [],
-          "outcome": "should",
-          "reports": []
+          "stubble": [
+            {
+              "file": "mahua-microsoft-surface-pro-12th-edition.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/130"
+            }
+          ],
+          "outcome": "works",
+          "reports": [
+            {
+              "state": "works",
+              "note": "Installs cleanly from USB and boots to the desktop with Secure Boot enabled on stock Omarchy 7.3.6-50-omarchy, linux-omarchy-dtbs 7.3-145, linux-omarchy-efi-signed 7.3-18, and microsoft-surface-pro-12th-edition-support 1-6: LCD display, Adreno X2-45 GPU, Iris hardware video decode, WCN7850 Wi-Fi 7 and Bluetooth, Dolby-protected WSA8845 speakers and microphones, front IMX681 C-PHY and rear OV13858 cameras with privacy LEDs, Surface Pro Keyboard, touchpad, touchscreen/pen, deep sleep, and SPSS TPM 2.0 all work (RUN-P567SGWQTY, RUN-8ZA2SGVYQY, RUN-FMM6RKKGXE, RUN-BN8JSNBWKK).",
+              "checked": "2026-12"
+            }
+          ]
         },
         {
           "model": "LCD",
           "chip": "X2P-64-100",
           "compatible": "microsoft,surface-pro-12th-edition-lcd",
           "computed": "should",
-          "treeChannel": "edge",
-          "idsChannel": "edge",
-          "bootChannel": "edge",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -16611,9 +16675,21 @@
             "qcom/glymur/microsoft/surface-pro-12th-edition/cdsp_dtbs.elf"
           ],
           "ids": [],
-          "stubble": [],
-          "outcome": "should",
-          "reports": []
+          "stubble": [
+            {
+              "file": "mahua-microsoft-surface-pro-12th-edition-lcd.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/130"
+            }
+          ],
+          "outcome": "works",
+          "reports": [
+            {
+              "state": "works",
+              "note": "Installs cleanly from USB and boots to the desktop with Secure Boot enabled on stock Omarchy 7.3.6-50-omarchy, linux-omarchy-dtbs 7.3-145, linux-omarchy-efi-signed 7.3-18, and microsoft-surface-pro-12th-edition-support 1-6: LCD display, Adreno X2-45 GPU, Iris hardware video decode, WCN7850 Wi-Fi 7 and Bluetooth, Dolby-protected WSA8845 speakers and microphones, front IMX681 C-PHY and rear OV13858 cameras with privacy LEDs, Surface Pro Keyboard, touchpad, touchscreen/pen, deep sleep, and SPSS TPM 2.0 all work (RUN-P567SGWQTY, RUN-8ZA2SGVYQY, RUN-FMM6RKKGXE, RUN-BN8JSNBWKK).",
+              "checked": "2026-12"
+            }
+          ]
         }
       ],
       "boot": "uefi",
@@ -17035,13 +17111,25 @@
         "ids": "listed",
         "idsCollected": null,
         "idsStubble": null,
-        "firmware": "download",
-        "firmwareMissing": [],
+        "firmware": "next-release",
+        "firmwareMissing": [
+          "qcdxkmsuc8380.mbn",
+          "qcadsp8380.mbn",
+          "adsp_dtbs.elf",
+          "qccdsp8380.mbn",
+          "cdsp_dtbs.elf"
+        ],
         "firmwareAudioOnly": false,
         "firmwareDownload": "/firmware/#qcom-x1e80100-Thundercomm-DEVKIT",
         "firmwarePosted": null,
-        "firmwareUpstream": "missing",
-        "firmwareUpstreamMissing": [],
+        "firmwareUpstream": "next-release",
+        "firmwareUpstreamMissing": [
+          "qcdxkmsuc8380.mbn",
+          "qcadsp8380.mbn",
+          "adsp_dtbs.elf",
+          "qccdsp8380.mbn",
+          "cdsp_dtbs.elf"
+        ],
         "firmwareFolders": [],
         "acpi": "collected",
         "acpiUrls": [
@@ -17914,9 +18002,9 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner has Omarchy running on it, going by the 9 checks written up from it.",
-          "checked": "2026-11",
-          "from": "findings"
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47.",
+          "checked": "2026-12",
+          "from": "hw-test"
         }
       ],
       "machine": "omarchy",
@@ -18028,9 +18116,9 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner has Omarchy running on it, going by the 9 checks written up from it.",
-              "checked": "2026-11",
-              "from": "findings"
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47.",
+              "checked": "2026-12",
+              "from": "hw-test"
             }
           ]
         }
@@ -20163,10 +20251,10 @@
         "firmware": "stable"
       },
       "upstream": {
-        "deviceTree": "posted",
+        "deviceTree": "next",
         "firstRelease": null,
         "devicetreePosted": "https://patchwork.kernel.org/project/linux-arm-msm/patch/20261112-book2go-v2-1-12691134e34e@fairphone.com/",
-        "devicetreeOutOfTree": "https://github.com/omacom/omarchy-pkgs/blob/master/pkgbuilds/linux-omarchy-aarch64/2910-arm64-dts-qcom-Add-Samsung-Galaxy-Book2-Go.patch",
+        "devicetreeOutOfTree": null,
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/samsung-galaxy-book2-go",
         "ids": "collected",
         "idsCollected": "https://github.com/ubuntu/stubble/issues/32",
@@ -20197,9 +20285,9 @@
           "deviceTree": {
             "file": "sc7280-samsung-galaxy-book2-go.dts",
             "firstRelease": null,
-            "inNext": false,
-            "upstream": false,
-            "patch": "linux-omarchy-aarch64/2910-arm64-dts-qcom-Add-Samsung-Galaxy-Book2-Go.patch"
+            "inNext": true,
+            "upstream": true,
+            "patch": null
           },
           "firmwareNeeded": [
             "qcom/sc7280/Samsung/galaxy-book2-go/qcdxkmsuc7280.mbn",
@@ -21183,6 +21271,11 @@
       },
       {
         "file": "sc7180-trogdor-wormdingler-rev0-inx.dts"
+      },
+      {
+        "file": "x1p42100-asus-vivobook-16-x1607qa.dts",
+        "model": "ASUS Vivobook 16 (X1607QA)",
+        "compatible": "asus,vivobook-16-x1607qa"
       }
     ],
     "ids": [
@@ -21192,7 +21285,9 @@
         "compatible": "hp,kalambo-elitebook-x-g2q-lcd"
       }
     ],
-    "firmware": [],
+    "firmware": [
+      "qcom/x1e80100/Thundercomm/DEVKIT"
+    ],
     "acpi": [
       "acer-aspire-14-ai-a14-11m",
       "acer-aspire-16-ai-a16-11m",
@@ -21210,7 +21305,13 @@
       "lenovo-thinkcentre-neo-50q-qc",
       "samsung-galaxy-book4-edge-16-np960xmb",
       "samsung-galaxy-book6-edge-16",
-      "hardware-reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon",
+      "hardware-reports/microsoft-corporation/surface-pro-for-business-13in-12th-ed-snapdragon",
+      "hardware-reports/asus/vivobook-s16-s3607na",
+      "hardware-reports/samsung-electronics-co-ltd/galaxy-book-go-lte",
+      "hardware-reports/lenovo/21n1001qus",
+      "hardware-reports/lenovo/83ed",
+      "hardware-reports/fujitsu-client-computing-limited/fmvuh09001",
+      "hardware-reports/lenovo/83hl",
       "hardware-reports/hp/hp-omnibook-ultra-laptop-14-kg0xxx",
       "hardware-reports/asus/zenbook-a14-ux3407na"
     ]

@@ -1,0 +1,21 @@
+{
+  "type": "devicetree",
+  "name": "LENOVO 83ED",
+  "compatible": "",
+  "hwids": [
+    "5315f3e1-1fa9-5592-bf05-75e8124d1f8a",
+    "26ebc60f-fa11-5acf-9185-50220b9edac6",
+    "a12f39eb-cb0a-5d64-a08f-d651d30787dd",
+    "8073dbed-501f-5f5e-a619-4cdd9c00e865",
+    "d27cf20e-e185-578e-bd46-f4cc3a718bb2",
+    "8477f828-512b-56cf-af55-c711a6831551",
+    "f7f92b85-ff01-5e93-a453-c7f91029aa55",
+    "0700776d-0de7-5ea7-b9bf-77e0454d35e1",
+    "ee39b629-4187-5ff7-84c0-e354555562cd",
+    "fdb12a4f-1e8b-524e-97b5-feef23a8a8da",
+    "63429d43-c970-570d-aaa7-54300924e0c5",
+    "c7ab5288-d834-5104-8325-16efd6500da6",
+    "27623c4d-0f25-57e7-822e-d843e5aad001",
+    "aaf04c90-bce6-5690-95ce-78ebc00c586d"
+  ]
+}

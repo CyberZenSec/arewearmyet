@@ -1,0 +1,21 @@
+{
+  "type": "devicetree",
+  "name": "Microsoft Corporation Microsoft Surface Pro, 11th Edition",
+  "compatible": "",
+  "hwids": [
+    "1cd8cad2-6974-531e-b164-b8ceaa3d96ed",
+    "68be5d65-c360-5c82-9416-a3c39775aab0",
+    "9bef7ab8-b62a-5610-94b7-4095808b544c",
+    "64fbb7cb-3c5b-5fd7-a361-41d1d0ef2ff2",
+    "fa26249f-6748-5ff3-8f78-b9cf9ab4ed2f",
+    "c9c14db9-2b61-597a-a4ba-84397fe75f63",
+    "a362faea-8d41-5642-a48e-c0349d96ad60",
+    "fdc060ef-c134-5735-8b51-bfb157640a5c",
+    "06128fee-87dc-50f6-8a3f-97cd9a6d8bf6",
+    "84b2e1d1-e695-5f41-8c41-cf1f059c616a",
+    "16a47337-1f8b-5bd3-b3bd-8e50b31cb1c9",
+    "26f0f85f-48fb-5d0b-b671-9e70dc8e83d5",
+    "dac465e6-ddc3-5777-a3f7-a0ce47d41e1d",
+    "9e2252a1-0d64-533f-af4e-537ac8036544"
+  ]
+}

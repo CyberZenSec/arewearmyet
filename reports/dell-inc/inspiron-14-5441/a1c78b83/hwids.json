@@ -1,0 +1,21 @@
+{
+  "type": "devicetree",
+  "name": "Dell Inc. Inspiron 14 5441",
+  "compatible": "",
+  "hwids": [
+    "91c32e66-9d0e-57ab-8feb-9b1071e5b05f",
+    "af59c7b4-86bb-532c-b983-bddf8b370947",
+    "2835655a-bda7-5448-868e-98acdc162067",
+    "d8bc7a2f-05f0-5983-abb2-b0ffcbe47bf4",
+    "2d64da22-4984-5a97-8d25-f27e4794e196",
+    "90eab468-ac3a-5857-bac2-606a088a539b",
+    "f2d7abf1-668c-5adf-94f8-5231d3f92e0f",
+    "8dd6ba4a-10ab-594e-95c5-aa78f81c0621",
+    "be47367f-a666-5bc3-aa35-ef681c846099",
+    "924908db-a80b-5fff-8917-7e9b79e933eb",
+    "c97daef6-221d-5565-974a-9e14acc519bd",
+    "d353e84c-b5f1-59f1-8474-965cc2c85049",
+    "38d94ebd-2634-5789-ba13-68531da756dd",
+    "af211230-85da-5ddb-bd57-caa2624c0506"
+  ]
+}

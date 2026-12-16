@@ -1,0 +1,21 @@
+{
+  "type": "devicetree",
+  "name": "Microsoft Corporation Surface Pro for Business 13in 12th Ed Snapdragon",
+  "compatible": "",
+  "hwids": [
+    "ba993c49-8536-5b67-8ef3-c2a488aa0c7f",
+    "81613773-3f1a-599f-adab-713aea8678ae",
+    "9c691a7c-de5c-5ef1-b7e7-4a49a53c67ec",
+    "816e591f-0165-590c-bff0-d47589f6fc7b",
+    "9203aa68-c78d-5a17-a1f5-78c69a6b8bbd",
+    "f0f9083a-913e-56f1-ae0b-7af46affe50e",
+    "9c65534f-e447-5dfb-9e71-878067dd55a3",
+    "acfec04d-274f-589e-ac72-c3defc92ee0c",
+    "3540889b-9268-50c0-8851-419acb0ed941",
+    "e28782dd-88ea-50c5-be98-c2e359138487",
+    "43d8dd52-64d8-548b-8f75-da80ef52e029",
+    "dc6102f3-031c-57c4-bb1a-2e204bd279ba",
+    "03f909f8-45ca-5e17-8277-e99b266fd5da",
+    "ba919eaf-4bd6-5ec8-b132-a99fe0950b68"
+  ]
+}
