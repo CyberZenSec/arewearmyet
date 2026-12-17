@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-16T16:05:53.418Z",
+  "collected": "2026-12-17T11:48:34.506Z",
   "kernelReleases": [
     "v5.10",
     "v5.11",
@@ -4421,6 +4421,26 @@
       ]
     },
     {
+      "file": "sc7280-samsung-galaxy-book2-go.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/133",
+      "name": "Samsung Galaxy Book2 Go",
+      "compatible": "samsung,galaxy-book2-go",
+      "hwids": [
+        "7777d423-fb14-56c0-adb1-11dccd6ea6c4",
+        "44536077-24e7-51c7-aa4c-6e16cea8d6d9",
+        "6e7019cf-4a30-50fb-9294-9c5b452bf88a",
+        "567d0749-eecd-5b91-9139-34e6f15e06c9",
+        "21f454a4-8847-500e-bbe7-23918772e6c9",
+        "f9ac8f71-a77b-597a-b30e-dfa452be4b4c",
+        "c3da3498-96da-53ae-b994-9942279d6134",
+        "47d84a92-b231-5bf8-aa5d-fa9bd466df87",
+        "7e5f5e7e-859e-5e24-a6c4-299fe1234f53",
+        "adbcb057-fe5a-55e5-83f6-a49a2e96383b",
+        "36f17b9c-84fb-5e27-b5b1-247919a5a5db"
+      ]
+    },
+    {
       "file": "x1e80100-asus-zenbook-a14-oled.json",
       "state": "open",
       "url": "https://github.com/ubuntu/stubble/pull/132",
@@ -6391,6 +6411,18 @@
     {
       "folder": "hardware-reports/unknown/unknown/94bdf4be",
       "url": "https://github.com/turbineBMW/omarchy-hardware-reports/tree/main/reports/unknown/unknown/94bdf4be"
+    },
+    {
+      "folder": "hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/b2c419e7",
+      "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/90",
+      "repo": "turbineBMW/omarchy-hardware-reports",
+      "ref": "534d38d22cafd58b074867fccebebaf7a62723ad",
+      "dir": "reports/samsung-electronics-co-ltd/galaxy-book4-edge/b2c419e7",
+      "pull": {
+        "number": 90,
+        "state": "open",
+        "by": "birkskyum"
+      }
     },
     {
       "folder": "hardware-reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon",
@@ -9194,7 +9226,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.8-15",
+        "kernel": "7.3.8-18",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -13093,14 +13125,14 @@
       }
     ],
     "image": {
-      "version": "2026.12.16.543",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.16.543/omarchy-edge-2026.12.16.543-snapdragon.iso",
-      "kernel": "7.3.8-15-omarchy"
+      "version": "2026.12.17.545",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.17.545/omarchy-edge-2026.12.17.545-snapdragon.iso",
+      "kernel": "7.3.8-18-omarchy"
     },
     "armImage": {
-      "version": "2026.12.16.543",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.16.543/omarchy-edge-2026.12.16.543-aarch64.iso",
-      "kernel": "7.3.8-15-omarchy"
+      "version": "2026.12.17.545",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.17.545/omarchy-edge-2026.12.17.545-aarch64.iso",
+      "kernel": "7.3.8-18-omarchy"
     },
     "pulls": [
       {
