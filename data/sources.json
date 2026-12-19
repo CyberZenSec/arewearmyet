@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-17T11:48:34.506Z",
+  "collected": "2026-12-19T10:54:39.401Z",
   "kernelReleases": [
     "v5.10",
     "v5.11",
@@ -44,7 +44,7 @@
     "v261",
     "v262"
   ],
-  "linuxNext": "20261216",
+  "linuxNext": "20261218",
   "deviceTrees": [
     {
       "file": "glymur-asus-ascent-qn10.dts",
@@ -5327,11 +5327,7 @@
     {
       "path": "qcom/sc8280xp/LENOVO/21BX",
       "files": [
-        "adspr.jsn",
-        "adspua.jsn",
         "audioreach-tplg.bin",
-        "battmgr.jsn",
-        "cdspr.jsn",
         "qcadsp8280.mbn",
         "qccdsp8280.mbn",
         "qcdxkmsuc8280.mbn",
@@ -5387,12 +5383,7 @@
       "files": [
         "X1E80100-Dell-XPS-13-9345-tplg.bin",
         "adsp_dtbs.elf",
-        "adspr.jsn",
-        "adsps.jsn",
-        "adspua.jsn",
-        "battmgr.jsn",
         "cdsp_dtbs.elf",
-        "cdspr.jsn",
         "qcadsp8380.mbn",
         "qccdsp8380.mbn",
         "qcdxkmsuc8380.mbn"
@@ -5409,12 +5400,7 @@
       "files": [
         "X1E80100-LENOVO-Thinkpad-T14s-tplg.bin",
         "adsp_dtbs.elf",
-        "adspr.jsn",
-        "adsps.jsn",
-        "adspua.jsn",
-        "battmgr.jsn",
         "cdsp_dtbs.elf",
-        "cdspr.jsn",
         "qcadsp8380.mbn",
         "qccdsp8380.mbn",
         "qcdxkmsuc8380.mbn",
@@ -5426,12 +5412,7 @@
       "files": [
         "X1E80100-LENOVO-Yoga-Slim7x-tplg.bin",
         "adsp_dtbs.elf",
-        "adspr.jsn",
-        "adsps.jsn",
-        "adspua.jsn",
-        "battmgr.jsn",
         "cdsp_dtbs.elf",
-        "cdspr.jsn",
         "qcadsp8380.mbn",
         "qcav1e8380.mbn",
         "qccdsp8380.mbn",
@@ -5466,23 +5447,14 @@
     "qcom/glymur/Lenovo-ThinkPad-T14s-Gen-7-tplg.bin",
     "qcom/glymur/adsp.mbn",
     "qcom/glymur/adsp_dtb.mbn",
-    "qcom/glymur/adspr.jsn",
-    "qcom/glymur/adsps.jsn",
-    "qcom/glymur/adspua.jsn",
     "qcom/glymur/cdsp.mbn",
     "qcom/glymur/cdsp_dtb.mbn",
-    "qcom/glymur/cdspr.jsn",
     "qcom/glymur/gen80100_zap.mbn",
     "qcom/glymur/soccp.mbn",
     "qcom/glymur/soccp_dtb.mbn",
-    "qcom/glymur/soccpr.jsn",
     "qcom/glymur/usb4.bin",
     "qcom/glymur/usb4_v2.bin",
-    "qcom/sc8280xp/LENOVO/21BX/adspr.jsn",
-    "qcom/sc8280xp/LENOVO/21BX/adspua.jsn",
     "qcom/sc8280xp/LENOVO/21BX/audioreach-tplg.bin",
-    "qcom/sc8280xp/LENOVO/21BX/battmgr.jsn",
-    "qcom/sc8280xp/LENOVO/21BX/cdspr.jsn",
     "qcom/sc8280xp/LENOVO/21BX/qcadsp8280.mbn",
     "qcom/sc8280xp/LENOVO/21BX/qccdsp8280.mbn",
     "qcom/sc8280xp/LENOVO/21BX/qcdxkmsuc8280.mbn",
@@ -5498,24 +5470,14 @@
     "qcom/x1e80100/ASUSTeK/zenbook-a14/X1E80100-ASUS-Zenbook-A14-tplg.bin",
     "qcom/x1e80100/LENOVO/21N1/X1E80100-LENOVO-Thinkpad-T14s-tplg.bin",
     "qcom/x1e80100/LENOVO/21N1/adsp_dtbs.elf",
-    "qcom/x1e80100/LENOVO/21N1/adspr.jsn",
-    "qcom/x1e80100/LENOVO/21N1/adsps.jsn",
-    "qcom/x1e80100/LENOVO/21N1/adspua.jsn",
-    "qcom/x1e80100/LENOVO/21N1/battmgr.jsn",
     "qcom/x1e80100/LENOVO/21N1/cdsp_dtbs.elf",
-    "qcom/x1e80100/LENOVO/21N1/cdspr.jsn",
     "qcom/x1e80100/LENOVO/21N1/qcadsp8380.mbn",
     "qcom/x1e80100/LENOVO/21N1/qccdsp8380.mbn",
     "qcom/x1e80100/LENOVO/21N1/qcdxkmsuc8380.mbn",
     "qcom/x1e80100/LENOVO/21N1/qcvss8380.mbn",
     "qcom/x1e80100/LENOVO/83ED/X1E80100-LENOVO-Yoga-Slim7x-tplg.bin",
     "qcom/x1e80100/LENOVO/83ED/adsp_dtbs.elf",
-    "qcom/x1e80100/LENOVO/83ED/adspr.jsn",
-    "qcom/x1e80100/LENOVO/83ED/adsps.jsn",
-    "qcom/x1e80100/LENOVO/83ED/adspua.jsn",
-    "qcom/x1e80100/LENOVO/83ED/battmgr.jsn",
     "qcom/x1e80100/LENOVO/83ED/cdsp_dtbs.elf",
-    "qcom/x1e80100/LENOVO/83ED/cdspr.jsn",
     "qcom/x1e80100/LENOVO/83ED/qcadsp8380.mbn",
     "qcom/x1e80100/LENOVO/83ED/qcav1e8380.mbn",
     "qcom/x1e80100/LENOVO/83ED/qccdsp8380.mbn",
@@ -5548,23 +5510,13 @@
     "qcom/x1e80100/X1P42100-Microsoft-Surface-Pro-12in-tplg.bin",
     "qcom/x1e80100/adsp.mbn",
     "qcom/x1e80100/adsp_dtb.mbn",
-    "qcom/x1e80100/adspr.jsn",
-    "qcom/x1e80100/adsps.jsn",
-    "qcom/x1e80100/adspua.jsn",
-    "qcom/x1e80100/battmgr.jsn",
     "qcom/x1e80100/cdsp.mbn",
     "qcom/x1e80100/cdsp_dtb.mbn",
-    "qcom/x1e80100/cdspr.jsn",
     "qcom/x1e80100/dell/inspiron-14-plus-7441/X1E80100-Dell-Inspiron-14p-7441-tplg.bin",
     "qcom/x1e80100/dell/latitude-7455/X1E80100-Dell-Latitude-7455-tplg.bin",
     "qcom/x1e80100/dell/xps13-9345/X1E80100-Dell-XPS-13-9345-tplg.bin",
     "qcom/x1e80100/dell/xps13-9345/adsp_dtbs.elf",
-    "qcom/x1e80100/dell/xps13-9345/adspr.jsn",
-    "qcom/x1e80100/dell/xps13-9345/adsps.jsn",
-    "qcom/x1e80100/dell/xps13-9345/adspua.jsn",
-    "qcom/x1e80100/dell/xps13-9345/battmgr.jsn",
     "qcom/x1e80100/dell/xps13-9345/cdsp_dtbs.elf",
-    "qcom/x1e80100/dell/xps13-9345/cdspr.jsn",
     "qcom/x1e80100/dell/xps13-9345/qcadsp8380.mbn",
     "qcom/x1e80100/dell/xps13-9345/qccdsp8380.mbn",
     "qcom/x1e80100/dell/xps13-9345/qcdxkmsuc8380.mbn",
@@ -6411,6 +6363,18 @@
     {
       "folder": "hardware-reports/unknown/unknown/94bdf4be",
       "url": "https://github.com/turbineBMW/omarchy-hardware-reports/tree/main/reports/unknown/unknown/94bdf4be"
+    },
+    {
+      "folder": "hardware-reports/asustek-computer-inc/asus-vivobook-s-15-s5507qa-s5507qad",
+      "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/93",
+      "repo": "turbineBMW/omarchy-hardware-reports",
+      "ref": "8faa12c5cce31b12a80a428ca1bc3275c990d81b",
+      "dir": "reports/asustek-computer-inc/asus-vivobook-s-15-s5507qa-s5507qad/facf4b5e",
+      "pull": {
+        "number": 93,
+        "state": "open",
+        "by": "github-actions[bot]"
+      }
     },
     {
       "folder": "hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/b2c419e7",
@@ -9226,7 +9190,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.8-18",
+        "kernel": "7.3.8-23",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -9961,6 +9925,9 @@
             "qcom/glymur/HP/omnibook-5-16-bf1xxx/cdsp_dtbs.elf",
             "qcom/glymur/HP/omnibook-5-16-bf1xxx/qcadsp8480.mbn",
             "qcom/glymur/HP/omnibook-5-16-bf1xxx/qccdsp8480.mbn"
+          ],
+          "hp-omnibook-5-audio": [
+            "qcom/x1e80100/X1P42100-HP-OMNIBOOK-5-tplg.bin"
           ],
           "hp-omnibook-5-firmware": [
             "qcom/x1p42100/hp/omnibook-5/adsp_dtbs.elf",
@@ -11959,6 +11926,7 @@
         ],
         "patch": "linux-omarchy-dtbs/0136-arm64-dts-qcom-Add-the-Dell-XPS-13-9345-Googlebook.patch",
         "firmware": [
+          "qcom/x1e80100/google/mica/vpu30_4v.mbn",
           "qcom/x1e80100/google/mica/adsp.mdt",
           "qcom/x1e80100/google/mica/adsp_dtb.mdt"
         ]
@@ -13125,16 +13093,30 @@
       }
     ],
     "image": {
-      "version": "2026.12.17.545",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.17.545/omarchy-edge-2026.12.17.545-snapdragon.iso",
-      "kernel": "7.3.8-18-omarchy"
+      "version": "2026.12.19.548",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.19.548/omarchy-edge-2026.12.19.548-snapdragon.iso",
+      "kernel": "7.3.8-23-omarchy"
     },
     "armImage": {
-      "version": "2026.12.17.545",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.17.545/omarchy-edge-2026.12.17.545-aarch64.iso",
-      "kernel": "7.3.8-18-omarchy"
+      "version": "2026.12.19.548",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.19.548/omarchy-edge-2026.12.19.548-aarch64.iso",
+      "kernel": "7.3.8-23-omarchy"
     },
     "pulls": [
+      {
+        "number": 6009,
+        "title": "linux-omarchy-dtbs: match the Surface Pro 12th Edition SDC423a OLED panel",
+        "url": "https://github.com/omacom/omarchy-pkgs/pull/6009",
+        "draft": false,
+        "deviceTrees": [],
+        "ids": [
+          {
+            "file": "mahua-microsoft-surface-pro-12th-edition.json",
+            "compatible": "microsoft,surface-pro-12th-edition"
+          }
+        ],
+        "firmware": []
+      },
       {
         "number": 5756,
         "title": "Enable HDMI, wired audio and both USB4 ports on the ASUS Vivobook S16 S3607NA",
