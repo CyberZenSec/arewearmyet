@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-19T10:54:39.401Z",
+  "collected": "2026-12-20T10:57:37.898Z",
   "kernelReleases": [
     "v5.10",
     "v5.11",
@@ -13093,13 +13093,13 @@
       }
     ],
     "image": {
-      "version": "2026.12.19.548",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.19.548/omarchy-edge-2026.12.19.548-snapdragon.iso",
+      "version": "2026.12.20.549",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.20.549/omarchy-edge-2026.12.20.549-snapdragon.iso",
       "kernel": "7.3.8-23-omarchy"
     },
     "armImage": {
-      "version": "2026.12.19.548",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.19.548/omarchy-edge-2026.12.19.548-aarch64.iso",
+      "version": "2026.12.20.549",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.20.549/omarchy-edge-2026.12.20.549-aarch64.iso",
       "kernel": "7.3.8-23-omarchy"
     },
     "pulls": [
