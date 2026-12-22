@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-21T13:07:19.445Z",
+  "collected": "2026-12-22T12:50:21.162Z",
   "kernelReleases": [
     "v5.10",
     "v5.11",
@@ -44,7 +44,7 @@
     "v261",
     "v262"
   ],
-  "linuxNext": "20261218",
+  "linuxNext": "20261221",
   "deviceTrees": [
     {
       "file": "glymur-asus-ascent-qn10.dts",
@@ -7935,7 +7935,7 @@
       },
       {
         "name": "rc",
-        "kernel": "7.3.6-47",
+        "kernel": "7.3.8-26",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -8022,6 +8022,7 @@
           "x1e80100-dell-inspiron-14-plus-7441.dts",
           "x1e80100-dell-latitude-7455.dts",
           "x1e80100-dell-xps13-9345.dts",
+          "x1e80100-google-mica.dts",
           "x1e80100-honor-magicbook-art-14.dts",
           "x1e80100-hp-elitebook-ultra-g1q.dts",
           "x1e80100-hp-omnibook-x14.dts",
@@ -8193,6 +8194,7 @@
           "x1p42100-hp-omnibook-x14-kr0.json",
           "x1p42100-hp-omnibook-x16-cp0.json",
           "x1p42100-hp-probook-4-g1q.json",
+          "x1p42100-lenovo-ideapad-slim5x-lcd.json",
           "x1p42100-microsoft-surface-laptop-13.json",
           "x1p42100-microsoft-surface-pro-12in.json",
           "x1p42100-samsung-galaxy-book4-edge-15.json",
@@ -9088,7 +9090,11 @@
             "qcom/glymur/microsoft/surface-pro-12th-edition/adspua.jsn",
             "qcom/glymur/microsoft/surface-pro-12th-edition/cdsp_dtbs.elf",
             "qcom/glymur/microsoft/surface-pro-12th-edition/qcadsp8480.mbn",
-            "qcom/glymur/microsoft/surface-pro-12th-edition/qccdsp8480.mbn"
+            "qcom/glymur/microsoft/surface-pro-12th-edition/qccdsp8480.mbn",
+            "qcom/glymur/microsoft/surface-pro-12th-edition/qcvss8480.mbn"
+          ],
+          "microsoft-surface-pro-12th-edition-support": [
+            "qcom/glymur/GLYMUR-Microsoft-Surface-Laptop-8-tplg.bin"
           ],
           "microsoft-surface-pro-9-5g-firmware": [
             "qcom/sc8280xp/MICROSOFT/SurfacePro9/qcadsp8280.mbn",
@@ -13114,16 +13120,69 @@
       }
     ],
     "image": {
-      "version": "2026.12.21.550",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.21.550/omarchy-edge-2026.12.21.550-snapdragon.iso",
+      "version": "2026.12.22.551",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.22.551/omarchy-edge-2026.12.22.551-snapdragon.iso",
       "kernel": "7.3.8-26-omarchy"
     },
     "armImage": {
-      "version": "2026.12.21.550",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.21.550/omarchy-edge-2026.12.21.550-aarch64.iso",
+      "version": "2026.12.22.551",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.22.551/omarchy-edge-2026.12.22.551-aarch64.iso",
       "kernel": "7.3.8-26-omarchy"
     },
     "pulls": [
+      {
+        "number": 6332,
+        "title": "linux-omarchy-dtbs (7.3-190): add Lenovo Yoga Slim 7 14Q8Y11 (X2 Plus / Kalambo)",
+        "url": "https://github.com/omacom/omarchy-pkgs/pull/6332",
+        "draft": false,
+        "deviceTrees": [
+          {
+            "file": "kalambo-lenovo-yoga-slim7x.dts",
+            "model": "Lenovo Yoga Slim 7 14Q8Y11 (X2 Plus)",
+            "compatible": [
+              "lenovo,yoga-slim7x-gen11-kalambo",
+              "qcom,kalambo"
+            ]
+          }
+        ],
+        "ids": [
+          {
+            "file": "kalambo-lenovo-yoga-slim7x.json",
+            "compatible": "lenovo,yoga-slim7x-gen11-kalambo"
+          }
+        ],
+        "firmware": []
+      },
+      {
+        "number": 6314,
+        "title": "linux-omarchy-dtbs: enable Qualcomm Iris video decoding on ASUS Vivobook 14 X1407QA",
+        "url": "https://github.com/omacom/omarchy-pkgs/pull/6314",
+        "draft": false,
+        "deviceTrees": [],
+        "ids": [],
+        "firmware": [
+          "qcom/x126100/ASUSTeK/vivobook-16/adsp_dtbs.elf",
+          "qcom/x126100/ASUSTeK/vivobook-16/cdsp_dtbs.elf",
+          "qcom/x126100/ASUSTeK/vivobook-16/qcadsp8380.mbn",
+          "qcom/x126100/ASUSTeK/vivobook-16/qccdsp8380.mbn",
+          "qcom/x126100/ASUSTeK/vivobook-16/qcdxkmsucpurwa.mbn",
+          "qcom/x126100/ASUSTeK/vivobook-16/qcvss8380_pa.mbn"
+        ]
+      },
+      {
+        "number": 6310,
+        "title": "linux-omarchy-dtbs: support ASUS Vivobook 14 X1407QAB, internal microphones and front camera",
+        "url": "https://github.com/omacom/omarchy-pkgs/pull/6310",
+        "draft": false,
+        "deviceTrees": [],
+        "ids": [
+          {
+            "file": "x126100-asus-vivobook-14.json",
+            "compatible": "asus,vivobook-14-x1407qa"
+          }
+        ],
+        "firmware": []
+      },
       {
         "number": 6293,
         "title": "microsoft-surface-pro-12th-edition-firmware: install matching CDSP runtime files",

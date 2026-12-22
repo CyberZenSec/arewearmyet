@@ -1,7 +1,7 @@
 {
-  "collected": "2026-12-21T13:07:19.445Z",
+  "collected": "2026-12-22T12:50:21.162Z",
   "stale": [],
-  "linuxNext": "20261218",
+  "linuxNext": "20261221",
   "firmwareRelease": "20261124",
   "omarchy": {
     "channel": "edge",
@@ -10,13 +10,13 @@
     "kernelBase": "v7.3",
     "systemdRelease": "v262",
     "image": {
-      "version": "2026.12.21.550",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.21.550/omarchy-edge-2026.12.21.550-snapdragon.iso",
+      "version": "2026.12.22.551",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.22.551/omarchy-edge-2026.12.22.551-snapdragon.iso",
       "kernel": "7.3.8-26-omarchy"
     },
     "armImage": {
-      "version": "2026.12.21.550",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.21.550/omarchy-edge-2026.12.21.550-aarch64.iso",
+      "version": "2026.12.22.551",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.22.551/omarchy-edge-2026.12.22.551-aarch64.iso",
       "kernel": "7.3.8-26-omarchy"
     },
     "channels": [
@@ -1292,7 +1292,7 @@
       },
       {
         "name": "rc",
-        "kernel": "7.3.6-47",
+        "kernel": "7.3.8-26",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -1379,6 +1379,7 @@
           "x1e80100-dell-inspiron-14-plus-7441.dts",
           "x1e80100-dell-latitude-7455.dts",
           "x1e80100-dell-xps13-9345.dts",
+          "x1e80100-google-mica.dts",
           "x1e80100-honor-magicbook-art-14.dts",
           "x1e80100-hp-elitebook-ultra-g1q.dts",
           "x1e80100-hp-omnibook-x14.dts",
@@ -1550,6 +1551,7 @@
           "x1p42100-hp-omnibook-x14-kr0.json",
           "x1p42100-hp-omnibook-x16-cp0.json",
           "x1p42100-hp-probook-4-g1q.json",
+          "x1p42100-lenovo-ideapad-slim5x-lcd.json",
           "x1p42100-microsoft-surface-laptop-13.json",
           "x1p42100-microsoft-surface-pro-12in.json",
           "x1p42100-samsung-galaxy-book4-edge-15.json",
@@ -2445,7 +2447,11 @@
             "qcom/glymur/microsoft/surface-pro-12th-edition/adspua.jsn",
             "qcom/glymur/microsoft/surface-pro-12th-edition/cdsp_dtbs.elf",
             "qcom/glymur/microsoft/surface-pro-12th-edition/qcadsp8480.mbn",
-            "qcom/glymur/microsoft/surface-pro-12th-edition/qccdsp8480.mbn"
+            "qcom/glymur/microsoft/surface-pro-12th-edition/qccdsp8480.mbn",
+            "qcom/glymur/microsoft/surface-pro-12th-edition/qcvss8480.mbn"
+          ],
+          "microsoft-surface-pro-12th-edition-support": [
+            "qcom/glymur/GLYMUR-Microsoft-Surface-Laptop-8-tplg.bin"
           ],
           "microsoft-surface-pro-9-5g-firmware": [
             "qcom/sc8280xp/MICROSOFT/SurfacePro9/qcadsp8280.mbn",
@@ -3856,8 +3862,8 @@
     "nvidia": 22,
     "nvidiaWorks": 7,
     "nvidiaExpected": 15,
-    "works": 35,
-    "should": 38,
+    "works": 36,
+    "should": 37,
     "workaround": 6,
     "problems": 2,
     "notYet": 7,
@@ -3870,8 +3876,8 @@
     "acpiWanted": 4,
     "machine": {
       "team": 8,
-      "omarchy": 38,
-      "linux": 36,
+      "omarchy": 39,
+      "linux": 35,
       "nobody": 6
     },
     "byPiece": {
@@ -4092,7 +4098,7 @@
         "upstream": 2,
         "channels": {
           "stable": 65,
-          "rc": 65,
+          "rc": 66,
           "edge": 71
         },
         "models": {
@@ -8916,7 +8922,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-26. There, the installer from a USB stick works, and the disk password prompt works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -9011,7 +9017,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-26. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -9723,7 +9729,7 @@
       ],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": "edge",
+        "deviceTree": "rc",
         "deviceTreePull": null,
         "ids": null,
         "idsPull": null,
@@ -9733,7 +9739,7 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "edge",
+        "deviceTree": "rc",
         "ids": "none",
         "firmware": "none"
       },
@@ -9766,7 +9772,7 @@
           "chip": "X1E-80-100",
           "compatible": "google,mica",
           "computed": "manual",
-          "treeChannel": "edge",
+          "treeChannel": "rc",
           "idsChannel": null,
           "bootChannel": null,
           "treePull": null,
@@ -11149,10 +11155,17 @@
         "https://www.thurrott.com/mobile/copilot-pc/328237/hp-omnibook-5-16-review-its-a-snapdragon-miracle"
       ],
       "notes": "Uses the OmniBook 5 14's device tree.",
-      "outcome": "should",
+      "outcome": "works",
       "bootable": "stable",
-      "reports": [],
-      "machine": "linux",
+      "reports": [
+        {
+          "state": "works",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-26. There, the installer from a USB stick works, and the disk password prompt works.",
+          "checked": "2026-12",
+          "from": "hw-test"
+        }
+      ],
+      "machine": "omarchy",
       "omarchy": {
         "deviceTree": "stable",
         "deviceTreePull": null,
@@ -11223,8 +11236,15 @@
               "url": "https://github.com/ubuntu/stubble/pull/105"
             }
           ],
-          "outcome": "should",
-          "reports": []
+          "outcome": "works",
+          "reports": [
+            {
+              "state": "works",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-26. There, the installer from a USB stick works, and the disk password prompt works.",
+              "checked": "2026-12",
+              "from": "hw-test"
+            }
+          ]
         }
       ],
       "boot": "uefi",
@@ -13524,8 +13544,8 @@
           "compatible": "lenovo,ideapad-slim5x-lcd",
           "computed": "should",
           "treeChannel": "stable",
-          "idsChannel": "edge",
-          "bootChannel": "edge",
+          "idsChannel": "rc",
+          "bootChannel": "rc",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -16618,7 +16638,7 @@
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "edge",
+        "firmwareChannel": "rc",
         "firmwarePackages": [
           "microsoft-surface-pro-12th-edition-firmware"
         ],
@@ -16627,7 +16647,7 @@
       "pieces": {
         "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "edge"
+        "firmware": "rc"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
