@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-22T12:50:21.162Z",
+  "collected": "2026-12-23T12:27:21.458Z",
   "stale": [],
   "linuxNext": "20261221",
   "firmwareRelease": "20261124",
@@ -10,19 +10,19 @@
     "kernelBase": "v7.3",
     "systemdRelease": "v262",
     "image": {
-      "version": "2026.12.22.551",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.22.551/omarchy-edge-2026.12.22.551-snapdragon.iso",
+      "version": "2026.12.23.552",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.23.552/omarchy-edge-2026.12.23.552-snapdragon.iso",
       "kernel": "7.3.8-26-omarchy"
     },
     "armImage": {
-      "version": "2026.12.22.551",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.22.551/omarchy-edge-2026.12.22.551-aarch64.iso",
+      "version": "2026.12.23.552",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.23.552/omarchy-edge-2026.12.23.552-aarch64.iso",
       "kernel": "7.3.8-26-omarchy"
     },
     "channels": [
       {
         "name": "stable",
-        "kernel": "7.3.6-47",
+        "kernel": "7.3.8-26",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -109,6 +109,7 @@
           "x1e80100-dell-inspiron-14-plus-7441.dts",
           "x1e80100-dell-latitude-7455.dts",
           "x1e80100-dell-xps13-9345.dts",
+          "x1e80100-google-mica.dts",
           "x1e80100-honor-magicbook-art-14.dts",
           "x1e80100-hp-elitebook-ultra-g1q.dts",
           "x1e80100-hp-omnibook-x14.dts",
@@ -280,6 +281,7 @@
           "x1p42100-hp-omnibook-x14-kr0.json",
           "x1p42100-hp-omnibook-x16-cp0.json",
           "x1p42100-hp-probook-4-g1q.json",
+          "x1p42100-lenovo-ideapad-slim5x-lcd.json",
           "x1p42100-microsoft-surface-laptop-13.json",
           "x1p42100-microsoft-surface-pro-12in.json",
           "x1p42100-samsung-galaxy-book4-edge-15.json",
@@ -1070,7 +1072,11 @@
             "qcom/glymur/microsoft/surface-pro-12th-edition/adspua.jsn",
             "qcom/glymur/microsoft/surface-pro-12th-edition/cdsp_dtbs.elf",
             "qcom/glymur/microsoft/surface-pro-12th-edition/qcadsp8480.mbn",
-            "qcom/glymur/microsoft/surface-pro-12th-edition/qccdsp8480.mbn"
+            "qcom/glymur/microsoft/surface-pro-12th-edition/qccdsp8480.mbn",
+            "qcom/glymur/microsoft/surface-pro-12th-edition/qcvss8480.mbn"
+          ],
+          "microsoft-surface-pro-12th-edition-support": [
+            "qcom/glymur/GLYMUR-Microsoft-Surface-Laptop-8-tplg.bin"
           ],
           "microsoft-surface-pro-9-5g-firmware": [
             "qcom/sc8280xp/MICROSOFT/SurfacePro9/qcadsp8280.mbn",
@@ -2589,6 +2595,7 @@
           "kalambo-lenovo-ideapad-slim5x-13q8y11.dts",
           "kalambo-lenovo-ideapad-slim5x-15q8y11.dts",
           "kalambo-lenovo-thinkbook-14-gen9.dts",
+          "kalambo-lenovo-yoga-slim7x.dts",
           "kalambo-microsoft-surface-laptop-13in-2nd-edition.dts",
           "kalambo-microsoft-surface-pro-12in-2nd-edition.dts",
           "mahua-acer-swift-sfsp14-q51t.dts",
@@ -2776,6 +2783,7 @@
           "kalambo-lenovo-ideapad-slim5x-13q8y11.json",
           "kalambo-lenovo-ideapad-slim5x-15q8y11.json",
           "kalambo-lenovo-thinkbook-14-gen9.json",
+          "kalambo-lenovo-yoga-slim7x.json",
           "kalambo-microsoft-surface-laptop-13in-2nd-edition.json",
           "kalambo-microsoft-surface-pro-12in-2nd-edition.json",
           "mahua-acer-swift-sfsp14-q51t.json",
@@ -3538,6 +3546,19 @@
             "qcom/sdm850/LENOVO/81JL/qcslpi850.mbn",
             "qcom/sdm850/LENOVO/81JL/qcvss850.mbn"
           ],
+          "lenovo-yoga-slim-7-14q8y11-audio": [
+            "qcom/glymur/GLYMUR-LENOVO-Yoga-Slim7x-tplg.bin"
+          ],
+          "lenovo-yoga-slim-7-14q8y11-firmware": [
+            "qcom/glymur/LENOVO/83QR/adsp_dtbs.elf",
+            "qcom/glymur/LENOVO/83QR/adspr.jsn",
+            "qcom/glymur/LENOVO/83QR/adsps.jsn",
+            "qcom/glymur/LENOVO/83QR/adspua.jsn",
+            "qcom/glymur/LENOVO/83QR/cdsp_dtbs.elf",
+            "qcom/glymur/LENOVO/83QR/qcadsp8480.mbn",
+            "qcom/glymur/LENOVO/83QR/qccdsp8480.mbn",
+            "qcom/glymur/LENOVO/83QR/qcvss8480.mbn"
+          ],
           "linux-firmware-qcom": [
             "qcom/glymur/ASUSTeK/UX3407NA/GLYMUR-ASUS-Zenbook-A14-UX3407NA-tplg.bin",
             "qcom/glymur/ASUSTeK/UX3607OA/GLYMUR-ASUS-Zenbook-A16-UX3607OA-tplg.bin",
@@ -4090,16 +4111,16 @@
         }
       },
       "firmware": {
-        "omarchy": 71,
+        "omarchy": 72,
         "fromUpstream": 2,
-        "added": 69,
+        "added": 70,
         "pull": 0,
         "available": 1,
         "upstream": 2,
         "channels": {
-          "stable": 65,
+          "stable": 66,
           "rc": 66,
-          "edge": 71
+          "edge": 72
         },
         "models": {
           "fromUpstream": [
@@ -4161,6 +4182,7 @@
             "lenovo-thinkbook-16-gen-7-qoy",
             "lenovo-thinkcentre-neo-50q-qc",
             "lenovo-thinkpad-t14s-gen-7-snapdragon",
+            "lenovo-yoga-slim-7x-14q8y11",
             "medion-sprchrgd-14-s1",
             "microsoft-surface-laptop-7-13",
             "microsoft-surface-laptop-7-15",
@@ -4184,9 +4206,9 @@
         }
       },
       "all": {
-        "omarchy": 69,
+        "omarchy": 70,
         "fromUpstream": 2,
-        "added": 67,
+        "added": 68,
         "pull": 0,
         "available": 0,
         "upstream": 2,
@@ -4248,6 +4270,7 @@
             "lenovo-thinkbook-16-gen-7-qoy",
             "lenovo-thinkcentre-neo-50q-qc",
             "lenovo-thinkpad-t14s-gen-7-snapdragon",
+            "lenovo-yoga-slim-7x-14q8y11",
             "medion-sprchrgd-14-s1",
             "microsoft-surface-laptop-7-13",
             "microsoft-surface-laptop-7-15",
@@ -9729,7 +9752,7 @@
       ],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "deviceTreePull": null,
         "ids": null,
         "idsPull": null,
@@ -9739,7 +9762,7 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "rc",
+        "deviceTree": "stable",
         "ids": "none",
         "firmware": "none"
       },
@@ -9772,7 +9795,7 @@
           "chip": "X1E-80-100",
           "compatible": "google,mica",
           "computed": "manual",
-          "treeChannel": "rc",
+          "treeChannel": "stable",
           "idsChannel": null,
           "bootChannel": null,
           "treePull": null,
@@ -13172,7 +13195,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -13267,7 +13290,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -13544,8 +13567,8 @@
           "compatible": "lenovo,ideapad-slim5x-lcd",
           "computed": "should",
           "treeChannel": "stable",
-          "idsChannel": "rc",
-          "bootChannel": "rc",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -14960,15 +14983,17 @@
         "deviceTreePull": null,
         "ids": "stable",
         "idsPull": null,
-        "firmware": "windows",
-        "firmwareChannel": null,
-        "firmwarePackages": [],
+        "firmware": "shipped",
+        "firmwareChannel": "edge",
+        "firmwarePackages": [
+          "lenovo-yoga-slim-7-14q8y11-firmware"
+        ],
         "firmwarePull": null
       },
       "pieces": {
         "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "none"
+        "firmware": "edge"
       },
       "upstream": {
         "deviceTree": "next",
@@ -16638,7 +16663,7 @@
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "rc",
+        "firmwareChannel": "stable",
         "firmwarePackages": [
           "microsoft-surface-pro-12th-edition-firmware"
         ],
@@ -16647,7 +16672,7 @@
       "pieces": {
         "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "rc"
+        "firmware": "stable"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -21375,6 +21400,7 @@
       "lenovo-thinkcentre-neo-50q-qc",
       "samsung-galaxy-book4-edge-16-np960xmb",
       "samsung-galaxy-book6-edge-16",
+      "hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/8c378436",
       "hardware-reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon",
       "hardware-reports/asustek-computer-inc/asus-vivobook-s-15-s5507qa-s5507qad",
       "hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/b2c419e7",

@@ -1,0 +1,21 @@
+{
+  "type": "devicetree",
+  "name": "SAMSUNG ELECTRONICS CO., LTD. Galaxy Book4 Edge",
+  "compatible": "",
+  "hwids": [
+    "fab920c7-906c-5c49-98d9-ca5874415e28",
+    "74cfa076-d3a9-5f0a-87e6-4e32db7c18d4",
+    "9cad4893-6d86-589e-84e3-b47d319f85d6",
+    "6491abb5-c74d-55e4-9177-3c5dc26d05e1",
+    "f0353726-3e21-5ec9-ab33-d95d485c7109",
+    "613d0dcf-9d03-51a3-b87f-ce3fff939dd0",
+    "72bfc396-6ae7-5aee-ba42-6e8bd9fc26db",
+    "e45a937a-853e-5c3b-aeb7-de037d453eab",
+    "f008b072-3492-5a41-8638-2a60d0022ce4",
+    "0339244b-ab5d-5c54-a901-344543f4e40c",
+    "f008b072-3492-5a41-8638-2a60d0022ce4",
+    "2d340d6e-a493-5dc0-9735-48a0d00dba48",
+    "a2672a02-da1b-5d69-adfb-7eff43eed6f0",
+    "380fa98c-b549-54d6-a774-cef10f572520"
+  ]
+}

@@ -11279,8 +11279,304 @@
    }
   },
   "dell-latitude-7455": {
-   "machines": 1,
+   "machines": 2,
    "checks": {
+    "keyboard": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "65 keys registered, every letter, number and arrow among them",
+       "depth": "test",
+       "kernel": "7.3.9-200.fc44.aarch64",
+       "os": "Fedora Linux 44 (KDE Plasma Desktop Edition)",
+       "created": "2026-12-22T22:31:05.050Z",
+       "run": "RUN-VS3N2GWBFR"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "64 keys registered, every letter, number and arrow among them",
+       "depth": "test",
+       "kernel": "7.3.0-75-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-22T01:55:27.156Z",
+       "run": "RUN-2T7Q6WKCAX",
+       "setup": {
+        "modules": [
+         "v4l2loopback"
+        ]
+       }
+      }
+     ]
+    },
+    "touchpad": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "hid-over-i2c 04F3:32FB Touchpad, moving the pointer, clicking and two-finger scrolling both ways registered",
+       "depth": "test",
+       "kernel": "7.3.9-200.fc44.aarch64",
+       "os": "Fedora Linux 44 (KDE Plasma Desktop Edition)",
+       "created": "2026-12-22T22:31:05.050Z",
+       "run": "RUN-VS3N2GWBFR"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "hid-over-i2c 04F3:32FB Touchpad, moving the pointer, clicking and two-finger scrolling both ways registered",
+       "depth": "test",
+       "kernel": "7.3.0-75-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-22T01:55:27.156Z",
+       "run": "RUN-2T7Q6WKCAX",
+       "setup": {
+        "modules": [
+         "v4l2loopback"
+        ]
+       }
+      }
+     ]
+    },
+    "touchscreen": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "hid-over-i2c 29BD:1103, 3 touches, its interrupt fired 31 times",
+       "depth": "test",
+       "kernel": "7.3.9-200.fc44.aarch64",
+       "os": "Fedora Linux 44 (KDE Plasma Desktop Edition)",
+       "created": "2026-12-22T22:31:05.050Z",
+       "run": "RUN-VS3N2GWBFR"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "hid-over-i2c 29BD:9081, 3 touches, its interrupt fired 54 times",
+       "depth": "test",
+       "kernel": "7.3.0-75-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-22T01:55:27.156Z",
+       "run": "RUN-2T7Q6WKCAX",
+       "setup": {
+        "modules": [
+         "v4l2loopback"
+        ]
+       }
+      }
+     ]
+    },
+    "headphones": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.9-200.fc44.aarch64",
+       "os": "Fedora Linux 44 (KDE Plasma Desktop Edition)",
+       "created": "2026-12-22T22:31:05.050Z",
+       "run": "RUN-VS3N2GWBFR"
+      }
+     ]
+    },
+    "lid": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "the lid switch reported closed and then open again",
+       "depth": "test",
+       "kernel": "7.3.9-200.fc44.aarch64",
+       "os": "Fedora Linux 44 (KDE Plasma Desktop Edition)",
+       "created": "2026-12-22T22:31:05.050Z",
+       "run": "RUN-VS3N2GWBFR"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "the lid switch reported closed and then open again, and the computer slept 4 s while it was down",
+       "depth": "test",
+       "kernel": "7.3.0-75-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-22T01:55:27.156Z",
+       "run": "RUN-2T7Q6WKCAX",
+       "setup": {
+        "modules": [
+         "v4l2loopback"
+        ]
+       }
+      }
+     ]
+    },
+    "fans": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "owner": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": "The fan's speed can't be read.",
+       "evidence": "59 temperature sensors. The hottest went from 48 to 97 °C in 120 s with every core and the GPU busy, drawing up to 39 W from the battery, and back to 74 °C after. The processor was slowed to 68% of its speed as it got hot. No fan speed reading available. The owner heard the fan speed up at 96 °C, 120 s in",
+       "depth": "test",
+       "kernel": "7.3.9-200.fc44.aarch64",
+       "os": "Fedora Linux 44 (KDE Plasma Desktop Edition)",
+       "created": "2026-12-22T22:31:05.050Z",
+       "run": "RUN-VS3N2GWBFR"
+      },
+      {
+       "state": "works",
+       "how": "owner",
+       "note": "The fan's speed can't be read, for want of a sensor.",
+       "evidence": "59 temperature sensors. The hottest went from 43 to 96 °C in 14 s with every core and the GPU busy, and back to 56 °C after. No fan speed sensor. The owner heard the fan speed up at 96 °C, 13 s in",
+       "depth": "test",
+       "kernel": "7.3.0-75-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-22T01:55:27.156Z",
+       "run": "RUN-2T7Q6WKCAX",
+       "setup": {
+        "modules": [
+         "v4l2loopback"
+        ]
+       }
+      }
+     ],
+     "fixed": {
+      "machines": 1,
+      "from": "7.3.0-3.1-omarchy",
+      "to": "7.3.0-75-omarchy",
+      "since": "2026-11-22T01:55:27.156Z"
+     }
+    },
+    "charging": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "owner": 1,
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.9-200.fc44.aarch64",
+       "os": "Fedora Linux 44 (KDE Plasma Desktop Edition)",
+       "created": "2026-12-22T22:31:05.050Z",
+       "run": "RUN-VS3N2GWBFR"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "ucsi-source-psy-pmic_glink.ucsi.01 PD, 3250 mA",
+       "depth": "look",
+       "kernel": "7.3.0-75-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-22T01:55:27.156Z",
+       "run": "RUN-2T7Q6WKCAX",
+       "setup": {
+        "modules": [
+         "v4l2loopback"
+        ]
+       }
+      }
+     ]
+    },
+    "bluetooth": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "owner": 1,
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.9-200.fc44.aarch64",
+       "os": "Fedora Linux 44 (KDE Plasma Desktop Edition)",
+       "created": "2026-12-22T22:31:05.050Z",
+       "run": "RUN-VS3N2GWBFR"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "heard 19 Bluetooth devices nearby in 8 s",
+       "depth": "test",
+       "kernel": "7.3.0-75-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-22T01:55:27.156Z",
+       "run": "RUN-2T7Q6WKCAX",
+       "setup": {
+        "modules": [
+         "v4l2loopback"
+        ]
+       }
+      }
+     ]
+    },
     "display": {
      "machines": 1,
      "states": {
@@ -11416,33 +11712,6 @@
       }
      ]
     },
-    "bluetooth": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "heard 19 Bluetooth devices nearby in 8 s",
-       "depth": "test",
-       "kernel": "7.3.0-75-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-22T01:55:27.156Z",
-       "run": "RUN-2T7Q6WKCAX",
-       "setup": {
-        "modules": [
-         "v4l2loopback"
-        ]
-       }
-      }
-     ]
-    },
     "adsp": {
      "machines": 1,
      "states": {
@@ -11524,33 +11793,6 @@
       }
      ]
     },
-    "charging": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "ucsi-source-psy-pmic_glink.ucsi.01 PD, 3250 mA",
-       "depth": "look",
-       "kernel": "7.3.0-75-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-22T01:55:27.156Z",
-       "run": "RUN-2T7Q6WKCAX",
-       "setup": {
-        "modules": [
-         "v4l2loopback"
-        ]
-       }
-      }
-     ]
-    },
     "suspend": {
      "machines": 1,
      "states": {
@@ -11578,33 +11820,6 @@
       }
      ]
     },
-    "keyboard": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "64 keys registered, every letter, number and arrow among them",
-       "depth": "test",
-       "kernel": "7.3.0-75-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-22T01:55:27.156Z",
-       "run": "RUN-2T7Q6WKCAX",
-       "setup": {
-        "modules": [
-         "v4l2loopback"
-        ]
-       }
-      }
-     ]
-    },
     "backlight": {
      "machines": 1,
      "states": {
@@ -11619,60 +11834,6 @@
        "how": "measured",
        "note": null,
        "evidence": "both brightness keys work, the backlight moved between 307 and 409",
-       "depth": "test",
-       "kernel": "7.3.0-75-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-22T01:55:27.156Z",
-       "run": "RUN-2T7Q6WKCAX",
-       "setup": {
-        "modules": [
-         "v4l2loopback"
-        ]
-       }
-      }
-     ]
-    },
-    "touchpad": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "hid-over-i2c 04F3:32FB Touchpad, moving the pointer, clicking and two-finger scrolling both ways registered",
-       "depth": "test",
-       "kernel": "7.3.0-75-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-22T01:55:27.156Z",
-       "run": "RUN-2T7Q6WKCAX",
-       "setup": {
-        "modules": [
-         "v4l2loopback"
-        ]
-       }
-      }
-     ]
-    },
-    "touchscreen": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "hid-over-i2c 29BD:9081, 3 touches, its interrupt fired 54 times",
        "depth": "test",
        "kernel": "7.3.0-75-omarchy",
        "os": "Omarchy",
@@ -11766,66 +11927,6 @@
        }
       }
      ]
-    },
-    "lid": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "the lid switch reported closed and then open again, and the computer slept 4 s while it was down",
-       "depth": "test",
-       "kernel": "7.3.0-75-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-22T01:55:27.156Z",
-       "run": "RUN-2T7Q6WKCAX",
-       "setup": {
-        "modules": [
-         "v4l2loopback"
-        ]
-       }
-      }
-     ]
-    },
-    "fans": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "owner": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "owner",
-       "note": "The fan's speed can't be read, for want of a sensor.",
-       "evidence": "59 temperature sensors. The hottest went from 43 to 96 °C in 14 s with every core and the GPU busy, and back to 56 °C after. No fan speed sensor. The owner heard the fan speed up at 96 °C, 13 s in",
-       "depth": "test",
-       "kernel": "7.3.0-75-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-22T01:55:27.156Z",
-       "run": "RUN-2T7Q6WKCAX",
-       "setup": {
-        "modules": [
-         "v4l2loopback"
-        ]
-       }
-      }
-     ],
-     "fixed": {
-      "machines": 1,
-      "from": "7.3.0-3.1-omarchy",
-      "to": "7.3.0-75-omarchy",
-      "since": "2026-11-22T01:55:27.156Z"
-     }
     },
     "camera": {
      "machines": 1,
@@ -14409,273 +14510,17 @@
    }
   },
   "hp-omnibook-5-14-he0": {
-   "machines": 4,
+   "machines": 1,
    "checks": {
-    "camera": {
-     "machines": 4,
-     "states": {
-      "works": 4
-     },
-     "how": {
-      "owner": 4
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "owner",
-       "note": "Owner confirms the built-in HP True Vision FHD webcam (30c9:00d9) works in everyday use, on 7.3.6-47-omarchy. The hw-test camera window closed without recording a result.",
-       "evidence": null,
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T21:52:21.978Z",
-       "run": "RUN-7WVV86HXF6",
-       "setup": {
-        "testTree": true
-       }
-      },
-      {
-       "state": "works",
-       "how": "owner",
-       "note": null,
-       "evidence": "a 640x480 frame, brightness 131 of 255, contrast 40",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-19T23:23:55.477Z",
-       "run": "RUN-YMK5FC9WMN"
-      },
-      {
-       "state": "works",
-       "how": "owner",
-       "note": null,
-       "evidence": "libcamera's cam tool isn't installed, so the test took no picture",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-17T15:36:57.317Z",
-       "run": "RUN-PXZXEGZVE3",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      },
-      {
-       "state": "works",
-       "how": "owner",
-       "note": "1080p RGB UVC webcam (30c9:00d9, HP True Vision FHD Camera) works cleanly; hw-test 0.26.0 only marked it partly because it picked the 400x400 greyscale IR interface instead (birkskyum/arewearmyet#28).",
-       "evidence": null,
-       "depth": "test",
-       "kernel": "7.3.6-28-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-03T18:13:45.878Z",
-       "run": "RUN-5RCRCDYPRA",
-       "setup": {
-        "testTree": true
-       }
-      }
-     ]
-    },
-    "microphones": {
-     "machines": 3,
-     "states": {
-      "works": 2,
-      "broken": 1
-     },
-     "how": {
-      "measured": 3
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "the speakers at half volume recorded as 300 Hz not picked up, 1000 Hz at -37 dB, 3000 Hz not picked up, and noise with nothing playing -46 dB, input volume 100%",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T21:49:47.572Z",
-       "run": "RUN-M6YGN3V93T",
-       "setup": {
-        "testTree": true
-       },
-       "needs": {
-        "text": "The hp-omnibook-5-audio package, built from omacom/omarchy-pkgs and installed by hand on this computer.",
-        "how": "owner",
-        "created": "2026-12-22T06:58:50.541Z"
-       }
-      },
-      {
-       "state": "broken",
-       "how": "measured",
-       "note": null,
-       "evidence": "no built-in sound card",
-       "depth": "look",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-17T15:36:57.317Z",
-       "run": "RUN-PXZXEGZVE3",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "the speakers at half volume recorded as 300 Hz at -45 dB, 1000 Hz at -36 dB, 3000 Hz at -35 dB, and noise with nothing playing -58 dB, input volume 100%",
-       "depth": "test",
-       "kernel": "7.3.6-28-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-03T17:24:12.638Z",
-       "run": "RUN-HKHTMTAG4D",
-       "setup": {
-        "testTree": true
-       }
-      }
-     ],
-     "changed": 1,
-     "fixed": {
-      "machines": 1,
-      "from": "7.3.6-47-omarchy",
-      "to": "7.3.6-47-omarchy",
-      "since": "2026-12-21T21:49:47.572Z"
-     }
-    },
-    "display": {
-     "machines": 3,
-     "states": {
-      "works": 3
-     },
-     "how": {
-      "measured": 3
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "eDP-1 connected, 1920x1200",
-       "depth": "look",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T14:36:00.669Z",
-       "run": "RUN-4DBWHWZEXX"
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "eDP-1 connected, 1920x1200",
-       "depth": "look",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-17T15:36:57.317Z",
-       "run": "RUN-PXZXEGZVE3",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "eDP-1 connected, 1920x1200",
-       "depth": "look",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-08T03:54:47.520Z",
-       "run": "RUN-JKWQWCAYHH"
-      }
-     ]
-    },
-    "gpu": {
-     "machines": 3,
-     "states": {
-      "works": 3
-     },
-     "how": {
-      "measured": 3
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "adreno bound to 3d00000.gpu, render node from msm_dpu",
-       "depth": "look",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T14:36:00.669Z",
-       "run": "RUN-4DBWHWZEXX"
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "adreno bound to 3d00000.gpu, render node from msm_dpu",
-       "depth": "look",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-17T15:36:57.317Z",
-       "run": "RUN-PXZXEGZVE3",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "adreno bound to 3d00000.gpu, render node from msm_dpu",
-       "depth": "look",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-08T03:54:47.520Z",
-       "run": "RUN-JKWQWCAYHH"
-      }
-     ]
-    },
     "disk-unlock": {
-     "machines": 2,
+     "machines": 1,
      "states": {
-      "works": 2
+      "works": 1
      },
      "how": {
-      "measured": 1,
       "owner": 1
      },
      "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "the screen came up at 0.7 s and the built-in keyboard at 2.3 s, and the encrypted disk opened at 10.1 s",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T14:36:00.669Z",
-       "run": "RUN-4DBWHWZEXX"
-      },
       {
        "state": "works",
        "how": "owner",
@@ -14695,97 +14540,59 @@
       "since": "2026-12-08T04:26:04.287Z"
      }
     },
-    "wifi": {
-     "machines": 3,
+    "display": {
+     "machines": 1,
      "states": {
-      "works": 3
+      "works": 1
      },
      "how": {
-      "measured": 3
+      "measured": 1
      },
      "latest": [
       {
        "state": "works",
        "how": "measured",
        "note": null,
-       "evidence": "connected at 5745 MHz, signal -38 dBm, sending at 1200.9 Mb/s",
-       "depth": "test",
+       "evidence": "eDP-1 connected, 1920x1200",
+       "depth": "look",
        "kernel": "7.3.6-47-omarchy",
        "os": "Omarchy",
-       "created": "2026-12-21T14:36:00.669Z",
-       "run": "RUN-4DBWHWZEXX"
-      },
+       "created": "2026-12-08T03:54:47.520Z",
+       "run": "RUN-JKWQWCAYHH"
+      }
+     ]
+    },
+    "gpu": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
       {
        "state": "works",
        "how": "measured",
        "note": null,
-       "evidence": "connected at 5240 MHz, signal -35 dBm, sending at 960.7 Mb/s",
-       "depth": "test",
+       "evidence": "adreno bound to 3d00000.gpu, render node from msm_dpu",
+       "depth": "look",
        "kernel": "7.3.6-47-omarchy",
        "os": "Omarchy",
-       "created": "2026-12-17T15:36:57.317Z",
-       "run": "RUN-PXZXEGZVE3",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "connected at 5180 MHz, signal -46 dBm, sending at 960.7 Mb/s",
-       "depth": "test",
-       "kernel": "7.3.6-28-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-03T06:39:22.148Z",
-       "run": "RUN-A7KQ49E6T8"
+       "created": "2026-12-08T03:54:47.520Z",
+       "run": "RUN-JKWQWCAYHH"
       }
      ]
     },
     "wifi-address": {
-     "machines": 3,
+     "machines": 1,
      "states": {
-      "works": 3
+      "works": 1
      },
      "how": {
-      "measured": 3
+      "measured": 1
      },
      "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "wlo1 (ath11k_pci) has an address set by the system (not from the card)",
-       "depth": "look",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T14:36:00.669Z",
-       "run": "RUN-4DBWHWZEXX"
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "wlo1 (ath11k_pci) has an address set by the system (not from the card)",
-       "depth": "look",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-17T15:36:57.317Z",
-       "run": "RUN-PXZXEGZVE3",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      },
       {
        "state": "works",
        "how": "measured",
@@ -14799,97 +14606,15 @@
       }
      ]
     },
-    "bluetooth": {
-     "machines": 3,
-     "states": {
-      "works": 3
-     },
-     "how": {
-      "measured": 3
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "heard 18 Bluetooth devices nearby in 8 s",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T14:36:00.669Z",
-       "run": "RUN-4DBWHWZEXX"
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "heard 26 Bluetooth devices nearby in 8 s",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-17T15:36:57.317Z",
-       "run": "RUN-PXZXEGZVE3",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "heard 17 Bluetooth devices nearby in 8 s",
-       "depth": "test",
-       "kernel": "7.3.6-28-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-03T06:39:22.148Z",
-       "run": "RUN-A7KQ49E6T8"
-      }
-     ]
-    },
     "adsp": {
-     "machines": 3,
+     "machines": 1,
      "states": {
-      "works": 3
+      "works": 1
      },
      "how": {
-      "measured": 3
+      "measured": 1
      },
      "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "adsp running (qcom/x1p42100/hp/omnibook-5/qcadsp8380.mbn)",
-       "depth": "look",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T14:36:00.669Z",
-       "run": "RUN-4DBWHWZEXX"
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "adsp running (qcom/x1p42100/hp/omnibook-5/qcadsp8380.mbn)",
-       "depth": "look",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-17T15:36:57.317Z",
-       "run": "RUN-PXZXEGZVE3",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      },
       {
        "state": "works",
        "how": "measured",
@@ -14904,45 +14629,14 @@
      ]
     },
     "cdsp": {
-     "machines": 3,
+     "machines": 1,
      "states": {
-      "works": 2,
-      "broken": 1
+      "works": 1
      },
      "how": {
-      "measured": 3
+      "measured": 1
      },
      "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "cdsp running (qcom/x1p42100/hp/omnibook-5/qccdsp8380.mbn)",
-       "depth": "look",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T14:36:00.669Z",
-       "run": "RUN-4DBWHWZEXX"
-      },
-      {
-       "state": "broken",
-       "how": "measured",
-       "note": null,
-       "evidence": "cdsp offline (wants qcom/x1p42100/hp/omnibook-5/qccdsp8380.mbn)",
-       "depth": "look",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-17T15:36:57.317Z",
-       "run": "RUN-PXZXEGZVE3",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      },
       {
        "state": "works",
        "how": "measured",
@@ -14956,101 +14650,15 @@
       }
      ]
     },
-    "speakers": {
-     "machines": 3,
+    "battery": {
+     "machines": 1,
      "states": {
-      "broken": 2,
       "works": 1
      },
      "how": {
-      "measured": 3
+      "measured": 1
      },
      "latest": [
-      {
-       "state": "broken",
-       "how": "measured",
-       "note": null,
-       "evidence": "no built-in sound card",
-       "depth": "look",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T14:36:00.669Z",
-       "run": "RUN-4DBWHWZEXX"
-      },
-      {
-       "state": "broken",
-       "how": "measured",
-       "note": null,
-       "evidence": "no built-in sound card",
-       "depth": "look",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-17T15:36:57.317Z",
-       "run": "RUN-PXZXEGZVE3",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "by the microphones at half volume, left speaker heard at -47 dB, right speaker heard at -46 dB, both sides about equally loud at the microphones",
-       "depth": "test",
-       "kernel": "7.3.6-28-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-03T17:24:12.638Z",
-       "run": "RUN-HKHTMTAG4D",
-       "setup": {
-        "testTree": true
-       }
-      }
-     ]
-    },
-    "battery": {
-     "machines": 3,
-     "states": {
-      "works": 3
-     },
-     "how": {
-      "measured": 3
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "qcom-battmgr-bat at 64%, Discharging, full 59.160 Wh, design 59.160 Wh, cycles 1",
-       "depth": "look",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T14:36:00.669Z",
-       "run": "RUN-4DBWHWZEXX"
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "qcom-battmgr-bat at 29%, Discharging, full 59.110 Wh, design 59.160 Wh, cycles 4",
-       "depth": "look",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-17T15:36:57.317Z",
-       "run": "RUN-PXZXEGZVE3",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      },
       {
        "state": "works",
        "how": "measured",
@@ -15064,566 +14672,15 @@
       }
      ]
     },
-    "tpm": {
-     "machines": 3,
-     "states": {
-      "works": 3
-     },
-     "how": {
-      "measured": 3
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "tpm0 (tpm_qcom_spss), TPM 2.0, tpmrm0 ready, PCR read answered",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T14:36:00.669Z",
-       "run": "RUN-4DBWHWZEXX"
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "tpm0 (tpm_qcom_spss), TPM 2.0, tpmrm0 ready, PCR read answered",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-17T15:36:57.317Z",
-       "run": "RUN-PXZXEGZVE3",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "tpm0 (tpm_qcom_spss), TPM 2.0, tpmrm0 ready, PCR read answered",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-08T03:54:47.520Z",
-       "run": "RUN-JKWQWCAYHH"
-      }
-     ]
-    },
-    "keyboard": {
-     "machines": 4,
-     "states": {
-      "works": 3,
-      "partial": 1
-     },
-     "how": {
-      "measured": 2,
-      "owner": 2
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": "Not checked were volume up, volume down, mute",
-       "evidence": "45 keys registered, every letter, number and arrow among them",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T14:36:00.669Z",
-       "run": "RUN-4DBWHWZEXX",
-       "needs": {
-        "text": "The embedded controller driver from omacom/omarchy-pkgs #6022, installed as a kernel module on this computer.",
-        "how": "owner",
-        "created": "2026-12-22T06:55:35.923Z"
-       }
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "74 keys registered, every letter, number and arrow among them",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-19T23:37:36.980Z",
-       "run": "RUN-BFCVQ3KSCV"
-      },
-      {
-       "state": "partial",
-       "how": "owner",
-       "note": "No effect from volume up, volume down, mute, mute again",
-       "evidence": "75 keys registered, every letter, number and arrow among them",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-17T15:36:57.317Z",
-       "run": "RUN-PXZXEGZVE3",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      },
-      {
-       "state": "works",
-       "how": "owner",
-       "note": "All built-in keyboard keys work, including brightness down/up (Hyprland consumes XF86MonBrightnessDown/Up globally so the terminal test did not see them).",
-       "evidence": null,
-       "depth": "test",
-       "kernel": "7.3.6-28-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-03T18:50:33.271Z",
-       "run": "RUN-ZYMMEVHABZ",
-       "setup": {
-        "testTree": true
-       }
-      }
-     ],
-     "changed": 1
-    },
-    "touchpad": {
-     "machines": 3,
-     "states": {
-      "works": 3
-     },
-     "how": {
-      "measured": 3
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "hid-over-i2c 04F3:32EF Touchpad, moving the pointer, clicking and two-finger scrolling both ways registered",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T14:36:00.669Z",
-       "run": "RUN-4DBWHWZEXX"
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "hid-over-i2c 04F3:32EF Touchpad, moving the pointer, clicking and two-finger scrolling both ways registered",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-17T15:36:57.317Z",
-       "run": "RUN-PXZXEGZVE3",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "hid-over-i2c 04F3:32ED Touchpad, moving the pointer, clicking and two-finger scrolling both ways registered",
-       "depth": "test",
-       "kernel": "7.3.6-28-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-03T06:39:22.148Z",
-       "run": "RUN-A7KQ49E6T8"
-      }
-     ]
-    },
-    "touchscreen": {
-     "machines": 3,
-     "states": {
-      "works": 2,
-      "absent": 1
-     },
-     "how": {
-      "measured": 2,
-      "owner": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "hid-over-i2c 04F3:44BF, 3 touches, its interrupt fired 43 times",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T14:36:00.669Z",
-       "run": "RUN-4DBWHWZEXX"
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "hid-over-i2c 04F3:44BF, 3 touches, its interrupt fired 40 times",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-17T15:36:57.317Z",
-       "run": "RUN-PXZXEGZVE3",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      },
-      {
-       "state": "absent",
-       "how": "owner",
-       "note": "Non-touch SKU; no touchscreen fitted on this unit.",
-       "evidence": null,
-       "depth": "test",
-       "kernel": "7.3.6-28-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-03T18:13:47.395Z",
-       "run": "RUN-FWGD5TTBDF",
-       "setup": {
-        "testTree": true
-       }
-      }
-     ]
-    },
-    "external-display": {
-     "machines": 4,
-     "states": {
-      "works": 4
-     },
-     "how": {
-      "owner": 4
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "owner",
-       "note": null,
-       "evidence": "DP-1 (DisplayPort over USB-C), 2560x1440 at 60 Hz, and it came back 6 s after plugging it in again",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T14:36:00.669Z",
-       "run": "RUN-4DBWHWZEXX"
-      },
-      {
-       "state": "works",
-       "how": "owner",
-       "note": null,
-       "evidence": "DP-2 (DisplayPort over USB-C), 1920x1080 at 60 Hz, and it came back 6 s after plugging it in again",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-19T23:44:02.310Z",
-       "run": "RUN-HAV4B8JPAS"
-      },
-      {
-       "state": "works",
-       "how": "owner",
-       "note": null,
-       "evidence": "DP-1 (DisplayPort over USB-C), 3840x2160 at 60 Hz, and it came back 7 s after plugging it in again",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-17T15:36:57.317Z",
-       "run": "RUN-PXZXEGZVE3",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      },
-      {
-       "state": "works",
-       "how": "owner",
-       "note": null,
-       "evidence": "DP-1 (DisplayPort over USB-C), 3440x1440 at 144 Hz, and it came back 11 s after plugging it in again",
-       "depth": "test",
-       "kernel": "7.3.6-28-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-03T06:39:22.148Z",
-       "run": "RUN-A7KQ49E6T8"
-      }
-     ]
-    },
-    "hdmi": {
-     "machines": 4,
-     "states": {
-      "absent": 4
-     },
-     "how": {
-      "owner": 4
-     },
-     "latest": [
-      {
-       "state": "absent",
-       "how": "owner",
-       "note": null,
-       "evidence": "no HDMI display connector exposed by the kernel",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T14:36:00.669Z",
-       "run": "RUN-4DBWHWZEXX"
-      },
-      {
-       "state": "absent",
-       "how": "owner",
-       "note": null,
-       "evidence": "no HDMI display connector exposed by the kernel",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-19T23:41:26.592Z",
-       "run": "RUN-Q2HR244AC8"
-      },
-      {
-       "state": "absent",
-       "how": "owner",
-       "note": null,
-       "evidence": "no HDMI display connector exposed by the kernel",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-17T15:36:57.317Z",
-       "run": "RUN-PXZXEGZVE3",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      },
-      {
-       "state": "absent",
-       "how": "owner",
-       "note": "No physical HDMI port on HP OmniBook 5 14-he0xxx (2x USB-C DP Alt Mode, 1x USB-A, 3.5mm jack).",
-       "evidence": null,
-       "depth": "test",
-       "kernel": "7.3.6-42-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-07T16:04:40.529Z",
-       "run": "RUN-77Y7AXE5PC"
-      }
-     ]
-    },
-    "lid": {
-     "machines": 4,
-     "states": {
-      "works": 4
-     },
-     "how": {
-      "measured": 4
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "the lid switch reported closed and then open again",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T14:36:00.669Z",
-       "run": "RUN-4DBWHWZEXX"
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "the lid switch reported closed and then open again",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-19T23:33:02.791Z",
-       "run": "RUN-RMGZ7H4XYS"
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "the lid switch reported closed and then open again",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-17T15:36:57.317Z",
-       "run": "RUN-PXZXEGZVE3",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "the lid switch reported closed and then open again",
-       "depth": "test",
-       "kernel": "7.3.6-28-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-03T06:39:22.148Z",
-       "run": "RUN-A7KQ49E6T8"
-      }
-     ]
-    },
-    "suspend": {
-     "machines": 3,
-     "states": {
-      "works": 3
-     },
-     "how": {
-      "owner": 3
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "owner",
-       "note": null,
-       "evidence": "slept and woke in s2idle [deep], Wi-Fi was back 6 s after waking, the audio processor is running",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T14:36:00.669Z",
-       "run": "RUN-4DBWHWZEXX"
-      },
-      {
-       "state": "works",
-       "how": "owner",
-       "note": null,
-       "evidence": "slept and woke in s2idle [deep], Wi-Fi was back 6 s after waking, the audio processor is running",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-17T15:36:57.317Z",
-       "run": "RUN-PXZXEGZVE3",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      },
-      {
-       "state": "works",
-       "how": "owner",
-       "note": null,
-       "evidence": "slept and woke in s2idle [deep], Wi-Fi was back 6 s after waking, the audio processor is running",
-       "depth": "test",
-       "kernel": "7.3.6-28-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-03T06:39:22.148Z",
-       "run": "RUN-A7KQ49E6T8"
-      }
-     ]
-    },
-    "fans": {
-     "machines": 4,
-     "states": {
-      "works": 4
-     },
-     "how": {
-      "owner": 4
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "owner",
-       "note": "The fan's speed can't be read.",
-       "evidence": "43 temperature sensors. The hottest went from 33 to 96 °C in 121 s with every core and the GPU busy, drawing up to 48 W from the battery, and back to 54 °C after. No fan speed reading available. The owner heard the fan speed up at 95 °C, 121 s in",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T14:36:00.669Z",
-       "run": "RUN-4DBWHWZEXX"
-      },
-      {
-       "state": "works",
-       "how": "owner",
-       "note": "The fan's speed can't be read.",
-       "evidence": "43 temperature sensors. The hottest went from 41 to 60 °C in 68 s with every core and the GPU busy, and back to 48 °C after. No fan speed reading available. The owner heard the fan speed up at 58 °C, 67 s in",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-19T23:28:02.223Z",
-       "run": "RUN-MGHEABWH7K"
-      },
-      {
-       "state": "works",
-       "how": "owner",
-       "note": "The fan's speed can't be read.",
-       "evidence": "43 temperature sensors. The hottest went from 32 to 87 °C in 38 s with every core and the GPU busy, drawing up to 47 W from the battery, and back to 46 °C after. No fan speed reading available. The owner heard the fan speed up at 87 °C, 37 s in",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-17T15:36:57.317Z",
-       "run": "RUN-PXZXEGZVE3",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      },
-      {
-       "state": "works",
-       "how": "owner",
-       "note": "The fan's speed can't be read, for want of a sensor.",
-       "evidence": "43 temperature sensors. The hottest went from 42 to 95 °C in 43 s with every core and the GPU busy, drawing up to 49 W from the battery, and back to 54 °C after. No fan speed sensor. The owner heard the fan speed up at 95 °C, 42 s in",
-       "depth": "test",
-       "kernel": "7.3.6-28-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-03T06:39:22.148Z",
-       "run": "RUN-A7KQ49E6T8"
-      }
-     ]
-    },
     "charging": {
-     "machines": 2,
+     "machines": 1,
      "states": {
-      "works": 2
+      "works": 1
      },
      "how": {
-      "owner": 1,
       "measured": 1
      },
      "latest": [
-      {
-       "state": "works",
-       "how": "owner",
-       "note": null,
-       "evidence": null,
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T14:36:00.669Z",
-       "run": "RUN-4DBWHWZEXX"
-      },
       {
        "state": "works",
        "how": "measured",
@@ -15637,214 +14694,81 @@
       }
      ]
     },
-    "installer": {
-     "machines": 2,
+    "tpm": {
+     "machines": 1,
      "states": {
-      "works": 2
-     },
-     "how": {
-      "owner": 2
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "owner",
-       "note": null,
-       "evidence": null,
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T14:36:00.669Z",
-       "run": "RUN-4DBWHWZEXX"
-      },
-      {
-       "state": "works",
-       "how": "owner",
-       "note": null,
-       "evidence": null,
-       "depth": "test",
-       "kernel": "7.3.6-28-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-03T06:39:22.148Z",
-       "run": "RUN-A7KQ49E6T8"
-      }
-     ]
-    },
-    "webgl": {
-     "machines": 3,
-     "states": {
-      "works": 3
-     },
-     "how": {
-      "measured": 3
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "Chrome on ANGLE (angleisbroken, Adreno X1-45, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T14:36:00.669Z",
-       "run": "RUN-4DBWHWZEXX"
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "Chrome on ANGLE (angleisbroken, Adreno X1-45, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-17T15:36:57.317Z",
-       "run": "RUN-PXZXEGZVE3",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "Chrome on ANGLE (angleisbroken, Adreno X1-45, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-       "depth": "test",
-       "kernel": "7.3.6-28-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-03T17:20:42.697Z",
-       "run": "RUN-SPXTCN9MP3",
-       "setup": {
-        "testTree": true
-       }
-      }
-     ]
-    },
-    "webgpu": {
-     "machines": 3,
-     "states": {
-      "partial": 2,
       "works": 1
      },
      "how": {
-      "measured": 3
+      "measured": 1
      },
      "latest": [
-      {
-       "state": "partial",
-       "how": "measured",
-       "note": "Chrome doesn't offer WebGPU by itself here. It works when started with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU.",
-       "evidence": "Chrome has WebGPU on qualcomm adreno-7xx with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU, and without them no adapter",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T14:36:00.669Z",
-       "run": "RUN-4DBWHWZEXX"
-      },
-      {
-       "state": "partial",
-       "how": "measured",
-       "note": "Chrome doesn't offer WebGPU by itself here. It works when started with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU.",
-       "evidence": "Chrome has WebGPU on qualcomm adreno-7xx with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU, and without them no adapter",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-17T15:36:57.317Z",
-       "run": "RUN-PXZXEGZVE3",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      },
       {
        "state": "works",
        "how": "measured",
        "note": null,
-       "evidence": "Chrome offers WebGPU on qualcomm adreno-7xx",
+       "evidence": "tpm0 (tpm_qcom_spss), TPM 2.0, tpmrm0 ready, PCR read answered",
        "depth": "test",
-       "kernel": "7.3.6-28-omarchy",
+       "kernel": "7.3.6-47-omarchy",
        "os": "Omarchy",
-       "created": "2026-12-03T17:20:42.697Z",
-       "run": "RUN-SPXTCN9MP3",
-       "setup": {
-        "testTree": true
-       },
-       "needs": {
-        "text": "Adding Vulkan to Chrome's --enable-features (with --use-angle=gles-egl), which switches Skia to Vulkan and enables hardware WebGPU on Mesa Turnip without --enable-unsafe-webgpu.",
-        "how": "agent",
-        "proved": true,
-        "created": "2026-12-03T06:55:45.932Z"
-       }
+       "created": "2026-12-08T03:54:47.520Z",
+       "run": "RUN-JKWQWCAYHH"
       }
-     ],
-     "changed": 1,
-     "fixed": {
-      "machines": 1,
-      "from": "7.3.6-28-omarchy",
-      "to": "7.3.6-28-omarchy",
-      "since": "2026-12-03T17:20:19.613Z"
-     }
+     ]
     },
-    "video-decode": {
-     "machines": 4,
+    "headset": {
+     "machines": 1,
      "states": {
-      "works": 3,
-      "broken": 1
+      "partial": 1
      },
      "how": {
-      "measured": 4
+      "owner": 1
      },
      "latest": [
       {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "60 frames of 720p H.264 decoded on the hardware decoder in 0.2 s",
+       "state": "partial",
+       "how": "owner",
+       "note": "4-ring TRRS playback and inline mic work cleanly on stock alsa-ucm-conf (-13 dB vs -12 dB test tone), but plugging in after DisplayPort audio does not auto-switch WirePlumber off HiFi (HDMI0, ...) because select-profile.lua ignores EnumRoute changes (omacom/omarchy#22274), hiding Headphones until the profile is switched manually.",
+       "evidence": null,
        "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
+       "kernel": "7.3.6-42-omarchy",
        "os": "Omarchy",
-       "created": "2026-12-21T14:36:00.669Z",
-       "run": "RUN-4DBWHWZEXX"
-      },
+       "created": "2026-12-07T16:04:42.220Z",
+       "run": "RUN-MEDZE9SQV4"
+      }
+     ]
+    },
+    "hdmi": {
+     "machines": 1,
+     "states": {
+      "absent": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
       {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "60 frames of 720p H.264 decoded on the hardware decoder in 0.3 s",
+       "state": "absent",
+       "how": "owner",
+       "note": "No physical HDMI port on HP OmniBook 5 14-he0xxx (2x USB-C DP Alt Mode, 1x USB-A, 3.5mm jack).",
+       "evidence": null,
        "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
+       "kernel": "7.3.6-42-omarchy",
        "os": "Omarchy",
-       "created": "2026-12-19T23:32:30.384Z",
-       "run": "RUN-VJQX5W4HDA"
-      },
-      {
-       "state": "broken",
-       "how": "measured",
-       "note": "The video firmware file qcom/x1p42100/hp/omnibook-5/qcvss8380_pa.mbn is missing from /usr/lib/firmware.",
-       "evidence": "the hardware decoder gave no frames ([h264_v4l2m2m @ 0xc2d508b83da0] Could not find a valid device; Error opening output files: Invalid argument)",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-17T15:36:57.317Z",
-       "run": "RUN-PXZXEGZVE3",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      },
+       "created": "2026-12-07T16:04:40.529Z",
+       "run": "RUN-77Y7AXE5PC"
+      }
+     ]
+    },
+    "video-decode": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
       {
        "state": "works",
        "how": "measured",
@@ -15863,126 +14787,6 @@
       "to": "7.3.6-28-omarchy",
       "since": "2026-12-03T17:18:37.657Z"
      }
-    },
-    "headset": {
-     "machines": 2,
-     "states": {
-      "partial": 2
-     },
-     "how": {
-      "owner": 2
-     },
-     "latest": [
-      {
-       "state": "partial",
-       "how": "owner",
-       "note": "Headset playback works, but the headset microphone port was not marked available (recording likely used the built-in microphone).",
-       "evidence": "headset microphone port not marked available; headset mic recorded at -25 dB, where the test tone plays at -12 dB, input volume 100%",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-20T00:00:16.410Z",
-       "run": "RUN-R3266MB7Z7"
-      },
-      {
-       "state": "partial",
-       "how": "owner",
-       "note": "4-ring TRRS playback and inline mic work cleanly on stock alsa-ucm-conf (-13 dB vs -12 dB test tone), but plugging in after DisplayPort audio does not auto-switch WirePlumber off HiFi (HDMI0, ...) because select-profile.lua ignores EnumRoute changes (omacom/omarchy#22274), hiding Headphones until the profile is switched manually.",
-       "evidence": null,
-       "depth": "test",
-       "kernel": "7.3.6-42-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-07T16:04:42.220Z",
-       "run": "RUN-MEDZE9SQV4"
-      }
-     ]
-    },
-    "usb": {
-     "machines": 2,
-     "states": {
-      "works": 2
-     },
-     "how": {
-      "measured": 2
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "3 plug-ins detected, on 2-2 at 480 Mb/s, 4-1 at 480 Mb/s, 6-1 at 480 Mb/s",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-19T23:40:48.441Z",
-       "run": "RUN-JTFS6G4JBA"
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "3 plug-ins detected, on 2-2 at 480 Mb/s, 5-1 at 5 Gb/s, 7-1 at 5 Gb/s",
-       "depth": "test",
-       "kernel": "7.3.6-28-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-03T06:39:22.148Z",
-       "run": "RUN-A7KQ49E6T8"
-      }
-     ]
-    },
-    "backlight": {
-     "machines": 3,
-     "states": {
-      "works": 2,
-      "broken": 1
-     },
-     "how": {
-      "measured": 2,
-      "owner": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "both brightness keys work, the backlight moved between 921 and 2047",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-19T23:37:36.980Z",
-       "run": "RUN-BFCVQ3KSCV"
-      },
-      {
-       "state": "broken",
-       "how": "owner",
-       "note": null,
-       "evidence": "both brightness keys pressed, the backlight stayed at 1024",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-17T15:36:57.317Z",
-       "run": "RUN-PXZXEGZVE3",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "both brightness keys work, the backlight moved between 921 and 1024",
-       "depth": "test",
-       "kernel": "7.3.6-28-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-03T06:39:22.148Z",
-       "run": "RUN-A7KQ49E6T8"
-      }
-     ]
     },
     "suspend-drain": {
      "machines": 1,
@@ -16003,6 +14807,31 @@
        "os": "Omarchy",
        "created": "2026-12-04T14:33:10.419Z",
        "run": "RUN-JB2RCASFBM",
+       "setup": {
+        "testTree": true
+       }
+      }
+     ]
+    },
+    "keyboard": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": "All built-in keyboard keys work, including brightness down/up (Hyprland consumes XF86MonBrightnessDown/Up globally so the terminal test did not see them).",
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.6-28-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-03T18:50:33.271Z",
+       "run": "RUN-ZYMMEVHABZ",
        "setup": {
         "testTree": true
        }
@@ -16133,19 +14962,404 @@
        }
       }
      ]
-    }
-   }
-  },
-  "hp-omnibook-5-16-bf0": {
-   "machines": 1,
-   "checks": {
-    "microphones": {
+    },
+    "touchscreen": {
+     "machines": 1,
+     "states": {
+      "absent": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "absent",
+       "how": "owner",
+       "note": "Non-touch SKU; no touchscreen fitted on this unit.",
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.6-28-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-03T18:13:47.395Z",
+       "run": "RUN-FWGD5TTBDF",
+       "setup": {
+        "testTree": true
+       }
+      }
+     ]
+    },
+    "camera": {
      "machines": 1,
      "states": {
       "works": 1
      },
      "how": {
       "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": "1080p RGB UVC webcam (30c9:00d9, HP True Vision FHD Camera) works cleanly; hw-test 0.26.0 only marked it partly because it picked the 400x400 greyscale IR interface instead (birkskyum/arewearmyet#28).",
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.6-28-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-03T18:13:45.878Z",
+       "run": "RUN-5RCRCDYPRA",
+       "setup": {
+        "testTree": true
+       }
+      }
+     ]
+    },
+    "speakers": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "by the microphones at half volume, left speaker heard at -47 dB, right speaker heard at -46 dB, both sides about equally loud at the microphones",
+       "depth": "test",
+       "kernel": "7.3.6-28-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-03T17:24:12.638Z",
+       "run": "RUN-HKHTMTAG4D",
+       "setup": {
+        "testTree": true
+       }
+      }
+     ]
+    },
+    "microphones": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "the speakers at half volume recorded as 300 Hz at -45 dB, 1000 Hz at -36 dB, 3000 Hz at -35 dB, and noise with nothing playing -58 dB, input volume 100%",
+       "depth": "test",
+       "kernel": "7.3.6-28-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-03T17:24:12.638Z",
+       "run": "RUN-HKHTMTAG4D",
+       "setup": {
+        "testTree": true
+       }
+      }
+     ]
+    },
+    "webgl": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "Chrome on ANGLE (angleisbroken, Adreno X1-45, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "depth": "test",
+       "kernel": "7.3.6-28-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-03T17:20:42.697Z",
+       "run": "RUN-SPXTCN9MP3",
+       "setup": {
+        "testTree": true
+       }
+      }
+     ]
+    },
+    "webgpu": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "Chrome offers WebGPU on qualcomm adreno-7xx",
+       "depth": "test",
+       "kernel": "7.3.6-28-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-03T17:20:42.697Z",
+       "run": "RUN-SPXTCN9MP3",
+       "setup": {
+        "testTree": true
+       },
+       "needs": {
+        "text": "Adding Vulkan to Chrome's --enable-features (with --use-angle=gles-egl), which switches Skia to Vulkan and enables hardware WebGPU on Mesa Turnip without --enable-unsafe-webgpu.",
+        "how": "agent",
+        "proved": true,
+        "created": "2026-12-03T06:55:45.932Z"
+       }
+      }
+     ],
+     "changed": 1,
+     "fixed": {
+      "machines": 1,
+      "from": "7.3.6-28-omarchy",
+      "to": "7.3.6-28-omarchy",
+      "since": "2026-12-03T17:20:19.613Z"
+     }
+    },
+    "wifi": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "connected at 5180 MHz, signal -46 dBm, sending at 960.7 Mb/s",
+       "depth": "test",
+       "kernel": "7.3.6-28-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-03T06:39:22.148Z",
+       "run": "RUN-A7KQ49E6T8"
+      }
+     ]
+    },
+    "bluetooth": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "heard 17 Bluetooth devices nearby in 8 s",
+       "depth": "test",
+       "kernel": "7.3.6-28-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-03T06:39:22.148Z",
+       "run": "RUN-A7KQ49E6T8"
+      }
+     ]
+    },
+    "external-display": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": "DP-1 (DisplayPort over USB-C), 3440x1440 at 144 Hz, and it came back 11 s after plugging it in again",
+       "depth": "test",
+       "kernel": "7.3.6-28-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-03T06:39:22.148Z",
+       "run": "RUN-A7KQ49E6T8"
+      }
+     ]
+    },
+    "backlight": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "both brightness keys work, the backlight moved between 921 and 1024",
+       "depth": "test",
+       "kernel": "7.3.6-28-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-03T06:39:22.148Z",
+       "run": "RUN-A7KQ49E6T8"
+      }
+     ]
+    },
+    "touchpad": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "hid-over-i2c 04F3:32ED Touchpad, moving the pointer, clicking and two-finger scrolling both ways registered",
+       "depth": "test",
+       "kernel": "7.3.6-28-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-03T06:39:22.148Z",
+       "run": "RUN-A7KQ49E6T8"
+      }
+     ]
+    },
+    "usb": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "3 plug-ins detected, on 2-2 at 480 Mb/s, 5-1 at 5 Gb/s, 7-1 at 5 Gb/s",
+       "depth": "test",
+       "kernel": "7.3.6-28-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-03T06:39:22.148Z",
+       "run": "RUN-A7KQ49E6T8"
+      }
+     ]
+    },
+    "lid": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "the lid switch reported closed and then open again",
+       "depth": "test",
+       "kernel": "7.3.6-28-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-03T06:39:22.148Z",
+       "run": "RUN-A7KQ49E6T8"
+      }
+     ]
+    },
+    "suspend": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": "slept and woke in s2idle [deep], Wi-Fi was back 6 s after waking, the audio processor is running",
+       "depth": "test",
+       "kernel": "7.3.6-28-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-03T06:39:22.148Z",
+       "run": "RUN-A7KQ49E6T8"
+      }
+     ]
+    },
+    "fans": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": "The fan's speed can't be read, for want of a sensor.",
+       "evidence": "43 temperature sensors. The hottest went from 42 to 95 °C in 43 s with every core and the GPU busy, drawing up to 49 W from the battery, and back to 54 °C after. No fan speed sensor. The owner heard the fan speed up at 95 °C, 42 s in",
+       "depth": "test",
+       "kernel": "7.3.6-28-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-03T06:39:22.148Z",
+       "run": "RUN-A7KQ49E6T8"
+      }
+     ]
+    },
+    "installer": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.6-28-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-03T06:39:22.148Z",
+       "run": "RUN-A7KQ49E6T8"
+      }
+     ]
+    }
+   }
+  },
+  "hp-omnibook-5-16-bf0": {
+   "machines": 3,
+   "checks": {
+    "microphones": {
+     "machines": 2,
+     "states": {
+      "works": 1,
+      "broken": 1
+     },
+     "how": {
+      "owner": 1,
+      "measured": 1
      },
      "latest": [
       {
@@ -16171,23 +15385,44 @@
         "how": "owner",
         "created": "2026-12-22T06:58:50.541Z"
        }
+      },
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": null,
+       "evidence": "no built-in sound card",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-17T15:36:57.317Z",
+       "run": "RUN-PXZXEGZVE3",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
       }
      ],
      "changed": 1,
      "fixed": {
       "machines": 1,
       "from": "7.3.6-47-omarchy",
-      "to": "7.3.8-26-omarchy",
-      "since": "2026-12-22T06:58:48.820Z"
+      "to": "7.3.6-47-omarchy",
+      "since": "2026-12-21T21:49:47.572Z"
      }
     },
     "speakers": {
-     "machines": 1,
+     "machines": 2,
      "states": {
-      "works": 1
+      "works": 1,
+      "broken": 1
      },
      "how": {
-      "owner": 1
+      "owner": 1,
+      "measured": 1
      },
      "latest": [
       {
@@ -16213,6 +15448,25 @@
         "how": "owner",
         "created": "2026-12-22T06:58:49.675Z"
        }
+      },
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": null,
+       "evidence": "no built-in sound card",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-17T15:36:57.317Z",
+       "run": "RUN-PXZXEGZVE3",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
       }
      ],
      "changed": 1,
@@ -16224,12 +15478,14 @@
      }
     },
     "keyboard": {
-     "machines": 1,
+     "machines": 3,
      "states": {
-      "works": 1
+      "works": 2,
+      "partial": 1
      },
      "how": {
-      "owner": 1
+      "owner": 2,
+      "measured": 1
      },
      "latest": [
       {
@@ -16255,6 +15511,36 @@
         "how": "owner",
         "created": "2026-12-22T06:55:35.923Z"
        }
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "74 keys registered, every letter, number and arrow among them",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-19T23:37:36.980Z",
+       "run": "RUN-BFCVQ3KSCV"
+      },
+      {
+       "state": "partial",
+       "how": "owner",
+       "note": "No effect from volume up, volume down, mute, mute again",
+       "evidence": "75 keys registered, every letter, number and arrow among them",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-17T15:36:57.317Z",
+       "run": "RUN-PXZXEGZVE3",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
       }
      ],
      "changed": 1,
@@ -16266,12 +15552,14 @@
      }
     },
     "backlight": {
-     "machines": 1,
+     "machines": 3,
      "states": {
-      "works": 1
+      "works": 2,
+      "broken": 1
      },
      "how": {
-      "owner": 1
+      "owner": 2,
+      "measured": 1
      },
      "latest": [
       {
@@ -16297,6 +15585,36 @@
         "how": "owner",
         "created": "2026-12-22T06:55:35.115Z"
        }
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "both brightness keys work, the backlight moved between 921 and 2047",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-19T23:37:36.980Z",
+       "run": "RUN-BFCVQ3KSCV"
+      },
+      {
+       "state": "broken",
+       "how": "owner",
+       "note": null,
+       "evidence": "both brightness keys pressed, the backlight stayed at 1024",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-17T15:36:57.317Z",
+       "run": "RUN-PXZXEGZVE3",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
       }
      ],
      "changed": 1,
@@ -16308,12 +15626,12 @@
      }
     },
     "display": {
-     "machines": 1,
+     "machines": 2,
      "states": {
-      "works": 1
+      "works": 2
      },
      "how": {
-      "measured": 1
+      "measured": 2
      },
      "latest": [
       {
@@ -16334,16 +15652,35 @@
          "hp_omnibook_5_ec"
         ]
        }
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "eDP-1 connected, 1920x1200",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-17T15:36:57.317Z",
+       "run": "RUN-PXZXEGZVE3",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
       }
      ]
     },
     "gpu": {
-     "machines": 1,
+     "machines": 2,
      "states": {
-      "works": 1
+      "works": 2
      },
      "how": {
-      "measured": 1
+      "measured": 2
      },
      "latest": [
       {
@@ -16363,6 +15700,25 @@
         "modules": [
          "hp_omnibook_5_ec"
         ]
+       }
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "adreno bound to 3d00000.gpu, render node from msm_dpu",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-17T15:36:57.317Z",
+       "run": "RUN-PXZXEGZVE3",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
        }
       }
      ]
@@ -16398,12 +15754,12 @@
      ]
     },
     "wifi": {
-     "machines": 1,
+     "machines": 2,
      "states": {
-      "works": 1
+      "works": 2
      },
      "how": {
-      "measured": 1
+      "measured": 2
      },
      "latest": [
       {
@@ -16424,16 +15780,35 @@
          "hp_omnibook_5_ec"
         ]
        }
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "connected at 5240 MHz, signal -35 dBm, sending at 960.7 Mb/s",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-17T15:36:57.317Z",
+       "run": "RUN-PXZXEGZVE3",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
       }
      ]
     },
     "wifi-address": {
-     "machines": 1,
+     "machines": 2,
      "states": {
-      "works": 1
+      "works": 2
      },
      "how": {
-      "measured": 1
+      "measured": 2
      },
      "latest": [
       {
@@ -16454,16 +15829,35 @@
          "hp_omnibook_5_ec"
         ]
        }
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "wlo1 (ath11k_pci) has an address set by the system (not from the card)",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-17T15:36:57.317Z",
+       "run": "RUN-PXZXEGZVE3",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
       }
      ]
     },
     "bluetooth": {
-     "machines": 1,
+     "machines": 2,
      "states": {
-      "works": 1
+      "works": 2
      },
      "how": {
-      "measured": 1
+      "measured": 2
      },
      "latest": [
       {
@@ -16484,16 +15878,35 @@
          "hp_omnibook_5_ec"
         ]
        }
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "heard 26 Bluetooth devices nearby in 8 s",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-17T15:36:57.317Z",
+       "run": "RUN-PXZXEGZVE3",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
       }
      ]
     },
     "adsp": {
-     "machines": 1,
+     "machines": 2,
      "states": {
-      "works": 1
+      "works": 2
      },
      "how": {
-      "measured": 1
+      "measured": 2
      },
      "latest": [
       {
@@ -16514,16 +15927,36 @@
          "hp_omnibook_5_ec"
         ]
        }
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "adsp running (qcom/x1p42100/hp/omnibook-5/qcadsp8380.mbn)",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-17T15:36:57.317Z",
+       "run": "RUN-PXZXEGZVE3",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
       }
      ]
     },
     "cdsp": {
-     "machines": 1,
+     "machines": 2,
      "states": {
-      "works": 1
+      "works": 1,
+      "broken": 1
      },
      "how": {
-      "measured": 1
+      "measured": 2
      },
      "latest": [
       {
@@ -16544,16 +15977,35 @@
          "hp_omnibook_5_ec"
         ]
        }
+      },
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": null,
+       "evidence": "cdsp offline (wants qcom/x1p42100/hp/omnibook-5/qccdsp8380.mbn)",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-17T15:36:57.317Z",
+       "run": "RUN-PXZXEGZVE3",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
       }
      ]
     },
     "battery": {
-     "machines": 1,
+     "machines": 2,
      "states": {
-      "works": 1
+      "works": 2
      },
      "how": {
-      "measured": 1
+      "measured": 2
      },
      "latest": [
       {
@@ -16573,6 +16025,25 @@
         "modules": [
          "hp_omnibook_5_ec"
         ]
+       }
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "qcom-battmgr-bat at 29%, Discharging, full 59.110 Wh, design 59.160 Wh, cycles 4",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-17T15:36:57.317Z",
+       "run": "RUN-PXZXEGZVE3",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
        }
       }
      ]
@@ -16608,12 +16079,13 @@
      ]
     },
     "fans": {
-     "machines": 1,
+     "machines": 3,
      "states": {
-      "works": 1
+      "works": 3
      },
      "how": {
-      "measured": 1
+      "measured": 1,
+      "owner": 2
      },
      "latest": [
       {
@@ -16634,16 +16106,46 @@
          "hp_omnibook_5_ec"
         ]
        }
+      },
+      {
+       "state": "works",
+       "how": "owner",
+       "note": "The fan's speed can't be read.",
+       "evidence": "43 temperature sensors. The hottest went from 41 to 60 °C in 68 s with every core and the GPU busy, and back to 48 °C after. No fan speed reading available. The owner heard the fan speed up at 58 °C, 67 s in",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-19T23:28:02.223Z",
+       "run": "RUN-MGHEABWH7K"
+      },
+      {
+       "state": "works",
+       "how": "owner",
+       "note": "The fan's speed can't be read.",
+       "evidence": "43 temperature sensors. The hottest went from 32 to 87 °C in 38 s with every core and the GPU busy, drawing up to 47 W from the battery, and back to 46 °C after. No fan speed reading available. The owner heard the fan speed up at 87 °C, 37 s in",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-17T15:36:57.317Z",
+       "run": "RUN-PXZXEGZVE3",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
       }
      ]
     },
     "tpm": {
-     "machines": 1,
+     "machines": 2,
      "states": {
-      "works": 1
+      "works": 2
      },
      "how": {
-      "measured": 1
+      "measured": 2
      },
      "latest": [
       {
@@ -16664,16 +16166,90 @@
          "hp_omnibook_5_ec"
         ]
        }
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "tpm0 (tpm_qcom_spss), TPM 2.0, tpmrm0 ready, PCR read answered",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-17T15:36:57.317Z",
+       "run": "RUN-PXZXEGZVE3",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ]
+    },
+    "camera": {
+     "machines": 3,
+     "states": {
+      "works": 3
+     },
+     "how": {
+      "owner": 3
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": "Owner confirms the built-in HP True Vision FHD webcam (30c9:00d9) works in everyday use, on 7.3.6-47-omarchy. The hw-test camera window closed without recording a result.",
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-21T21:52:21.978Z",
+       "run": "RUN-7WVV86HXF6",
+       "setup": {
+        "testTree": true
+       }
+      },
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": "a 640x480 frame, brightness 131 of 255, contrast 40",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-19T23:23:55.477Z",
+       "run": "RUN-YMK5FC9WMN"
+      },
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": "libcamera's cam tool isn't installed, so the test took no picture",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-17T15:36:57.317Z",
+       "run": "RUN-PXZXEGZVE3",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
       }
      ]
     },
     "external-display": {
-     "machines": 1,
+     "machines": 3,
      "states": {
-      "works": 1
+      "works": 3
      },
      "how": {
-      "owner": 1
+      "owner": 3
      },
      "latest": [
       {
@@ -16685,16 +16261,46 @@
        "os": null,
        "created": "2026-12-21T14:46:21.361Z",
        "run": "RUN-S2C5EH9SD2"
+      },
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": "DP-2 (DisplayPort over USB-C), 1920x1080 at 60 Hz, and it came back 6 s after plugging it in again",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-19T23:44:02.310Z",
+       "run": "RUN-HAV4B8JPAS"
+      },
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": "DP-1 (DisplayPort over USB-C), 3840x2160 at 60 Hz, and it came back 7 s after plugging it in again",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-17T15:36:57.317Z",
+       "run": "RUN-PXZXEGZVE3",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
       }
      ]
     },
     "hdmi": {
-     "machines": 1,
+     "machines": 3,
      "states": {
-      "absent": 1
+      "absent": 3
      },
      "how": {
-      "owner": 1
+      "owner": 3
      },
      "latest": [
       {
@@ -16706,6 +16312,36 @@
        "os": null,
        "created": "2026-12-21T14:46:21.361Z",
        "run": "RUN-S2C5EH9SD2"
+      },
+      {
+       "state": "absent",
+       "how": "owner",
+       "note": null,
+       "evidence": "no HDMI display connector exposed by the kernel",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-19T23:41:26.592Z",
+       "run": "RUN-Q2HR244AC8"
+      },
+      {
+       "state": "absent",
+       "how": "owner",
+       "note": null,
+       "evidence": "no HDMI display connector exposed by the kernel",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-17T15:36:57.317Z",
+       "run": "RUN-PXZXEGZVE3",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
       }
      ]
     },
@@ -16731,12 +16367,12 @@
      ]
     },
     "lid": {
-     "machines": 1,
+     "machines": 3,
      "states": {
-      "works": 1
+      "works": 3
      },
      "how": {
-      "measured": 1
+      "measured": 3
      },
      "latest": [
       {
@@ -16748,16 +16384,46 @@
        "os": null,
        "created": "2026-12-21T14:46:21.361Z",
        "run": "RUN-S2C5EH9SD2"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "the lid switch reported closed and then open again",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-19T23:33:02.791Z",
+       "run": "RUN-RMGZ7H4XYS"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "the lid switch reported closed and then open again",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-17T15:36:57.317Z",
+       "run": "RUN-PXZXEGZVE3",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
       }
      ]
     },
     "suspend": {
-     "machines": 1,
+     "machines": 2,
      "states": {
-      "works": 1
+      "works": 2
      },
      "how": {
-      "owner": 1
+      "owner": 2
      },
      "latest": [
       {
@@ -16769,16 +16435,35 @@
        "os": null,
        "created": "2026-12-21T14:46:21.361Z",
        "run": "RUN-S2C5EH9SD2"
+      },
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": "slept and woke in s2idle [deep], Wi-Fi was back 6 s after waking, the audio processor is running",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-17T15:36:57.317Z",
+       "run": "RUN-PXZXEGZVE3",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
       }
      ]
     },
     "touchpad": {
-     "machines": 1,
+     "machines": 2,
      "states": {
-      "works": 1
+      "works": 2
      },
      "how": {
-      "measured": 1
+      "measured": 2
      },
      "latest": [
       {
@@ -16790,16 +16475,35 @@
        "os": null,
        "created": "2026-12-21T14:46:21.361Z",
        "run": "RUN-S2C5EH9SD2"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "hid-over-i2c 04F3:32EF Touchpad, moving the pointer, clicking and two-finger scrolling both ways registered",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-17T15:36:57.317Z",
+       "run": "RUN-PXZXEGZVE3",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
       }
      ]
     },
     "touchscreen": {
-     "machines": 1,
+     "machines": 2,
      "states": {
-      "works": 1
+      "works": 2
      },
      "how": {
-      "measured": 1
+      "measured": 2
      },
      "latest": [
       {
@@ -16811,16 +16515,36 @@
        "os": null,
        "created": "2026-12-21T14:46:21.361Z",
        "run": "RUN-S2C5EH9SD2"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "hid-over-i2c 04F3:44BF, 3 touches, its interrupt fired 40 times",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-17T15:36:57.317Z",
+       "run": "RUN-PXZXEGZVE3",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
       }
      ]
     },
     "video-decode": {
-     "machines": 1,
+     "machines": 3,
      "states": {
-      "works": 1
+      "works": 2,
+      "broken": 1
      },
      "how": {
-      "measured": 1
+      "measured": 3
      },
      "latest": [
       {
@@ -16832,10 +16556,142 @@
        "os": null,
        "created": "2026-12-21T14:46:21.361Z",
        "run": "RUN-S2C5EH9SD2"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "60 frames of 720p H.264 decoded on the hardware decoder in 0.3 s",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-19T23:32:30.384Z",
+       "run": "RUN-VJQX5W4HDA"
+      },
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": "The video firmware file qcom/x1p42100/hp/omnibook-5/qcvss8380_pa.mbn is missing from /usr/lib/firmware.",
+       "evidence": "the hardware decoder gave no frames ([h264_v4l2m2m @ 0xc2d508b83da0] Could not find a valid device; Error opening output files: Invalid argument)",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-17T15:36:57.317Z",
+       "run": "RUN-PXZXEGZVE3",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
       }
      ]
     },
     "webgl": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "Chrome on ANGLE (angleisbroken, Adreno X1-45, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "kernel": "7.3.6-47-omarchy",
+       "os": null,
+       "created": "2026-12-21T14:46:21.361Z",
+       "run": "RUN-S2C5EH9SD2"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "Chrome on ANGLE (angleisbroken, Adreno X1-45, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-17T15:36:57.317Z",
+       "run": "RUN-PXZXEGZVE3",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ]
+    },
+    "webgpu": {
+     "machines": 2,
+     "states": {
+      "partial": 2
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "partial",
+       "how": "measured",
+       "note": "Chrome doesn't offer WebGPU by itself here. It works when started with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU.",
+       "evidence": "Chrome has WebGPU on qualcomm adreno-7xx with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU, and without them no adapter",
+       "kernel": "7.3.6-47-omarchy",
+       "os": null,
+       "created": "2026-12-21T14:46:21.361Z",
+       "run": "RUN-S2C5EH9SD2"
+      },
+      {
+       "state": "partial",
+       "how": "measured",
+       "note": "Chrome doesn't offer WebGPU by itself here. It works when started with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU.",
+       "evidence": "Chrome has WebGPU on qualcomm adreno-7xx with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU, and without them no adapter",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-17T15:36:57.317Z",
+       "run": "RUN-PXZXEGZVE3",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ]
+    },
+    "headset": {
+     "machines": 1,
+     "states": {
+      "partial": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "partial",
+       "how": "owner",
+       "note": "Headset playback works, but the headset microphone port was not marked available (recording likely used the built-in microphone).",
+       "evidence": "headset microphone port not marked available; headset mic recorded at -25 dB, where the test tone plays at -12 dB, input volume 100%",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-20T00:00:16.410Z",
+       "run": "RUN-R3266MB7Z7"
+      }
+     ]
+    },
+    "usb": {
      "machines": 1,
      "states": {
       "works": 1
@@ -16848,32 +16704,12 @@
        "state": "works",
        "how": "measured",
        "note": null,
-       "evidence": "Chrome on ANGLE (angleisbroken, Adreno X1-45, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "evidence": "3 plug-ins detected, on 2-2 at 480 Mb/s, 4-1 at 480 Mb/s, 6-1 at 480 Mb/s",
+       "depth": "test",
        "kernel": "7.3.6-47-omarchy",
-       "os": null,
-       "created": "2026-12-21T14:46:21.361Z",
-       "run": "RUN-S2C5EH9SD2"
-      }
-     ]
-    },
-    "webgpu": {
-     "machines": 1,
-     "states": {
-      "partial": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "partial",
-       "how": "measured",
-       "note": "Chrome doesn't offer WebGPU by itself here. It works when started with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU.",
-       "evidence": "Chrome has WebGPU on qualcomm adreno-7xx with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU, and without them no adapter",
-       "kernel": "7.3.6-47-omarchy",
-       "os": null,
-       "created": "2026-12-21T14:46:21.361Z",
-       "run": "RUN-S2C5EH9SD2"
+       "os": "Omarchy",
+       "created": "2026-12-19T23:40:48.441Z",
+       "run": "RUN-JTFS6G4JBA"
       }
      ]
     }
@@ -19079,47 +18915,33 @@
    }
   },
   "lenovo-ideapad-5x-2-in-1-14q8x9": {
-   "machines": 2,
+   "machines": 3,
    "checks": {
-    "hdmi": {
-     "machines": 1,
+    "display": {
+     "machines": 2,
      "states": {
-      "works": 1
+      "works": 2
      },
      "how": {
-      "owner": 1
+      "measured": 2
      },
      "latest": [
       {
        "state": "works",
-       "how": "owner",
+       "how": "measured",
        "note": null,
-       "evidence": "HDMI-A-1 (HDMI), 1920x1080 at 60 Hz, and it came back 11 s after plugging it in again",
-       "depth": "test",
+       "evidence": "eDP-1 connected, 1920x1200",
+       "depth": "look",
        "kernel": "7.3.6-47-omarchy",
        "os": "Omarchy",
-       "created": "2026-12-21T01:19:22.638Z",
-       "run": "RUN-DDQGQJQSH6",
+       "created": "2026-12-23T00:13:55.816Z",
+       "run": "RUN-G3H366DXVS",
        "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
+        "modules": [
+         "binder_linux"
+        ]
        }
-      }
-     ]
-    },
-    "display": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
+      },
       {
        "state": "works",
        "how": "measured",
@@ -19142,14 +18964,30 @@
      ]
     },
     "gpu": {
-     "machines": 1,
+     "machines": 2,
      "states": {
-      "works": 1
+      "works": 2
      },
      "how": {
-      "measured": 1
+      "measured": 2
      },
      "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "adreno bound to 3d00000.gpu, render node from msm_dpu",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-23T00:13:55.816Z",
+       "run": "RUN-G3H366DXVS",
+       "setup": {
+        "modules": [
+         "binder_linux"
+        ]
+       }
+      },
       {
        "state": "works",
        "how": "measured",
@@ -19172,14 +19010,30 @@
      ]
     },
     "wifi": {
-     "machines": 2,
+     "machines": 3,
      "states": {
-      "works": 2
+      "works": 3
      },
      "how": {
-      "measured": 2
+      "measured": 3
      },
      "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "connected at 2412 MHz, signal -58 dBm, sending at 216.0 Mb/s",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-23T00:13:55.816Z",
+       "run": "RUN-G3H366DXVS",
+       "setup": {
+        "modules": [
+         "binder_linux"
+        ]
+       }
+      },
       {
        "state": "works",
        "how": "measured",
@@ -19213,14 +19067,30 @@
      ]
     },
     "wifi-address": {
-     "machines": 1,
+     "machines": 2,
      "states": {
-      "works": 1
+      "works": 2
      },
      "how": {
-      "measured": 1
+      "measured": 2
      },
      "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "wlP4p1s0 (ath12k_wifi7_pci) has an address set by the system (not from the card)",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-23T00:13:55.816Z",
+       "run": "RUN-G3H366DXVS",
+       "setup": {
+        "modules": [
+         "binder_linux"
+        ]
+       }
+      },
       {
        "state": "works",
        "how": "measured",
@@ -19243,14 +19113,30 @@
      ]
     },
     "bluetooth": {
-     "machines": 1,
+     "machines": 2,
      "states": {
-      "works": 1
+      "works": 2
      },
      "how": {
-      "measured": 1
+      "measured": 2
      },
      "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "heard 2 Bluetooth devices nearby in 8 s",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-23T00:13:55.816Z",
+       "run": "RUN-G3H366DXVS",
+       "setup": {
+        "modules": [
+         "binder_linux"
+        ]
+       }
+      },
       {
        "state": "works",
        "how": "measured",
@@ -19272,17 +19158,454 @@
       }
      ]
     },
-    "speakers": {
+    "adsp": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "adsp running (qcom/x1p42100/LENOVO/83GH/qcadsp8380.mbn)",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-23T00:13:55.816Z",
+       "run": "RUN-G3H366DXVS",
+       "setup": {
+        "modules": [
+         "binder_linux"
+        ]
+       }
+      }
+     ]
+    },
+    "cdsp": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "cdsp running (qcom/x1p42100/LENOVO/83GH/qccdsp8380.mbn)",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-23T00:13:55.816Z",
+       "run": "RUN-G3H366DXVS",
+       "setup": {
+        "modules": [
+         "binder_linux"
+        ]
+       }
+      }
+     ]
+    },
+    "battery": {
      "machines": 2,
      "states": {
-      "broken": 1,
-      "works": 1
+      "works": 1,
+      "broken": 1
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "qcom-battmgr-bat at 4%, Charging, full 56.750 Wh, design 57.000 Wh, cycles 21",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-23T00:13:55.816Z",
+       "run": "RUN-G3H366DXVS",
+       "setup": {
+        "modules": [
+         "binder_linux"
+        ]
+       }
+      },
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": null,
+       "evidence": "no battery reports its charge",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-21T01:09:08.582Z",
+       "run": "RUN-HCBFTDRJKH",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ]
+    },
+    "charging": {
+     "machines": 2,
+     "states": {
+      "works": 1,
+      "partial": 1
      },
      "how": {
       "measured": 1,
       "owner": 1
      },
      "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "ucsi-source-psy-pmic_glink.ucsi.01 PD, 2250 mA",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-23T00:13:55.816Z",
+       "run": "RUN-G3H366DXVS",
+       "setup": {
+        "modules": [
+         "binder_linux"
+        ]
+       }
+      },
+      {
+       "state": "partial",
+       "how": "owner",
+       "note": "it recognice the charge state but capacity keeps showing 0",
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-21T01:09:08.582Z",
+       "run": "RUN-HCBFTDRJKH",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ]
+    },
+    "suspend": {
+     "machines": 3,
+     "states": {
+      "works": 3
+     },
+     "how": {
+      "measured": 1,
+      "owner": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "8 sleeps since boot, none failed, modes s2idle [deep]",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-23T00:13:55.816Z",
+       "run": "RUN-G3H366DXVS",
+       "setup": {
+        "modules": [
+         "binder_linux"
+        ]
+       }
+      },
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": "slept and woke in s2idle [deep], Wi-Fi was back 10 s after waking",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-21T01:09:08.582Z",
+       "run": "RUN-HCBFTDRJKH",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      },
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": "slept and woke in s2idle [deep], Wi-Fi was back 17 s after waking, the audio processor is running",
+       "depth": "test",
+       "kernel": "7.3.6-32-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-06T12:14:43.628Z",
+       "run": "RUN-D2RPMWHJAR"
+      }
+     ]
+    },
+    "tpm": {
+     "machines": 2,
+     "states": {
+      "broken": 2
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": null,
+       "evidence": "no TPM device under /sys/class/tpm",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-23T00:13:55.816Z",
+       "run": "RUN-G3H366DXVS",
+       "setup": {
+        "modules": [
+         "binder_linux"
+        ]
+       }
+      },
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": null,
+       "evidence": "no TPM device under /sys/class/tpm",
+       "depth": "look",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-21T01:09:08.582Z",
+       "run": "RUN-HCBFTDRJKH",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ]
+    },
+    "disk-unlock": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "the screen came up at 0.7 s and the built-in keyboard at 2.8 s, and the encrypted disk opened at 8.7 s",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-23T00:13:55.816Z",
+       "run": "RUN-G3H366DXVS",
+       "setup": {
+        "modules": [
+         "binder_linux"
+        ]
+       }
+      }
+     ]
+    },
+    "backlight": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "both brightness keys work, the backlight moved between 655 and 1311",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-23T00:13:55.816Z",
+       "run": "RUN-G3H366DXVS",
+       "setup": {
+        "modules": [
+         "binder_linux"
+        ]
+       }
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "both brightness keys work, the backlight moved between 655 and 1311",
+       "depth": "test",
+       "kernel": "7.3.6-32-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-06T12:08:26.358Z",
+       "run": "RUN-JVJB8BS4B9"
+      }
+     ]
+    },
+    "touchpad": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "measured": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "hid-over-i2c 04F3:327E Touchpad, moving the pointer, clicking and two-finger scrolling both ways registered",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-23T00:13:55.816Z",
+       "run": "RUN-G3H366DXVS",
+       "setup": {
+        "modules": [
+         "binder_linux"
+        ]
+       }
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "hid-over-i2c 04F3:327E Touchpad, moving the pointer, clicking and two-finger scrolling both ways registered",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-21T01:09:08.582Z",
+       "run": "RUN-HCBFTDRJKH",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ]
+    },
+    "touchscreen": {
+     "machines": 3,
+     "states": {
+      "works": 3
+     },
+     "how": {
+      "measured": 3
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "Wacom HID 53BB Finger, 3 touches, its interrupt fired 403 times",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-23T00:13:55.816Z",
+       "run": "RUN-G3H366DXVS",
+       "setup": {
+        "modules": [
+         "binder_linux"
+        ]
+       }
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "Wacom HID 53BB Finger, 3 touches, its interrupt fired 134 times",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-21T01:09:08.582Z",
+       "run": "RUN-HCBFTDRJKH",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "Wacom HID 53BB Finger, 3 touches, its interrupt fired 79 times",
+       "depth": "test",
+       "kernel": "7.3.6-32-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-06T12:09:44.857Z",
+       "run": "RUN-VYRJ75Q8YD"
+      }
+     ]
+    },
+    "speakers": {
+     "machines": 3,
+     "states": {
+      "works": 2,
+      "broken": 1
+     },
+     "how": {
+      "owner": 2,
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": "the microphones recorded nothing, so the speakers couldn't be measured",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-23T00:13:55.816Z",
+       "run": "RUN-G3H366DXVS",
+       "setup": {
+        "modules": [
+         "binder_linux"
+        ]
+       }
+      },
       {
        "state": "broken",
        "how": "measured",
@@ -19316,14 +19639,31 @@
      ]
     },
     "microphones": {
-     "machines": 2,
+     "machines": 3,
      "states": {
-      "broken": 2
+      "broken": 3
      },
      "how": {
+      "owner": 1,
       "measured": 2
      },
      "latest": [
+      {
+       "state": "broken",
+       "how": "owner",
+       "note": "No voice can be made out in the recording.",
+       "evidence": "speech recorded at -100 dB, where the test tone plays at -12 dB, input volume 100%",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-23T00:13:55.816Z",
+       "run": "RUN-G3H366DXVS",
+       "setup": {
+        "modules": [
+         "binder_linux"
+        ]
+       }
+      },
       {
        "state": "broken",
        "how": "measured",
@@ -19356,21 +19696,91 @@
       }
      ]
     },
-    "battery": {
+    "headphones": {
      "machines": 1,
      "states": {
-      "broken": 1
+      "works": 1
      },
      "how": {
-      "measured": 1
+      "owner": 1
      },
      "latest": [
       {
-       "state": "broken",
-       "how": "measured",
+       "state": "works",
+       "how": "owner",
        "note": null,
-       "evidence": "no battery reports its charge",
-       "depth": "look",
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-23T00:13:55.816Z",
+       "run": "RUN-G3H366DXVS",
+       "setup": {
+        "modules": [
+         "binder_linux"
+        ]
+       }
+      }
+     ]
+    },
+    "headset": {
+     "machines": 1,
+     "states": {
+      "partial": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "partial",
+       "how": "owner",
+       "note": "Headset playback works, but the headset microphone did not record.",
+       "evidence": "headset mic recorded at -12 dB, where the test tone plays at -12 dB, input volume 100%",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-23T00:13:55.816Z",
+       "run": "RUN-G3H366DXVS",
+       "setup": {
+        "modules": [
+         "binder_linux"
+        ]
+       }
+      }
+     ]
+    },
+    "camera": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "owner": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": "a 1920x1080 frame, brightness 93 of 255, contrast 76",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-23T00:13:55.816Z",
+       "run": "RUN-G3H366DXVS",
+       "setup": {
+        "modules": [
+         "binder_linux"
+        ]
+       }
+      },
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": "libcamera's cam tool isn't installed, so the test took no picture",
+       "depth": "test",
        "kernel": "7.3.6-47-omarchy",
        "os": "Omarchy",
        "created": "2026-12-21T01:09:08.582Z",
@@ -19386,21 +19796,38 @@
       }
      ]
     },
-    "tpm": {
-     "machines": 1,
+    "usb": {
+     "machines": 3,
      "states": {
-      "broken": 1
+      "works": 2,
+      "partial": 1
      },
      "how": {
-      "measured": 1
+      "measured": 3
      },
      "latest": [
       {
-       "state": "broken",
+       "state": "works",
        "how": "measured",
        "note": null,
-       "evidence": "no TPM device under /sys/class/tpm",
-       "depth": "look",
+       "evidence": "6 plug-ins detected, on 4-2 at 480 Mb/s, 5-1 at 5 Gb/s, 5-2 at 5 Gb/s, 6-1 at 480 Mb/s, 6-1 at 480 Mb/s, 8-1 at 480 Mb/s",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-23T00:13:55.816Z",
+       "run": "RUN-G3H366DXVS",
+       "setup": {
+        "modules": [
+         "binder_linux"
+        ]
+       }
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "1 plug-ins detected, on 8-1 at 480 Mb/s",
+       "depth": "test",
        "kernel": "7.3.6-47-omarchy",
        "os": "Omarchy",
        "created": "2026-12-21T01:09:08.582Z",
@@ -19413,6 +19840,334 @@
         ],
         "live": true
        }
+      },
+      {
+       "state": "partial",
+       "how": "measured",
+       "note": "The same device ran at full speed in one plug-in and only at USB 2 speed in another, as a USB-C port does when only one orientation is wired for SuperSpeed.",
+       "evidence": "5 plug-ins detected, on 4-1 at 480 Mb/s, 5-1 at 5 Gb/s, 5-2 at 5 Gb/s, 7-1 at 5 Gb/s, 9-1 at 5 Gb/s",
+       "depth": "test",
+       "kernel": "7.3.6-32-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-06T12:12:26.132Z",
+       "run": "RUN-SP79PDFN6X"
+      }
+     ]
+    },
+    "external-display": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": "DP-1 (DisplayPort over USB-C), 1920x1080 at 60 Hz, and it came back 5 s after plugging it in again",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-23T00:13:55.816Z",
+       "run": "RUN-G3H366DXVS",
+       "setup": {
+        "modules": [
+         "binder_linux"
+        ]
+       }
+      }
+     ]
+    },
+    "hdmi": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "owner": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": "HDMI-A-1 (HDMI), 1920x1080 at 60 Hz, and it came back 7 s after plugging it in again",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-23T00:13:55.816Z",
+       "run": "RUN-G3H366DXVS",
+       "setup": {
+        "modules": [
+         "binder_linux"
+        ]
+       }
+      },
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": "HDMI-A-1 (HDMI), 1920x1080 at 60 Hz, and it came back 11 s after plugging it in again",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-21T01:19:22.638Z",
+       "run": "RUN-DDQGQJQSH6",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ]
+    },
+    "fingerprint": {
+     "machines": 2,
+     "states": {
+      "works": 2
+     },
+     "how": {
+      "owner": 2
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-23T00:13:55.816Z",
+       "run": "RUN-G3H366DXVS",
+       "setup": {
+        "modules": [
+         "binder_linux"
+        ]
+       }
+      },
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-21T01:09:08.582Z",
+       "run": "RUN-HCBFTDRJKH",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      }
+     ]
+    },
+    "installer": {
+     "machines": 1,
+     "states": {
+      "works": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-23T00:13:55.816Z",
+       "run": "RUN-G3H366DXVS",
+       "setup": {
+        "modules": [
+         "binder_linux"
+        ]
+       }
+      }
+     ]
+    },
+    "webgl": {
+     "machines": 3,
+     "states": {
+      "works": 3
+     },
+     "how": {
+      "measured": 3
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "Chrome on ANGLE (angleisbroken, Adreno X1-45, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-23T00:13:55.816Z",
+       "run": "RUN-G3H366DXVS",
+       "setup": {
+        "modules": [
+         "binder_linux"
+        ]
+       }
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "Chrome on ANGLE (angleisbroken, Adreno X1-45, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-21T01:09:08.582Z",
+       "run": "RUN-HCBFTDRJKH",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": "The default browser here (userapp-firefox-5rw1z3) is not one this test can drive, so this is Chrome's answer.",
+       "evidence": "Chrome on ANGLE (angleisbroken, Adreno X1-45, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "depth": "test",
+       "kernel": "7.3.6-32-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-06T12:06:38.118Z",
+       "run": "RUN-Y2ZYZ4Y3RS"
+      }
+     ]
+    },
+    "webgpu": {
+     "machines": 3,
+     "states": {
+      "partial": 3
+     },
+     "how": {
+      "measured": 3
+     },
+     "latest": [
+      {
+       "state": "partial",
+       "how": "measured",
+       "note": "Chrome doesn't offer WebGPU by itself here. It works when started with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU.",
+       "evidence": "Chrome has WebGPU on qualcomm adreno-7xx with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU, and without them no adapter",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-23T00:13:55.816Z",
+       "run": "RUN-G3H366DXVS",
+       "setup": {
+        "modules": [
+         "binder_linux"
+        ]
+       }
+      },
+      {
+       "state": "partial",
+       "how": "measured",
+       "note": "Chrome doesn't offer WebGPU by itself here. It works when started with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU.",
+       "evidence": "Chrome has WebGPU on qualcomm adreno-7xx with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU, and without them no adapter",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-21T01:09:08.582Z",
+       "run": "RUN-HCBFTDRJKH",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      },
+      {
+       "state": "partial",
+       "how": "measured",
+       "note": "Chrome doesn't offer WebGPU by itself here. It works when started with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU. The default browser here (userapp-firefox-5rw1z3) is not one this test can drive, so this is Chrome's answer.",
+       "evidence": "Chrome has WebGPU on qualcomm adreno-7xx with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU, and without them no adapter",
+       "depth": "test",
+       "kernel": "7.3.6-32-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-06T12:06:38.118Z",
+       "run": "RUN-Y2ZYZ4Y3RS"
+      }
+     ]
+    },
+    "video-decode": {
+     "machines": 3,
+     "states": {
+      "works": 3
+     },
+     "how": {
+      "measured": 3
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "60 frames of 720p H.264 decoded on the hardware decoder in 0.2 s",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-23T00:13:55.816Z",
+       "run": "RUN-G3H366DXVS",
+       "setup": {
+        "modules": [
+         "binder_linux"
+        ]
+       }
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "60 frames of 720p H.264 decoded on the hardware decoder in 0.3 s",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-21T01:09:08.582Z",
+       "run": "RUN-HCBFTDRJKH",
+       "setup": {
+        "options": [
+         "loglevel",
+         "rd.udev.log_level",
+         "disablehooks"
+        ],
+        "live": true
+       }
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "60 frames of 720p H.264 decoded on the hardware decoder in 0.3 s",
+       "depth": "test",
+       "kernel": "7.3.6-32-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-06T12:06:38.118Z",
+       "run": "RUN-Y2ZYZ4Y3RS"
       }
      ]
     },
@@ -19457,149 +20212,6 @@
       }
      ]
     },
-    "touchpad": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "hid-over-i2c 04F3:327E Touchpad, moving the pointer, clicking and two-finger scrolling both ways registered",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T01:09:08.582Z",
-       "run": "RUN-HCBFTDRJKH",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      }
-     ]
-    },
-    "touchscreen": {
-     "machines": 2,
-     "states": {
-      "works": 2
-     },
-     "how": {
-      "measured": 2
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "Wacom HID 53BB Finger, 3 touches, its interrupt fired 134 times",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T01:09:08.582Z",
-       "run": "RUN-HCBFTDRJKH",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "Wacom HID 53BB Finger, 3 touches, its interrupt fired 79 times",
-       "depth": "test",
-       "kernel": "7.3.6-32-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-06T12:09:44.857Z",
-       "run": "RUN-VYRJ75Q8YD"
-      }
-     ]
-    },
-    "camera": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "owner": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "owner",
-       "note": null,
-       "evidence": "libcamera's cam tool isn't installed, so the test took no picture",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T01:09:08.582Z",
-       "run": "RUN-HCBFTDRJKH",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      }
-     ]
-    },
-    "usb": {
-     "machines": 2,
-     "states": {
-      "works": 1,
-      "partial": 1
-     },
-     "how": {
-      "measured": 2
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "1 plug-ins detected, on 8-1 at 480 Mb/s",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T01:09:08.582Z",
-       "run": "RUN-HCBFTDRJKH",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      },
-      {
-       "state": "partial",
-       "how": "measured",
-       "note": "The same device ran at full speed in one plug-in and only at USB 2 speed in another, as a USB-C port does when only one orientation is wired for SuperSpeed.",
-       "evidence": "5 plug-ins detected, on 4-1 at 480 Mb/s, 5-1 at 5 Gb/s, 5-2 at 5 Gb/s, 7-1 at 5 Gb/s, 9-1 at 5 Gb/s",
-       "depth": "test",
-       "kernel": "7.3.6-32-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-06T12:12:26.132Z",
-       "run": "RUN-SP79PDFN6X"
-      }
-     ]
-    },
     "lid": {
      "machines": 2,
      "states": {
@@ -19638,47 +20250,6 @@
        "os": "Omarchy",
        "created": "2026-12-06T12:13:08.506Z",
        "run": "RUN-K3WSK2ANMT"
-      }
-     ]
-    },
-    "suspend": {
-     "machines": 2,
-     "states": {
-      "works": 2
-     },
-     "how": {
-      "owner": 2
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "owner",
-       "note": null,
-       "evidence": "slept and woke in s2idle [deep], Wi-Fi was back 10 s after waking",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T01:09:08.582Z",
-       "run": "RUN-HCBFTDRJKH",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      },
-      {
-       "state": "works",
-       "how": "owner",
-       "note": null,
-       "evidence": "slept and woke in s2idle [deep], Wi-Fi was back 17 s after waking, the audio processor is running",
-       "depth": "test",
-       "kernel": "7.3.6-32-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-06T12:14:43.628Z",
-       "run": "RUN-D2RPMWHJAR"
       }
      ]
     },
@@ -19721,211 +20292,6 @@
        "os": "Omarchy",
        "created": "2026-12-06T12:16:34.091Z",
        "run": "RUN-QP9JDNNACK"
-      }
-     ]
-    },
-    "charging": {
-     "machines": 1,
-     "states": {
-      "partial": 1
-     },
-     "how": {
-      "owner": 1
-     },
-     "latest": [
-      {
-       "state": "partial",
-       "how": "owner",
-       "note": "it recognice the charge state but capacity keeps showing 0",
-       "evidence": null,
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T01:09:08.582Z",
-       "run": "RUN-HCBFTDRJKH",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      }
-     ]
-    },
-    "fingerprint": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "owner": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "owner",
-       "note": null,
-       "evidence": null,
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T01:09:08.582Z",
-       "run": "RUN-HCBFTDRJKH",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      }
-     ]
-    },
-    "webgl": {
-     "machines": 2,
-     "states": {
-      "works": 2
-     },
-     "how": {
-      "measured": 2
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "Chrome on ANGLE (angleisbroken, Adreno X1-45, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T01:09:08.582Z",
-       "run": "RUN-HCBFTDRJKH",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": "The default browser here (userapp-firefox-5rw1z3) is not one this test can drive, so this is Chrome's answer.",
-       "evidence": "Chrome on ANGLE (angleisbroken, Adreno X1-45, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-       "depth": "test",
-       "kernel": "7.3.6-32-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-06T12:06:38.118Z",
-       "run": "RUN-Y2ZYZ4Y3RS"
-      }
-     ]
-    },
-    "webgpu": {
-     "machines": 2,
-     "states": {
-      "partial": 2
-     },
-     "how": {
-      "measured": 2
-     },
-     "latest": [
-      {
-       "state": "partial",
-       "how": "measured",
-       "note": "Chrome doesn't offer WebGPU by itself here. It works when started with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU.",
-       "evidence": "Chrome has WebGPU on qualcomm adreno-7xx with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU, and without them no adapter",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T01:09:08.582Z",
-       "run": "RUN-HCBFTDRJKH",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      },
-      {
-       "state": "partial",
-       "how": "measured",
-       "note": "Chrome doesn't offer WebGPU by itself here. It works when started with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU. The default browser here (userapp-firefox-5rw1z3) is not one this test can drive, so this is Chrome's answer.",
-       "evidence": "Chrome has WebGPU on qualcomm adreno-7xx with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU, and without them no adapter",
-       "depth": "test",
-       "kernel": "7.3.6-32-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-06T12:06:38.118Z",
-       "run": "RUN-Y2ZYZ4Y3RS"
-      }
-     ]
-    },
-    "video-decode": {
-     "machines": 2,
-     "states": {
-      "works": 2
-     },
-     "how": {
-      "measured": 2
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "60 frames of 720p H.264 decoded on the hardware decoder in 0.3 s",
-       "depth": "test",
-       "kernel": "7.3.6-47-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-21T01:09:08.582Z",
-       "run": "RUN-HCBFTDRJKH",
-       "setup": {
-        "options": [
-         "loglevel",
-         "rd.udev.log_level",
-         "disablehooks"
-        ],
-        "live": true
-       }
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "60 frames of 720p H.264 decoded on the hardware decoder in 0.3 s",
-       "depth": "test",
-       "kernel": "7.3.6-32-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-06T12:06:38.118Z",
-       "run": "RUN-Y2ZYZ4Y3RS"
-      }
-     ]
-    },
-    "backlight": {
-     "machines": 1,
-     "states": {
-      "works": 1
-     },
-     "how": {
-      "measured": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "both brightness keys work, the backlight moved between 655 and 1311",
-       "depth": "test",
-       "kernel": "7.3.6-32-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-06T12:08:26.358Z",
-       "run": "RUN-JVJB8BS4B9"
       }
      ]
     }
@@ -33118,6 +33484,14 @@
   }
  },
  "unmatched": [
+  {
+   "hardware": {},
+   "compatible": "ayn,odin3",
+   "chids": [],
+   "machines": 1,
+   "runs": 1,
+   "latest": "2026-12-22T21:35:20.874Z"
+  },
   {
    "hardware": {
     "maker": "Microsoft Corporation",

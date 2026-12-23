@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-22T12:50:21.162Z",
+  "collected": "2026-12-23T12:27:21.458Z",
   "kernelReleases": [
     "v5.10",
     "v5.11",
@@ -6365,6 +6365,18 @@
       "url": "https://github.com/turbineBMW/omarchy-hardware-reports/tree/main/reports/unknown/unknown/94bdf4be"
     },
     {
+      "folder": "hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/8c378436",
+      "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/97",
+      "repo": "turbineBMW/omarchy-hardware-reports",
+      "ref": "cc135c4cc49e5833d0493ec295f82af32bf08bda",
+      "dir": "reports/samsung-electronics-co-ltd/galaxy-book4-edge/8c378436",
+      "pull": {
+        "number": 97,
+        "state": "open",
+        "by": "github-actions[bot]"
+      }
+    },
+    {
       "folder": "hardware-reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon",
       "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/95",
       "repo": "turbineBMW/omarchy-hardware-reports",
@@ -6665,7 +6677,7 @@
     "channels": [
       {
         "name": "stable",
-        "kernel": "7.3.6-47",
+        "kernel": "7.3.8-26",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -6752,6 +6764,7 @@
           "x1e80100-dell-inspiron-14-plus-7441.dts",
           "x1e80100-dell-latitude-7455.dts",
           "x1e80100-dell-xps13-9345.dts",
+          "x1e80100-google-mica.dts",
           "x1e80100-honor-magicbook-art-14.dts",
           "x1e80100-hp-elitebook-ultra-g1q.dts",
           "x1e80100-hp-omnibook-x14.dts",
@@ -6923,6 +6936,7 @@
           "x1p42100-hp-omnibook-x14-kr0.json",
           "x1p42100-hp-omnibook-x16-cp0.json",
           "x1p42100-hp-probook-4-g1q.json",
+          "x1p42100-lenovo-ideapad-slim5x-lcd.json",
           "x1p42100-microsoft-surface-laptop-13.json",
           "x1p42100-microsoft-surface-pro-12in.json",
           "x1p42100-samsung-galaxy-book4-edge-15.json",
@@ -7713,7 +7727,11 @@
             "qcom/glymur/microsoft/surface-pro-12th-edition/adspua.jsn",
             "qcom/glymur/microsoft/surface-pro-12th-edition/cdsp_dtbs.elf",
             "qcom/glymur/microsoft/surface-pro-12th-edition/qcadsp8480.mbn",
-            "qcom/glymur/microsoft/surface-pro-12th-edition/qccdsp8480.mbn"
+            "qcom/glymur/microsoft/surface-pro-12th-edition/qccdsp8480.mbn",
+            "qcom/glymur/microsoft/surface-pro-12th-edition/qcvss8480.mbn"
+          ],
+          "microsoft-surface-pro-12th-edition-support": [
+            "qcom/glymur/GLYMUR-Microsoft-Surface-Laptop-8-tplg.bin"
           ],
           "microsoft-surface-pro-9-5g-firmware": [
             "qcom/sc8280xp/MICROSOFT/SurfacePro9/qcadsp8280.mbn",
@@ -9232,6 +9250,7 @@
           "kalambo-lenovo-ideapad-slim5x-13q8y11.dts",
           "kalambo-lenovo-ideapad-slim5x-15q8y11.dts",
           "kalambo-lenovo-thinkbook-14-gen9.dts",
+          "kalambo-lenovo-yoga-slim7x.dts",
           "kalambo-microsoft-surface-laptop-13in-2nd-edition.dts",
           "kalambo-microsoft-surface-pro-12in-2nd-edition.dts",
           "mahua-acer-swift-sfsp14-q51t.dts",
@@ -9419,6 +9438,7 @@
           "kalambo-lenovo-ideapad-slim5x-13q8y11.json",
           "kalambo-lenovo-ideapad-slim5x-15q8y11.json",
           "kalambo-lenovo-thinkbook-14-gen9.json",
+          "kalambo-lenovo-yoga-slim7x.json",
           "kalambo-microsoft-surface-laptop-13in-2nd-edition.json",
           "kalambo-microsoft-surface-pro-12in-2nd-edition.json",
           "mahua-acer-swift-sfsp14-q51t.json",
@@ -10180,6 +10200,19 @@
             "qcom/sdm850/LENOVO/81JL/qcdxkmsuc850.mbn",
             "qcom/sdm850/LENOVO/81JL/qcslpi850.mbn",
             "qcom/sdm850/LENOVO/81JL/qcvss850.mbn"
+          ],
+          "lenovo-yoga-slim-7-14q8y11-audio": [
+            "qcom/glymur/GLYMUR-LENOVO-Yoga-Slim7x-tplg.bin"
+          ],
+          "lenovo-yoga-slim-7-14q8y11-firmware": [
+            "qcom/glymur/LENOVO/83QR/adsp_dtbs.elf",
+            "qcom/glymur/LENOVO/83QR/adspr.jsn",
+            "qcom/glymur/LENOVO/83QR/adsps.jsn",
+            "qcom/glymur/LENOVO/83QR/adspua.jsn",
+            "qcom/glymur/LENOVO/83QR/cdsp_dtbs.elf",
+            "qcom/glymur/LENOVO/83QR/qcadsp8480.mbn",
+            "qcom/glymur/LENOVO/83QR/qccdsp8480.mbn",
+            "qcom/glymur/LENOVO/83QR/qcvss8480.mbn"
           ],
           "linux-firmware-qcom": [
             "qcom/glymur/ASUSTeK/UX3407NA/GLYMUR-ASUS-Zenbook-A14-UX3407NA-tplg.bin",
@@ -11957,6 +11990,21 @@
           "qcom/x1e80100/google/mica/adsp.mdt",
           "qcom/x1e80100/google/mica/adsp_dtb.mdt"
         ]
+      },
+      {
+        "file": "kalambo-lenovo-yoga-slim7x.dts",
+        "model": "Lenovo Yoga Slim 7 14Q8Y11 (X2 Plus)",
+        "compatible": [
+          "lenovo,yoga-slim7x-gen11-kalambo",
+          "qcom,kalambo"
+        ],
+        "patch": "linux-omarchy-dtbs/0155-arm64-dts-qcom-Add-the-Kalambo-Lenovo-Yoga-Slim-7x-Gen11.patch",
+        "firmware": [
+          "qcom/glymur/LENOVO/83QR/qcadsp8480.mbn",
+          "qcom/glymur/LENOVO/83QR/adsp_dtbs.elf",
+          "qcom/glymur/LENOVO/83QR/qccdsp8480.mbn",
+          "qcom/glymur/LENOVO/83QR/cdsp_dtbs.elf"
+        ]
       }
     ],
     "kernelChangedFirmware": {
@@ -12182,6 +12230,17 @@
         "compatible": "lenovo,thinkbook-14-gen9-q8y",
         "hwids": [
           "f6e3f356-c87f-5966-9362-a4118fe92e64"
+        ]
+      },
+      {
+        "file": "kalambo-lenovo-yoga-slim7x.json",
+        "recipe": "pkgbuilds/linux-omarchy-dtbs",
+        "name": "LENOVO Yoga Slim 7 14Q8Y11 (X2 Plus, SDC4208)",
+        "compatible": "lenovo,yoga-slim7x-gen11-kalambo",
+        "hwids": [
+          "e7027c3d-4c20-59f8-bf82-abd2d807c537",
+          "8bfb1897-46b0-5cf6-b846-dd973cb54577",
+          "68b701fe-d975-54f9-a861-ce63cb6993a3"
         ]
       },
       {
@@ -13120,39 +13179,16 @@
       }
     ],
     "image": {
-      "version": "2026.12.22.551",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.22.551/omarchy-edge-2026.12.22.551-snapdragon.iso",
+      "version": "2026.12.23.552",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.23.552/omarchy-edge-2026.12.23.552-snapdragon.iso",
       "kernel": "7.3.8-26-omarchy"
     },
     "armImage": {
-      "version": "2026.12.22.551",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.22.551/omarchy-edge-2026.12.22.551-aarch64.iso",
+      "version": "2026.12.23.552",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.23.552/omarchy-edge-2026.12.23.552-aarch64.iso",
       "kernel": "7.3.8-26-omarchy"
     },
     "pulls": [
-      {
-        "number": 6332,
-        "title": "linux-omarchy-dtbs (7.3-190): add Lenovo Yoga Slim 7 14Q8Y11 (X2 Plus / Kalambo)",
-        "url": "https://github.com/omacom/omarchy-pkgs/pull/6332",
-        "draft": false,
-        "deviceTrees": [
-          {
-            "file": "kalambo-lenovo-yoga-slim7x.dts",
-            "model": "Lenovo Yoga Slim 7 14Q8Y11 (X2 Plus)",
-            "compatible": [
-              "lenovo,yoga-slim7x-gen11-kalambo",
-              "qcom,kalambo"
-            ]
-          }
-        ],
-        "ids": [
-          {
-            "file": "kalambo-lenovo-yoga-slim7x.json",
-            "compatible": "lenovo,yoga-slim7x-gen11-kalambo"
-          }
-        ],
-        "firmware": []
-      },
       {
         "number": 6314,
         "title": "linux-omarchy-dtbs: enable Qualcomm Iris video decoding on ASUS Vivobook 14 X1407QA",
@@ -13171,7 +13207,7 @@
       },
       {
         "number": 6310,
-        "title": "linux-omarchy-dtbs: support ASUS Vivobook 14 X1407QAB, internal microphones and front camera",
+        "title": "linux-omarchy-dtbs (7.3-195): support ASUS Vivobook 14 X1407QAB, internal microphones, front camera and panel power-off in sleep",
         "url": "https://github.com/omacom/omarchy-pkgs/pull/6310",
         "draft": false,
         "deviceTrees": [],
