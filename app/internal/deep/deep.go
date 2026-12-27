@@ -862,7 +862,7 @@ func (w *Warming) Step() (Sample, bool) {
 	}
 	w.heat.Kicked = w.kicked()
 	w.heat.TooHot = near(w.sys, w.limits)
-	over := w.heat.Kicked != nil || sample.At >= MaxLoad || w.heat.TooHot || w.fanRose() && w.heat.Peak-w.heat.Rest >= answering
+	over := (w.heat.Fan == "" && w.heat.Kicked != nil) || sample.At >= MaxLoad || w.heat.TooHot || w.fanRose() && w.heat.Peak-w.heat.Rest >= answering
 	return sample, over
 }
 

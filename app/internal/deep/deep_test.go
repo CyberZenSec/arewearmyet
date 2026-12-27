@@ -854,6 +854,91 @@ func TestCoolingDoesNotOverrideSteadyFanReadings(t *testing.T) {
 	}
 }
 
+func TestStepWaitsForFanRiseWhenFanSensorPresent(t *testing.T) {
+	newMachine := func(withFan bool) (machine.System, func(int), func(int)) {
+		root := t.TempDir()
+		set := func(path, text string) {
+			os.MkdirAll(filepath.Dir(filepath.Join(root, path)), 0o755)
+			os.WriteFile(filepath.Join(root, path), []byte(text), 0o644)
+		}
+		setTemp := func(c int) { set("sys/class/thermal/thermal_zone0/temp", strconv.Itoa(c*1000)+"\n") }
+		setFan := func(rpm int) {
+			if withFan {
+				set("sys/class/hwmon/hwmon0/name", "hp_omnibook_ec\n")
+				set("sys/class/hwmon/hwmon0/fan1_input", strconv.Itoa(rpm)+"\n")
+			}
+		}
+		setTemp(65)
+		setFan(3000)
+		return machine.Fixture(root), setTemp, setFan
+	}
+
+	stepAt := func(w *Warming, step int) (Sample, bool) {
+		// Simulate steady 100% processor work across 1-second intervals without spinning cores.
+		w.began = time.Now().Add(-time.Duration(step) * time.Second)
+		w.lastAt = time.Now().Add(-time.Second)
+		w.work.Add(1000)
+		return w.Step()
+	}
+
+	// With a fan sensor, a temperature dip while the fan is still mid-ramp (< 15%) must not stop
+	// the load early; once the fan clears 15%, Step ends the load and Report returns Works.
+	sys, setTemp, setFan := newMachine(true)
+	w := &Warming{sys: sys, began: time.Now(), stop: make(chan struct{}), limits: limits(sys)}
+	w.heat.Rest, w.heat.Sensors = hottest(sys)
+	w.heat.Peak, w.heat.Slowest = w.heat.Rest, 1
+	w.heat.Fan, w.heat.FanRest = fanSpeed(sys)
+	w.heat.FanPeak = w.heat.FanRest
+
+	profile := []struct {
+		temp, rpm int
+	}{
+		{72, 3000}, {78, 3050}, {82, 3100}, {84, 3200},
+		{80, 3300}, {80, 3350}, {80, 3400}, {80, 3400},
+	}
+	for i, p := range profile {
+		setTemp(p.temp)
+		setFan(p.rpm)
+		if _, over := stepAt(w, i+1); over {
+			t.Fatalf("stopped early at step %d with fan sensor mid-ramp (%d -> %d rpm, kicked=%+v)", i+1, w.heat.FanRest, w.heat.FanPeak, w.heat.Kicked)
+		}
+	}
+	if w.heat.Kicked == nil {
+		t.Fatal("expected Kicked to be detected during cooling dip")
+	}
+	setFan(3600)
+	if _, over := stepAt(w, len(profile)+1); !over {
+		t.Fatalf("expected Step to finish once fan rose >= 15%% (%d -> %d rpm)", w.heat.FanRest, w.heat.FanPeak)
+	}
+	setTemp(67)
+	w.Cooled()
+	if got := one(t, w.Heat().Report(), "fans"); got.State != report.Works {
+		t.Errorf("with fan sensor rising after cooling dip: %+v", got)
+	}
+
+	// Without a fan sensor, the same cooling dip still stops the load early and reports Works.
+	noFanSys, setTemp2, _ := newMachine(false)
+	w2 := &Warming{sys: noFanSys, began: time.Now(), stop: make(chan struct{}), limits: limits(noFanSys)}
+	w2.heat.Rest, w2.heat.Sensors = hottest(noFanSys)
+	w2.heat.Peak, w2.heat.Slowest = w2.heat.Rest, 1
+	stoppedOnKick := false
+	for i, p := range profile {
+		setTemp2(p.temp)
+		if _, over := stepAt(w2, i+1); over {
+			stoppedOnKick = w2.heat.Kicked != nil
+			break
+		}
+	}
+	if !stoppedOnKick {
+		t.Fatalf("expected load without fan sensor to stop early on Kicked (kicked=%+v)", w2.heat.Kicked)
+	}
+	setTemp2(67)
+	w2.Cooled()
+	if got := one(t, w2.Heat().Report(), "fans"); got.State != report.Works {
+		t.Errorf("without fan sensor on cooling dip: %+v", got)
+	}
+}
+
 func TestAccessoryPowerDoesNotCountAsSystemDraw(t *testing.T) {
 	root := t.TempDir()
 	dir := filepath.Join(root, "sys/class/power_supply/accessory")
